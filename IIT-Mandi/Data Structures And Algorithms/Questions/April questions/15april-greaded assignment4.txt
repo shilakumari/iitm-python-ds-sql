@@ -1,0 +1,288 @@
+1. which of the following is the correct method to solve the problem of Longest Common Subsequence using Dynamic Programming?
+-> Bottom-up approach with a memoization table
+
+2. Which of the following is the key idea behind dynamic programming?
+-> Storing results of overlapping subproblems to avoid recomputation
+
+3. Which of the following is a greedy algorithm example?
+-> Dijkstra's algorithm
+
+4. What is the purpose of backtracking in algorithms?
+-> To explore all possibilities and return to the previous state if the current choice doesn't work.
+
+5.What is the base case in recursion?
+-> The condition that prevents the recursion from repeating infinitely.
+
+6. What is the time complexity of binary search in a sorted array?
+-> O(logn)
+
+7. Which of the following is the correct way to implement a stack using a linkedlist?
+-> Using a linked list where the head pointer points to the top of the stack
+
+8. Tn the stack data structure, which operation removes an element from the stack?
+-> Pop
+
+9. What is the time complexity of bubble sort algorithm in the worst case?
+-> O(n^2)
+
+10. Which of the following algorithm is considered a comparison-based sorting algorithm?
+-> Merge Sort
+
+11. Follow the Knight
+You are very good at playing chess since childhood and you knew the rules very much.
+You have 10x10 chessboard and you wnat to explore all the possible squares on the board that the knight can be at in exactly N moves.
+It is placed at (i,j) coordinate initially.
+For 10x10 chessboard (1,1) will be the top left corner and (10, 10) will be the bottom right corner.
+You can refer the following diagram, the knight can move to any of the squares marked as X in 1 move.
+	0	1	2	3	4	5
+0		X		X
+1	X				X
+2			K
+3	X				X
+4		X		X
+5
+
+board=[[0]*10 for _ in range(10)]
+
+def solve(r,c,n,board):
+  if 0>r or r>=10 or 0>c or c>=10:
+    return
+  if n==0:
+    board[r][c]=1
+    return
+  
+  solve(r-2,c-1,n-1,board)
+  solve(r-2,c+1,n-1,board)
+  solve(r+2,c-1,n-1,board)
+  solve(r+2,c+1,n-1,board)
+  solve(r-1,c-2,n-1,board)
+  solve(r+1,c-2,n-1,board)
+  solve(r-1,c+2,n-1,board)
+  solve(r+1,c+2,n-1,board)
+
+solve(r-1,c-1,n,board)
+ways=0
+for i in range(10):
+  for j in range(10):
+    if board[i][j]:
+      ways +=1
+print(ways)
+
+
+12. Find me in sorted
+You are given an unsorted array of integers.
+You are also provided an index k. You have to return the position of the element stored at the kth index when the array is sorted.
+Assume stable sort in case of duplicate elements.
+(Using 0-based indexing)
+Note: Sorting algorithm where in the case of a number of duplicates od a single element exists, the relative order of equal elements before and after sorting the array, remains the same.
+Example: [4', 1, 4'', 3, 4''', 2, 0] ==> stable sort [0, 1, 2, 3, 4', 4'', 4''']
+Given:
+	n=7, position=0, arr=[4, 1, 4, 3, 4, 2, 0], output=4
+Hint:
+	arr=[4, 1, 4, 3, 4, 2, 0] ==>stable sort arr=[0,1,2,3,4,4,4], position of arr[0] becomes 4.
+
+n=7
+k=0
+arr=[4, 1, 4, 3, 4, 2, 0]
+res=0
+  for i in range(n):
+    if arr[i]<arr[k]:
+      res += 1
+    if arr[i]==arr[k] and i<k:
+      res += 1
+  
+  print(res)
+
+
+13. Signal's capacity
+There are many signal towers present in benglore.
+Towers are aligned in a straight horizontal line(from left to right) and each tower transmits a signal in the right to left direction.
+Tower X shall block the signal of Tower Y if Tower X is present to the left of tower Y and Tower X is talleer than Tower Y.
+So, the power of a signal of a given tower can be defined as:
+{(The number of contiguous towers just to the left of the given tower whose height is less than or equal to the height of the given tower) + 1}
+
+n=7, arr=100 80 60 70 60 75 85
+def get_signal_capacity2(n, arr):
+    stk = [0]  # store indices
+    ans = [1]  # first element capacity
+    for i in range(1, n):
+        while stk and arr[stk[-1]] <= arr[i]:
+            stk.pop()
+        if len(stk) == 0:
+            ans.append(i + 1)
+        else:
+            ans.append(i - stk[-1])
+        stk.append(i)
+
+    return ans
+
+
+14. DpNation-Robbing House 1
+Robbery is pretty common in dp nation.
+A robber is planning to rob house along a street. Each house has a certain amount of gold stashed, the only constraint stopping you from robbing each of them is that adjacent houses have a very smart security sysem connected and it'll automatically alert the police if two adjacent houses were robbed on the same night.
+Given a list of non-negative integers representing the amount of money of each house, determine the maximum amount of money the robber can rob tonight without getting caught.
+n=3, arr=[2, 100, 99]
+Output:101
+def solve(arr,n):
+  excl=0
+  incl=0
+  for data in arr:
+    tmp_excl=max(excl,incl)
+    incl=excl+data
+    excl=tmp_excl
+  res=max(excl,incl)
+  return res
+
+t=int(input().strip())
+for _ in range(t):
+  n=int(input().strip())
+  arr=list(map(int,input().split()))
+  print(solve(arr,n))
+
+
+15. Word Search
+Given an mxn grid of characters 'board' and a string 'word', return 'true', if word exists in the grid.
+The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring.
+The same letter cell may not be used more than once.
+n=3, m=4, word = 'ABCCED'
+grid = [['A', 'B', 'C', 'E'], ['S', 'F', 'C', 'S'], ['A', 'D', 'E', 'E']]
+Output: YES
+def dfs(r, c, idx, word, grid, visited, n, m):
+    if idx == len(word):
+        return True
+    if r<0 or r>=n or c<0 or c>=m or idx >= len(word) or grid[r][c] != word[idx] or visited[r][c]:
+        return False
+
+    visited[r][c] = True#mark
+    if dfs(r+1, c, idx+1, word, grid, visited, n, m) or dfs(r, c+1, idx+1, word, grid, visited, n, m) or dfs(r-1, c, idx+1, word, grid, visited, n, m) or dfs(r, c-1, idx+1, word, grid, visited, n, m):
+        return True
+    visited[r][c] = False#unmark
+
+    return False
+
+def is_word_exists(n, m, word, grid):
+    visited = [[False  for _ in range(m)] for _ in range(n)]
+
+    for i in range(n):
+        for j in range(m):
+            if (grid[i][j] == word[0]) and dfs(i, j, 0, word, grid, visited, n, m):
+                return  True
+
+    return False
+
+n=3
+m=4
+word = 'ABCCED'
+grid = [['A', 'B', 'C', 'E'], ['S', 'F', 'C', 'S'], ['A', 'D', 'E', 'E']]
+
+results = 'YES' if is_word_exists(n, m, word, grid) else 'NO'
+print(results)#YES
+
+
+16. Minimum Plateforms Required
+Given arrival and departure time of all trains that reach a railway station, the risk is to find the minimum number of platforms required for the railway station so that no train waits.
+def get_required_platform(n, a, d):
+    d1 = []
+    pltfrm = 0
+    for i in range(n):
+        if i == 0:
+            pltfrm += 1
+            d1.append(d[i])
+        else:
+            if d[i - 1] < a[i]:
+                d1.pop()
+                d1.append(d[i])
+            elif d[i - 1] > a[i]:
+                flag = False
+                for j in range(len(d1)):
+                    if d1[j] < a[i]:
+                        flag = True
+                        d1.pop()
+                        d1.append(d[i])
+                        break
+
+                if flag == False:
+                    pltfrm += 1
+                    d1.append(d[i])
+
+    print(pltfrm)
+
+n=6
+a = [9.00, 9.40, 9.50, 11.00, 15.00, 18.00]
+d = [9.10, 12.00, 11.20, 11.30, 19.00, 20.00]
+get_required_platform(n, a, d)#3
+
+
+17. You want all your bricks to be stacked.
+Currently, you have N stacks of bricks each with height H1, H2, H3, ...HN(assuming all bricks are of 1 unit height).
+You did not like the configuration much and want to change the height of each stack.
+To increase the height of a particular stack you can add some bricks to it and to decrease the height you can take out some bricks from that stack.
+You require X units of effort for putting up an item onto the stack and Y unit of effort for removing it.
+Find an integer which is the minimum effort required.
+NOTE: You just need to make stacks of a given height.
+Not necessarily each stack should be made from its corresponding stack.
+Input Format:
+Given n, x, y then a[i] and b[i] (initial height of i-th stack and final height of i-th stack)
+n=3, x=6, y=4, a=[3,1,1], b=[1,2,2]
+def get_min_effort(n, inc, dec, a, b):
+    a.sort()
+    b.sort()
+    effrt = 0
+    for i in range(n):
+        if a[i] < b[i]:effrt += (b[i] - a[i]) * inc
+        else:effrt += (a[i] - b[i]) * dec
+    return effrt
+
+n = 3
+inc = 6
+dec = 4
+a=[3,1,1]
+b=[1,2,2]
+print(get_min_effort(n, inc, dec, a, b))#10
+
+
+18. Odd subset
+Given an integer array, return the count of all the subsets of the array, where the sum of all the elements in the subset is odd.
+n=3, arr=[1,2,3], output=4
+def count_odd_subset(arr):
+    even = 1
+    odd = 0
+    for i in arr:
+        if i & 1 == 0:
+            even = even << 1
+            odd = odd << 1
+        else:
+            temp = even
+            even = even + odd
+            odd = temp + odd
+
+    return odd
+
+n=3
+arr=[1,2,3]
+print(count_odd_subset(arr))#4
+
+
+19. Best time to buy and sell stock
+You are given an array prices where prices[i] is the price of a given stock on the ith day.
+You want to maximize your profit by choosing a single day to buy one stock and choosing a different day in the future to sell that stock.
+Return the maximum profit you can achieve from this transaction.
+If you cannot achieve any profit, return 0.
+n=6,price=7 1 5 3 6 4, output=5
+def solve(arr, n):
+    left = 0
+    right = 1
+    maxP = 0
+    while right < n:
+        if arr[left] < arr[right]:
+            profit = arr[right] - arr[left]
+            maxP = max(maxP, profit)
+        else:
+            left = right
+
+        right += 1
+    return maxP
+        
+n=6
+price=[7, 1, 5, 3, 6, 4]
+print(solve(price, n))#5

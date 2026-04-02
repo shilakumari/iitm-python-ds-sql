@@ -1,0 +1,150 @@
+JavaScript is synchronous. "Promices" is enable it asynchronous.
+
+1. Blocking state
+	console.log(1)
+	for(let i=0; i<10000000000; i++){ //it will take 4-5second to execute, then next line execute.
+		// so for-loop is blocking in nature.
+	}
+	console.log(2)
+
+	for-loop is synchronous.
+
+2. Asynchronous code-snippets
+	There are some code-snippets, it'll not block even if these code-snippet taking more time.
+
+// Async JS
+
+
+// Trying to Get Data from the internet
+
+// Write to code to fetch the data
+
+// Call this code
+
+// it will go to the url 
+
+// and then try to get the data
+
+// return some data
+
+console.log(1)
+setTimeout(()=> {console.log(2)}, 500)
+console.log(3)
+
+
+// call Stack:
+// callback queue: 
+
+
+// JS - single threaded language. 
+// Event Loop?
+// using Call Stack
+// WebAPis / Callback queue
+
+// Macro task queue -> lower priority (setTimeout)
+// Micro task queue -> higher priority (Promise)
+
+// Promises, setTimeout, setInterval, async await, fetch: callback queue
+
+// function call: call stack
+
+console.log(1)
+setTimeout(()=> {
+    console.log(2)
+    Promise.resolve()
+    .then(console.log("Inside SetTimeout > Promise"))
+    }
+)
+Promise.resolve()
+.then(()=> {
+    console.log(4)
+    setTimeout(()=> console.log("Inside Promise > setTimeout"))
+})
+console.log(3)
+
+// call stack: 
+// micro: 
+// macro: 
+
+// console
+// 1
+// 3
+// 4
+// 2
+// Inside SetTimeout > Promise
+// Inside Promise > setTimeout
+
+console.log("start")
+Promise.resolve()
+.then(()=>{
+    Promise.resolve().then(()=>
+        console.log("1"))
+    console.log("2")
+})
+setTimeout(()=>{
+    Promise.resolve().then(()=>{
+        console.log("3")
+    })
+    console.log("4")
+})
+console.log("end")
+
+// call stack:
+
+// micro queue: promise3
+// macro queue:
+
+// console
+// start
+// end
+// 2
+// 1
+// 4
+// 3
+
+// callback function?
+
+
+function getData(callback){
+    setTimeout(()=>{
+        callback("Data Recieved!")
+    }, 2000)
+}
+
+getData((data1)=>{
+    // 100 more lines
+    getData((data2)=>{
+        // 100 more lines
+        getData((data3)=>{
+            console.log(data1,data2,data3)
+        })
+    })
+})
+// callback hell / callback pyramid
+
+// Promises ???
+
+
+Promise.resolve()
+.then((data)=>{
+    let ans data.map=>{}
+    return ans
+})
+.then((data)=>{
+   
+})
+.catch((err)=>{
+    console.log(err.message)
+})
+.finally(()=>{
+    
+})
+
+
+let i=0
+let id = setInterval(()=>{
+    if(i==5){
+        clearInterval(id)
+    }
+    console.log(i++)
+}, 1000)

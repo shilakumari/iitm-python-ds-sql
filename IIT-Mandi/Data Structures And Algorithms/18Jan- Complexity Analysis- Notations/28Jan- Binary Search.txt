@@ -1,0 +1,65 @@
+1. Sorting
+	Given an array of integers, arrange the element in ascending the order.
+	Sorting Technique:
+	Selection Sort
+	Bubble Sort
+	Insertion Sort
+	Merge Sort
+	Heap sort
+
+2. Binary search
+	def binary_search(arr, target, low, high):
+		if low>high:
+			return -1 //target not found
+		mid=(low+high)//2 
+		if arr[mid]==target:
+			return mid//target found
+		elif arr[mid]>target:
+			return binary_search(arr, target, low, mid-1)#search left half- T(n/2)
+		else:
+			return binary_search(arr, target, mid+1, high)#search right half-T(n/2)
+		
+	Time Complexity Using "Back Substitution Method":
+		T(n)=T(n/2)+O(1) if n>1
+			=O(1), if n==0, n==1
+		T(n/2)=T(n/4)+O(1)...equ1
+		T(n/4)=T(n/8)+O(1)...equ2
+		Now, substitute equ1 in T(n)
+		T(n)=T(n/4)+O(1)+O(1)
+		=T(n/4)+2O(1) 
+		Now, substitute equ2 in T(n)
+		=T(n/8)+3O(1)
+		=T(n/2^3)+3O(1)
+		let k=3, 
+		T(n)=T(n/2^k)+KO(1)
+		let n/2^k=1
+			n=2^k
+			let combine log_2
+			log_2(n) = log_2(2^k)
+			log_2n = klog_2(2) 
+			log_2n = k because log_2(2)=1
+		Substitute the value of k in T(n):
+		T(n) = T(n/2^(log_2n)) + (log_2n)O(1)
+		Property of log: a^(log_a(b)) = b
+		T(n) = T(n/n) + (log_2n)O(1)
+			= 1 + log_2n
+		T(n) = O(log_2n)
+				
+	Time Complexity Using "Master Method":
+		T(n)=T(n/2)+O(1) if n>1
+			=O(1), if n==0, n==1
+		T(n)=T(n/2)+1
+			a=1, b=2, f(n)=1
+		Compare f(n) with n^log_b(a)
+		n^log_b(a) = n^log_2(1)	
+			Property of log_b(1)=0
+		n^log_b(a) = n^0 = 1
+		Now,
+		f(n)=1, n^log_b(a)=1
+		Hence, f(n)=n^log_b(a)
+			It satisfied "Master Method" of case-2.
+			T(n) = Θ(n^log_b(a)(logn))
+			Value of n^log_b(a)=1
+			T(n) = Θ(1(logn))
+		T(n)=Θ(logn)
+		

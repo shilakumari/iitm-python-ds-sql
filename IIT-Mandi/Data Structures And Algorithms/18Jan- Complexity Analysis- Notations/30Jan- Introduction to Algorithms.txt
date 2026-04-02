@@ -1,0 +1,71 @@
+1. Sorting
+	Given an array of integers, arrange the element in increasing order.
+	Example:
+	Before sorting- [7,6,15,11,2,9,1]
+	After sorting- [1,2,6,7,9,11,15]
+	
+2. Selection Sort
+	First we find the largest element from unsorted part of the array and 
+		then swap the value till all element sorted
+	Ex: [7,6,15,11,2,9,1]
+		7 6 15 11 2 9 1
+		7 6 1 11 2 9 15
+		7 6 1 9 2 11 15
+		7 6 1 2 9 11 15
+		2 6 1 7 9 11 15
+		2 1 6 7 9 11 15
+		1 2 6 7 9 11 15
+	[7,6,15,11,2,9,1] -> [1,2,6,7,9,11,15]
+
+3. Selection Sort Algorithm
+	arr=[7,6,15,11,2,9,1]
+	selectionSort(arr[],n){
+		for(n-1;i>0;i--){
+			//Assume the maximum is the first element
+			maxIndex=0;
+			for(j=1;j<=i;j++){
+				if(arr[j]>arr[maxIndex]){
+					maxIndex=j;
+				}
+			}
+			//Swap the found maxIndex with the last element of the unsorted part
+			temp=arr[i];
+			arr[i]=arr[maxIndex]
+			arr[maxIndex]=temp;
+		}
+	}
+
+	Psecudo code:
+	for(i=n-1 to 0){
+		maxIndex=0
+		for(j=1 to i){
+			if(arr[j]>arr[maxIndex]){
+				maxIndex=j;
+			}
+		}
+		swap arr[i] to arr[maxIndex]
+
+	
+3. Selection Sort Time Complexity
+	for(i=n-1 to 0){ //n times
+		maxIndex=0
+		for(j=1 to i){ //(n-1)+(n-2)+...1
+			if(arr[j]>arr[maxIndex]){
+				maxIndex=j;
+			}
+		}
+		swap arr[i] to arr[maxIndex]	
+	Time Complexity:
+	T(n)=n+((n-1)+(n-2)+...1)
+		= n+((n-1)(n-2)/2)
+		= n + (n^2-3n+2)/2
+		= O(n^2)
+	T(n)=O(n^2)
+
+	Best Case, Average Case and Worst Case:
+		Time Complexity of Selection sort- T(n)=O(n^2)
+
+4. Bubble Sort
+	In each iteration we check for every element and swap the small to large element, so that
+		largest element shifted to last index and smallest at first.
+	

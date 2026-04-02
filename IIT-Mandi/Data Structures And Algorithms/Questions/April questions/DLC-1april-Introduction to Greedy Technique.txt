@@ -1,0 +1,39 @@
+1. Which statement best describes a Greedy Algorithm?
+Ans -> It makes the locally optimal choice at each step, hoping to find a global optimum.
+
+2. In the context of graph theory, a Spanning Tree of a graph G must:
+Ans -> Include all vertices of G and have no cycles.
+
+3. Which of the following is not an example of a problem that commonly uses a Greedy Algorithm?
+a. Huffman Coding
+b. Fractional Knapsack
+c. Kruskal's MST Algorithm
+d. Depth-First Search (DFS)
+Ans -> Depth-First Search (DFS)
+
+4. Consider a connected, weighted graph G. Which of the following about Minimum Spanning Tree (MST) is true?
+Ans -> The MST has a total edge weight smaller than any other spanning tree
+
+5. In Kruskal's Algorithm for finding an MST, What is the first step?
+Ans -> Sort all edges in non-decreasing order of their weights
+
+6. Below is the simplified Python snippet for Kruskal's algorithm.
+What best describes the purpose of the 'find' function in a Disjoint Set (Union-Find) structure?
+def find(parent, x):
+	if parent[x] != x:
+		parent[x] = find(parent, parent[x])
+	return parent[x]
+Ans -> It locates the root representative of the set containing x
+
+7. A cycle in a graph exists if:
+Ans -> There is any path that begins and ends at the same vertex and does not repeat edges.
+
+8. When applying Kruskal's Algorithm, we use a cycle detection mechanism.
+Which data structure is most efficient for detecting cycles while edges are being added?
+ans -> A **Disjoint Set (Union-Find)** data structure
+
+9. Which key property is required for a problem to be solvable by a Greedy Algorithm?
+Ans -> It must have both the **Greedy Choice Property** and **Optimal Substructure**
+
+10. What is the time complexity of Kruskal's Algorithm for a graph (G) with (E) edges and (V) vertices, assuming a Disjoint Set structure with near-constant (amortized) 'union' and 'find' operations?
+Ans -> O(E log V)

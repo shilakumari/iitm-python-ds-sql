@@ -1,0 +1,191 @@
+1. difference between following query
+	SELECT SUM(salary)/COUNT(*) FROM employee;
+		In this NULL will also count.
+
+	SELECT AVG(salary)FROM employee;
+		In this NULL will not count.
+
+2. GROUP BY...HAVING
+	Average salary per department (Only if > 50000)
+		SELECT department, AVG(salary) AS avg_Salary FROM employees GROUP BY department HAVING AVG(salary)>50000;
+			
+	Return the max-salary with department name, where 'HR','Finance' departments if their maximum salary between (45000 to 75000).
+		SELECT department, MAX(salary) AS max_salary FROM employees GROUP BY department HAVING MAX(salary) BETWEEN 45000 AND 75000 
+		AND department IN('HR', 'Finance');  
+
+	Return the department, number of employee whose salary is 'not null' and 'total employee'. 
+		SELECT department, COUNT(salary) AS non_null_salaries, COUNT(*) AS total_employees FROM employees GROUP BY department COUNT(salary) < COUNT(*);
+
+	SELECT department, AVG(salary) AS avg_salary FROM employees GROUP BY department
+	HAVING AVG(salary) > (SELECT AVG(salary) FROM employees WHERE salary IS NOT NULL)
+
+3. WHERE, GROUP BY, HAVING
+	Clause		Used for			When it executes
+	WHERE		Filters 'individual rows'	Before grouping (GROUP BY)
+	GROUP BY	Group rows by column		After WHERE, before HAVING
+	HAVING		Filters 'groups/aggregates'	After GROUP BY
+
+4. SQL Feature Used
+	Use Case					SQL Feature Used
+	Filter groups with multiple condition		AND, OR, HAVING
+	Combine multiple aggregate functions		SUM(), AVG() etc.
+	Handle NULLs					COUNT(col), COUNT(*)
+	Subquery comparison				Nested query in HAVING
+	Filter using ranges and lists			BETWEEN, IN
+
+5. Window functions in SQL
+	Funcions		Description
+	ROW_NUMBER()		Assigns a unique number to each row
+	RANK()			Rank with gaps in case of tie
+	DENSE_RANK()		Rank without gaps in case of ties
+	SUM() / AVG()		Cumulative or partition-based totals
+	LAG() / LEAD()		Access previous or next row value
+
+6. ROW_NUMBER() with OVER
+	Ex:
+	Select name, department, salary. Assign 'row number' for each row based on salary (high to low) based on each department.
+		SELECT 	name, department, salary,
+		ROW_NUMBER() OVER(PARTITION BY department ORDER BY salary DESC) AS row_num
+		FROM employees;
+
+7. RANK()
+	Ex:
+	Give the rank based on salary (high to low).
+		SELECT name, salary, 
+		RANK() OVER(ORDER BY salary DESC) AS salary_rank
+		FROM employees;
+
+8. LAG()
+	Ex:
+	Get the one-previous employee salary with name, salary.
+		SELECT name, salary, 
+		LAG(salary, 1) OVER(ORDER BY salary) AS prev_salary
+		FROM employees;
+
+9. JOIN
+	Combines data from two or more tables based on related column.
+	Whose table-name came before JOIN called left-table and after JOIN called right-table.
+	INNER JOIN
+	LEFT JOIN
+	RIGHT JOIN
+	FULL OUTER JOIN / FULL JOIN
+	
+10. INNER JOIN
+	It returns only matching rows in both the tables.
+	Ex 1:
+	Given two tables students, marks. Return the list of students with the marks.
+		SELECT students.student_id, students.name, marks.marks FROM students
+		INNER JOIN marks ON students.student_id = marks.student_id;
+	Ex 2:
+	Students
+		StudentId 	Name
+		1		Amit
+		2		Riya
+		3		Rahul
+		4		Neha
+	Enrollments
+		EnrollmentID	StudentID	CourseID
+		1		1		101
+		2		1		102
+		3		2		102
+		4		3		101
+	Courses
+		CourseID	CourseName
+		101		Math
+		102		Science
+		103		History
+	SELECT s.Name, c.CourseName FROM Students AS s
+	INNER JOIN
+	Enrollments AS e ON s.StudentID = e.StudentID INNER JOIN Courses AS AS c ON e.CourseID = c.CoursID;
+	
+	Output:
+		Name	CourseName
+		Amit	Math
+		Amit	Science
+		Riya	Science
+		Rahul	Math		
+ 
+11. LEFT JOIN
+	Return all rows from left-table and matching rows from rigth-table.
+		Ex:
+		SELECT students.student_id, students.name, marks.marks FROM students
+		LEFT JOIN marks ON students.student_id = marks.student_id;
+
+12. RIGHT JOIN
+	Return all rows from right-table and matching rows from left-table.
+		Ex:
+		SELECT students.student_id, students.name, marks.marks FROM students
+		RIGHT JOIN marks ON students.student_id = marks.student_id;
+
+13. FULL OUTER JOIN / FULL JOIN
+	(LEFT JOIN + RIGHT JOIN)
+	Return all rows from both table, if value missing then place their value as NULL.
+		Ex:
+		SELECT students.student_id, students.name, marks.marks FROM students
+		FULL OUTER JOIN marks ON students.student_id = marks.student_id;
+
+14. Comparison table of JOINs
+	Types		Includes				Missing side shows
+	INNER JOIN	Only matching rows in both tables	Excluded
+	LEFT JOIN	All from left + matches from right	Right = NULL
+	RIGHT JOIN	All from right + matches from left	Left = NULL
+	FULL JOIN	All row from both the tables		NULL on Both sides
+
+15. OUTER JOIN
+	Return matched rows plus unmatched rows from one or both tables based on type of outer join.	
+	Type			Includes unmatched rows from...
+	LEFT OUTER JOIN		Left table only
+	RIGHT OUTER JOIN	Right table only
+	FULL OUTER JOIN		Both right and left tables
+
+	SELECT students.student_id, students.name, marks.marks FROM students
+	LEFT OUTER JOIN marks ON students.student_id = marks.student_id;
+
+	SELECT students.student_id, students.name, marks.marks FROM students
+	RIGHT OUTER JOIN marks ON students.student_id = marks.student_id;
+
+	SELECT students.student_id, students.name, marks.marks FROM students
+	FULL OUTER JOIN marks ON students.student_id = marks.student_id;
+
+16. CROSS JOIN
+	It returns the Cartesian product of two tables.
+	Meaning every row in the first table is combined with every row in the second tables.
+	Ex:
+		SELECT students.student_id, students.name, marks.marks FROM students
+		CROSS JOIN marks;
+
+		SELECT students.student_id, students.name, marks.marks FROM students
+		CROSS JOIN marks WHERE marks = 'JAVA';
+	Usefull:
+		To generate combinations.
+
+17. JOIN Differences
+	Join Types		Matches Needed	Includes Unmatched Rows		Output Size
+	INNER JOIN		Yes		No				Only matching rows	
+	LEFT JOIN		Yes		From left			All left + matched from right
+	RIGHT JOIN		Yes		From right			All right  + matched from left
+	FULL JOIN		Yes		Both sides			All from both sides
+	CROSS JOIN		No		All combinations		m x n rows(Cartesian product)
+
+18. SELF JOIN
+	Its a regular join but the table is join with itself.
+	It is used to compare rows within the same table, to find relationship within the same table.
+	Ex:
+	SELECT
+		e.emp_id AS employee_id,
+		e.name AS employee_name,
+		m.name AS manager_name
+	FROM employee e
+	LEFT JOIN manager m ON e.manager_id = m.emp_id;
+
+
+19. Use of PARTITION BY and RANK()
+	PARTITION BY devides rows into groups, 
+	and RANK() assigns a rank within each group based on the specified order.
+
+20. Why we use OVER?
+	To define the window (range of rows) for a window function like RANK().
+
+21. Resource for handling advance transaction handling the banking transactions on large scale
+	For advanced, large-scale banking transactions, the Saga pattern, Master distributed transactions, and 
+	Synchronous processing with messaging queues, starting with "Designing Data-Intensive Applications" and focusing on system design resources.

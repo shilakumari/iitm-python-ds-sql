@@ -1,0 +1,44 @@
+1. Which of the following is the correct way to implement a stack in Python?
+	Using a list with the 'pop' and 'append' methods
+
+2. Maximum Sum & Permutation
+Given an array of n elements. You can arrange the elements whichever way you want to.
+All you need to do is to find the permutation of integers of the array in which the sum of index multiplied by arr[index] is maximum.
+n=4, arr=[2,5,1,6], output=30
+def max_sum_permutation(arr, n):
+    arr.sort()  # Sort in ascending order
+    total = 0
+
+    for i in range(n):
+        total += i * arr[i]
+    return total
+
+
+n=4
+arr=[2,5,1,6]
+print(max_sum_permutation(arr, n))#30
+
+3. Sum of subarray
+You are given an array of N integers and a single inteer K. You need to find out if there is a subarray,
+whihc has the sum exactly as K.
+n=5, k=3, arr=[1,2,1,3,4]
+def has_subarray_with_sum_k(arr, k):
+    left = 0
+    current_sum = 0
+
+    for right in range(len(arr)):
+        current_sum += arr[right]
+
+        while current_sum > k:
+            current_sum -= arr[left]
+            left += 1
+
+        if current_sum == k:
+            return True
+
+    return False
+k=3
+arr=[1,2,1,3,4]
+result = "Yes" if has_subarray_with_sum_k(arr, k) else "No"
+print(result)#True
+

@@ -1,0 +1,266 @@
+1. CSS
+	CSS stands for Cascading Style Sheets. 
+	It is used to add style and layout to HTML elements, making web pages visually appealing and interactive. 
+	CSS controls elements like colors, fonts, spacing, and positioning of elements in an HTML document.
+
+	Example
+	body {
+	  background-color: #f0f0f0;
+	  color: #333333;
+	  font-family: Arial, sans-serif;
+	}
+	In this example, the background color and text color of the body tag are styled, and a font family is defined.
+
+
+2. Linking External CSS File
+
+expand_less
+The most common and best practice to apply CSS styles to HTML is by linking an external CSS file using the <link> tag inside the <head> section of the HTML.
+
+Example
+
+<head>
+  <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+This line links the styles.css file to the HTML document, allowing all styles inside that CSS file to be applied to the HTML elements.
+
+
+Ways to Add CSS: Inline, Internal, and External
+
+expand_less
+There are three ways to add CSS styles to HTML:
+
+Inline CSS: Style is applied directly on the HTML element using the style attribute.
+
+Example
+
+<h1 style="color: red;">My Profile</h1>
+Internal CSS: Style rules are defined inside a <style> tag within the <head> of the HTML document.
+
+Example
+
+<head>
+  <style>
+    h2 {
+      color: blue;
+    }
+  </style>
+</head>
+External CSS: Styles are written in a separate .css file and linked to the HTML file (recommended).
+
+See the example in the "Linking External CSS File" concept.
+
+
+CSS Selectors
+
+expand_less
+CSS selectors are patterns used to select the HTML elements you want to style. There are several types:
+
+Element Selector: Selects all elements of a specific type.
+
+body {
+  background-color: #f4f4f4;
+}
+
+h1 {
+  color: green;
+  text-align: center;
+}
+Class Selector: Selects elements with a specific class attribute. Denoted by a dot . before the class name.
+
+.project-card {
+  border: 1px solid #ccc;
+  padding: 16px;
+}
+ID Selector: Selects a single element with a unique ID. Denoted by a hash # before the ID name.
+
+#header {
+  background-color: #333;
+  color: white;
+}
+Descendant Selector: Selects an element inside another element.
+
+nav a {
+  text-decoration: none;
+  color: black;
+}
+nav a:hover {
+  color: orange;
+}
+Group Selector: Selects multiple selectors grouped together.
+
+h1, h2, h3 {
+  font-family: Arial, sans-serif;
+}
+
+CSS Box Model
+
+expand_less
+The CSS box model describes the rectangular boxes generated for elements in the document tree and how space is allocated around them. It consists of four parts:
+
+Content: The actual content inside the box (text, images etc).
+Padding: Space between the content and the border (inside space).
+Border: The line surrounding the padding (and content).
+Margin: Space outside the border (outside space).
+Example
+
+section {
+  background-color: white;
+  border: 2px solid #ddd;
+  padding: 16px;
+  margin: 16px 0;
+}
+This will create a white box with a border, some spacing inside it (padding) and space outside around it (margin).
+
+
+CSS Positioning
+
+expand_less
+CSS position property specifies how an element is positioned in a document. There are several values:
+
+static: Default. Elements flow normally.
+relative: Positioned relative to its normal position, offset by top/right/bottom/left.
+absolute: Positioned relative to the nearest positioned ancestor (other than static).
+fixed: Positioned relative to the viewport, stays fixed when scrolling.
+sticky: Switches between relative and fixed based on scroll position.
+Example (Sticky Header):
+
+header {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  border-bottom: 1px solid #ccc;
+}
+This keeps the header fixed at the top of the viewport when scrolling.
+
+
+Flexbox Layout
+
+expand_less
+Flexbox (Flexible Box Layout) is a one-dimensional layout system that arranges items either in a row or column, enabling flexible and efficient layouts.
+
+Main properties:
+
+display: flex; turns a container into a flex container.
+flex-direction: row (default) or column.
+justify-content: controls horizontal alignment (main axis).
+align-items: controls vertical alignment (cross axis).
+flex-wrap: controls whether items wrap on multiple lines.
+Example
+
+.project-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.project-card {
+  flex: 1 1 45%; /* grow shrink basis */
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  padding: 16px;
+  transition: transform 0.2s;
+}
+.project-card:hover {
+  transform: scale(1.03);
+}
+This will arrange .project-card inside .project-container flexibly with wrapping and spacing.
+
+
+CSS Grid Layout
+
+expand_less
+CSS Grid is a two-dimensional layout system for arranging content in rows and columns.
+
+Key properties:
+
+display: grid; sets the container as a grid.
+grid-template-columns: defines the column sizes.
+grid-gap or gap: defines spacing between grid items.
+Example
+
+main {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* two columns, main content and sidebar */
+  gap: 20px;
+}
+Here, the main element is divided into two columns, with the first column being twice as wide as the second.
+
+
+CSS Typography and Color Basics
+
+expand_less
+Setting consistent typography and colors is crucial for good design coherence.
+
+Common properties:
+
+font-family: Type of font used.
+color: Text color.
+background-color: Background color.
+line-height: Space between lines.
+Example
+
+body {
+  font-family: 'Arial', sans-serif;
+  color: #333333;
+  line-height: 1.6;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+h2 {
+  color: #555555;
+  border-bottom: 2px solid #555555;
+}
+This styles the text elements for readability and structure.
+
+
+Styling Forms, Media, and Tables
+
+expand_less
+Forms, media elements, and tables can be styled with CSS for better appearance.
+
+Example
+
+form label {
+  display: block;
+  margin-top: 12px;
+}
+input, textarea, button {
+  width: 100%;
+  padding: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+button {
+  background-color: #555;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #777;
+}
+
+video, iframe {
+  display: block;
+  margin: 10px auto;
+  border-radius: 8px;
+  max-width: 100%;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+table, th, td {
+  border: 1px solid #ddd;
+}
+th, td {
+  padding: 8px;
+  text-align: left;
+}
+th {
+  background-color: #f0f0f0;
+}
+This example improves form usability, media display, and table readability.

@@ -1,0 +1,132 @@
+1. Comparison of DELETE, TRUNCATE, DROP Table
+	Feature		DROP						TRUCATE						DROP
+	Delete data?	Yes						Yes						Yes
+	Delete Table?	Yes						No(only delete data, keep structure)		No(Only deleted selected data)
+	Rollbackable?	No(in most DBMSs)				No						Yes(If inside a transaction)
+	Speed		Very Fast					Very Fast					Slower(checks row by row)
+	Usecase		Remove test/obsolate tables permanently		Empty entire table, keep structure		Remove specific rows with conditions
+
+
+2. Data Types
+	Numeric
+		Type		Storage size		Range					Notes
+		INT		4 bytes		-2147483648 to +2147483647			Typical choice
+		SMALLINT	2 bytes		-32768 to +32768				Small Integers
+		BIGINT		8 bytes		-9223372036854775808 to +9223372036854775808	Large integers
+		DECIMAL		variable	up to 131072 digits before the decimal point,	user-defined precision
+						up to 16383 digits after the decimal point.
+		SERIAL		variable	1 to 2147483647					Auto-increamenting integer
+			Ex: 
+			CREATE TABLE staff(
+			staff_id SERIAL	PRIMARY KEY,
+			name varchar(50)
+			)			
+	
+		numeric(precision, scale)
+			precision = total count of digits
+			scale = count of decimal places
+			numeric(4, 2)
+				24.99
+	
+	Strings:
+		Type		Storage size				Example			Notes
+		varchar(n)	variable-length with limit		Any text "Hello"	Less flexible to change
+		char(n)		fixed-length, blank padded		"M" or "F"		Not better in performance
+		text		variable unlimited length		Any text, "Hello"	Winner!
+
+
+	Date Types:
+		Type 					Description			Example
+		date					just date without time		'2022-11-28'
+		time(with/without time zone)		just time without date		'01:02:03.678'
+		timestamp(with/without time zone)	date and time			'2022-11-28 01:02:03.678+02'
+		intervals				Time interval			'3 days	01:02:03.678'
+
+	Others:
+		Type 		Description				Example			Range
+		boolean		state of true or false			is_in_stock		TRUE, FALSE, NULL
+		enum		A value of alist or ordered values	movie-rating		user-defined
+				Ex:
+				CREATE TYPE mppa_rating AS ENUM('G', 'PG', [...])
+
+		array		To store a list of values		text[] or int[]		Depending on type	
+				Ex:
+				customers
+					name	phone
+					peter	{'+48-7889564789', '+46-674523890'}
+					frank	{'+41-9056342478'}
+					maya	{'+42-6789905612', '+43-9045231223', '+43-9868121234'}
+
+				SELECT name, phone FROM customers;
+					name	phone
+					peter	+48-7889564789, +46-674523890
+					frank	+41-9056342478
+					maya	+42-6789905612, +43-9045231223, +43-9868121234
+
+				SELECT name, phone[1] FROM customers;
+					name	phone
+					peter	+48-7889564789
+					frank	+41-9056342478
+					maya	+42-6789905612
+
+				SELECT name, phone[1] FROM customers WHERE '+43-9045231223' = ANY (phones);
+					name	phone
+					maya	+42-6789905612
+
+3. Constraints
+	Defined when table is created.
+	Used to define rules for the data in a table.
+	Prevent insert of invalid data.
+	Can be on column or table level.	
+		Column name
+		Data type
+		Constraints
+	
+	Column Constraints:
+		NOT NULL	-> Ensures column cannot have NULL value 
+			Ex: 
+			CREATE TABLE staff(
+			staff_id SERIAL	PRIMARY KEY,
+			name varchar(50) NOT NULL
+			)			
+	
+		UNIQUE		-> Ensures all value in a column are different
+			Ex: 
+			CREATE TABLE staff(
+			staff_id SERIAL	PRIMARY KEY,
+			name varchar(50) UNIQUE NOT NULL
+			)
+
+			To specify more than one column to be unique use UNIQUE() braces
+			Ex: 
+			CREATE TABLE staff(
+			staff_id SERIAL	PRIMARY KEY,
+			name varchar(50) NOT NULL
+			UNIQUE(staff_id,name)
+			)
+
+		DEFAULT		-> Set default value if no value is specified
+		REFERENCES	-> Ensures refferential integrity (only values of another column can be used)
+		CHECK		-> Ensures that the values in a column satisfies a specific condition
+	
+	Table Constraints:
+		PRIMARY KEY (column [,...])
+		UNIQUE (column [,...])
+		CHECK (search_condition)		
+
+4. DML
+	Insert
+		Command:
+		INSERT INTO <table> VALUES (value1, value2[,...]);
+		Ex:
+		INSERT INTO online_sale (customer_id, film_id, amount) VALUES (234, 678, 10.99)
+		
+	Update
+		UPDATE table_name
+		SET column1 = value1, column2 = value2, ...
+		WHERE condition;
+
+	Delete
+		DELETE FROM <table_name> where <condition>;
+		DELETE FROM students where lower(student_name) LIKE 's%';		
+

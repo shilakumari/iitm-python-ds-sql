@@ -1,0 +1,70 @@
+1. If Alice encrypts a message with bob's public key, What security property is achieved?
+a. Confidentiality
+b. Authentication
+c. Integrity
+d. Non-repudiation
+Ans: a
+
+
+2. What happens if an attacker gets the private key in an asymmetric system?
+a. Only signatures are affected, encryption remains safe.
+b. Both confidentiality and authentication are compromised.
+c. The public key becomes invalid.
+d. Nothing changes since private key isn't used for encryption.
+Ans: b
+
+
+3. Key Management
+In a system with 200 users, how many keys are required in a symmetric-key system versus an asymmetric-key system?
+a. 19900(symmetric), 400(asymmetric)
+b. 200(symmetric), 19900(asymmetric)
+c. 200(symmetric), 200(asymmetric)
+d. 400(symmetric), 200(asymmetric)
+Ans: a
+
+
+4. If Alice want to send a secret message to bob using asymmetric encryption, which key should she use?
+a. Alice's private key
+b. Alice's public key
+c. Bob's private key
+d. Bob's public key
+Ans: d
+
+
+5. What is the main problem with symmetric encryption in big networks?
+a. Speed
+b. Key distribution(sharing secret keys safely)
+c. It cannot encrypt images
+d. It is always insecure
+Ans: b
+
+
+6. What is the main advantage of asymmetric encryption?
+a. Faster than encryption
+b. No need to share secret key in advance
+c. Doesnot use mathematics
+d. Works only for small messages
+Ans: b
+
+
+7. If Alice signs a message with her private key, what does Bob get after verifying with alice's public key?
+a. Confidentiality
+b. Authentication(It came from Alice)
+c. Key exchange
+d. Nothing
+Ans: b
+
+
+8. Which is true for symmetric encryption?
+a. One key must remain secret
+b. Both keys must remain secret
+c. Public key is shared with all
+d. Private key is optional
+Ans: a
+
+9. What is the biggest problem in symmetric encryption for large networks?
+a. Encryption speed
+b. Too many keys to manage
+c. It cannot encrypt videos
+d. It always fails with large files
+Ans: b

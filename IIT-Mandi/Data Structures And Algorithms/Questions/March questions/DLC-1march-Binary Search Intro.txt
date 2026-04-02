@@ -1,0 +1,44 @@
+1. Which statement is best describes why Binary search is faster than Linear search for large arrays?
+-> It repeatedly halves the search space, reducing the time complexity.
+
+2. What is the worst case time complexity of Linear search for an array of size n?
+-> O(n)
+
+3. In below function, what will be returned if element is not found?
+def linear_search(arr, x):
+	for i in range(len(arr)):
+		if arr[i] == x:
+			return i
+	return -1
+-> It returns -1.
+
+4. Consider an array of 10 elements, sorted in ascending order. In worst case, how many comparisons does Binary search perform to either find an element or conclude it is not in the array?
+-> 3 or 4
+
+5. Which of the following is a requirement for Binary search to work correctly on an array?
+-> The array must be sorted
+
+6. In recursion implementation of Binary Search, what typically causes the space complexity to be O(logn) instead of O(1)?
+-> The additional memory required for the call stack in each recursive call.
+
+7. Below code, what condition ensures the recursion eventually stops?
+def binary_search(arr, low, high, x):
+	if low > high:
+		return -1
+	mid = (low + high) // 2
+	if arr[mid] == x:
+		return mid
+	elif arr[mid] > x:
+		return binary_search(arr, low, mid - 1, x)
+	else:
+		return binary_search(arr, mid + 1, high, x)
+-> 'if low > high:'
+
+8. Suppose you have an unsorted array but still apply Binary Search. Which of the following outcomes is most likely?
+-> Binary search can return incorrect results or fail to find existing elements.
+
+9. If your data is unsorted and you only need to perfor a single search(no repeated searches), which approach is generally more efficient?
+-> Use Linear search
+
+10. In Binary search, how many elements remain after one successful comparison that rules out the higher half of the array of size n?
+-> n/2

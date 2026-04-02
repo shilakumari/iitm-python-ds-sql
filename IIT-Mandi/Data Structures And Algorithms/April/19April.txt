@@ -1,0 +1,142 @@
+1. Find kth smallest element.
+	Given [20, 8, 22, 4, 12, 16, 14]
+	Construct BST:
+			 20(bf=3-1=-2)
+		      L/     \
+		     8(bf=-1) 22
+		    / \R
+                   4  12
+		        \
+			 16
+		balance factor of 20 is -2, need rotation here.
+		LR heavy, rotate left then rotate right:
+			rotate left:
+			 20
+		       /     \
+		      12      22
+		     / \
+                    8   16
+		   /     
+		  4 	
+			rotate right:
+			  12
+		       /     \
+		      8      20
+		     /       / \
+                    4       16  22
+		insert 14:	   
+			  12
+		       /     \
+		      8      20
+		     /       / \
+                    4       16  22
+		   	    /
+			   14
+
+	search 2nd smallest:
+	k=2
+		k==node.leftsubtree+1, return node
+		k<=node.leftsubtree+1, return node.left
+	else
+		k=k-node.leftsubtree, recurse right
+  
+
+
+Lecture Summary
+
+Overview of the Lecture
+The lecture revisited the concepts of binary search trees, particularly focusing on balanced binary search trees. It elaborated on binary search trees' operation complexities and introduced the concept of balancing to achieve efficient performance. The explanation transitioned into AVL trees, detailing balance factors, rotations, and their necessity for maintaining tree balance. Subsequently, a problem-solving session demonstrated how balanced binary search trees can efficiently handle finding the k-th smallest element in a set.
+
+Binary Search Trees and Balancing
+Binary search trees (BSTs) facilitate operations like insertion, deletion, and search in logarithmic time complexity, provided the tree remains balanced.
+The need for balancing arises because the efficiency of BST operations is heavily dependent on the tree's height. Unbalanced trees with height proportional to the number of nodes (linear height) degrade to linear operation time complexity.
+Balancing techniques, such as AVL trees, Red-Black trees, and Splay trees, ensure that the tree height remains logarithmic relative to the number of nodes, preserving efficient operation time complexity.
+AVL Trees
+An AVL tree is a self-balancing binary search tree where the balance factor (the difference in heights of left and right subtrees) of every node is -1, 0, or +1.
+Insertions and deletions in an AVL tree may require tree rotations to maintain the balanced property. These rotations ensure that the operations can still be performed in logarithmic time.
+The process of balancing involves identifying the type of imbalance (LL, LR, RR, RL) and performing the appropriate rotations to restore balance.
+Problem-Solving: Finding the k-th Smallest Element
+The lecture illustrated a problem-solving approach using AVL trees to find the k-th smallest element in a set efficiently. Instead of relying on array-based solutions, which may involve sorting (O(n log n)) and might not efficiently support insertion, the lecture showcased how balanced binary search trees can offer superior time complexity for both querying and updating operations.
+By augmenting tree nodes to store additional information, such as the number of nodes in the left subtree, one can support finding the k-th smallest element in logarithmic time without needing pre-sorting or encountering degraded performance on insertion.
+Summary
+The session provided a comprehensive overview of the necessity and mechanisms of balancing in binary search trees, particularly through the lens of AVL trees. It further applied these concepts to a practical problem, demonstrating the efficiency gains in using AVL trees for operations like finding the k-th smallest element in a dynamic dataset, thereby underscoring the significance of balanced binary search trees in computer science.
+
+*****Important Concept******
+1. Balanced Binary Search Trees (BSTs)
+Balanced Binary Search Trees are a class of data structures that maintain the property that the tree remains roughly balanced, ensuring operations such as insertion, deletion, and search can be performed in logarithmic time. The concept behind balancing is to modify the tree in such a way that the height of the tree remains Log(n), where n is the number of nodes. This is crucial because the efficiency of tree operations heavily depends on the tree’s height.
+Example:
+Consider a binary search tree operation insertion.
+function insert(node, value) {
+  if (node === null) {
+    return new TreeNode(value);
+  }
+  if (value < node.value) {
+    node.left = insert(node.left, value);
+  } else if (value > node.value) {
+    node.right = insert(node.right, value);
+  }
+  return balance(node); // balance the tree
+}
+
+
+2. AVL Trees
+AVL trees are a type of balanced binary search tree where the height of the left and right subtrees of any node differ by no more than one. To ensure this, AVL trees perform rotations after insertions and deletions to maintain the balance factor. The balance factor of a node is defined as the height of the left subtree minus the height of the right subtree. AVL trees support operations like insertion, deletion, and search in O(log n) time.
+
+Example
+When inserting a new node into an AVL tree:
+function insertIntoAVL(node, value) {
+  // Perform standard BST insert
+  node = insert(node, value);
+  // Update the height of the ancestor node
+  updateHeight(node);
+  // Get the balance factor
+  let balance = getBalance(node);
+  // Left Left Case
+  if (balance > 1 && value < node.left.value) {
+    return rightRotate(node);
+  }
+  // Right Right Case
+  if (balance < -1 && value > node.right.value) {
+    return leftRotate(node);
+  }
+  // handle other cases
+  return node; // return the balanced node
+}
+
+
+
+3. Binary Search Tree Operations
+BST support three main operations: insertion, deletion, and search. These operations, in a balanced binary search tree, can be done in O(log n) time complexity. This efficiency is because, in a balanced BST, operations depend on the height of the tree, which is kept as low as possible.
+Example
+Searching for a value in a BST:
+function search(node, value) {
+  if (node === null || node.value === value) {
+    return node;
+  }
+  if (value < node.value) {
+    return search(node.left, value);
+  } else {
+    return search(node.right, value);
+  }
+}
+
+
+4. Finding the kth Smallest Element in BST
+A useful application of balanced BSTs is finding the kth smallest element. This can be done efficiently by augmenting the tree nodes to store the count of nodes in the subtree rooted at that node. With this information, one can navigate down the tree to find the kth smallest element in O(log n) time by comparing the k value with the count of nodes.
+Example 
+Finding the 2nd smallest element:
+
+function findKthSmallest(node, k) {
+  // Number of nodes in the left subtree
+  let leftCount = (node.left === null) ? 0 : node.left.count;
+  // Kth node is in the left subtree
+  if (k <= leftCount) {
+    return findKthSmallest(node.left, k);
+  }
+  // Kth node is the current node
+  if (k === leftCount + 1) {
+    return node;
+  }
+  // Kth node is in the right subtree
+  return findKthSmallest(node.right, k - leftCount - 1);
+}

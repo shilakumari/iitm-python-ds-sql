@@ -1,0 +1,270 @@
+Boost Your Chances Of Clearing Screening Rounds
+What are Screening Rounds & Why They Matter
+Types of Screening Rounds & the Do’s & Don'ts
+Checklist for All Screening Rounds
+What are Screening Rounds
+The first-level filter in tech hiring
+Goal: Assess if you should move to full technical rounds
+Focus: Your communication, basic technical skills, and attitude
+Why Screening Rounds Matter
+✅ First impression: it decides if you move ahead
+✅ Tests if you’re prepared, clear, and suitable
+✅ A strong screening performance builds early trust
+
+📞 Telephone Screening
+Why It Matters
+Often the first human interaction with the company
+Sets the tone for your candidature
+Helps recruiter/panel decide if you’re worth deeper tech rounds
+What to Expect
+10–30 min call
+Confirming resume details
+Basic technical checks (e.g., simple concepts, tools you’ve used)
+Questions about availability, interest, and fit
+How to Approach
+🎯 Sound alert and confident from the start
+🎯 Be ready with key points about yourself — intro, projects, skills
+🎯 Speak at a steady pace — be clear, avoid rambling
+🎯 If unsure about a question, ask for clarification rather than guessing
+
+✅ Do’s of Telephone Screening
+1️⃣ Research company + job role before the call
+2️⃣ Greet warmly and smile (it reflects in voice)
+3️⃣ Listen actively — don’t rush to answer
+4️⃣ Highlight key skills, projects, internships
+5️⃣ Keep resume + job description handy
+6️⃣ Sit upright — helps voice tone
+7️⃣ Ask thoughtful questions if given a chance
+8️⃣ Follow up with a thank-you message
+
+❌ Don’ts of Telephone Screening
+1️⃣ Don’t speak too fast or too softly
+2️⃣ Don’t interrupt the interviewer
+3️⃣ Don’t multitask — give full attention
+4️⃣ Don’t badmouth any past employers
+5️⃣ Don’t be casual in tone or words
+6️⃣ Don’t ask about salary at this stage
+7️⃣ Don’t skip/ghost the call
+8️⃣ Don’t sound disinterested
+
+💻 Virtual Screening
+Why It Matters
+A deeper look at your skills + communication
+Often the real decision-maker for technical interview invite
+Tests your ability to work professionally in remote setups
+What to Expect
+20–45 min video interview
+Codepad / SQL task / problem-solving
+Project-related questions
+Quick behavioral or scenario-based questions
+You may need to share screen / solve live
+How to Approach
+🎯 Treat it like an in-person interview — be professional
+🎯 Speak clearly, explain your thought process in technical questions
+🎯 Stay calm even if something breaks — handle tech issues gracefully
+🎯 Be mindful of body language (sit upright, eye contact with camera)
+
+✅ Do’s of Virtual Screening
+1️⃣ Test tech: camera, mic, net
+2️⃣ Neat background, good lighting
+3️⃣ Dress professionally
+4️⃣ Keep resume + JD + notebook ready
+5️⃣ Explain your logic while solving problems
+6️⃣ Engage — look at camera, nod, smile
+7️⃣ Ask clarifying questions if unsure
+8️⃣ Send thank-you follow-up
+
+❌ Don’ts of Virtual Screening
+1️⃣ Don’t leave setup to chance — test in advance
+2️⃣ Don’t have clutter or distractions in background
+3️⃣ Don’t read answers off another screen (it shows!)
+4️⃣ Don’t fidget or look disinterested
+5️⃣ Don’t let notifications interrupt
+6️⃣ Don’t blame tech without trying to resolve
+7️⃣ Don’t argue or get defensive
+
+🏢 In-Person Screening (Rare at Screening Stage)
+Why It Matters
+Rare at screening; happens at walk-ins, off-campus drives
+Quick check: are you professional and ready to move forward?
+What to Expect
+10–30 min face-to-face round
+Quick resume validation
+Basic technical and communication check
+Short tasks or problem-solving
+How to Approach
+🎯 Enter confidently, greet politely
+🎯 Maintain good posture and eye contact
+🎯 Listen carefully; structure your answers
+🎯 Show enthusiasm about the role
+
+✅ Do’s of In-Person Screening
+1️⃣ Arrive early (10–15 min buffer)
+2️⃣ Dress neat and professional
+3️⃣ Greet with a smile
+4️⃣ Sit upright, stay engaged
+5️⃣ Carry printed resumes + pen + notebook
+6️⃣ Ask thoughtful questions if invited
+7️⃣ Thank the interviewer at the end
+
+❌ Don’ts of In-Person Screening
+1️⃣ Don’t slouch or look bored
+2️⃣ Don’t interrupt
+3️⃣ Don’t give one-word answers
+4️⃣ Don’t fidget with objects
+5️⃣ Don’t badmouth anyone
+6️⃣ Don’t ask salary/perks in screening
+7️⃣ Don’t skip eye contact
+
+🔑 Final Checklist for All Screenings
+Screening Round Essentials
+✅ Review JD + company
+✅ Prepare self-intro + project highlights
+✅ Brush up basics — DSA, SQL, testing
+✅ Mock practice (phone/virtual)
+✅ Stay calm, be polite, be authentic
+
+Final Takeaways
+👉 Screening = your gateway to full tech rounds
+👉 First impression: make it count
+👉 Clear, confident, polite — that’s your winning combo
+
+🔍 What Questions to Expect in Screening Rounds & How to Approach Them
+🔹 Types of Questions in Screening Rounds
+Expect screening questions in these 6 categories:
+
+Intent-Based Questions
+Role & Field-Related Questions
+Logistics & Fit Questions
+Resume Validation Questions
+Project-Related Questions
+Basic Skill & Behavioral Questions
+Each serves a different purpose — but your goal is the same: Be clear, confident, and relevant.
+
+🔹 Intent-Based Questions
+Purpose: To check your seriousness and alignment with the company.
+
+Examples:
+
+Why are you interested in this opportunity?
+What do you know about our company?
+Why do you want to work with us?
+What made you apply to this opening?
+What excites you about working here?
+What do you expect to gain from this experience?
+What kind of work environment do you prefer?
+How to Approach (Broad Strategy):
+
+Start with what you already know — demonstrate curiosity and research
+Connect your goals with what they offer — product, learning, culture
+Speak naturally, not like a script — they’re checking tone and sincerity
+Think in this flow:
+
+“Here’s what I liked about your work/company → here’s how it fits what I’m looking for → that’s why this role made sense.”
+
+🔹 Role & Field-Related Questions
+Purpose: To check if you’ve thought through your career path.
+
+Examples:
+
+Why are you interested in this role?
+Why did you choose this field (e.g., web dev, data, QA)?
+What aspect of this role excites you the most?
+What kind of work do you enjoy doing?
+How did you get into tech?
+How does this role fit into your long-term plan?
+What do you hope to learn in your first few months here?
+How to Approach (Broad Strategy):
+
+Show ownership of your choice — even if you’re still exploring
+Draw from your experiences/projects to explain your interest
+It’s okay to be early in your journey — curiosity and effort matter more than certainty
+Story arc to build your answer:
+
+“Earlier, I explored ___ → I realized I enjoyed ___ → That’s why I’m focusing on this role/field.”
+
+🔹 Logistics & Fit Questions
+Purpose: To confirm if you're practically available and suitable for the role.
+
+Examples:
+
+What is your current location?
+Are you open to relocating?
+Do you prefer remote, hybrid, or in-office roles?
+When can you start?
+Are you looking for full-time or part-time opportunities?
+Are you open to flexible hours or shifts?
+What are your salary expectations?
+How to Approach (Broad Strategy):
+
+Have your preferences ready, but show openness where possible
+Be transparent, not vague — it saves everyone time
+Salary: If unsure, defer politely and focus on understanding the role first
+🔹 Resume Validation Questions
+Purpose: To confirm your resume matches your actual journey.
+
+Examples:
+
+Walk me through your resume
+Tell me about your education and certifications
+What are your key achievements so far?
+What extracurriculars or leadership roles have you taken?
+Why do you have a gap here (if any)?
+You switched fields — can you explain your thought process?
+What have you been doing recently?
+How to Approach (Broad Strategy):
+
+Tell your story clearly and confidently — don’t just list what’s on paper
+Structure your story: start with your background, key transitions, and current focus
+Be honest about gaps or shifts, and explain what you learned
+Helpful mindset:
+
+You don’t need to be perfect — you need to show you’re self-aware and intentional.
+
+🔹 Project-Related Questions
+Purpose: To evaluate your tech exposure, clarity, and real contribution.
+
+Examples:
+
+Can you explain your main project?
+What was your role and responsibility in that project?
+Why did you choose this tech stack?
+How did you handle challenges in this project?
+If you had more time, what would you improve?
+Did you work alone or in a team?
+How did you validate/test the outcome?
+How to Approach (Broad Strategy):
+
+Focus on your contribution, not just the team’s
+Speak in flow: problem → what you built → your role → impact
+Keep it crisp — don’t over-explain tech unless asked
+Tip: Pick 1–2 projects and rehearse talking about them out loud — clarity comes with practice.
+
+🔹 Basic Skill & Behavioral Questions
+Purpose: To assess how you think, work, and handle challenges.
+
+Examples:
+
+How do you handle bugs or debugging?
+How do you approach learning new tools or tech?
+Describe a time you worked in a team
+What do you do when stuck in a task?
+How do you plan your work when there are multiple deadlines?
+How do you deal with feedback or criticism?
+Have you ever failed at something? What did you learn?
+How to Approach (Broad Strategy):
+
+Use real experiences — academic, personal, or internship-based
+Don’t hide struggles — show how you handled them
+Structure helps — use STAR (Situation – Task – Action – Result) or STAR-L (add Learning)
+Best mindset:
+
+They don’t want perfect stories. They want honest, thoughtful answers that show how you work.
+
+🔹 Final Approach Strategies for All Categories
+✅ Focus on clarity over cleverness — speak simply and confidently
+✅ Structure answers mentally before speaking
+✅ Ask for clarification if you don’t understand the question
+✅ Don’t rush — take a breath and answer thoughtfully
+✅ Practice 2–3 answers per category beforehand
+✅ Be honest — “I’m not sure, but I’m willing to learn” is better than pretending

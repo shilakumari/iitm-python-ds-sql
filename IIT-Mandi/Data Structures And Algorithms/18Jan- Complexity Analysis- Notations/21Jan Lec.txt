@@ -1,0 +1,52 @@
+1. Data Structure
+	Store, organize and manipulate data efficiently.
+	Ex:
+		We want to maintain roll numbers of the students attending this course.
+	Operations:
+		Search wether the student enrolled in the class.
+		How we store the data so that we can perform operations efficiently(fast)
+		such as add, delete and search.
+
+	Ex: Search problem
+	Given an array of numbers and a number, answer whether the number exists in that array.
+		Linear search:- When element is not sorted.
+		Binary search:- When element is sorted.
+	
+2. Performance of algorithm
+	Performance is dependent upon size of input and nature of input.
+	Linear search and Binary search.
+	Running time of Linear search is c1n.
+	Running time of Binary search is c2logn.
+	Need some notation which allows to compare algorithms without worring about factors like hardware.
+
+3.Asymptotic notations
+	Running time of an algorithm is expressed as the function of input.
+	Function is a rule that takes an input and gives exactly one output.
+	Can be represented in graphical form, mathematical notations or set notaytions.
+	Ex: 
+		Quadratic Function f(x)=x^2 
+		Cubic Function f(x)=x^3
+
+4. Big O Notation
+	: f(n)=O(g(n)), if there exists positive constants c and n0 such that
+		0 <= f(n) <= cg(n), for all n>=n0
+	This gives worst case of an algorithm.
+	
+5. Theta (Θ) notaion
+	f(n)=Θ(g(n)), if there exists positive constants c1, c2 and n0 such that
+		0 <= c1g(n) <= f(n) <= c2g(n), for all n>=n0
+	This gives average case of an algorithm.
+
+6. Omega (Ω) notation
+	: f(n)=Ω(g(n)), if there exists positive constants c and n0 such that
+		0 <= f(n) >= cg(n), for all n>=n0
+	This gives best case of an algorithm.
+
+7. Function Example
+	Polynomial Function:
+		f(n)=2n^3
+	Exponential Function:
+		f(n)=2^n
+		f(n)=n^n
+	(Computer cann't have computation power for the exponential function as time complexity.)
+

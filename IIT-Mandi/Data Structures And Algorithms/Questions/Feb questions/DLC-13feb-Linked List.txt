@@ -1,0 +1,34 @@
+1. What best describes a linked list?
+-> A linear data structure where each node contains a data element and a pointer to its next node.
+
+2. What is the time complexity of traversing a linked list with n node?
+-> O(n)
+
+3. Which operation on a linked list can performed in Θ(1) time?
+-> Inserting a node at the beginning of the linked list.
+
+4. What is the primary disadvantages of linked list compare to an array?
+-> Lack of random access
+
+5. In a singly linked list, what does the pointer (or reference) typically point to?
+-> The next node in the list
+
+6. What is the typical time complexity of inserting a node at the end of a linked list?
+-> Θ(n)
+
+7. What distinguishes a circular linked list from a standard singly linked list?
+-> The last node points back to the first node
+
+8. What is the key advantage of a doubly linked list over a singly linked list?
+-> It allows traversal in both forward and backword directions.
+
+9. Which operation involves moving a pointer through nodes until a specified position is reached before performing the operation?
+a)Deleting the first node
+b)Inserting a node at specific position
+c)Traversing a list to print all keys
+d)Searching a node by its key
+-> b)
+
+10. What is the time complexity for deleting the last node of a linkedlist?
+-> Θ(n)
+ 

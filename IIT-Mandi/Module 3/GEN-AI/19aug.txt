@@ -1,0 +1,133 @@
+1. Perceptron
+	The simplest form of neural network is a single-layer perceptron.
+	Mathematically, a perceptron can be represented as:
+		      n
+		y = f(E(w_ix_i) + b)
+		      i=1
+		Where:
+		x_i = input features
+		w_i = the weights
+		b = bias term
+		f = an activation function (which may be reLU)
+		y = the output (typically 0 or 1)
+
+
+2. Activation Function
+	Activation funcyions introduce non-linearity into the model, allowing neural network to learn complex patterns.
+	Common activation functions include:
+		Sigmoid: f(x) = 1/(1 + e^-x) (output between 0 and 1)
+		Tanh: f(x) = tanh(x) (output between -1 and 1)
+		ReLU(Rectified Linear Unit): f(x) = max(0, x)
+		Softmax: Used in the output layer for multi-class classification
+
+3. Backpropogation
+	The algorithm used to train multi-layer neural networks.
+	It efficiently calculate the gradient of the loss function with respect to each weight in the network by applying the chain rule of calculus.
+	The process involves:
+		Forward pass: compute the networks output
+		Compute the error (diff. b/w output and target)
+		Backward pass: Propagate the error back through the network, computing the gradient of the loss function with respect to each weight
+		Update the weight usng gradient descent
+	Backpropogation allow the neural network to learn complex patterns by adjusting their internal parameters to minimize prediction errors.
+
+
+4. Deep Learning and Generative models
+	Deep learning refers to neural networks with many hidden layers, enable tham to learn hierarchical representations of data. 
+	Deep neural network have been particularly successful in generative AI.
+
+
+5. GANs(Generative Adversarial Networks)
+	A class of generative models that consists of two neural network computing against each other.
+		Gererator: Create new data samples
+		Discriminator: Try to distinguish between real and fake samples.
+	Through this adversarial process, the generator learns to produce increasingly realistic outputs.
+
+
+6. VAEs(Variational Autoencoders)
+	Its another type of generative model that work by learning a compressed representation(latent space) of the input data and 
+	generating a new data by sampling form this latent space.
+
+
+7. Transformers and LLMs(Large Language Models)
+	Recent advances in generative AI have been driven by transformer models, which use self attention mechanisms to produce sequential data.
+	LLMs like GPT-3 are based on transformer architectures and generate coherent and contextually relevent text by predicting the next word in a sequence.
+
+
+8. Application of generative AI
+	Text Generation
+	Image Generation
+	Video Generation
+	Drug Discovery: Generating new molecular structures for pharmeceutical research
+	Game Development
+	Data Augmentation: Creating synthetic data to augment training datasets
+
+9. Ethical Considerations
+	While generative AI offers exciting possibilities, it also raises important ethical considerations:
+		Bais and Fairness:
+			generative models can perpetuate or amplify baises present in teir training data.
+		Misinformation:
+			The ability to generate realistic text, image, videos can be misused to create convincing fake content(deepfakes).
+ 		Privacy:
+			Generative model may reproduce sebsitive information from their training data.
+		Intellectual property
+		Job Displacement.
+
+
+Questions
+1. Example of training and inference.
+	Ans -> Training is like tutorial with practice problems. Inference is the student taking the final exame on new problems.
+
+2. What is superwised learing?
+	Ans -> The model is given input->output pairs (labels) to learn from.
+
+3. What is unsuperwised learning?
+	Ans -> The model finds structure in unabeled data.
+
+4. What is the common sign of overfitting in a machine learning model?
+	Ans -> High performance in training data but low performance in test data.
+
+5. What is the purpose of validation set in machine learning?
+	Ans -> To tune hyperparameters and prevent overffiting.
+
+True/False
+6. The test set should be used to tune hyperparameters. ->False
+7. Regularization technique like L1 and L2 help prevent overffiting. ->True
+8. A higher learning rate always leads to faster convergence. ->False
+9. Neural network are only used for superwised learning lasks. ->False
+10. In suoperwised learing, the model is trained on laveled data. -> True
+
+Fill the blanks
+11. In machine learning, the process of adjusting the weights in a neural network to minimize the loss function is called <-training->.
+12. The term used to describe a model that performs well on training data but but poorly on test data is <-Overfitting->
+13. A technique used to prevent overfitting by randomly dropping units durong training is called <-Dropout->.
+14. The process of computing the gradient of the loss function with respect to the weights in a neural network is called <-Backpropagation->.
+15. The metric used to evaluate the performance of a classification model that considers both precision and recall is called the <-F1-> score.
+
+code Python
+16. Pyhton code to split the dataset into training and test sets using scikit-learn.
+	from sklearn.model_selection import train_test_split
+	x_train. x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=42)
+
+17. write a Python code snippet to train a simple linear regression model using scikit-learn
+	from sklearn.linear_model import LinearRegression
+	model = LinearRegression()
+	model.fix(X_train, Y_train)
+
+18. Explain the concept of overfitting and how you can prevent it in a machine learning model?
+	Overfitting occurs when a model learna the training data too well, including noise and outliers, leading to poor performance on unseen data.
+	To prevent overfitting, you can use techniques such as regularization(L1/L2), dropout(in neural networks), cross-validation, early stoping,
+		increasing the amount of training data.
+
+19. What ethical concerns should a team discuss before deploying a predictive model?
+	Bias and fairness(does the training data reflects harmful imbalance?), 
+		bias Ex:
+			given more images of dog to the model, one was a biscuit like a dog pic, other was real dog pic. But model treated as all are dog pictures.
+		fairness Ex:
+			In this, a picture was biscuit like a dog, this will detect by the model. It'll identify that one is biscuit, others are dog pictures.
+	privacy of training data, potential harms from wrong predictions, 
+	and how users can contest or opt out.
+	Plan monitoring, rollback, and human-in-the-loop where needed.
+ 
+20. How do we deside whether to collect more data or try a different model?
+	If model complexity is limited by data (high variance/overfitting), gether more labeled data.
+	If we already have ample data but the model underfits, try a more expensive model or better features. Use validation curves to diagnose. 

@@ -1,0 +1,115 @@
+1. Huffman Coding
+Huffman Coding is a technique used in data compression that aims to reduce the overall size of data without losing any of the original information. It accomplishes this by assigning shorter codes to characters that appear more frequently in the data, and longer codes to those that appear less frequently. This variable-length coding leads to significant space savings compared to fixed-length coding schemes.
+
+Steps in Huffman Coding:
+
+Find Frequency of Each Character: The first step is to determine how often each character occurs in the data.
+Create a Min Heap: Use a priority queue to create a min heap where each node represents a character and its frequency. Nodes with smaller frequencies have higher priority.
+Build a Huffman Tree: Combine the two nodes with the lowest frequency by creating a new node with these two as its children. Repeat this process until there's only one node left, the root of the Huffman tree.
+Assign Codes to Characters: Traverse the Huffman tree. Assign 0 to left edges and 1 to right edges. The code for each character is given by the path from the root to the character.
+Encode the Input: Using the codes assigned to each character, convert the original input into a sequence of bits.
+Example:
+// Given a string 'ABBCD', the frequency of each character is A:1, B:2, C:1, D:1.
+// After creating a min heap and building the Huffman tree,
+// we might assign codes like A:110, B:0, C:10, D:111.
+// The original string 'ABBCD' is then encoded as '110011010111'.
+
+
+import heapq
+from collections import Counter, namedtuple
+
+# Define a node structure for the Huffman tree
+class Node:
+    def __init__(self, char, freq):
+        self.char = char
+        self.freq = freq
+        self.left = None
+        self.right = None
+
+    # For priority queue comparisons
+    def __lt__(self, other):
+        return self.freq < other.freq
+
+def build_huffman_tree(char_freq):
+    heap = [Node(char, freq) for char, freq in char_freq.items()]
+    heapq.heapify(heap)
+
+    while len(heap) > 1:
+        # Take two nodes with the smallest frequency
+        node1 = heapq.heappop(heap)
+        node2 = heapq.heappop(heap)
+
+        # Create a new internal node with these two nodes as children
+        merged = Node(None, node1.freq + node2.freq)
+        merged.left = node1
+        merged.right = node2
+
+        # Add the new node back to the heap
+        heapq.heappush(heap, merged)
+
+    return heap[0]  # Root of the Huffman tree
+
+def generate_codes(node, prefix="", code_map={}):
+    if node is None:
+        return
+
+    # If leaf node, assign the code
+    if node.char is not None:
+        code_map[node.char] = prefix
+
+    generate_codes(node.left, prefix + "0", code_map)
+    generate_codes(node.right, prefix + "1", code_map)
+
+    return code_map
+
+def huffman_encoding(data):
+    if not data:
+        return "", {}
+
+    # Step 1: Calculate frequency of each character
+    char_freq = Counter(data)
+
+    # Step 2 & 3: Build Huffman Tree using a priority queue
+    root = build_huffman_tree(char_freq)
+
+    # Step 4: Generate Huffman codes by traversing the tree
+    codes = generate_codes(root)
+
+    # Step 5: Encode the input string
+    encoded_output = ''.join(codes[char] for char in data)
+
+    return encoded_output, codes
+
+def huffman_decoding(encoded_data, codes):
+    reverse_codes = {v: k for k, v in codes.items()}
+    current_code = ""
+    decoded_output = []
+
+    for bit in encoded_data:
+        current_code += bit
+        if current_code in reverse_codes:
+            decoded_output.append(reverse_codes[current_code])
+            current_code = ""
+
+    return ''.join(decoded_output)
+
+# Example usage
+if __name__ == "__main__":
+    input_string = "ABBBCCCCDDDD"
+    encoded_data, codes = huffman_encoding(input_string)
+
+    print("Character Codes:", codes)
+    print("Encoded string:", encoded_data)
+
+    decoded_string = huffman_decoding(encoded_data, codes)
+    print("Decoded string:", decoded_string)
+
+Explanation:
+This code follows the lecture's steps:
+Computes the frequency of each character.
+Builds a min heap to store nodes.
+Constructs a Huffman tree by combining two least frequent nodes.
+Generates the binary codes by traversing the tree.
+Encodes the input string.
+Also includes a decoding function to revert to the original string.
+

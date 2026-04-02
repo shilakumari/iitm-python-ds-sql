@@ -1,0 +1,556 @@
+HTML Complete Reference Note
+
+Table of Contents
+	HTML Basics
+	HTML Document Structure
+	HTML Boilerplate
+	Text Elements
+	Lists
+	Links and Media
+	Forms and Inputs
+	Tables
+	Semantic HTML5
+	Best Practices
+
+1. HTML Basics
+	What is HTML?
+		HTML = HyperText Markup Language
+		Markup language for creating web pages
+		Uses tags to structure and format content
+		Foundation of all websites
+
+	Key Concepts
+		Element: Complete tag with opening and closing tags
+		Tag: Keywords enclosed in angle brackets < >
+		Attribute: Additional information about elements
+		Content: Text/media between opening and closing tags
+
+
+2. HTML Document Structure
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Metadata (not visible to users) -->
+</head>
+<body>
+    <!-- Visible content -->
+</body>
+</html>
+
+
+3. Essential Components
+	<!DOCTYPE html> - Declares HTML5 document
+	<html> - Root element containing all content
+	<head> - Metadata section (not displayed)
+	<body> - All visible page content
+
+
+4. HTML Boilerplate
+	<!DOCTYPE html>
+	<html lang="en">
+	<head>
+	    <meta charset="UTF-8">
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	    <meta name="description" content="Page description for SEO">
+	    <meta name="keywords" content="HTML, CSS, JavaScript">
+	    <meta name="author" content="Your Name">
+	    <link rel="icon" type="image/x-icon" href="favicon.ico">
+	    <title>Page Title - Appears in Browser Tab</title>
+	</head>
+	<body>
+	    <h1>Your Website Content</h1>
+	</body>
+	</html>
+
+
+5. Important Meta Tags
+	charset="UTF-8" - Character encoding for international text
+	viewport - Makes page responsive on mobile devices
+	description - Shows in search engine results
+	title - Browser tab title and search results
+
+
+6. Text Elements
+	Headings (Hierarchy)
+		<h1>Main Page Title (Use only one per page)</h1>
+		<h2>Major Section</h2>
+		<h3>Subsection</h3>
+		<h4>Sub-subsection</h4>
+		<h5>Minor Heading</h5>
+		<h6>Smallest Heading</h6>
+
+	Text Formatting
+		<p>Paragraph text</p>
+		<strong>Important text (bold)</strong>
+		<em>Emphasized text (italic)</em>
+		<mark>Highlighted text</mark>
+		<small>Smaller text</small>
+		<del>Deleted text (strikethrough)</del>
+		<ins>Inserted text (underlined)</ins>
+		<sub>Subscript: H<sub>2</sub>O</sub>
+		<sup>Superscript: x<sup>2</sup></sup>
+
+	Special Characters
+		<br>     <!-- Line break -->
+		<hr>     <!-- Horizontal line -->
+		&nbsp;   <!-- Non-breaking space -->
+		&lt;     <!-- Less than < -->
+		&gt;     <!-- Greater than > -->
+		&amp;    <!-- Ampersand & -->
+		&copy;   <!-- Copyright © -->
+
+7. Lists
+	Unordered List (Bullet Points)
+	<ul>
+	    <li>First item</li>
+	    <li>Second item</li>
+	    <li>Third item</li>
+	</ul>
+
+	Ordered List (Numbered)
+	<ol>
+	    <li>First step</li>
+	    <li>Second step</li>
+	    <li>Third step</li>
+	</ol>
+
+	Description List
+	<dl>
+	    <dt>HTML</dt>
+	    <dd>HyperText Markup Language</dd>
+	    <dt>CSS</dt>
+	    <dd>Cascading Style Sheets</dd>
+	</dl>
+
+	Nested Lists
+	<ul>
+	    <li>Frontend
+	        <ul>
+	            <li>HTML</li>
+	            <li>CSS</li>
+	            <li>JavaScript</li>
+	        </ul>
+	    </li>
+	    <li>Backend
+	        <ol>
+	            <li>Node.js</li>
+	            <li>Python</li>
+	        </ol>
+	    </li>
+	</ul>
+
+
+8. Links and Media
+	Links (Anchor Tags)
+		<!-- External website -->
+		<a href="https://www.google.com">Visit Google</a>
+	
+		<!-- Another page on same site -->
+		<a href="about.html">About Page</a>
+	
+		<!-- Email link -->
+		<a href="mailto:contact@example.com">Send Email</a>
+
+		<!-- Phone link -->
+		<a href="tel:+1234567890">Call Us</a>
+
+		<!-- Link to section on same page -->
+		<a href="#section1">Jump to Section</a>
+
+		<!-- Download file -->
+		<a href="resume.pdf" download>Download Resume</a>
+
+		<!-- Open in new tab -->
+		<a href="https://example.com" target="_blank">New Tab</a>
+
+	Images
+		<!-- Basic image -->
+		<img src="photo.jpg" alt="Description for accessibility">
+
+		<!-- Image with dimensions -->
+		<img src="banner.jpg" alt="Website banner" width="800" height="400">
+
+		<!-- Responsive image -->
+		<img src="logo.png" alt="Company logo" style="max-width: 100%;">
+
+	Media Elements
+		<!-- Audio -->
+		<audio controls>
+		    <source src="music.mp3" type="audio/mpeg">
+		    Your browser doesn't support audio.
+		</audio>
+
+		<!-- Video -->
+		<video controls width="500">
+		    <source src="video.mp4" type="video/mp4">
+		    Your browser doesn't support video.
+		</video>
+
+
+9. Forms and Inputs
+	Basic Form Structure
+		<form action="/submit-url" method="POST">
+		    <!-- Form elements here -->
+		    <input type="submit" value="Submit">
+		</form>
+
+	Text Inputs
+		<!-- Text field -->
+		<label for="name">Name:</label>
+		<input type="text" id="name" name="name" required>
+
+		<!-- Email field (with validation) -->
+		<label for="email">Email:</label>
+		<input type="email" id="email" name="email" required>
+
+		<!-- Password field -->
+		<label for="pwd">Password:</label>
+		<input type="password" id="pwd" name="password" minlength="8" required>
+
+		<!-- Multi-line text -->
+		<label for="message">Message:</label>
+		<textarea id="message" name="message" rows="4" cols="50"></textarea>
+
+	Selection Inputs
+		<!-- Radio buttons (single choice) -->
+		<fieldset>
+		    <legend>Gender:</legend>
+		    <input type="radio" id="male" name="gender" value="male">
+		    <label for="male">Male</label>
+	    
+		    <input type="radio" id="female" name="gender" value="female">
+		    <label for="female">Female</label>
+		</fieldset>
+
+		<!-- Checkboxes (multiple choices) -->
+		<fieldset>
+		    <legend>Skills:</legend>
+		    <input type="checkbox" id="html" name="skills" value="html">
+		    <label for="html">HTML</label>
+	    
+		    <input type="checkbox" id="css" name="skills" value="css">
+		    <label for="css">CSS</label>
+		</fieldset>
+
+	<!-- Dropdown menu -->
+		<label for="country">Country:</label>
+		<select id="country" name="country">
+		    <option value="">Select Country</option>
+		    <option value="india">India</option>
+		    <option value="usa">USA</option>
+		    <option value="uk">UK</option>
+		</select>
+
+	Advanced Input Types
+		<!-- Number input -->
+		<input type="number" name="age" min="18" max="100" step="1">
+
+		<!-- Date picker -->
+		<input type="date" name="birthdate">
+
+		<!-- File upload -->
+		<input type="file" name="resume" accept=".pdf,.doc">
+
+		<!-- Range slider -->
+		<input type="range" name="rating" min="1" max="10" value="5">
+
+		<!-- Color picker -->
+		<input type="color" name="theme-color">
+
+	<!-- Search box -->
+	<input type="search" name="query" placeholder="Search...">
+
+	Complete Form Example
+	<form action="/register" method="POST">
+	    <fieldset>
+	        <legend>User Registration</legend>
+	        
+	        <label for="username">Username:</label>
+	        <input type="text" id="username" name="username" required>
+        
+	        <label for="email">Email:</label>
+	        <input type="email" id="email" name="email" required>
+        
+	        <label for="password">Password:</label>
+	        <input type="password" id="password" name="password" minlength="8" required>
+        
+	        <fieldset>
+	            <legend>Gender:</legend>
+	            <input type="radio" id="m" name="gender" value="male">
+	            <label for="m">Male</label>
+	            <input type="radio" id="f" name="gender" value="female">
+	            <label for="f">Female</label>
+	        </fieldset>
+	        
+	        <label for="bio">Bio:</label>
+	        <textarea id="bio" name="bio" rows="3"></textarea>
+	        
+	        <input type="checkbox" id="terms" name="terms" required>
+	        <label for="terms">I agree to terms</label>
+        
+	        <input type="submit" value="Register">
+	        <input type="reset" value="Clear Form">
+	    </fieldset>
+	</form>
+
+
+10. Tables
+	Basic Table Structure
+	<table>
+	    <thead>
+	        <tr>
+	            <th>Name</th>
+	            <th>Age</th>
+
+	            <th>City</th>
+	        </tr>
+	    </thead>
+	    <tbody>
+	        <tr>
+	            <td>John Doe</td>
+	            <td>25</td>
+	            <td>New York</td>
+	        </tr>
+	        <tr>
+	            <td>Jane Smith</td>
+	            <td>30</td>
+	            <td>California</td>
+	        </tr>
+	    </tbody>
+	</table>
+
+	Table with Caption and Footer
+	<table>
+	    <caption>Student Grades</caption>
+	    <thead>
+	        <tr>
+	            <th>Subject</th>
+	            <th>Grade</th>
+	            <th>Credits</th>
+	        </tr>
+	    </thead>
+	    <tbody>
+	        <tr>
+	            <td>Math</td>
+	            <td>A</td>
+	            <td>4</td>
+	        </tr>
+	        <tr>
+	            <td>Science</td>
+	            <td>B+</td>
+	            <td>3</td>
+	        </tr>
+	    </tbody>
+	    <tfoot>
+	        <tr>
+	            <td>Total</td>
+	            <td>-</td>
+	            <td>7</td>
+	        </tr>
+	    </tfoot>
+	</table>
+
+	Table with Merged Cells
+	<table>
+	    <tr>
+	        <th rowspan="2">Student</th>
+	        <th colspan="2">Scores</th>
+	    </tr>
+	    <tr>
+	        <th>Math</th>
+	        <th>Science</th>
+	    </tr>
+	    <tr>
+	        <td>John</td>
+	        <td>85</td>
+	        <td>92</td>
+	    </tr>
+	</table>
+
+
+11. Semantic HTML5
+	Page Structure Elements
+	<header>
+	    <nav>
+	        <ul>
+	            <li><a href="/">Home</a></li>
+	            <li><a href="/about">About</a></li>
+	        </ul>
+	    </nav>
+	</header>
+
+	<main>
+	    <article>
+	        <header>
+	            <h1>Article Title</h1>
+	            <time datetime="2024-01-15">January 15, 2024</time>
+	        </header>
+	        
+	        <section>
+	            <h2>Introduction</h2>
+	            <p>Article content...</p>
+	        </section>
+	    </article>
+    
+	    <aside>
+	        <h3>Related Links</h3>
+	        <ul>
+	            <li><a href="/related">Related Article</a></li>
+	        </ul>
+	    </aside>
+	</main>
+
+	<footer>
+	    <p>&copy; 2024 My Website</p>
+	</footer>
+
+
+12. Semantic Element Meanings
+	<header> - Top section of page/article
+	<nav> - Navigation links
+	<main> - Main content of page
+	<article> - Independent, self-contained content
+	<section> - Themed group of content
+	<aside> - Secondary content (sidebar)
+	<footer> - Bottom section of page/article
+
+	Other Semantic Elements
+	<!-- Figure with caption -->
+	<figure>
+	    <img src="chart.png" alt="Sales data">
+	    <figcaption>Q4 Sales Chart</figcaption>
+	</figure>
+	
+	<!-- Expandable content -->
+	<details>
+	    <summary>Click to expand</summary>
+	    <p>Hidden details appear here</p>
+	</details>
+
+	<!-- Contact information -->
+	<address>
+	    Email: <a href="mailto:info@example.com">info@example.com</a><br>
+	    Phone: +1-234-567-8900
+	</address>
+
+	<!-- Quote from external source -->
+	<blockquote cite="https://example.com">
+	    <p>"Innovation distinguishes between a leader and a follower."</p>
+	</blockquote>
+
+	<!-- Code snippets -->
+	<p>Use <code>console.log()</code> for debugging.</p>
+
+	<pre><code>
+	function hello() {
+	    console.log("Hello World");
+	}
+	</code></pre>
+
+	<!-- Date and time -->
+	<p>Published on <time datetime="2024-01-15T10:30">January 15, 2024 at 10:30 AM</time></p>
+
+
+13. Best Practices
+	Code Organization
+	<!-- ✅ Good: Proper indentation and structure -->
+	<div>
+	    <h1>Title</h1>
+	    <p>Content here</p>
+	</div>
+	
+	<!-- ❌ Bad: No indentation -->
+	<div>
+	<h1>Title</h1>
+	<p>Content here</p>
+	</div>
+
+	Accessibility
+	<!-- ✅ Good: Alt text for images -->
+	<img src="photo.jpg" alt="Person smiling at camera">
+	
+	<!-- ✅ Good: Labels for form inputs -->
+	<label for="email">Email Address:</label>
+	<input type="email" id="email" name="email">
+
+	<!-- ✅ Good: Proper heading hierarchy -->
+	<h1>Main Title</h1>
+	<h2>Section</h2>
+	<h3>Subsection</h3>
+	
+
+14. SEO-Friendly HTML
+	<!-- Use descriptive titles -->
+	<title>Learn HTML - Complete Beginner's Guide</title>
+	
+	<!-- Include meta description -->
+	<meta name="description" content="Learn HTML from basics to advanced with examples and exercises.">
+
+	<!-- Use proper heading structure -->
+	<h1>Main Topic</h1>
+	<h2>Subtopic</h2>
+
+	<!-- Use semantic elements -->
+	<article>
+	    <header>
+	        <h1>Article Title</h1>
+	    </header>
+	    <main>
+	        <p>Article content</p>
+	    </main>
+	</article>
+
+
+15. Common Mistakes to Avoid
+	<!-- ❌ Don't use multiple h1 tags -->
+	<h1>First Title</h1>
+	<h1>Second Title</h1>
+
+	<!-- ✅ Use h1 once, then h2, h3... -->
+	<h1>Main Title</h1>
+	<h2>Subtitle</h2>
+
+	<!-- ❌ Don't skip heading levels -->
+	<h1>Title</h1>
+	<h4>Subsection</h4>
+
+	<!-- ✅ Follow proper hierarchy -->
+	<h1>Title</h1>
+	<h2>Section</h2>
+	<h3>Subsection</h3>
+
+16. Quick Reference
+	Common Attributes
+	id - Unique identifier (use once per page)
+	class - CSS class name (can be reused)
+	src - Source file path (images, videos)
+	href - Link destination
+	alt - Alternative text for accessibility
+	title - Tooltip text
+	target - How to open link (_blank for new tab)
+	required - Makes form field mandatory
+	disabled - Disables form element
+	placeholder - Hint text in input fields
+
+	HTML5 Input Types
+	text, email, password, number
+	date, time, datetime-local
+	file, color, range, search
+	tel, url, hidden
+	radio, checkbox, submit, reset
+
+	Character Entities
+	&lt; → <
+	&gt; → >
+	&amp; → &
+	&quot; → "
+	&nbsp; → Non-breaking space
+	&copy; → ©
+	&reg; → ®
+
+17. Key Points for Interviews
+	Emphasize semantic HTML for better SEO and accessibility
+	Mention responsive design with viewport meta tag
+	Show understanding of form validation and user experience
+	Discuss accessibility considerations
+	Demonstrate knowledge of HTML5 new elements and features

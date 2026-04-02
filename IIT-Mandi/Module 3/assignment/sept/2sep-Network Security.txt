@@ -1,0 +1,44 @@
+1. An attacker steals a printed, confidential company report from an employee's desk. This is primarily a failure of:
+--> Physical Security
+
+2. A larger-scale Distributed Denial of Service (DDoS) attack successfully takes a company's website offline.
+Which pillar of the CIA triad has been violated?
+--> Availability
+
+3. An adversary secretly listens to the data being transmitted over an unsecured public Wi-Fi network without altering it. What type of attack is this?
+--> Passive attack
+
+4. In the context of security, what does a 'vulnerability' represent?
+--> A weakness in a system that can be exploited
+
+5. When you enter your username into a login form, which step of the IAA process are you performing?
+--> Identification
+
+6. Using a fingureprint scanner to unlock your phone is an example of which authentication factor?
+--> Something you are
+
+7. The principle of Least Privilege (PoLP) suggests that:
+--> A user or process should only have the minimum permissions necessary to perform its function.
+
+8. Which technology is primarily used to ensure the integity of a message, proving it hasn't been tempered with in trasit?
+--> Hashing (e.g., SHA-256)
+
+9. The term 'Cybersecurity' is most specifically focused on:
+--> Protecting internet-connected systems from digital attacks.
+
+10. What is the advantage of Multi-Factor Authentication(MFA) over Single-Factor Authentication(SFA)?
+--> It provides layered security, so a compromised password is not enough for a breach.
+
+11. An attacker changes the amount on a captured finantial transaction from '$100' to '$1000' before forwarding it.
+This is a clear attack on:
+--> Integrity
+
+12. A bank's mobile app requires both the client (your phone) and the server to verify each other's identity before exchanging information.
+This process is known as:
+--> Mutual Authentication
+
+13. A security key like a Yubikey is an example of which authentication factor?
+--> Something you have
+
+14. Using HTTPS (the lock icon in your browser) primarily ensures:
+--> The data transmitted between your browser and the server is encrypted.

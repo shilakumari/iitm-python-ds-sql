@@ -1,0 +1,87 @@
+1. Linear Data Structure
+	Data elements form a sequence or a linear list.
+	The data is arranged in linear fashion or one-after-another.
+	The way they are stored in memory NEED NOT be sequential.
+		Array
+		Linked List
+		Stack
+		Queue
+
+2. Queue
+	Element inserted or deleted as per the FIFO principle.
+	The first element inserted in the queue is the first to be deleted.
+	Application:
+		Check-out customer in the supermarket
+		CPU and Printer task scheduling
+	Insertion:
+		Insertion takes place from one end called "rear".
+		Deletion takes place from another end called "front".
+	Operations:
+		Enqueue(Q,X): inserts an element x at the rear of the queue.
+		Dequeue(Q): Deletes an element from the front of the queue.
+			"front" will always point to first index.
+	Ex:
+		(Dequeue from here)front/head <-[3,4,5,6,7,8]-> tail/back/rear(Enqueue from here)
+
+3. Queue implementation using array
+	Use an array to store queue element
+	Two indexes are marked as "front" and "rear"
+	Queue is empty when front=rear=-1
+	Queue is full when rear=MAX_SIZE
+
+	1. Insertion in Queue
+	ENQUEUE(Q,x)
+		if rear==MAX_SIZE
+			error "Overflow"
+		elif rear==-1
+			front=rear=0
+		else
+			rear = rear+1
+		Q[rear]=x
+	Time Complexity: Θ(1)	
+
+	2. Deletion from the Queue
+	DEQUEUE(Q,x)
+		if front==0
+			error "Underflow"
+		k = Q[front]
+		if front==rear
+			front=rear=-1
+		else
+			front = front+1
+		return k
+	Time Complexity: Θ(1)
+
+6. Limitations
+	Once we dequeue an element from the array, associated cell space is wasted.
+	The space cannot be reused untill array is empty(front=rear=0).
+	Possible way to solve that?
+		Use circular array
+		if the current rear=i then next element to be inserted at (i%N)+1
+			where N is array-size.
+
+7. Queue using circular array
+	ENQUEUE(Q,x)
+	if (rear%N)+1 == front
+		Error "Overflow"
+	else if rear==0
+		front=rear=1
+	else
+		rear = (rear%N)+1
+	Q[rear] = x
+	Time Complexity: Θ(1)
+
+	DEQUEUE(Q,x)
+	if front==0
+		error "Underflow"
+	else if front==rear
+		front=rear=0
+	else
+		front=(front%N)+1
+	Time Complexity: Θ(1)
+
+8. Queue using LinkedList
+	Possible solution is to use "Dynamic arrays".
+		Coping the elements from  smaller array to larger array costs O(n).
+	Another feasible solution is to implement the queue using "Linked List".
+

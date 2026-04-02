@@ -1,0 +1,60 @@
+1. Add 2 Linked List
+def add_two_linkedlist(f, s):
+    carry = 0
+
+    head = None
+    prev = None
+    while f or s:
+        f_data = 0 if f is None else f.data
+        s_data = 0 if s is None else s.data
+        sm = carry + f_data + s_data
+
+        carry = 1 if sm >= 10 else 0
+        sm = sm if sm < 10 else sm % 10
+
+        temp  = Node(sm)
+        if head is None:
+            head = temp
+        else:
+            prev.next = temp
+
+        prev = temp
+
+        if f is  not None:
+            f = f.next
+        if s is not None:
+            s = s.next
+
+    if carry > 0:
+        prev.next = Node(carry)
+    return head
+
+2. Add 1 to Linked List
+def rev_list(node):
+    prev = None
+    while node:
+        next_node = node.next
+        node.next = prev
+
+        prev = node
+        node = next_node
+    return prev
+
+def add_one(head):
+    head = rev_list(head)
+
+    carry = 1
+    curr = head
+    while curr:
+        curr.data += carry
+        carry = curr.data//10
+        curr.data %= 10
+
+        if carry == 0:
+            break
+        if not curr.next and carry > 0:
+            curr.next = Node(0)
+
+        curr = curr.next
+    return rev_list(head)
+

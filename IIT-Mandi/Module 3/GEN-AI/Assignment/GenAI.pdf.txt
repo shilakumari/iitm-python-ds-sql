@@ -1,0 +1,170 @@
+1. Understanding AI and ML
+	AI and ML are closely related, but they are different.
+	AI:
+		Artificial Intelligence is design to simulate human intelligence and performance tasks requiring reasoning, learning, and problem-solving.
+	ML:
+		Machine Learning is a subset of 'Artificial Intelligence' that 
+			enable machine to learn from data and improve performance over time without explicit programming.
+		Machine Learning is one of the primary method used to achieve AI, but AI also includes some other approaches, expert systems.
+	Such as:
+		AI - the goal, ML - approach to reach that goal.
+
+	Real-world Example:
+	a. Email Spam Detection
+		Complexity: Email spam are constantly evolving and writing explicit rules for every possible type of spam indicators would be nearly impossible.
+		Adaptivity: Email spammers can continuously change or reset their tactics, 
+		so that there is requirement of the system that to adapt to new spam patterns automatically without explicit programming.
+		ML is better because:
+			ML can train on thousands of datasets or examples and then it'll be able to such that automatically identify spamming email patterns.
+			Without ML it's very difficult to identify by the program manually.
+  
+	b. Email recognition for medical diagnosis
+		Complexity: The image of diseases in the medical area, sometimes even experts find challenging to describe in explicit rules.
+		By ML, identify diseases by scanning images or by getting all data from that images.
+		Adaptivity: Medical imaging technology evolves, and disease presentation can vary across populatios, so that it requires continuous learning.
+		ML because:
+			ML can process very large amount of datasets (medical images) and they learn from it to identify subtle features that 
+			correlate with the specific conditions.
+
+
+2. Supervised vs Unsupervised Learning
+	Part A
+	Table:
+		Aspect			Supervised				Unsupervised
+		Data Requirements	Labeled input-output pairs		Unseen data only
+		Goal			Learn mapping from input to output	Discover hidden patterns and structure
+		Evaluation Method	Compare prediction to known labels	Find patterns without guidance
+		Example			Classification, Regression		Clustering, Dimensionality Reduction
+		Application		Spam detection, House price prediction	Customer segmentation, Anomaly detection
+
+	Part B
+	Identify where to use supervised or unsupervised learning:
+	1. Detecting fraudulent credit card transactions
+		Use Supervised Learning.
+		Reason: In the "credit card transactions", we have the historical data of fraud, non-fraud transactions.
+			By taining the model using this labeled data can happen in Supervised Learning.
+	2. Grouping customers based on purchasing behavior
+		Use Unsupervised Learning.
+		Reason: We want to discover the natural customers behaviour without predefined categories.
+	3. Predicting stock prices
+		Use Supervised Learning
+		Reason: We have historical data to learn from and predict future values.  
+	4. Finding anomalies in network traffic
+		Use Unsupervised Learning
+		Reason: We have to find unusual patterns without knowing what specific anomalies to look for.
+
+3. Data Splitting Strategy
+You have a dataset with 10000 samples for classification problem. Design an appropriate data splitting strategy and answer the following:
+	1. How would you divide the data into training, and test sets? Specify the exact number of samples for each set.
+		Training Set: 7000 samples (70%)
+		Validation Set: 1500 samples (15%)
+		Test Set: 1500 samples (15%)
+
+	2. Explain the purpose of each split and why this division is necessary?
+		Training Set of 7000 samples	
+			:Used to train the model parameters by large portion of datasets to ensure sufficient learning
+			Model learns patterns and relationships from these datasets.
+		Validation Set of 1500 samples
+			: Used for hyperparameter tuning and model selection.
+			Helps prevent overfitting by providing unbiased evaluation during development.
+		Test Set of 1500 samples
+			:Final, unbiased evaluation of model performance.
+			Never used during training or model selection.
+			Provide realistic estimate of how model will perform on unseen datasets.
+	3. What problems could arise if you don't follow this splitting strategy?
+		Not splitting data means we lose the ability to measure real performance of a model.
+		Without validation datasets: Overfitting may arise.
+		Without test datasets: You won't know how well the model performs on unseen data.
+		If the model has access to the test data during training, it can learn pattern that won't exist in the product.
+
+4. Loss Functions
+Part A
+Explain the concept of a loss function and its role in a model training.
+	A loss function quantifies the difference between predicted and actual values during "model training".
+		: Provide numerical measure of model performance.
+	Optimization target
+		:  The optimizer (like Gradient descent etc.) uses the loss value to update the parameters (weights).
+	Provide learning signal
+		: Without loss function, the model wouldn't know whether it's improving or not.
+	Influences Training Dynamics
+		: A well choosen "loss function" helps the model coverage faster and generalize better.
+		A poor choosen "loss function" can lead to overffiting, underfitting and unstable training.
+Part B
+	1. Predicting house prices (continuous values)
+		Loss Function: MSE (Mean Squared Error)
+		MSE penalizes larger error more heavily, which is appropriate for continuous values.
+	2. Classifying emails as spam or not spam (binary classification)
+		Loss Function: Binary Cross-Entropy Loss
+		Binary Cross-Entropy Loss is ideal for probability-based classification.
+	3. Classifying images into 10 different categories (multi-class classification)
+		Loss Function: Categorical Cross-Entropy Loss
+		Extends Binary Cross-Entropy to multiple classes, works well with softmax activation.
+
+5. Overfitting and Underfitting Analysis
+Part A
+Unserfitting:
+	Model is too simple to capture underlying patterns in data
+	High bias, low variance
+	Poor performace on both training and test data.
+		performace vs model complexity	
+		  high error|	\
+			    |    \___
+			    |	     \__
+		  Low error |		\
+			    |____________|___
+			   simple	complex
+				  model
+Overfitting
+	:Model is too complex and learns noise instead of patterns.
+	Low bias, high variance
+	Good performace on training data, poor performace on test data.
+		high error|	  /
+			  |      /test error
+			  |	/
+			  |    /
+		low error |___|
+			  |   \_training error
+			  |    \__________
+			  |_______________|__
+			simple		complex
+				model
+
+Part B
+	Problem: Overfitting
+	High training accuracy (95%) vs low test accuracy (60%) indicates the model has memorized training data.
+	Strategies to Address Overfitting:
+	1. Regularization:
+		Add L1 or L2 penalty terms to loss function
+		Prevents weights from becoming too large, forces to learn simpler patterns
+	2. Reduce Model Complexity:
+		Use fewer hidden layers or neurons
+		Reduce number of parameters
+		Choose simpler model architecture
+	3. Increase Training Data:
+		Collect more training samples
+		Provides more diverse examples for learning
+
+6. Perceptron Mathematics
+Part A
+	Given:
+		Weights: w₁ = 0.5, w₂ = -0.3, w₃ = 0.8
+		Bias: b = -0.2
+		Input: x₁ = 1, x₂ = 2, x₃ = -1
+	 Calculate weighted sum Weighted sum 
+		= w₁x₁ + w₂x₂ + w₃x₃ + b 
+		= (0.5)(1) + (-0.3)(2) + (0.8)(-1) + (-0.2) 
+		= 0.5 - 0.6 - 0.8 - 0.2 = -1.1
+	Apply activation function Since weighted sum 
+		= -1.1 < 0 
+		Output = 0
+
+Part B
+	Bias Term:
+	Decision Boundary Control: Bias shifts the decision boundary away from the origin
+	Threshold Replacement: Bias b = -w₀, where w₀ is the original threshold
+	Flexibility: Allows the perceptron to learn patterns that don't pass through the origin
+	Mathematical Equivalence: Converts threshold comparison to zero comparison
+
+	When bias = 0: 
+		The model can only classify data where the optimal separating line/plane passes through the origin,
+		which is rarely the case in real-world problems.

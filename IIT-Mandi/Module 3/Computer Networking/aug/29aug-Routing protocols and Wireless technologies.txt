@@ -1,0 +1,221 @@
+1. Routing Protocols
+	Routing protocol is a set of rules that routers use to communicate with each other,
+	which each other exchange routing information and decide the best work for data packets in a network.
+	Ex 1:
+		Imagine a delivery service, So the data-packets like partial and 
+		the routing-protocols like the GPS system that tells delivery trucks 
+			which route is fastest, cheapest and most reliable to reach the destination. 
+	Uses:
+		For Dynamic Path selection:
+			Routing protocols can help routers automatically adopt and find another path.
+		Scalability:
+			It refers to a protocol's ability to maintain its stability and performance as the
+			network size, traffic load, or number of nodes increases
+		Fault-tolerant:
+			if one path fails, so it shows you another path.
+
+2. Types of Routing
+	Static Routing
+		Static routing is like routers are manually configured by an administrator. 
+		Who decides:
+			Human decides.
+	Dynamic Routing
+		In Dynamic routing, routers automatically learns path using routing protocols.
+		Who decides:
+			router itself decide using Routing-Protocol, like human doesn't decide.
+	Default Routing
+		If a router doesn't know where to send a packet, it forwards into a default gateway.
+
+
+3. IGPs (Interior Gateway Protocols)
+	Used with in one orgenization or Autonomous System(AS).
+	a. Distance Vector Protocols
+		Share entire routing tables with neighbours periodically.
+		Choose best path based on "hop count".
+	Ex:
+		RIP(Routing Information Protocol)
+			Uses hop count as metric (max 15 hops -> beyond that = unreachable).
+			Simple but inefficient for large networks.
+			Slow convergence (takes time to adapt when a link fails).
+			Versions: RIP v1 (classful), RIP V2 (classless).
+
+
+4. Link-State Protocol
+	Each router build a complete map of the network.
+	Use "Dijkstra's Shortest Path First(SPF)" algorithm.
+	Only send updates when topology changes (efficient).
+	Ex:
+		OSPF(Open Shortest Path First):
+			Supports area (hierarchical design)
+			Uses cost (bandwidth-based) as metric.
+			Fast convergence.
+			Widely used in enterprises.
+		ISIS(Intermediate System to Intermediate System):
+			Similar to OSPF but mostly used by ISPs.
+			Scalable, robust, supports IPv6 natively.
+
+
+5. Hybrid Protocol
+	Combine distance-vector simplicity and link-state efficiency.
+	Ex:
+		EIGRP(Enhance Interior Gateway Routing Protocol):
+			Cisco proprietary (mostly)
+			Uses Double algorithm (Diffusion Update Algorithm)
+			Metric = bandwidth + delay + reliability + load
+			Fast convergence, less bandwidth usage.
+
+
+6. Exterior Gateway Protocols (EGPs)
+	Used between organizations and different Autonomous Systems (ASes).
+	Ex:
+	BGP(Border Gateway Protocol):
+		Backbone of the internet.
+		Type: Path Vector Protocol.
+		Uses AS-Path, Policy, Next-Hop, Weight to select best routes.
+		Scales to millions of routes.
+		Used by ISPs and large data centers.
+		
+
+7. How Routing Protocol work internally
+	Neighbor Discovery
+		Neighbor discovery means routers find each other.
+	Route Exchange
+		Exchange the route timetable or incremental updates, based on the route exchange route information they select the path.
+	Path Selection
+		 for path selection they use "algorithm + metric" to decide the best road.
+	Convergence
+		Convergence at last when all routers agree on network topology after a change and then forwarding happens.
+	Forwarding
+		Forwarding means data packets follow the path stored in the routing table.
+
+
+8. Wireless Technology
+	Wireless technology refers to communication without physical cables, using radio waves, infrared, microwave, satellite, or optical signals.
+	It enables mobility, flexibility, scalability in communication networks.
+	Ex:
+		Wi-Fi, bluetooth, 4G/5G, GPS, RFID, Satellite TV.
+	Key Enablers:
+		Antennas, transceivers, modulation techniques, frequency spectrum.
+
+	Basic Characteristics:
+		Medium:
+			Air (free space), instead of wired copper/Fiber
+		Transmission:
+			Uses Electromagnetic Spectrum (3 Hz -> 300 GHz)
+		Mobility:
+			Supports portable and mobile devices.
+		Coverange:
+			From short range(NFC, bluetooth) to global(satellite).
+
+9. Cellular Networks
+	2G (GSM, CDMA): Voice + SMS (9.6 Kbps)
+	3G (UMTS, HSPA): Voice + Internet (2 Mbps)
+	4G LTE: High-speed mobile internet (~100Mbps)
+		 Used to design the applications like social media, online meeting, smart parking, smart homes, smart gadgets were in the market.
+	5G: Ultra-high speed (10 Gbps), low latency(<1 ms), IOT connectivity.
+		Uses Autonomous vehicles.
+		low latency mean when it connects with the internet, it takes decisions very fast.
+	6G(future): Terahertz frequencies, AI-diven networks, holographic communication.
+		AI drive network and holographic communication.
+		In 6G we are aiming to fully use the AI for the decision-making and faster communication.
+
+10: IOT Devices
+	ZigBee
+	NFC
+	Infrared
+	WiMAX
+
+
+11. ZigBee(IOT)
+	Range: Short (10-100m), very low power.
+	Ex:
+		Smart bulbs, Alexa-controlled devices, light tools, socket, plugs, motion sensor.
+	Use: Home automation (IOT).
+  
+	ZigBee is a low power wireless network standard targeted at battery power device in wireless control and monitoring application.
+
+
+12. NFC(Near Field Communication)
+	Range: Very short(less than 10cm)
+	Ex:
+		Paying withyour phone at astore by tapping, Metro card, ID card scanners.
+ 
+
+13. Infrares(IR)
+	Range: Few meters, needs line of sight (like a TV remote).
+	Ex:
+		TV remote control -> work only when pointed at the TV.
+
+14. WiMAX
+	Range: Upto 50KM
+	Ex:
+		Rural internet towers in villages.
+	Use: Broadband access where fiber/cables are not available.
+
+15. Satellite Communication
+	Coverage: Global.
+	Ex:
+		GPS in Google Maps giuds your car.
+		Starlink Internet in remote mountains.
+
+
+16. Li-Fi (Light Fidelity)
+	Range: Limited to where LED light shines.
+	Ex:
+		A lamp providing both light and high-speed internet.
+	Use:
+		Secure communication in airplanes or hospitals (no radio waves needed).
+
+
+17. Allication of wireless Technologies
+	Personal life
+	Home & office
+	Healthcare
+	Transportation
+	Industry (IOT)
+	Deefence & Space
+
+
+18. Challenges in wireless Technologies
+	Security Threats
+	Interference
+	Limited bandwidth
+	Battery Consumption
+	Mobility issue
+	Latency (Delay)
+
+19. Future Directions
+	5G -> 6G Evolution
+	IOT Expansion
+	AI in wireless network
+	Quantum Communication
+	Satellite Internet (Global Connectivity)
+
+
+20. Key Networking Performance Metrics
+	Bandwidth:
+		Maximum amount of data that can be transmitted over the netwrok in a given time.
+	Latency(Delay):
+		Time taken for data to travel from sender to receiver.
+		unit: ms(milliseconds)
+		Types of delay:
+			Propagation delay
+			Transmission delay
+			Processing delay
+			Queuing delay
+	RTT(Round-Trip Time):
+		Time it takes for a signal to go from "source to desctination -> back to source". 
+		RTT: 2 x one-way delay (if symmetrical).
+		Measured using: ping command.
+	Throughput:
+		Actual data transfer rate achieved (often less than bandwidth due to overheads, congestion).
+		Unit: Mbps, Gbps.
+
+	Jiter:
+		Variation in packet delay (latency is not constant).
+		Important for: voice, video call, gaming.
+		unit: ms.
+	Packet Loss:
+		Percentage of packets lost in transmission.
+		Unit: %
+		Causes: congestion, weak signals, interference.

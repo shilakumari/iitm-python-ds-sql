@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual DOM vs Actual DOM</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root">Hello From DOM</div>
+</body>
+</html>
+<script type="text/babel">
+    // function UserInfo(props){
+    //     return (
+    //         <div>
+    //             <h4>UserName: {props.name}</h4>
+    //             <p>Age: {props.age}</p>
+    //             <p>🌍 Location: {props.city}</p>
+    //         </div>
+    //     );
+    // }
+
+    //Using "Destructuring" of props
+    function UserInfo({name, age, city}){
+        return (
+            <div>
+                <h4>UserName: {name}</h4>
+                <p>Age: {age}</p>
+                <p>🌍 Location: {city}</p>
+            </div>
+        );
+    }
+
+    function App(){
+        return (
+            <>
+                <UserInfo name="Ramu Kaka" age={20} city="Chennai"/>
+                <UserInfo name="Moti" age={25} city="Banglore"/>
+            </>
+        );
+    }
+    let root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App/>)
+</script>

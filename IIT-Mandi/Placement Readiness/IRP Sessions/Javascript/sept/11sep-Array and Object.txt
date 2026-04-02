@@ -1,0 +1,279 @@
+1. Frequency Mapping with Javascript Objects
+	Frequency mapping is a common problem where you count the number of occurrences of each unique item in a list or array. 
+	In JavaScript, you can efficiently use an object to keep track of the frequencies.
+	Explanation:
+		Create an empty object.
+		Iterate over the array.
+		For each element, check if it already exists as a key in the object.
+		If it exists, increment its value.
+		If it does not exist, initialize the key with value 1.
+	Example:
+		const list = [1, 3, 1, 5, 3, 6, 7, 7, 3];
+		const frequency = {};
+		for (let element of list) {
+		  frequency[element] = (frequency[element] || 0) + 1;
+		}
+		console.log(frequency);// Output: { '1': 2, '3': 3, '5': 1, '6': 1, '7': 2 }
+
+	This technique forms the base for more complex groupings and is an important skill for problem-solving.
+
+
+2. Grouping users by key(city) in an array of objects
+	Grouping data based on a particular property is a standard operation. Here, we want to group users by their city.
+	Explanation:
+		Input: An array of user objects with properties like username and city.
+		Output: An object where keys are city names, and values are arrays of usernames from that city.
+	Approach:
+		Initialize an empty object answer.
+		Iterate through the users.
+		For each user's city, check if the city key exists in answer.
+		If not, initialize it with an empty array.
+		Append the username to the array corresponding to their city.
+	Example:
+		function groupUsers(data, key) {
+		  let answer = {};
+		  for (let user of data) {
+		    //if(answer[user[key]] == undefined){...}
+		    if (!answer[user[key]]) {
+		      answer[user[key]] = [];
+		    }
+		    answer[user[key]].push(user.username);
+		  }
+		  return answer;
+		}
+
+		const users = [
+		  { username: 'Naresh', city: 'Vizag' },
+		  { username: 'Smith', city: 'Nakpur' },
+		  { username: 'Ashish', city: 'Uttarakhand' },
+		  { username: 'Mickey', city: 'Bangalore' },
+		  { username: 'User1', city: 'Bangalore' },
+		  { username: 'User2', city: 'Uttarakhand' },
+		  { username: 'User3', city: 'Vizag' },
+		  { username: 'User4', city: 'Nakpur' },
+		  { username: 'User5', city: 'Nakpur' },
+		  { username: 'Priyanshu', city: 'Maradabad' },
+		];
+	
+		console.log(groupUsers(users, 'city'));
+	
+		/* Output:
+		{
+		  Vizag: ['Naresh', 'User3'],
+		  Nakpur: ['Smith', 'User4', 'User5'],	
+		  Uttarakhand: ['Ashish', 'User2'],
+		  Bangalore: ['Mickey', 'User1'],
+		  Maradabad: ['Priyanshu']
+		}
+		*/
+
+	This method can be generalized to group by any key, such as age, department, etc.
+
+
+3. Calculating E-commerce Cart Total with discount, Tax, Fees
+	This concept involves calculating the final payable amount in a shopping cart, 
+	considering quantity, price, discount conditions, tax, platform fees, and delivery charges.
+
+	Explanation:
+		Cart data consists of items with name, price, and quantity.
+		First, calculate the subtotal: sum of (price * quantity) for all items.
+		Apply discount if subtotal meets a minimum threshold.
+		Add tax on discounted total.
+		Add platform fee.
+		Add delivery charges if total is below a waiver threshold.
+	Example:
+		function calculateCartTotal(data, {
+		  tax = 5,             // Tax rate in %
+		  discountRate = 10,   // Discount rate in %
+		  discountAmount = 500,// Minimum amount to apply discount
+		  platformFee = 10,    // Fixed platform fee
+		  deliveryCharge = 20, // Delivery charge
+		  deliveryChargeWaiver = 500 // Minimum amount to waive delivery
+		  } = {}) {
+
+		  let initialTotal = 0;
+		  for (let item of data) {
+		    initialTotal += item.price * item.quantity;
+		  }
+		  //console.log(initialTotal);//600
+
+		  let discountedTotal = initialTotal;
+		  if (initialTotal >= discountAmount) {
+		    discountedTotal = initialTotal - (initialTotal * discountRate / 100);
+		  }
+		  //console.log(discountedTotal);//540
+	
+		  let taxTotal = discountedTotal + (discountedTotal * tax / 100);
+		  //console.log(taxTotal);//567
+		  let total = taxTotal + platformFee;
+		  //console.log(total);//577
+
+		  if (discountedTotal < deliveryChargeWaiver) {
+		    total += deliveryCharge;
+		  }
+		
+		  return total;
+		}
+
+		const cart = [
+		  { name: 'Maggie', price: 12, quantity: 3 },
+		  { name: 'Oil', price: 99, quantity: 1 },
+		  { name: 'Potato', price: 40, quantity: 2 },
+		  { name: 'Flour', price: 60, quantity: 1 },
+		  { name: 'Sugar', price: 50, quantity: 1 },
+		  { name: 'Salt', price: 5, quantity: 1 },
+		  { name: 'Tea', price: 200, quantity: 1 },
+		  { name: 'Milk', price: 70, quantity: 1 }
+		];
+	
+		console.log(calculateCartTotal(cart));// Output: 577
+
+	This approach makes it easy to update any values dynamically (discounts, tax rate, fees), which is common during sales or promotions.
+
+
+4. Merging similar or duplicate data in an array of objects
+	This concept addresses merging duplicate items in a cart where the quantity property is missing, and duplicates are listed as separate objects.
+	Problem:
+		Multiple entries for the same item exist.
+		The quantity field is missing.
+	Goal: Merge duplicates, summing quantities and maintaining price.
+	Approach:
+		Create two objects: one to store quantities, one to store prices.
+		Iterate over cart items.
+		If item name is not in quantity object, initialize to 1.
+		Else, increment quantity.
+		For price object, always update with current item's price.
+		After processing, convert these objects back to an array with {name, price, quantity} objects.
+	Example:
+		const cart = [
+		  { name: 'Maggie', price: 12 },
+		  { name: 'Maggie', price: 12 },
+		  { name: 'Maggie', price: 12 },
+		  { name: 'Oil', price: 70 },
+		  { name: 'Flour', price: 60 },
+		  { name: 'Potato', price: 40 }
+		];
+
+		function mergeCartItems(cart) {
+		  let quantity = {};
+		  let prices = {};
+		  for (let item of cart) {
+		    quantity[item.name] = (quantity[item.name] || 0) + 1;
+		    prices[item.name] = item.price;
+		  }
+		  //console.log(quantity);//{ Maggie: 3, Oil: 1, Flour: 1, Potato: 1 }
+		  //console.log(price);//{ Maggie: 12, Oil: 70, Flour: 60, Potato: 40 }
+		
+	 	 const mergedArray = [];
+	 	 for (let key in quantity) {
+	 	   mergedArray.push({name: key, price: prices[key], quantity: quantity[key]});
+		  }
+		  return mergedArray;
+		}
+
+		console.log(mergeCartItems(cart));
+		/* Output:
+		[
+		  { name: 'Maggie', price: 12, quantity: 3 },
+		  { name: 'Oil', price: 70, quantity: 1 },
+		  { name: 'Flour', price: 60, quantity: 1 },
+		  { name: 'Potato', price: 40, quantity: 1 }
+		]
+		*/
+
+	This technique reduces redundancy and makes downstream processing more efficient.
+
+
+5. Removing Duplicate Users Based On Latest Timestamp
+	This concept deals with processing user data where duplicate user entries exist, and the goal is to keep only the most recent entry based on a timestamp.
+	Problem:
+		Users with the same user ID may appear multiple times.
+		Each user object has a createdAt timestamp.
+	Goal: For duplicates, keep only the entry with the highest (latest) createdAt.
+	Approach:
+		Use two objects:
+		One to map userId to the latest createdAt value.
+		One to map userId to the user data (like username).
+		Iterate over the users:
+		If userId is new, initialize both objects.
+		If userId exists, compare current createdAt with stored value.
+		If current is greater, update both objects.
+		Finally, create an array of users from the aggregated data.
+	Example:
+		const users = [
+		  { userId: 1, username: 'User1', createdAt: 100 },
+		  { userId: 1, username: 'User1', createdAt: 110 },
+		  { userId: 2, username: 'User2', createdAt: 80 },
+		  { userId: 3, username: 'User3', createdAt: 99 },
+		  { userId: 3, username: 'User3', createdAt: 89 }
+		];
+	
+		1st way:	
+			function removeDuplicateUsers(users) {
+			  const latestCreatedAt = {};
+			  const userData = {};
+		
+			  for (let user of users) {
+			    if (!latestCreatedAt[user.userId] || user.createdAt > latestCreatedAt[user.userId]) {
+			      latestCreatedAt[user.userId] = user.createdAt;
+			      userData[user.userId] = {
+			        userId: user.userId,
+			        username: user.username,
+			        createdAt: user.createdAt
+			      };
+			    }
+			  }
+		
+			  return Object.values(userData);
+			}
+
+			console.log(removeDuplicateUsers(users));
+			/* Output:
+			[
+			  { userId: 1, username: 'User1', createdAt: 110 },
+			  { userId: 2, username: 'User2', createdAt: 80 },
+			  { userId: 3, username: 'User3', createdAt: 99 }
+			]
+			*/
+
+		2nd way:
+			let userCreatedAt = {};
+			let userName = {};
+			for(let user of users){
+			    if(userCreatedAt[user["userId"]] == undefined){
+			        userCreatedAt[user["userId"]] = user["createdAt"]
+			    }else{
+		        	userCreatedAt[user["userId"]] = Math.max(userCreatedAt[user["userId"]], user["createdAt"])
+			    }
+			    userName[user["userId"]] = user["username"]
+			}
+			//console.log(userCreatedAt);
+			//console.log(userName);
+	
+			let arr = [];
+			for(let key in userCreatedAt){
+				let obj = {userId : key, username : userName[key], createdAt: userCreatedAt[key]};
+				arr.push(arr);
+			}	
+			console.log(arr);
+		
+			/* Output:
+			[
+			  { userId: 1, username: 'User1', createdAt: 110 },
+			  { userId: 2, username: 'User2', createdAt: 80 },
+			  { userId: 3, username: 'User3', createdAt: 99 }
+			]
+			*/
+
+	Note: Using for...of to iterate over arrays gives values directly, whereas for...in gives keys/indices. This distinction is important to avoid bugs.
+
+
+6. Best Practices and Debugging Tips
+	Use descriptive variable and function names to make code easy to read and understand.
+	Write code in a modular way with clear steps and intermediate variables.
+	Utilize default parameters to make functions flexible.
+	Use console.log statements liberally to debug and understand the flow and data.
+	Remember the difference between for...in and for...of when iterating.
+	When dealing with objects, use square bracket notation with variables and dot notation with literals.
+	Accept that mistakes happen even to experienced developers; debugging is part of the process.
+	These practices lead to cleaner, maintainable, and debug-friendly code.

@@ -1,0 +1,449 @@
+1. Graph Representation
+	Graph G = (V, E) can be represented as:
+	Adjacency List
+	Adjacency Matrix. 
+
+2. Adjacency List Representation
+	An array 'adj' of |V| lists;
+		each 'adj|u|' contains contains all vertices 'v' such that edge (u,v).
+	For directed graph, total list length |E|.
+	For undirected graph, total list length 2|E|.
+
+	Space Complexity: Θ(V+E)
+	
+	efficient for sparse graphs (|E|<|V^2|)
+	Used in most graph algorithms due to memory efficiency.
+
+3. Adjacency Matrix Representation
+	|V|x|V| matrix where entry (i,j) is 1 if edge(i,j) exists, otherwise 0.
+	Space Complexity: Θ(V^2)
+	
+	Efficient for dense graph (|E|=|V^2|)
+	Edge existence check: O(1)
+	
+	Preferred when fast edge lookups are needed (e.g., all pairs shortest paths)
+	
+4. BFS
+	Applications:
+		Forms the basics for algorithm "Prim's and Dijkastra's", shortest path.
+	Work on:
+		Both directed and undirected graphs.
+
+
+5. Vertices Coloring
+	Key Concept
+		Distance(v,d): Smallest number of edge from s to vertex v.
+		Coloring System:
+			WHITE: unvisited
+			GRAY: discovered but not fully explored
+			BLACK: fully explored
+	
+		Queue: maintain the "wavefront" of search,i.e, current and next layer of vertices.
+		Predecessor(v, pi): Track parent of each vertex in the BFS tree. 
+
+	Algorithm:
+	BFS(G, s):
+		for each vertex u in G.V-{s}
+			u.color = WHITE
+ 			u.d = infinite
+			u.pi = null
+		s.color = GRAY
+		s.d=0
+		s.pi = null
+		Q = []
+		ENQUEUE(Q, s):
+		while q is not null:
+			u = DEQUEUE(Q)
+			for each vertex v in G.adj[u]
+				if u.color==WHITE
+					v.color = GRAY
+					v.d = u.d + 1
+					v.pi = u
+					ENQUEUE(Q, v)
+
+
+Lecture Summary
+
+Overview
+The lecture focused on revising fundamental graph concepts, types of graphs, their representations in computers, and two important graph traversal algorithms: BFS (Breadth-First Search) and DFS (Depth-First Search). The lecture also covered their applications, advantages, and the differences between these algorithms.
+
+Graph Basics and Types
+A graph is defined as a pair consisting of a set of vertices (nodes) and a set of edges (connections between nodes).
+Graphs model real-world problems such as social networks (people as nodes, relationships as edges) and web pages (pages as nodes, hyperlinks as edges).
+Types of graphs based on various attributes:
+Directed vs Undirected Graphs:
+Undirected graph edges have no direction; connections are bidirectional.
+Directed graphs have edges with direction, indicating one-way connectivity.
+Weighted vs Unweighted Graphs:
+Weighted graphs associate a value (e.g., distance, cost) with each edge.
+Unweighted graphs do not have weights on edges.
+Cyclic vs Acyclic Graphs:
+Cyclic graphs contain at least one cycle (a path starting and ending at the same node).
+Acyclic graphs contain no cycles.
+Graph Representation Methods
+Two main ways to store graphs in memory are:
+
+Adjacency List Representation:
+
+Uses an array (or list) of vertices, with each element pointing to a linked list of its adjacent vertices.
+Efficient for sparse graphs (graphs with relatively few edges).
+Space complexity: O(V + E) where V is vertices and E is edges.
+In undirected graphs, each edge is stored twice since it connects two vertices.
+Checking if a node is a neighbor takes O(degree of the vertex) time.
+Adjacency Matrix Representation:
+
+Uses an n x n matrix for n vertices, where matrix[i][j] = 1 if an edge exists between vertex i and vertex j, otherwise 0.
+Suitable for dense graphs (graphs where edges are close to the maximum possible number).
+Space complexity: O(n²), which can be inefficient for sparse graphs.
+Checking adjacency is O(1) time by direct index lookup.
+Choosing Representation:
+
+Use adjacency list for sparse graphs to save space.
+Use adjacency matrix if you need quick edge lookups and have dense graphs.
+BFS (Breadth-First Search) Algorithm
+Purpose: Traverse or search the graph level-by-level, starting from a source node, visiting all reachable vertices.
+Applications:
+Finds the shortest distance (minimum edges) from source to other vertices in an unweighted graph.
+Determines the set of vertices reachable from a source.
+Procedure:
+Vertices are colored to mark their state:
+White: unvisited
+Gray: discovered but not fully explored
+Black: fully explored
+Uses a queue (FIFO) to manage vertices:
+Start by enqueuing the source vertex and coloring it gray.
+Dequeue a vertex, explore its neighbors; enqueue unvisited neighbors, color them gray.
+Once all neighbors are processed, mark the vertex black.
+Continues until the queue is empty.
+Time complexity depends on the number of vertices and edges (O(V + E)).
+DFS (Depth-First Search) Algorithm
+Purpose: Traverses the graph by exploring as deeply as possible before backtracking.
+Traversal strategy differs from BFS by going deep into one path before exploring sibling vertices.
+Uses a similar color coding scheme (White, Gray, Black) to track vertex states.
+Additional parameters for each vertex:
+Discovery time: when a vertex is first visited.
+Finish time: when all descendants of a vertex have been fully explored.
+DFS is useful for tasks such as topological sorting, cycle detection, and finding connected components.
+DFS may not visit all vertices if the graph is disconnected or some nodes are unreachable from the source.
+DFS is implemented using recursion or a stack data structure.
+Summary of Differences between BFS and DFS
+Feature	BFS	DFS
+Traversal pattern	Level-by-level (breadth-first)	Deep path first (depth-first)
+Data structure used	Queue	Stack / recursion
+Applications	Shortest path in unweighted graphs, connectivity	Cycle detection, topological sort, component finding
+Distance calculation	Calculates shortest distance from source	Does not guarantee shortest distance
+Vertex coloring stages	White (unvisited), Gray (discovered), Black (completed)	Same as BFS
+The lecture concluded by encouraging students to clarify doubts on these concepts and promised to share reference materials for further study.
+
+
+**********Important Concept*************	
+1. Graph: Definition and Applications
+A graph is a mathematical structure used to represent pairwise relationships between objects. It is defined as a pair (G = (V, E)) where (V) is a set of vertices (nodes) and (E) is a set of edges (connections between nodes).
+
+Graphs are widely used in computer science to model various real-world problems and applications, such as:
+
+Social networks: 
+People are represented as nodes, and their relationships as edges.
+Webpages and hyperlinks: Webpages are nodes, and hyperlinks between them are edges.
+Road networks: Junctions as nodes, roads as edges.
+Example: Imagine a simple social network with 4 people (A, B, C, D) where A is friends with B and C, and B is friends with D. This can be represented as a graph with vertices = {A, B, C, D} and edges = {(A,B), (A,C), (B,D)}.
+
+
+2. Types of Graphs
+Graphs can be classified into different types based on certain characteristics:
+
+Directed vs Undirected Graphs:
+Directed Graph: 
+	Each edge has a direction from one vertex to another.
+Undirected Graph: 
+	Edges have no direction; the connection is bidirectional.
+
+Weighted vs Unweighted Graphs:
+Weighted Graph: 
+	Edges have weights (numeric values) associated with them.
+Unweighted Graph: 
+	Edges have no weights.
+
+Cyclic vs Acyclic Graphs:
+Cyclic Graph: 
+	Contains at least one cycle (a path that starts and ends at the same vertex).
+Acyclic Graph:
+	Contains no cycles.
+
+Examples:
+Directed Graph: A user follows another user on Twitter (direction matters).
+Undirected Graph: Facebook friendship (mutual connection).
+Weighted Graph: Road network with distances.
+Cyclic Graph: A graph with a path A → B → C → A forms a cycle.
+Acyclic Graph: Tree structures have no cycles.
+
+
+3. Graph Representation:Adjacency Matrix
+The adjacency list is an efficient way to represent graphs, especially sparse graphs.
+
+Stores all vertices in an array or list.
+For each vertex, stores a linked list of all adjacent vertices (neighbors).
+Advantages:
+
+Efficient for graphs with fewer edges (sparse graphs).
+Space complexity is O(V + E), where V is vertices, and E is edges.
+Example: Consider an undirected graph with vertices 1 to 5 and edges:
+
+1 connected to 2, 5
+2 connected to 1, 3, 4, 5
+…
+Adjacency list representation:
+
+1: 2 -> 5
+2: 1 -> 3 -> 4 -> 5
+3: 2 -> 4
+4: 2 -> 3 -> 5
+5: 1 -> 2 -> 4
+Code Example in JavaScript:
+
+class Graph {
+  constructor(vertices) {
+    this.vertices = vertices;
+    this.adjList = new Map();
+  }
+
+  addVertex(v) {
+    this.adjList.set(v, []);
+  }
+
+  addEdge(v, w) {
+    this.adjList.get(v).push(w);
+    this.adjList.get(w).push(v); // For undirected graph
+  }
+}
+
+// Usage
+const g = new Graph(5);
+[1,2,3,4,5].forEach(v => g.addVertex(v));
+g.addEdge(1, 2);
+g.addEdge(1, 5);
+// ... similarly add other edges
+
+
+4. Graph Representation: Adjacency Matrix
+The adjacency matrix represents a graph using an (n \times n) matrix, where (n) is the number of vertices.
+
+Each cell (mat[i][j]) is 1 if there is an edge from vertex i to j, else 0.
+Used for both directed and undirected graphs.
+Advantages:
+
+Checking if an edge exists between two vertices is O(1).
+Ideal for dense graphs, where the number of edges is large.
+Disadvantages:
+
+Space complexity is always O(V^2), which can be inefficient for large sparse graphs.
+Example: For a graph with vertices 1 to 3 and edges (1,2) and (2,3):
+
+	1	2	3
+1	0	1	0
+2	1	0	1
+3	0	0	0
+Code Example in JavaScript:
+
+class GraphMatrix {
+  constructor(n) {
+    this.n = n;
+    this.matrix = Array.from({ length: n }, () => Array(n).fill(0));
+  }
+
+  addEdge(u, v) {
+    this.matrix[u-1][v-1] = 1;
+    this.matrix[v-1][u-1] = 1; // For undirected graph
+  }
+}
+
+const gm = new GraphMatrix(3);
+gm.addEdge(1, 2);
+gm.addEdge(2, 3);
+
+
+5. Sparse vs Dense Graphs
+Sparse Graph: A graph where the number of edges (E) is much less than (V^2) (usually, (E < V)). It contains relatively few edges.
+
+Dense Graph: A graph where the number of edges is close to the maximum possible (V^2).
+
+Implications for Representations:
+
+Adjacency List is better for sparse graphs because it saves space by only storing existing edges.
+Adjacency Matrix is better for dense graphs due to the constant-time edge lookup but at the cost of high space consumption.
+Example:
+
+Sparse: Five vertices with four edges.
+Dense: Five vertices with almost all possible edges (up to 10 for undirected graph).
+
+
+6. BFS
+The BFS algorithm is used to traverse or search all the vertices of a graph level by level starting from a given source vertex.
+
+Purpose:
+
+To visit all vertices reachable from a source.
+To find the shortest distance (minimum number of edges) from the source to other nodes.
+To determine connectivity and reachable nodes.
+How BFS works:
+
+Start from the source vertex.
+Visit all neighbors (next level) before going deeper.
+Uses a queue (FIFO) to store vertices to be explored.
+Color Coding Scheme:
+
+White: Unvisited vertices.
+Gray: Discovered but not fully explored.
+Black: Fully explored vertices.
+Attributes per vertex:
+
+color (state)
+distance (shortest distance from source)
+parent (predecessor in BFS tree)
+BFS Pseudocode:
+
+BFS(G, s):
+  for each vertex u in G:
+    u.color = WHITE
+    u.distance = infinity
+    u.parent = nil
+  s.color = GRAY
+  s.distance = 0
+  s.parent = nil
+  queue = empty queue
+  enqueue(queue, s)
+
+  while queue not empty:
+    u = dequeue(queue)
+    for each neighbor v of u:
+      if v.color == WHITE:
+        v.color = GRAY
+        v.distance = u.distance + 1
+        v.parent = u
+        enqueue(queue, v)
+    u.color = BLACK
+Example: For graph with edges:
+
+S → {U, W, T}
+U → {T, Y}
+...and others.
+Starting at S, BFS first visits all neighbors of S, then neighbors of neighbors, etc.
+
+Code Example (JavaScript):
+
+function bfs(graph, start) {
+  const color = {};
+  const distance = {};
+  const parent = {};
+  const queue = [];
+
+  for (let vertex in graph) {
+    color[vertex] = 'WHITE';
+    distance[vertex] = Infinity;
+    parent[vertex] = null;
+  }
+
+  color[start] = 'GRAY';
+  distance[start] = 0;
+  queue.push(start);
+
+  while (queue.length > 0) {
+    const u = queue.shift();
+    for (const v of graph[u]) {
+      if (color[v] === 'WHITE') {
+        color[v] = 'GRAY';
+        distance[v] = distance[u] + 1;
+        parent[v] = u;
+        queue.push(v);
+      }
+    }
+    color[u] = 'BLACK';
+  }
+
+  return {color, distance, parent};
+}
+
+
+7. DFS
+The DFS algorithm is another graph traversal method.
+
+Purpose:
+
+To explore as deeply as possible along each branch before backtracking.
+Useful for discovering connected components, topological sorting, and detecting cycles.
+How DFS works:
+
+Start from a source vertex.
+Visit an unvisited neighbor and continue recursively until all neighbors are visited.
+Backtrack when reaching vertices with no unvisited neighbors.
+Color Coding Scheme:
+
+White: Unvisited
+Gray: Discovered but not fully explored
+Black: Fully explored
+Additional Attributes:
+
+discovery time: Timestamp when the vertex is first discovered
+finish time: Timestamp when all descendants of the vertex are fully explored
+DFS Pseudocode:
+
+DFS(G):
+  for each vertex u in G:
+    u.color = WHITE
+    u.parent = NIL
+  time = 0
+  for each vertex u in G:
+    if u.color == WHITE:
+      DFS-Visit(u)
+
+DFS-Visit(u):
+  time = time + 1
+  u.discovery_time = time
+  u.color = GRAY
+  for each v in adjacency_list[u]:
+    if v.color == WHITE:
+      v.parent = u
+      DFS-Visit(v)
+  u.color = BLACK
+  time = time + 1
+  u.finish_time = time
+Example: Starting at vertex S, DFS visits the first neighbor, and continues diving deeper until no unvisited vertices remain, then backtracks.
+
+Code Example (JavaScript):
+
+let time = 0;
+function dfs(graph) {
+  const color = {};
+  const discovery = {};
+  const finish = {};
+  const parent = {};
+
+  for (let vertex in graph) {
+    color[vertex] = 'WHITE';
+    parent[vertex] = null;
+  }
+
+  function dfsVisit(u) {
+    color[u] = 'GRAY';
+    discovery[u] = ++time;
+
+    for (const v of graph[u]) {
+      if (color[v] === 'WHITE') {
+        parent[v] = u;
+        dfsVisit(v);
+      }
+    }
+
+    color[u] = 'BLACK';
+    finish[u] = ++time;
+  }
+
+  for (let vertex in graph) {
+    if (color[vertex] === 'WHITE') {
+      dfsVisit(vertex);
+    }
+  }
+
+  return {discovery, finish, parent};
+}
+

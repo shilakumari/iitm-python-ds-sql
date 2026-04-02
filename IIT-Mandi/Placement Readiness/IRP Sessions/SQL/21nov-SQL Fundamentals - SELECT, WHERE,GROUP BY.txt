@@ -1,0 +1,211 @@
+1. Database
+A database is an organized collection of structured data stored digitally to facilitate easy access, management, and updating. Databases are widely used in various applications like social media user profiles, bank account records, e-commerce product inventories, and contact lists on phones.
+
+SQL stands for Structured Query Language and is a standard language used to communicate with databases. SQL helps in retrieving, inserting, updating data, as well as creating tables and databases.
+
+
+Relational Database Concepts
+
+expand_less
+Table: A table is a collection of data organized in rows and columns. Each row represents a record, and each column represents an attribute of the data.
+
+Row: A single record in a table.
+Column: An attribute or field representing the type of data stored, e.g., employee ID, name, department.
+Primary key: A unique identifier for each row in the table.
+Database: A collection of tables.
+Data types: Define the type of data stored in a column, common types include:
+INT: Integer numbers.
+DECIMAL: Decimal numbers.
+VARCHAR: Variable-length text.
+CHAR: Fixed-length text.
+DATE: Date values.
+DATETIME: Date and time values.
+BOOLEAN: True or False values.
+
+SELECT Statement - Retrieving Data
+
+expand_less
+The SELECT statement is used to retrieve data from a database.
+
+Syntax:
+
+SELECT column1, column2, ... FROM table_name;
+To select all columns, use *:
+SELECT * FROM employee;
+To rename columns in the output, use aliases with AS:
+SELECT name AS employee_name FROM employee;
+You can perform calculations and give them aliases:
+SELECT name, salary AS annual_salary, salary/12 AS monthly_salary, salary*1.1 AS salary_with_raise FROM employee;
+Concatenation example using CONCAT:
+SELECT CONCAT(name, ' - ', department) AS employee_info FROM employee;
+
+DISTINCT - Retrieving Unique Values
+
+expand_less
+To get unique values from a column, use the DISTINCT keyword.
+
+Example:
+
+SELECT DISTINCT department FROM employee;
+This returns unique departments without duplicates.
+
+
+LIMIT - Restricting Number of Rows
+
+expand_less
+The LIMIT clause restricts the number of rows returned by a query.
+
+Example:
+
+SELECT name, salary FROM employee LIMIT 5;
+This returns only the first 5 rows.
+
+
+WHERE Clause - Filtering Rows
+
+expand_less
+The WHERE clause filters rows based on specified conditions.
+
+Syntax:
+
+SELECT columns FROM table WHERE condition;
+Examples:
+
+Employees in the engineering department:
+SELECT name, department FROM employee WHERE department = 'Engineering';
+Employees with salary greater than 70000:
+SELECT name, salary FROM employee WHERE salary > 70000;
+Employees not in marketing:
+SELECT name, department FROM employee WHERE department != 'Marketing';
+Employees with null manager:
+SELECT name, manager_id FROM employee WHERE manager_id IS NULL;
+Employees with non-null manager:
+SELECT name, manager_id FROM employee WHERE manager_id IS NOT NULL;
+Note: Use single quotes for string values in SQL.
+
+
+Logical Operators in WHERE Clause
+
+expand_less
+You can combine multiple conditions using logical operators AND, OR, and NOT.
+
+Examples:
+
+Employees in Engineering department with salary > 75000:
+SELECT name, department, salary FROM employee WHERE department = 'Engineering' AND salary > 75000;
+Employees in Engineering or Marketing:
+SELECT name, department FROM employee WHERE department = 'Engineering' OR department = 'Marketing';
+Employees not in Engineering:
+SELECT name, department FROM employee WHERE department NOT IN ('Engineering');
+
+IN and NOT IN Operators
+
+expand_less
+IN allows checking if a value is present in a list of values.
+
+Example:
+
+SELECT name, department FROM employee WHERE department IN ('Engineering', 'Marketing', 'Sales');
+Negation: Use NOT IN to exclude values.
+
+SELECT name, department FROM employee WHERE department NOT IN ('Electronics', 'Furniture');
+
+BETWEEN and NOT BETWEEN Operators
+
+expand_less
+BETWEEN checks if a value lies within a range inclusive.
+
+Example:
+
+SELECT name, salary FROM employee WHERE salary BETWEEN 65000 AND 75000;
+NOT BETWEEN returns rows outside the specified range.
+
+SELECT name, salary FROM employee WHERE salary NOT BETWEEN 65000 AND 75000;
+
+LIKE Operator for Pattern Matching
+
+expand_less
+LIKE is used for pattern matching with wildcard characters % (any sequence of characters).
+
+Examples:
+
+Employees whose names start with 'J':
+SELECT name FROM employee WHERE name LIKE 'J%';
+Employees whose names end with 'son':
+SELECT name FROM employee WHERE name LIKE '%son';
+Employees whose names contain 'am':
+SELECT name FROM employee WHERE name LIKE '%am%';
+
+Aggregate Functions
+
+expand_less
+Aggregate functions perform calculations on multiple rows and return a single value.
+
+COUNT(): Counts rows
+SUM(): Sum of values
+AVG(): Average value
+MIN(): Minimum value
+MAX(): Maximum value
+Examples:
+
+Count all employees:
+SELECT COUNT(*) AS total_employees FROM employee;
+Sum salary for engineering department:
+SELECT SUM(salary) AS engineering_salary FROM employee WHERE department = 'Engineering';
+Average salary of all employees:
+SELECT AVG(salary) AS average_salary FROM employee;
+Minimum and maximum salary:
+SELECT MIN(salary) AS min_salary, MAX(salary) AS max_salary FROM employee;
+
+GROUP BY Clause
+
+expand_less
+GROUP BY groups rows sharing a common attribute to apply aggregate functions on each group separately.
+
+Example: Average salary by department:
+
+SELECT department, AVG(salary) AS average_salary FROM employee GROUP BY department;
+This groups employees by their department and calculates the average salary for each group.
+
+
+HAVING Clause
+
+expand_less
+HAVING filters groups created by GROUP BY based on conditions. It is similar to WHERE but used with groups.
+
+Example: Departments with more than 2 employees:
+
+SELECT department, COUNT(*) AS employee_count FROM employee GROUP BY department HAVING COUNT(*) > 2;
+This query returns only those departments having more than two employees.
+
+
+ORDER BY Clause
+
+expand_less
+ORDER BY sorts the query result based on one or more columns.
+
+By default, sorting is ascending (ASC). You can specify descending order by DESC.
+
+Examples:
+
+Sort employees by salary ascending:
+SELECT name, salary FROM employee ORDER BY salary ASC;
+Sort employees by salary descending:
+SELECT name, salary FROM employee ORDER BY salary DESC;
+Sort by department ascending and salary descending:
+SELECT name, department, salary FROM employee ORDER BY department ASC, salary DESC;
+
+SQL Query Execution Order
+
+expand_less
+SQL queries are executed in a specific order, which differs from the order in which keywords appear in the query.
+
+Execution order:
+
+FROM - Retrieve data from tables.
+WHERE - Filter rows.
+GROUP BY - Group rows.
+HAVING - Filter groups.
+SELECT - Select columns and apply aggregates.
+ORDER BY - Sort the result.
+Understanding execution order helps in writing and debugging queries effectively. 

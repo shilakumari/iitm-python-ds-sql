@@ -1,0 +1,79 @@
+Price for Recursion
+1. Call stack
+	Special region of memory that stores information about the active subroutines (or functions)
+	in a program.
+	Key concepts:
+	1. Function Call Frames:
+		Each time a function is called, a stack frame is created and pushed onto the call stack.
+	2. Pushing and Poping:
+		When a function is called, a new frame is pushed onto the stack.
+		When the function completes its execution, its stack frame is popped off the stack.
+	3. Memory management:
+		The call stack is typlically managed automatically by the language runtime (e.g. Python).
+
+2. Common pitfalls of Recursion
+	1. Stack Overflow:
+		Too deep recursion without a base case can cause a stack overflow.
+	2. Lack of Base Case/ Edge Case:
+		The Base case need to be clearly written.
+	3. Recoumputing Overlapping Subproblems:
+		Fibonacci series is one example
+	4. Overcomplicating Problems:
+		Some problems are better solved iteratively but unnecessarily using recursion.
+
+3. What is tail recursion
+	A recursive function where the recursive call is the last operation before returning.
+	Allow TCO(Tail call optimization) in some languages, reducing the space complexity.
+	Avoid growing the call stack unnecessarily.
+
+	Pseudocode:
+	def factorial_tail(n, acc=1):
+		 if n==0 or n==1:
+			return acc
+		return factorial_tail(n-1, acc*n)
+	
+	TCO is done by some languages like Scheme, OCaml, or Javascript.
+	Python doesnot support TCO by default.
+
+Q.1
+Input: Two sorted array A and B of size n
+Output: Single srted array C of size 2n which contains all elements of A and B.
+def merge(arr1, arr2):
+	i1=0
+	i2=0
+	merged_arr = []
+	while i1<len(arr1) and i2<len(arr2):
+		if arr1[i1] < arr2[i2]:
+			merged_arr.append(arr1[i1])
+			i1 += 1
+		else:
+			merged_arr.append(arr2[i2])
+			i2 += 1 
+	#Add remaining element from arr1, if any
+	while i1 < len(arr1):
+		merged_arr.append(arr1[i1])
+		i1 += 1
+	#Add remaining element from arr2, if any
+	while i2 < len(arr2):
+		merged_arr.append(arr2[i2])
+		i2 += 1
+
+	return merged_arr
+
+	Analysis of above Merge code:
+	1. Best case (comparison=n, coping=2n)
+	Ex: arr1=[2,4,6,8,19], arr2=[23,27,29]
+		If both array sorted and arr2[0] is greater than arr1[len(arr1)-1],
+		It means every element of arr1 is smaller than the arr2.
+		And number of comparison = n, 
+		Coping = 2n (if both array has different size then (n+m)), that is merged array size.
+
+		Hence T.C=Ω(n)
+	
+	2. Worst case (comparison=2n-1, coping=2n) 
+	Ex: arr1=[1,3,5], arr2=[2,1,6]
+		Each data from arr1 will compare to arr2 and vice versa to get merged sorted array.
+		so the comparison=(2n-1), coping=2n
+		T.C=O(n)
+	3. Average case
+		T.C=Θ(n)

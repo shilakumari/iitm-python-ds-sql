@@ -1,0 +1,60 @@
+1. Basic Networking Components
+	IP Address: A unique digital address (like a home address) that identifies your device on the network. There are two types: IPv4 (32-bit) and IPv6 (128-bit).
+	MAC Address: The permanent, unique hardware address of the network interface card. It's like a fingerprint of your device and does not change.
+	Differences: IP addresses may change when you connect to different networks; MAC addresses are fixed.
+
+	Routers: Devices that connect different networks, directing data between them. Acts like a post office in sending mail to correct addresses.
+
+	Switches: Connect multiple devices within the same network and send data only to the intended device, like a private message delivery.
+	
+	Hubs: Connect devices but broadcasts data to all connected devices, causing unnecessary traffic.
+	
+	Gateway: Translates data between different networks or protocols.
+
+	DNS (Domain Name System): Translates human-friendly domain names (like www.google.com) to IP addresses.
+
+	Firewall: Security guard that monitors and controls data flow between devices and networks.
+
+	Access Point: Provides wireless connectivity to devices within a network, creating a Wi-Fi zone.
+
+
+2. OSI Model
+	OSI model is a conceptual framework that explains how data travels from one device to another through a network. 
+	It divides communication into seven layers, each with specific responsibilities:
+
+	Physical Layer: Handles the physical connection, cables, electrical signals, and transmission media.
+	Example: Ethernet cables, fiber optics.
+	
+	Data Link Layer: Ensures error-free delivery over physical layer, organizes bits into frames, manages MAC addresses.
+	Example: Ethernet protocol, switches.
+	
+	Network Layer: Responsible for routing packets across networks, manages IP addressing.
+	Example: IP protocol, routers.
+
+	Transport Layer: Provides end-to-end communication, ensures complete and correct data delivery using protocols like TCP and UDP.
+	Session Layer: Manages and maintains sessions/connections between devices.
+
+	Presentation Layer: Translates data formats or encrypts/decrypts data for the application layer.
+
+	Application Layer: Closest to the end-user, interacts with software applications; protocols like HTTP, FTP operate here.
+	Example: When you send an email, data passes through these layers from your device to the receiver's device, each layer performing its specialized function.
+
+
+3. Common Networking Protocol
+	HTTP/HTTPS: For web browsing communication.
+	FTP: File Transfer Protocol.
+	SMTP/POP3: Email sending and receiving.
+	DNS: Resolves domain names to IP addresses.
+	TCP: Reliable transport protocol.
+	UDP: Unreliable transport for applications needing speed over reliability.
+	IP: Routing of packets.
+	Ethernet: Data link layer protocol for local networks.
+	Example: When you type 'www.google.com' in a browser, DNS resolves this to an IP address, HTTP/HTTPS protocol is used to retrieve the web page.
+
+
+4. Troubleshooting Networking Issues with OSI Model
+	Using the OSI model to diagnose network problems:
+	If laptop connects to Wi-Fi but websites don't open, physical and data link layers are fine; problem likely at network (IP routing) or transport layer.
+	Ethernet frame corrupted? Issue is at data link layer (error detection handled here).
+	Unsupported file format error indicates an application or presentation layer issue.
+	Example: If ping command works but browsing doesn't, network layer is working but application layer protocols may have issues.

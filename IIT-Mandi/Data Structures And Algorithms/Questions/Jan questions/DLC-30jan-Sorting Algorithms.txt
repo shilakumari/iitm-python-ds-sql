@@ -1,0 +1,37 @@
+1. What is he worst case time complexity of insertion sort?
+-> O(n^2)
+
+2. What happens during each iteration of the outer loop in insertion sort?
+-> One element is inserted into its correct position in the sorted part of the array.
+
+3. Which of the following sorting algorithms is considered stable?
+a)Selection Sort
+b)Bubble Sort
+c)Quick Sort
+d)Heap Sort
+-> b)
+
+4. When can insertion sort perform in  O(n) time?
+-> When the array is already sorted.
+
+5. How many swaps does selection siort perform in the worst case for an array of size n?
+a)O(n)
+b)O(n^2)
+c)O(logn)
+d)O(1)
+-> a)
+
+6. In Bubble sort, what happens if the input array is already sorted?
+-> The algorithm terminates early after one pass
+
+7. Which sorting algorithm is the most efficient for nearly sorted data?
+-> Insertion Sort
+
+8. In the first pass of Selection Sort for the array [50,20,40,10,30], which element reaches its final position?
+-> 10
+
+9. Which sorting algorithm repeatedly selects the smallest element and places it at the beginning?
+-> Selection Sort
+
+10. Which sorting algorithm performs best when swaps are costly?
+-> Selection Sort

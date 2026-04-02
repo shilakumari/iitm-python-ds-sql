@@ -1,0 +1,287 @@
+SECTION A
+1. Remove duplicates from an array
+	arr = [1, 2, 3, 2, 1, 5]
+	//Output: [1, 2, 3, 5]
+
+	//1st approach
+	let freq = {}
+	for(let ele of arr){
+		freq[ele] = (freq[ele] || 0) + 1
+	}
+	let res = []
+	for(let ele in freq){
+		res.push(+ele)
+	}
+	console.log(res)//[1, 2, 3, 5]
+
+	//2nd using Set()
+	let res2 = [... new Set(arr)]
+	console.log(res2)//[1, 2, 3, 5]
+
+	//3rd using include()
+	let res3 = []
+	for(let ele of arr){
+		if(!res3.includes(ele)){
+			res3.push(ele)
+		}
+	}
+	console.log(res3)//[1, 2, 3, 5]
+
+
+2. Write a function to reverse an array without using reverse().
+	arr = [10, 20, 30, 40] //output: [40, 30, 20, 10]
+	
+	//console.log(arr.reverse())//[40, 30, 20, 10]
+
+	//1st approach
+	function func(arr){
+		let n = arr.length
+		let res = []
+		for(let i = n-1; i >= 0; i--){
+			res.push(arr[i])
+		}
+		return res
+	}
+	console.log(func(arr))//[40, 30, 20, 10]
+
+	//2nd using swap using temp variable
+	function func2(arr){
+		let n = arr.length
+		let l = 0
+		let r = n - 1
+		for(let i = 0; i < (n/2); i++){
+			//swap
+			temp = arr[l]
+			arr[l] = arr[r]
+			arr[r] = temp
+		
+			l++
+			r--
+		}
+	}
+	func2(arr)
+	console.log(arr)//[40, 30, 20, 10]
+
+	//3rd using swap without temp variable
+	function func3(arr){
+		let l = 0
+		let r = n - 1
+		for(let i = 0; i < (n/2); i++){
+			//swap
+			arr[l] = arr[l] + arr[r]
+			arr[r] = arr[l] - arr[r]
+			arr[l] = arr[l] - arr[r]
+		
+			l++
+			r--
+		}
+	}
+	func3(arr)
+	console.log(arr)//[40, 30, 20, 10]
+
+
+3. Write a function to find the second largest number in an array.
+	arr = [4, 1, 9, 2, 10, 9] //output: 9
+
+	function merge(arr, left, mid, right){
+		const n1 = mid - left + 1
+		const n2 = right - mid
+
+		//Create temp arrays
+		const l = new Array(n1)
+		const r = new Array(n2)
+
+		//Copy data
+		for(let i=0; i<n1; i++){
+			l[i] = arr[left + i]
+		}
+		for(let i=0; i<n2; i++){
+			r[i] = arr[mid + 1 + i]
+		}
+
+		let i = 0, j = 0, k = left
+		//compare and merge
+		while(i < n1 && j < n2){
+			if(l[i] <= r[j]){
+				arr[k] = r[j]
+				j++
+			}else{
+				arr[k] = l[i]
+				i++
+			}
+			k++
+		}
+
+		//copy remaining element to arr from l
+		while(i < n1){
+			arr[k] = l[i]
+			i++;
+			k++;
+		}
+
+		//copy remaining element to arr from r
+		while(j < n2){
+			arr[k] = l[j]
+			j++;
+			k++;
+		}
+
+	}
+
+	function mergeSort(arr, left, right){
+		if(left >= right){
+			return;
+		}
+		const mid = Math.floor((left+right)/2)
+		mergeSort(arr, left, mid)
+		mergeSort(arr, mid+1, right)
+		merge(arr, left, mid, right)
+	}	
+	mergeSort(arr, 0, arr.length-1)
+	//console.log(arr)//[10, 9, 9, 4, 2, 1]	
+	console.log(arr[1])//9
+
+
+
+SECTION B
+4. Count how many timeseach character appears in a string.
+	s = "programming"//output: {p:1, r:2, o:1, g:2, a:1, m:2, i:1, n:1}
+	//let arr = s.split("")
+	let arr = [...s]
+
+	let res = {}
+	for(let ele of arr){
+		arr[ele] = (arr[ele] || 0) + 1
+	}
+	console.log(res)//{p:1, r:2, o:1, g:2, a:1, m:2, i:1, n:1}
+
+5. Count how many time each word appears in a sentence.
+	s = "the cat and the dog and the rat"//output: {the:3, cat:1, and:2, dog:1, rat:1}
+	let arr = s.split("")
+	let res = {}
+	for(let ele of arr){
+		arr[ele] = (arr[ele] || 0) + 1
+	}
+	console.log(res)//{the:3, cat:1, and:2, dog:1, rat:1}	
+
+6. Find the most frequently occurring number in an array
+	arr = [1, 2, 2, 3, 3, 3, 5]//output: 3
+
+	let freq = {}
+	for(let ele of arr){
+		freq[ele] = (freq[ele] || 0) + 1
+	}
+	//console.log(freq)//['1':1, '2':2, '3':3, '5':1]
+
+	let maxFreq = 0
+	for(let ele in freq){
+		if(freq[ele] > maxFreq){
+			maxFreq = freq[ele]
+		}
+	}
+	console.log(maxFreq)//3
+
+
+
+SECTION C: Array of Objects (Advanced)
+7. Group employees into departments
+	employees = [{name:'Aman', dept:'IT'},
+		     {name:'Neha', dept:'HR'},
+		     {name:'Ravi', dept:'IT'}
+		    ]
+	//output: {IT:["Aman", "Ravi"], HR:["Neha"]}
+	
+	let res = {}
+	for(let e in employees){
+		//if(!res[e.dept]){
+		if(res[e.dept] == undefined){
+			res[e.dept] = []
+		}
+		res[e.dept].push(e.name)
+	}
+
+8. Write a function that calculates the final bill for a cart of items.
+	Apply 10% discount if total>=1000
+	Apply 5% tax after discount
+	Add delivery fee of 50 if total<500
+	chart = [{name:"Shoes", price:500, qty:2},
+		{name:"Bag", price:300, qty:1}]
+	function func(chart){
+		let totalPrice = 0 //1300
+		for(let c of chart){
+			totalPrice += ((+c.price) * (+c.qty))
+		}
+		
+		const DISCOUNT = 0.10
+		const TAX = 0.05
+		const DELIVERYFEE = 50
+
+		//apply discount
+		if(totalPrice >= 1000){
+			totalPrice -= totalPrice*DISCOUNT
+		}
+
+		//apply tax
+		totalPrice += totalPrice * TAX
+
+		//apply delivery charge
+		if(totalPrice < 500){
+			totalPrice += DELIVERYFEE
+		}
+
+		console.log(Math.floor(totalPrice))
+	}	
+	func(chart)//1228
+
+9. Given an array of chart items where product can repeat, merge duplicates and sum their quantities.
+	cart = [{name:"Pen", price:10},
+		{name:"Book", price:50},
+		{name:"Pen", price:10},]
+	//output: [{name:"Pen", price:10, qty:2},{name:"Book", price:50, qty:1}]
+	let qtys = {}
+	let prices = {}
+	for(let c of cart){
+		if(qtys[c.name] == undefined){
+			qtys[c.name] = 1
+		}else{
+			qtys[c.name]++
+		}
+		prices[c.name] = c.price
+	}
+
+	//console.log(qtys)//{Pen:2, Book:1}
+	//console.log(prices)//{Pen:10, Book:50}
+
+	let res = []
+	for(let key in qtys){
+		let obj = {name:key, price:prices[key], qty:qtys[key]}
+		res.push(obj)
+	}
+
+	console.log(res)//[{name:"Pen", price:10, qty:2},{name:"Book", price:50, qty:1}]
+
+10. You are given an array of user login attempts. each object contains id, name and timestamp. Keep only the latest login record per user.
+	cart = [{id:1, name:"Aman", timestamp:100}, {id:1, name:"Aman", timestamp:200}, {id:2, name:"Neha", timestamp:150}]
+	//output:[{id:1, name:"Aman", timestamp:200}, {id:2, name:"Neha", timestamp:150}]
+
+	let tps = {}
+	let ids = {}
+	for(let c of cart){
+		if(tps[c.name] == undefined){
+			tps[c.name] = c.timestamp
+			ids[c.name] = c.id
+		}else{
+			if(tps[c.name] < c.timestamp){
+				tps[c.name] = c.timestamp
+			}
+		}
+	}
+
+	//console.log(tps, ids)
+	
+	let res = []
+	for(let key in tps){
+		let obj = {id:ids[key], name:key, timestamp:tps[key]}
+		res.push(obj)
+	}
+	console.log(res)//[{id:1, name:"Aman", timestamp:200}, {id:2, name:"Neha", timestamp:150}]

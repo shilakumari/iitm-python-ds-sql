@@ -1,0 +1,269 @@
+1. Given n distinct numbers, implement iterative binary search to check the presence of target number k.
+In case k is present among those n numbers, print 1.
+Else print -1.
+Ex: arr=[-2, 0, 1, 3, 4], k = 0
+	def bin_search(arr, l, h, k):
+	    is_found = False
+	    while l <= h:
+	        mid = (l + h) // 2
+	        if arr[mid] == k:
+	            is_found = True
+	            print(1)
+	            return
+	        elif arr[mid] > k:
+	            h = mid - 1
+	        else:
+	            l = mid + 1
+	    if not is_found:
+	        print(-1)
+	bin_search(arr, 0, n - 1, k)#1
+
+2. Machines at Work
+You are planning production for an order. You have number of machines that each have a fixed number of days to produce an item.
+Given that all the machines operate simultaneously, determine the minimum number of days to produce the required order.
+For example, you have to produce goal=10 items. You have three machines that take machines=[2,3,2] days to produce an item.
+The following is a schedule of items produced:
+Day	Production 	Count
+2	2		2
+3	1		3
+4	2		5
+6	3		8
+8	2		10
+It takes 8 days to produce 10 items using these machines.
+n = 2, goal = 5, arr = [2, 3]
+output = 6.
+Explaination: In 6 days machine[0] can produce 3 items.
+		machine[1] can produce 2 items.
+	def machines_at_work(n, goal, machines):
+	    temp = 1
+	    day = 1
+	    while temp < goal:
+	        flag = False
+	        for machine in machines:
+	            if day % machine == 0:
+	                temp += 1
+	                if temp == goal:
+	                    flag =True
+	                    print(day)
+	                    break
+	        if flag:
+	            break
+	        else:
+	            day += 1
+
+	machines_at_work(n, goal, machines)
+
+3. Square root of an integer
+You have an integer N, find the square root of the integer N. If the integer is not a perfect square, print the floor value of the given integer.
+n = 8
+Output = 2
+	def sqrt_root(n, low, high):
+	    if n == 0: return 0
+	    if n == 1: return 1
+
+	    res = 0
+	    while low <= high:
+	        mid = (low + high) // 2
+	        if mid * mid == n:
+	            res = mid
+	            break
+	        elif mid * mid < n:
+	            res = mid
+	            low = mid + 1
+	        else:
+	            high = mid - 1
+	    return res
+	print(sqrt_root(n, 1, n))
+
+4. Lumberjack Bob needs to chop down M meters of wood. However, Bob is only allowed to cut a single row of trees.
+Bob's machine works as follows: Bob sets a hight parameter H(in meters),
+and the machine raise a giant sawblade to that height and cuts off all tree parts higher than H (of course, tree not higher than H meters remain intact).
+Bob then takes a parts that were cut off.
+For example, if the tree row contains tree with heights [20, 15, 10, 17], and Bob raises his sawblade to 15 meters,
+the remaining tree heights after cutting will be [15, 15, 10, 15]meters, while Bob will take 7(5+0+0+2) meters of wood in total. 
+n = 4, k = 7
+arr = [20, 15, 10, 17]
+Output = 15
+	def is_possible(arr, mid, k, n):
+	    sm = 0
+	    for i in range(n):
+	        if arr[i] > mid:
+	            sm += (arr[i] - mid)
+	    return sm >= k
+
+	def solve(arr, k, n):
+	    arr.sort()	
+	    ans = 0
+	    l = min(arr)
+	    h = max(arr)
+	    while l <= h:
+	        mid = (l + h)//2
+	        if is_possible(arr, mid, k, n):
+	            ans = mid
+	            l = mid + 1
+	        else:
+	            h = mid - 1
+	    return ans
+
+	print(solve(arr, k, n))#15
+
+5. Restaurants during pandemic
+You have a restaurant at a beachside which has N dining tables. Each table has only one chair so each table can accommodate only one person.
+These dining tables are along a straigh line parallel to the beach at positions X1,...,XN.
+C customers are currently queued up outside the restaurant since you have reopened the restaurant after a long time due to the pandemic. 
+You need to assign the dinning tables to the customers such that the minimum distance between any two customers is as large as possible in order to take care of the precautions considering the current pandemic situation.
+(Consider all C customers dine at the same time)
+Find the largest minimum distance possible.
+n = 5
+c = 2
+arr = [2, 4, 1, 6, 8]
+#Output = 7
+	def is_possible(arr, mid, n, c):
+	    person = 1
+	    curr = arr[0]
+	    for i in range(1, n):
+	        if (arr[i] - curr) >= mid:
+	            person += 1
+	            curr = arr[i]
+	            if person >= c:
+	                break
+	    return person >= c
+
+	def solve(arr, n, c):
+	    arr.sort()
+	    l = 0
+	    h = arr[n-1] - arr[0]
+	    ans = 0
+	    while l <= h:
+	        mid = l + (h - l) // 2
+	        if is_possible(arr, mid, n, c):
+	            ans = mid
+	            l = mid + 1
+	        else:
+	            h = mid - 1
+	    #return l - 1
+	    return ans
+
+	print(solve(arr, n, c))#7
+
+6. Average Chocolates
+Vishal asked his mother to buy a pack of chocolates for him, She agreed to buy buy on one condition, vishal has to solve one question, 
+	if he answered he will be given all the chocolates.
+Vishal has N number of friends Each friend has some chocolates with him which are given in an array A, and there are Q number of queries.
+Each query contains an integer K, he has to choose a subset S from given Array A such that the average of S is less than K.
+He has to print the maximum possible length of S.
+n = 5
+arr = [1, 2, 3, 4, 5]
+q = [1, 2, 3, 4, 5]
+#Output = 0, 2, 4, 5, 5
+
+	arr.sort()
+	#Calculating average
+	sm = 0
+	avg = [-1] * n
+	for i in range(n):
+	    sm += arr[i]
+	    avg[i] = sm / (i + 1)
+	print(avg)
+
+	def solve(avg, n, q):
+	    if q < avg[0]:return 0
+	    elif q > avg[n-1]:return n
+	    l = 0
+	    h = n - 1
+	    while l<= h:
+	        mid = l + (h - l) // 2
+	        if avg[mid] < q:
+	            l = mid + 1
+	        else:
+	            h = mid - 1
+	    return l
+
+	#Final Results
+	for q1 in q:
+	    print(solve(avg, n, q1))
+
+7. Sandhya is going to practice N different problems in the exact given order over the next M days.
+For each problem, she writes down the amount of time q[i] she will take to think and code the i-th problem.
+Before starting on the problems, she took advice from experienced competitive programmers on her practice routine and almost all of them advised her to keep her daily
+load at the minimum possible and avoid over training.
+Since she already has N problems to solve, she asks you to find the minimum time T such that training everyday for a time t[i]<T is sufficient
+	to solve all the N problems in M days.
+Note: Unlike in real world, you cannot think on a problem on one day and solve it on the other day. You need to do it on the very same day!
+n = 5
+problems = [1, 2, 2, 1, 3]
+m = 3
+#Output = 3
+
+	def can_complete_with_time(problems, n, m, t):
+	    day = 1
+	    curr_time = 0
+	    for time in problems:
+	        if time > t:
+	            return False
+	        if curr_time + time > t:
+	            day += 1
+	            curr_time = time
+	            if day > m:
+	                return False
+	        else:
+	            curr_time += time
+	    return day <= m
+	
+	def minimum_training_time(problems, n, m):
+	    l = 0
+	    h = sum(problems)
+	    result = 0
+	    while l <= h:
+	        mid = (l + h) // 2
+	        if can_complete_with_time(problems, n, m, mid):
+	            result = mid
+	            h = mid - 1
+	        else:
+	            l = mid + 1
+	    print(result)
+
+	minimum_training_time(problems, n, m) #3
+
+8. Everything related to Binary Search
+Given a sorted array with repeating integers.
+You need to find the first occurrence, last occurrence and count of a given key in the array.
+Use only Binary Search. Your algorithm should run in logn time.
+If element is not present print -1, -1, 0.
+n = 6
+arr = [1, 1, 1, 2, 2, 2]
+k = 1
+	def get_first_occurrence(arr, n, k):
+	    l = 0
+	    h = n - 1
+	    first = -1
+	    while l <= h:
+	        mid = (l + h) // 2
+	        if arr[mid] == k:
+	            first = mid
+	            h = mid - 1
+	        elif arr[mid] < k:
+	            l = mid + 1
+	        else:
+	            h = mid - 1
+	    return first
+
+	def get_last_occurrence(arr, n, k):
+	    l = 0
+	    h = n - 1
+	    last = -1
+	    while l <= h:
+	        mid = (l + h) // 2
+	        if arr[mid] == k:
+	            last = mid
+	            l = mid + 1
+	        elif arr[mid] > k:
+	            h = mid - 1
+	        else:
+	            l = mid + 1
+	    return last
+
+	first_occur = get_first_occurrence(arr, n, k)
+	last_occur = get_last_occurrence(arr, n, k)
+	count = last_occur + first_occur + 1
+	print(first_occur, last_occur, count)#0 2 3

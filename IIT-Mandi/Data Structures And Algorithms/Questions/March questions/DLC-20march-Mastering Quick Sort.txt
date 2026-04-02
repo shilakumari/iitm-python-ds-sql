@@ -1,0 +1,60 @@
+1. In the worst case scenario, the time complexity of Quick Sort can degrade to:
+-> O(n^2)
+
+2. Which function is typically used to place the pivot in its correct sorted position during Quick Sort?
+-> Partition Function
+
+3. The best-case time complexity of Quick Sort?
+-> O(n log n)
+
+4. Which statement correctly compares Merge Sort and Quick Sort under typical circumstances?
+-> Merge Sort typically uses more extra memory than Quick Sort.
+
+5. If array is alreay sorted(e.g. [1, 2, 3, 4, 5]) and the pivot is choosen as the last element of the array on every recursive call, 
+what time complexity can be expected?  
+-> O(n^2)
+
+6. def partition(arr, low, high):
+	pivot = arr[high]
+	i = low - 1
+	for j in range(low, high):
+		if arr[j] < pivot:
+			i += 1
+			arr[i], arr[j] = arr[j], arr[i]
+	arr[i + 1], arr[high] = arr[high], arr[i + 1] #pivot swap happens here
+	return i + 1
+During the partition process, What happens immediately after the loop that iterates over j from low to high-1?
+->  The pivot is swapped into its correct position
+
+7. In the average-case analysis of Quick Sort, how do we describe the split of the array?
+-> The pivot tends to split the array into a balanced ratio on average.
+
+8. Which of the following is not a key step in the Quick Sort algorithm?
+a)Select a pivot element
+b)Partition the array around the pivot
+c)Recursively sort the subarrays around the pivot
+d)Merge the subarrays back together
+-> d)
+
+9. Consider the following pseudocode for the partition step in Quick Sort:
+def partition(arr, low, high):
+	pivot = arr[high]
+	i = low - 1
+	for j in range(low, high):
+		if arr[j] < pivot:
+			i += 1
+			arr[i], arr[j] = arr[j], arr[i]
+	arr[i + 1], arr[high] = arr[high], arr[i + 1] #pivot swap happens here
+	return i + 1
+What is the role of the variable i in this code?
+-> It tracks the boundry where elements are less than or equal to the pivot.
+
+10. Assume we modify the partition function in Python to select the pivot randomly:
+import random
+def  random_partition(arr, low, high):
+	pivot_index = random.randint(low, high)
+	arr[pivot_index], arr[high] = arr[high], arr[pivot_index]
+	return partition(arr, low, high)
+Why might selecting a pivot randomly help improve performance on average?
+-> It reduces the chance of consistently pickng poor pivots.
+	

@@ -1,0 +1,140 @@
+1. DFA
+Deterministic Finite Automata (DFA) is a theoretical model of computation used to recognize regular languages. A DFA consists of:
+
+A finite set of states (Q)
+A finite input alphabet (Σ)
+A transition function (δ) mapping (state, input) → state
+A start state (q0)
+A set of one or more final or accepting states (F)
+In a DFA, for every state and every input symbol, there is exactly one transition to another state (or possibly the same state). The DFA reads a string symbol by symbol starting from the start state, and the string is accepted if the DFA ends in a final state after reading the entire input.
+
+Example: Language of strings over {0,1} that end with 1.
+States: {Q0, Q1}
+Start state: Q0
+Final states: {Q1}
+Alphabet: {0,1}
+Transition function:
+  - δ(Q0,0) = Q0
+  - δ(Q0,1) = Q1
+  - δ(Q1,0) = Q0
+  - δ(Q1,1) = Q1
+
+This DFA accepts all strings that end with '1'. For example, the string '101' is accepted as the DFA ends in Q1.
+
+Code simulation snippet:
+def dfa_ends_with_1(input_str):
+    state = 'Q0'
+    for char in input_str:
+        if state == 'Q0':
+            state = 'Q1' if char == '1' else 'Q0'
+        elif state == 'Q1':
+            state = 'Q1' if char == '1' else 'Q0'
+    return state == 'Q1'
+
+print(dfa_ends_with_1('101'))  # True
+print(dfa_ends_with_1('100'))  # False
+
+
+2. Language and Acceptance by DFA
+A language is a set of strings over an alphabet. A language L is accepted by a DFA if every string in L is accepted by the DFA and every string not in L is rejected by the DFA.
+
+Strings in the language reach a final state upon reading their entirety.
+Strings not in the language do not reach a final state.
+For example, in the DFA above, all strings ending with '1' are accepted, strings ending with '0' or empty strings are rejected.
+
+This strict acceptance criteria ensures correctness of the DFA as a recognizer for the language.
+
+
+3. Examples of DFA for Various Languages
+Examples:
+Language of strings with even number of zeros over {0,1}:
+Start state also final, representing even count.
+Transition to a non-final state upon reading a zero (odd count of zeros).
+Transition back to final state upon reading another zero (even count).
+Language of strings containing substring 'ab' over {a,b}:
+States track whether 'a' has been seen.
+Upon seeing 'b' after 'a', move to final state.
+Strings not containing substring '11' over {0,1}:
+Use a dead state to capture violation (seeing '11').
+These examples illustrate how DFAs model different conditions succinctly.
+
+
+4. Closure Properties of Regular Languages
+Regular languages, those recognized by a DFA, are closed under several operations:
+
+Union: If L1 and L2 are regular, so is L1 ∪ L2.
+Intersection: If L1 and L2 are regular, so is L1 ∩ L2.
+Complement: If L is regular, so is its complement.
+Difference: If L1 and L2 are regular, L1 \ L2 is regular.
+Concatenation: Concatenating two regular languages yields a regular language.
+Kleene Star: Applying Kleene star (zero or more concatenations) to a regular language yields a regular language.
+Intuition:
+
+For union, run input on both DFAs; accept if either accepts. For intersection, accept only if both accept. Complement by swapping final and non-final states.
+
+
+5. NFA
+An NFA extends DFA with the following features:
+
+For a given state and input symbol, the transition may lead to zero, one, or multiple states.
+Allows epsilon (ε) transitions, which change state without consuming input.
+NFA accepts a string if any computational path ends in a final state.
+
+Example: NFA for language strings ending with 1 over {0,1}:
+
+States: {Q0, Q1}
+Start state: Q0
+Final states: {Q1}
+Transitions:
+- Q0 on 0 -> Q0
+- Q0 on 1 -> Q0 and Q1
+- Q1 on input -> no transitions
+Here, on reading '1' from Q0, the NFA branches into two paths: staying in Q0 or moving to Q1, increasing expressive power.
+
+
+6. Equivalence of DFA and NFA
+Although NFAs appear more powerful due to multiple transitions and epsilon moves, every NFA has an equivalent DFA that recognizes the same language. Therefore,
+
+The class of languages recognized by DFAs and NFAs are exactly the regular languages.
+Conversion from NFA to DFA may cause exponential increase in number of states (subset construction).
+This equivalence is foundational in automata theory, implying NFAs do not recognize any non-regular languages that DFAs cannot.
+
+
+7. Non-Regular Languages and Pumping Lemma
+Some languages are not regular, meaning no DFA (or NFA) can recognize them.
+
+Example:
+
+L = { a^n b^n : n ≥ 0 } (equal numbers of 'a's followed by 'b's).
+No DFA exists for this language because it requires potentially unbounded memory to count 'a's and 'b's.
+
+To prove a language is non-regular, the Pumping Lemma for regular languages is commonly used:
+
+It provides a method to show that certain strings cannot be 'pumped' (repeated) without exiting the language, which contradicts regular language properties.
+While not covered formally here, it's important to know that tools like the pumping lemma exist to classify languages.
+
+
+8. Regular Expressions and their Relation to Finite Automata
+A regular expression is a symbolic way to represent a set of strings (a language).
+
+Every language that can be described by a regular expression is regular.
+For every regular expression, there exists an NFA (and thus a DFA) recognizing the same language.
+Operations in regular expressions correspond to closure properties:
+Union (+)
+Concatenation
+Kleene star (*)
+Example:
+Regular expression for strings ending with 'b' preceded by any number of 'a's or 'b's:
+
+(a + b)* b
+The corresponding NFA can be constructed using Thompson's construction algorithm.
+
+
+9. Subset and Union Limitations with Regular Languages
+Important clarifications:
+
+A subset of a regular language need not be regular.
+
+Finite unions of regular languages are regular. However, infinite unions are not guaranteed to be regular.
+
+This highlights that regularity is not preserved through arbitrary infinite operations.

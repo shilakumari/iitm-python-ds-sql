@@ -1,0 +1,99 @@
+1. Queen Problem
+Place N queens on an NxN chessboard such that no two queens attack each other.
+	Conditions:
+	No two queens in the same row.
+	No two queens in the same column.
+	No two queens in the same diagonal.
+
+	Below is the 4x4 board indicating the placement of queens such that none attacks one another.
+	[. Q . .]
+	[. . . Q]
+	[Q . . .]
+	[. . Q .]
+
+	Board Initialization:
+	Pseudocode: Create 2D board
+	for i <- 1 to n
+		for j <- 1 to n 
+			board[i][j] <- 0
+	return board
+	
+	Pseudocode: is_safe function
+	def is_safe(row, col, n, board):
+		#check column
+		for i = 1 to row-1:
+			if board[i][col]==1: #1 means queen present
+				return False
+	
+		#check upper-left diagonal
+		i=row-1
+		j=col-1
+		while i>=1 and j>=1:
+			if board[i][j]==1:
+				return False
+			i -= 1
+			j -= 1
+		#check upper-right diagonal
+		i=row-1
+		j=col+1
+		while i>=1 and j<=n:
+			if board[i][j]==1:
+				return False
+			i -= 1
+			j += 1
+		
+		return True
+		
+	Pseudocode: solve function
+	def solve(row,board, n):
+		if row>n:
+			print(board, n)
+			return True
+		for col = 1 to n:
+			if is_safe(row, col, n, board):
+				board[row][col]=1 #place queen
+				if solve(row+1,board, n):
+					return True
+				else:
+					board[row][col]=0 #Backtrack
+		return False
+		
+	Complexity Analysis:
+	Worst case:
+		We will check all possible choices.
+		'n' choices for each queen.
+		We will check all possibilities.
+			T(n)=n^n
+
+	Average case:
+		There is no strict formula for average case because the number of valid
+			configurations varies greatly with 'n'.
+		Many researchers estimate the average case time complexity to be approximately:
+			O(k^n), or Ω(k^n)
+			which is exponential in time.
+
+	Space Complexity:
+		Space complexity is O(n^2) because we are using space for board.
+
+
+Q 1. Given an undirected, simple graph G=(V,E) and an integer m.
+Assign one of the m colors to each vertex of the graph such that no two adjacent vertices have the same color.
+	Steps:
+	1. Assign colors to vertices one by one.
+	2. For each vertex, try each colors from 1 to m.
+	3. Before assigning, check if the color is safe
+		(i.e. adjacent vertices don't have the same color.)
+	4. If a color assignment leads to a solution, continue.
+	5. If no valid color can be assigned, backtrack.
+
+
+	Time Complexity:
+	Worst case:
+		Ω(m^n) #where n is the number of vertices
+	Average case:
+		O(k^n)
+		where k<n
+	But it is exponential in 'n' which is very inefficient for longer size of inputs.
+
+
+

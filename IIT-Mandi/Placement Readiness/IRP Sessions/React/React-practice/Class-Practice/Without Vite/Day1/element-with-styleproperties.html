@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elements with style properties</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <style>
+        #heading{
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+</head>
+<body>
+    <!-- View -->
+    <div id="root">Hello From DOM</div>
+
+    <script type="">
+        // React.createElement(tag, properties, child)
+        let ele = React.createElement("p", null, "Hello, World!")
+        let div = React.createElement("div", null, React.createElement("p", null, "I am a p tag"))
+
+        let h1 = React.createElement("h1", {
+            id:"heading",
+            style: {color:"red"},
+            children: "I am a heading from React, with style properties"
+        },)
+	        
+        let root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(h1)
+    </script>
+</body>
+</html>

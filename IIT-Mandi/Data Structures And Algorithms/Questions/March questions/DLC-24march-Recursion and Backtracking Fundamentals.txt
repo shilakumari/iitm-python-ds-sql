@@ -1,0 +1,47 @@
+1. What is the primary goal of the backtracking technique?
+-> To explore all possible solutions incrementally and abandon invalid partial solutions.
+
+2. Which statement describes the role of the "state space tree" in backtracking?
+-> It is a tree structure where each node represents a partial solution, leading towards a complete solution.
+
+3. Which of the following is not a step in the general backtracking procedure?
+a)Choose a condidate to extend the current partial solution
+b)Check if the choosen candidate is valid based on constraints
+c)Continue extending the solution even if the condidate is invalid
+d)Recurse or backtrack accordingly based on the validity of the candidate
+-> c)
+
+4. Consider the Subset Sum Problem: Given a set of integers S and a target t, how does backtracking approach this problem?
+-> It tries each element in both the "include" and "exclude" capacities, backtracking when sums exceed t.
+
+5. For the N-Queens Problem, why backtracking an effective strategy?
+-> It systematically place queens one by one, and backtracks whenever a queen conflicts with existing placements.
+
+6. Which pseudocode best fits the backtracking approach for the Subset Sum problem?
+->
+function subsetSum(S, t, index, currentSum):
+	if currentSum == t:
+		return True
+	if index == length(S):
+		return False
+	//Choose the element
+	if subsetSum(S, t, index + 1, currentSum + S[index]):
+		return True
+	if subsetSum(S, t, index + 1, currentSum):
+		return True
+	return False
+
+7. In the vertex coloring backtracking problem, how does the algorithm decide whether to assign a color to a vertex?
+-> It checks if assigning a color conflicts with the colors of adjacent vertices and backtracks if it does.
+
+8. In the backtracking solution for the N-Queen problem, what does the algorithm do when it detects a queen attacking another queen?
+-> Removes the last place queen and tries a new position in the previous step.
+
+9. Which best describes the primary difference between brute force and backtracking?
+-> Brute Force tries all solutions without discarding any partial solution early, while backtrackking prunes invalid paths as soon as possible.
+
+10. Which of the following statement best describes why the subset sum problem, when tackled by backtracking, can expensive for large sets?
+a)Backtracking for subset sum uses a formula that grows linearly with the size of S.
+b)Subset sum is an NP-complete problem, so there is no known polynomial-time algorithm for the general case.
+c)The algorithm always sorts the set, which takes exponential time
+d)It uses too many data structures, increasing memory usage more than time complexity

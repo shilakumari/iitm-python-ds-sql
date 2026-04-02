@@ -1,0 +1,83 @@
+1. Suppose we have a binary classification problem. ANaive Bayes classifier is trained with:
+	Prior probabilities:
+		P(y=0)=0.6, P(y=1)=0.4
+	Feature likelihoods(for binary feature x):
+		P(x=1|y=0)=0.2, P(x=1|y=1)=0.7
+	If input x=1x=1x=1, which class will Naive Bayes predict?
+	Ans:
+		Apply Naive Bayes formula
+			      3
+			P(y) Pai P(x_i|y)
+			     x=1
+		compute y=0:
+			P(y=0).P(x_1=1|y=0).P(x_2=1|y=0).P(x_3=1|y=0)
+			=(0.6).(0.2)^3
+			=0.0048
+		compute y=1:
+			P(y=1).P(x_1=1|y=1).P(x_2=1|y=1).P(x_3=1|y=1)
+			=(0.4).(0.7)^3
+			=0.1372
+		compare:
+			for y=0: 0.0048
+			for y=1: 0.1372
+		Normalize(to interpret as probabilities):
+			Total = (0.0048 + 0.1372) = 0.142
+			P(y=0|x) = 0.0048/0.142 = 0.034 (34%)
+			P(y=1|x) = 0.1372/0.142 = 0.966 (96.6%)
+		Prediction:
+			Naive Bayes will classify the input as y=1.
+
+
+2. In Naive Bayes, the assumption made is:
+a. Features are linearly separable
+b. Features are conditionally independent given the class
+c. Features are independent in all cases
+d. Labels are independent of features
+Ans -> b
+
+3. Which of the following is not a challenge of GANs?
+a. mode collapse
+b. Training instability
+c. Hallucination
+d. Discriminator overpowering the generator
+Ans -> c
+
+4. In a CycleGAN, how many discriminators are used?
+a. 1
+b. 2
+c. 3
+d. 4
+Ans -> b
+	One to produce fake image, then another to predict the real image that is changed image.
+
+5. Certainty Bias in LLMs
+if GPT-4 is given the choice:
+	Option A: guaranteed $250
+	Option B: 50% chance $500, 50% chance $0
+Compute the expected value of Option B and explain why GPT-4's consistent choice of A indicates certainty bias.
+Ans -> 
+	Option B: expected value = (50/100)(500) + (50/100)(0) = 250
+	The value of Option A and B are same, but GPT-4 chooses Option A.
+	It's a "risk aversion bias".
+
+6. The generator in GAN aims to:
+a. Maximize log (D(X))
+b. Minimize log (1-D(G(x)))
+c. Classify real and fake
+d. Eliminate mode collapse
+Ans -> b
+
+7. Which of the following is an example of diffusion models over GANs?
+a. Faster sampling
+b. Training stability and higher diversity
+c. Lower computational cost
+d. No need for noice input
+Ans -> b
+
+8. Certainty Bias EV Problem
+Option A: Guaranteed 200rs
+Option B: 40 % chance of 600rs, 60% chance of 0rs
+Compute expected value of option B and explain GPT-4's bias.
+Ans -> Option B: expected value = (40/100)(600) + (60/100)(0) = 240
+	The value of Option B is greater than A are, but GPT-4 chooses Option A.
+	Because guarante in option A to get 200rs, It's a "risk aversion bias".

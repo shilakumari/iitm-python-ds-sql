@@ -1,0 +1,668 @@
+# Smart Resume Guide  - SD/QA
+
+# Resume Roadmap: Platform • Content • Submission
+
+For students applying to **tech and tech-adjacent roles**
+
+## Resume Building Quick Video Guide - [Link](https://youtu.be/3OCCgjOfPM0)
+
+- 🔹 **STEP 1: Platform and Template Selection**
+    
+    ### 👉 Choose your resume-building platform:
+    
+    - 🖱️ **FlowCV:** If you want a simple drag-and-drop experience
+        
+        🧾 **Step-by-Step Guide to Create Your Resume Using FlowCV**
+        
+        ---
+        
+        ### ✅ **Step 1: Sign Up and Log In**
+        
+        1. Visit: [https://flowcv.com](https://flowcv.com/)
+        2. Click on **"Start for free"** or **"Log in"** if you already have an account
+        3. Sign up using your **email ID** or **Google account**
+        4. Once logged in, you’ll land on the **Dashboard**.
+        
+        ---
+        
+        ### ✅ **Step 2: Create a New Resume**
+        
+        1. Click **“Create New Resume”**
+        2. You'll be asked to select a template.
+        
+        👉 **Select ONLY from the following templates under the *Classic* category**:
+        
+        - **Harvard Resume – Serif Font**
+        - **Harvard Resume 2 – Classic – Sans Serif**
+        - **Harvard Resume – Classic – Sans Serif**
+        - **MIT, McKinsey Resume – Classic – Sans Serif**
+        1. Click **“Continue”** to start editing your resume.
+        
+        > 🧠 You can still change fonts, colors, and margins later under the Design tab if needed.
+        > 
+        
+        ### ✅ **Step 3: Customize Layout and Design (Optional)**
+        
+        FlowCV allows you to:
+        
+        - Adjust **font style** (serif or sans-serif)
+        - Change **color theme** for headings and accents
+        - Tweak **spacing, alignment, and margins**
+        
+        📌 Tip: Keep layout **clean and minimal**, and font size between **10–11pt** for readability.
+        
+        ---
+        
+        ### ✅ **Step 4: Add Sections and Fill in Your Content (Quick Overview)**
+        
+        FlowCV provides drag-and-drop sections that are easy to use.
+        
+        🖊️ Use the left panel to:
+        
+        - Add essential sections like **Contact Info, Summary, Education, Skills, Projects, Experience, Certifications**
+        - Reorder or rename sections as needed
+        - Use bullet points and action verbs in descriptions
+        - Add links (GitHub, LinkedIn, certificates) using the built-in link option
+        
+        📌 You may need to manually **create missing sections** (like "Soft Skills" or "Certifications") by clicking **“Add Section”**
+        
+        ---
+        
+        ### ✅ **Step 5: Final Review and Download**
+        
+        1. Click on the **Preview** tab to review your resume
+        2. Ensure your resume:
+            - Is **one page**
+            - Has consistent formatting, spacing, and punctuation
+            - Has no grammar or spelling errors (Use [Grammarly](https://grammarly.com/))
+        3. Click **“Download PDF”** (top right)
+        4. Save with a **professional file name**
+            
+            *e.g., `Rahul_Sharma_Resume.pdf`*
+            
+        
+        ---
+        
+    - 🧠  **Overleaf:** If you’re comfortable with coding/markdown (LaTeX)
+        
+        🧾 **Step-by-Step Guide to Create Your Resume Using Overleaf**
+        
+        ---
+        
+        ## ✅ **Step 1: Sign Up and Log In**
+        
+        1. Visit: [https://www.overleaf.com](https://www.overleaf.com/)
+        2. Click on **Register** (top-right corner) and sign up using:
+            - Google account (recommended)
+            - Or your email ID
+        3. Once registered, log in.
+        
+        ---
+        
+        ## ✅ **Step 2: Choose a Resume Template**
+        
+        Choose **ONE** of the following templates:
+        
+        🔗 [SWE Resume Template](https://www.overleaf.com/latex/templates/swe-resume-template/bznbzdprjfyy)
+        
+        🔗 [Matty’s Resume](https://www.overleaf.com/latex/templates/mattys-resume/hsfvwkkqxyfy)
+        
+        🔗 [Generic Resume Template](https://www.overleaf.com/latex/templates/generic-resume-template/nfhcgwrxvwcz)
+        
+        ### Steps to use:
+        
+        1. Click on the link of your chosen template.
+        2. You’ll see a preview on the left and LaTeX code on the right.
+        3. Click **“Open as Template”** (green button).
+        4. Overleaf will **create a copy** of the template in your account and take you to the editing screen.
+        
+        ---
+        
+        ## ✅ **Step 3: Understand the Overleaf Interface**
+        
+        - **Left Panel** – Live Preview of your resume in PDF
+        - **Right Panel** – The LaTeX code (your content goes here)
+        - **Top Bar** – Save, Download, Share, Recompile buttons
+        
+        > ⚠️ Any change in the right panel needs a Recompile (click top-left button) to reflect in the PDF.
+        > 
+        
+        ---
+        
+        ## ✅ **Step 4: Customizing Your Resume Content (Quick Overview)**
+        
+        When your Overleaf template opens:
+        
+        🖊️ You'll see **some sections already labeled** — like `Education`, `Experience`, or `Projects`.
+        
+        Others like **Professional Summary**, **Soft Skills**, or **Certifications** may **not be included** in the template by default.
+        
+        ### 🔧 Tips to Navigate and Edit:
+        
+        - **Left panel**: PDF preview
+        - **Right panel**: Code (your editable content)
+        - Click **Recompile** (top-left) after every change to refresh the PDF
+        - Use **Ctrl + F** to search for keywords like `\section`, `\textbf{}`, etc.
+        
+        ---
+        
+        ### ✍️ How to Customize:
+        
+        ### ✅ **To Edit Existing Sections:**
+        
+        Just replace the sample content **inside the curly brackets `{}`** or **after the section headings**.
+        
+        ```latex
+        \section*{Education}
+        \textbf{Masai School}, Bengaluru \hfill Aug 2022 – Jul 2024 \\
+        Full Stack Web Development Program
+        
+        ```
+        
+        ### ➕ **To Add Missing Sections:**
+        
+        If a section like **Professional Summary** or **Certifications** isn’t in the template, copy-paste and tweak this block:
+        
+        ```latex
+        \section*{Certifications}
+        \textbf{JavaScript Algorithms and Data Structures} – freeCodeCamp \\
+        \href{https://freecodecamp.org/certificate/username}{Certificate Link}
+        
+        ```
+        
+        👉 Maintain the same structure throughout — heading with `\section*{}`, bold titles with `\textbf{}`, and hyperlinks with `\href{}`.
+        
+        ---
+        
+        ### 🧠 Pro Tips:
+        
+        - Don’t remove LaTeX commands like `\textbf`, `\\`, `\item`, `\href` — just change the **text** within
+        - Add bullet points using `\begin{itemize}` and `\item`
+        - Use **proper capitalization and grammar**
+        - Preview changes using **Recompile**
+        
+        ---
+        
+        ## ✅ **Step 5: Save and Download**
+        
+        Once your content is complete:
+        
+        1. Click **Recompile** (top-left) to preview the final version
+        2. Click the **Download PDF** icon from the top menu
+        3. Save the file with a **professional name**
+            
+            *Example: `Rahul_Sharma_Resume.pdf`*
+            
+        
+        ---
+        
+        ## 🧠 **Tips for Beginners**
+        
+        - Don’t panic if you see an error – check if you missed a `{}`, `\`, or command
+        - Always click **Recompile** after edits
+        - Stick to the format and **don’t change too much structure**
+        
+        ---
+        
+    
+    > ⚠️ Choose a clean, one-page template with clear headings and good alignment.
+    > 
+- 🔹 **STEP 2: Add Content / Customize Template**
+    
+    ## **Concise Checklist**
+    
+    | **Section** | **What/How It Should Be** |
+    | --- | --- |
+    | **Summary** | 3–4 lines, start with a strong adjective, no pronouns, tailored to the role |
+    | **Education** | Full course name, org & location, dates (MM/YYYY), reverse chronological order |
+    | **Technical Skills** | List tools, languages, and frameworks with correct spelling and capitalization |
+    | **Soft Skills** | Mention 3–4 relevant soft skills (e.g., communication, time management) |
+    | **Projects** | 3 projects max, 1 solo + 1 collaborative, action words, tech stack, bullet points only |
+    | **Experience** | Include even if not tech-related, role, org, duration, 2–4 bullets with action verbs |
+    | **Certifications** | Relevant tech certifications only, mention title, org, and hyperlink to the certificate |
+    | **Template/Styling** | Use FlowCV (Classic templates) or Overleaf; keep layout clean, 1 page, consistent styling |
+    
+    ## **Detailed Guidelines**
+    
+    - **📌 Section 1: Contact Information**
+        
+        Include only essential and **professional** details.
+        
+        ✅ Must include:
+        
+        - **Mobile number** – Active and reachable
+            
+            *e.g., +91-98765-43210*
+            
+        - **Email ID** – Avoid childish or informal IDs
+            
+            *❌ [cooldude123@gmail.com](mailto:cooldude123@gmail.com) → ✅ [rahul.sharma@gmail.com](mailto:rahul.sharma@gmail.com)*
+            
+        - **Location** – City, State only
+            
+            *e.g., Bangalore, Karnataka*
+            
+        - **LinkedIn URL** – Hyperlink to your profile username
+            
+            *e.g., [linkedin.com/in/rahulsharma](https://linkedin.com/in/rahulsharma)*
+            
+        - **GitHub Link** – *e.g., [github.com/rahulsharma](https://github.com/rahulsharma)*
+        - **Portfolio Link** – If you have one (optional)
+    - **📌 Section 2: Professional Summary (3–4 lines max)**
+        - **Points to Consider**
+            - **Start with a strong, relevant adjective** and include the role you're aiming for, your key strengths, and experience/skills.
+                
+                 Example:
+                
+                > Detail-oriented Full Stack Web Developer with hands-on experience in building scalable web apps using React, Node.js, and MongoDB. Skilled in problem-solving and team collaboration, with a strong foundation in data structures and algorithms.
+                > 
+            
+            🚫 Avoid:
+            
+            - Using “I”, “me”, or “my”
+            - Vague or generic phrases
+        - ✨ **AI Prompt For Professional Summary**
+            
+            ---
+            
+            You can generate your **Professional Summary** quickly using tools like ChatGPT. Just copy and paste the prompt below and fill in your details:
+            
+            ---
+            
+            ### 🔹 **AI Prompt to Use:**
+            
+            > Please write a professional summary for my resume based on the details below.
+            > 
+            > 
+            > **Role:**
+            > 
+            > **Additional Inputs:**
+            > 
+            > ### Instructions:
+            > 
+            > Begin the summary with a strong and relevant adjective.
+            > 
+            > Include key technical and soft skills suited to the role.
+            > 
+            > Keep it short and impactful — only 3–4 sentences.
+            > 
+            > Use professional, industry-standard language and include relevant keywords.
+            > 
+            > Do not use pronouns like *I, me, my*, etc.
+            > 
+            > Limit the summary to **45 words maximum**.
+            > 
+            > Use simple, clear English that sounds impressive but is easy to understand.
+            > 
+            
+            ---
+            
+            ### ✅ Example Input:
+            
+            > Role: Software Development
+            > 
+            > 
+            > **Additional Inputs**: Skilled in SQL, Excel, Power BI, data visualization, communication, and problem-solving, built solo and collaborative projects
+            > 
+            
+            ---
+            
+            ### 🧠 What You’ll Get:
+            
+            A concise, impactful summary you can paste directly into FlowCV or Overleaf, like this:
+            
+            > Analytical Data Analyst with expertise in SQL, Excel, and Power BI. Strong in data storytelling and visualization with a focus on actionable insights. Known for effective collaboration, problem-solving, and translating complex datasets into business value.
+            > 
+            
+            ---
+            
+    - **📌 Section 3: Education**
+        
+        ✅ Follow **reverse chronological order** (latest first).
+        
+        ✅ Include only **higher education**, skip 10th and 12th unless you haven't completed graduation/diploma.
+        
+        Format:
+        
+        > Software Development
+        > 
+        > 
+        > Masai School, Bengaluru · 08/2024 – 07/2025
+        > 
+        
+        > Bachelor of Technology in Computer Science
+        > 
+        > 
+        > Horizon College, Bengaluru · 08/2022 – 07/2024
+        > 
+        
+        If no degree yet:
+        
+        > Higher Secondary Education (Science Stream)
+        > 
+        > 
+        > St. Mary’s PU College, Mysuru · 06/2020 – 05/2022
+        > 
+    - **📌 Section 4: Technical Skills**
+        
+        ✅ Mention **relevant** tools, languages, frameworks.
+        
+        ✅ Correctly spell and capitalize:
+        
+        - HTML, CSS, JavaScript, React, Node.js, Express.js, MongoDB, Git, GitHub, MySQL, Python, etc.
+        
+        🚫 Don’t say “Full Stack” as a skill – break it down.
+        
+    - **📌 Section 5: Soft Skills**
+        
+        ✅ Mention **3–4 workplace-relevant soft skills**, such as:
+        
+        - Problem-solving
+        - Time management
+        - Communication
+        - Adaptability
+        
+        🚫 Avoid words like “Honesty”, “Punctuality” – they are **traits**, not skills.
+        
+    - **📌 Section 6: Projects (Choose 3 max)**
+        - **Points to consider**
+            
+            ✅ Include at least:
+            
+            - 1 **solo** project
+            - 1 **collaborative/team** project (if available)
+            
+            For each project:
+            
+            - Title (avoid using “clone” word)
+            - Description in bullet points (start with action words like “Built”, “Designed”, “Integrated”, etc.)
+            - Mention **tech stack**
+            - Add **links** if available (GitHub, live deployment)
+            
+            ✅ Example:
+            
+            **EduPlatform – Online Learning App**
+            
+            - Developed a responsive MERN-based platform where users can browse, enroll, and track courses.
+            - Built REST APIs for user authentication and course management
+            - Integrated Razorpay for payments
+                
+                **Tech Stack**: React, Node.js, Express, MongoDB
+                
+                [GitHub](https://github.com/yourname/eduplatform) · [Live Demo](https://eduplatform.vercel.app/)
+                
+            
+            🚫 Avoid:
+            
+            - First-person language ("I created...")
+            - Incomplete project descriptions
+        - **AI Prompt for projects**
+            
+            ---
+            
+            If you're unsure how to write your project descriptions or want to improve clarity and structure, use the prompt below with tools like **ChatGPT**. Just fill in your details and submit it.
+            
+            ---
+            
+            ### 🔹 **AI Prompt to Use:**
+            
+            > I am preparing my resume for upcoming interviews and need help writing my project descriptions. I will share all the details of my projects with you.
+            > 
+            > 
+            > Please write each project in the format shown in the reference below. Use clear and simple English.
+            > 
+            > **Important Instructions:**
+            > 
+            > - Follow the reference format strictly.
+            > - Write in bullet points (maximum 5 bullets per project).
+            > - No need to include a separate bullet for the tech stack.
+            > - Focus on the main work done, key features, and outcomes of each project.
+            > 
+            > **Project Details (will be shared below):**
+            > 
+            > Title:
+            > 
+            > Description:
+            > 
+            > Contributions/Role:
+            > 
+            > Tools/Tech Used:
+            > 
+            > **Reference Format (use this as a guide for all projects):**
+            > 
+            > **WALL ART STORE | ReactJs | Python FAST-API | AWS**
+            > 
+            > • Developed high-performance web application for selling wall art products.
+            > 
+            > • Created category-wise product listing with secure authentication using JWT.
+            > 
+            > • Used unit-tested APIs (90% coverage) for smooth functionality.
+            > 
+            > • Built scalable Dockerized app with React-Redux, Python FastAPI, and MySQL on Amazon RDS.
+            > 
+            > • Integrated Redis cache, AWS S3 for image storage, Sentry for logs, and Razorpay for payments.
+            > 
+            
+            ---
+            
+            ### ✅ **Example Input:**
+            
+            > Title: Food Delivery App
+            > 
+            > 
+            > **Description**: A web app where users can order food from nearby restaurants.
+            > 
+            > **Contributions/Role**: Built the frontend, implemented restaurant and user login, worked on cart and order flow.
+            > 
+            > **Tools/Tech Used**: React, Redux, Node.js, Express, MongoDB
+            > 
+            
+            ---
+            
+            ### ✅ **Expected Output:**
+            
+            > FOOD DELIVERY APP | React | Node.js | MongoDB
+            > 
+            > 
+            > • Designed and implemented the user-facing interface using React and Redux.
+            > 
+            > • Enabled secure login/signup for users and restaurants with JWT-based authentication.
+            > 
+            > • Built interactive cart and checkout flow, including order status tracking.
+            > 
+            > • Developed RESTful APIs with Express.js to manage orders and user data.
+            > 
+            > • Integrated database models in MongoDB to store menus, users, and orders.
+            > 
+            
+            ---
+            
+            **Once generated, paste the output into the Projects section of your FlowCV or Overleaf resume.**
+            
+            ✅ Make sure to:
+            
+            - Keep project names **professional** (avoid the word “clone”)
+            - Replace sample links with your **GitHub repo** or **live demo link**, if applicable
+            - Stick to **5 bullet points max** per project
+            
+            ---
+            
+    - **📌 Section 7: Work Experience (If Any)**
+        - **Points to consider**
+            
+            ✅ Include **any type of experience** – even if not in tech.
+            
+            Format:
+            
+            > Customer Support Intern
+            > 
+            > 
+            > BigBasket, Bengaluru · 04/2021 – 06/2021
+            > 
+            - Handled 100+ daily customer queries with 90% satisfaction rate
+            - Resolved delivery issues using internal tools and CRM software
+            
+            ✅ Use bullet points + action verbs
+            
+            ✅ Include role, company, location, duration (MM/YYYY – MM/YYYY)
+            
+        - **AI Prompt For Work Experience**
+            
+            If you're unsure how to write your **Work Experience** section, use the prompt below in tools like **ChatGPT**. Just fill in your details and submit it.
+            
+            ---
+            
+            ### 🔹 **AI Prompt to Use:**
+            
+            > Please write the content for the Work Experience section of my resume using the details below:
+            > 
+            > 
+            > **Position**:
+            > 
+            > **Company Name**:
+            > 
+            > **Duration**:
+            > 
+            > **Location**:
+            > 
+            > **Responsibilities**:
+            > 
+            > **Instructions:**
+            > 
+            > - Present the responsibilities as 3–4 concise bullet points.
+            > - Begin each point with a strong action verb.
+            > - Use past tense for previous roles and present continuous tense for current roles.
+            > - Do not use pronouns like I, me, my, etc.
+            > - Keep the points short, relevant, and professionally written.
+            > - Do not use paragraph format — only bullet points.
+            
+            ---
+            
+            ### ✅ **Example Input:**
+            
+            > Position: Customer Support Intern
+            > 
+            > 
+            > **Company Name**: BigBasket
+            > 
+            > **Duration**: Apr 2021 – Jun 2021
+            > 
+            > **Location**: Bengaluru
+            > 
+            > **Responsibilities**: Handled daily customer queries, resolved complaints, updated order status, used internal CRM
+            > 
+            
+            ---
+            
+            ### ✅ **Expected Output:**
+            
+            > Customer Support Intern – BigBasket | Bengaluru | Apr 2021 – Jun 2021
+            > 
+            > 
+            > • Resolved 100+ customer queries daily, ensuring 90% satisfaction rate
+            > 
+            > • Managed complaints and refund requests using internal CRM tools
+            > 
+            > • Updated order status and tracked deliveries for on-time resolution
+            > 
+            > • Collaborated with delivery team to escalate and resolve complex cases
+            > 
+            
+            ---
+            
+            **📌 Paste the formatted output directly into your Work Experience section on FlowCV or Overleaf.**
+            
+            ✅ Tip: Even if the job isn’t in tech, **highlight transferable skills** like communication, problem-solving, or handling responsibility.
+            
+            ---
+            
+    - **📌 Section 8: Certifications (If Any)**
+        
+        ✅ Include only **relevant certifications**
+        
+        ✅ Use this format:
+        
+        > JavaScript Algorithms and Data Structures – freeCodeCamp
+        > 
+        > 
+        > [Link](https://freecodecamp.org/certificate/username)
+        > 
+        
+        ✅ Avoid expired, irrelevant, or generic courses without certificates.
+        
+- 🔹 **STEP 3: Mandatory Factors For Resume Submission**
+    
+    ✅ **Keep resume to ONE page only** – Quality > Quantity
+    
+    ✅ Double-check **spelling, grammar, punctuation** – Use [Grammarly](https://www.grammarly.com/) or spell check in ChatGPT
+    
+    ✅ Ensure **alignment, spacing, and formatting** are clean and consistent
+    
+    ✅ Use a **professional font** (no cursive or comic sans)
+    
+    ✅ Export as **PDF** – File name should be professional
+    
+    *Example: `Rahul_Sharma_Resume.pdf`*
+    
+    ✅ Upload to **Google Drive** with permissions set to:
+    
+    > Anyone with the link can view
+    > 
+    
+    ✅ Use **bullet points**, not paragraphs, for descriptions
+    
+    ✅ Be **honest** – no fake experiences or skills
+    
+    ## 🚫 **Common Mistakes to Avoid**
+    
+    ❌ **Incorrect capitalization**
+    
+    > Wrong: html, REACT
+    > 
+    > 
+    > *Right*: HTML, React
+    > 
+    
+    ❌ **Typing everything in caps or lowercase**
+    
+    > Wrong: “WORKED ON AN E-COMMERCE APP” or “developed a chat app”
+    > 
+    > 
+    > *Right*: “Developed a chat application using Socket.io and Node.js”
+    > 
+    
+    ❌ **Spelling and grammar errors**
+    
+    > Wrong: “responsble for handiling customer”
+    > 
+    > 
+    > *Right*: “Responsible for handling customer queries”
+    > 
+    > 👉 Use **Grammarly** to catch these
+    > 
+    
+    ❌ **Wrong punctuation spacing**
+    
+    > Wrong: “Bengaluru , Karnataka”
+    > 
+    > 
+    > *Right*: “Bengaluru, Karnataka” (no space before commas, one space after)
+    > 
+    
+    ❌ **Using inconsistent bullet styles or font sizes**
+    
+    > Keep it uniform across sections
+    > 
+    
+    ❌ **Using informal email IDs**
+    
+    > Wrong: cooldude777@gmail.com
+    > 
+    > 
+    > *Right*: [yourname123@gmail.com](mailto:yourname123@gmail.com)
+    > 
+    
+    ❌ **Using “I”, “me”, or “my” in the resume**
+    
+    > Stick to impersonal, action-driven language
+    >

@@ -1,0 +1,85 @@
+Know Your Dream Company: Research Tips
+💡 Why Research a Company?
+Build role-aligned resumes
+Show you understand the company during interviews
+Boost your chances by showing interest
+Determine why you want to work there
+Avoid surprises (culture, tech stack, expectations)
+🔍 What To Research About a Company
+Category	Examples
+Company Basics	Industry, size, funding, leadership, locations
+Products/Services	Flagship products, current offerings, tech stack
+Culture & Values	Mission, employee reviews, diversity, work-life balance
+Tech/Processes	Engineering blog, testing practices, data stack
+Hiring Practices	Role expectations, interview rounds, coding/test focus
+Growth Path	Learning opportunities, mobility, career ladder
+🌐 Where To Research – Reliable Sources
+Platform	What To Look For
+Official Website	About Us, Careers, Blogs, Tech Stack
+LinkedIn	Company page, employee profiles, alumni trends
+Glassdoor / AmbitionBox	Interview experiences
+YouTube / Podcasts	Culture stories, employee day-in-life videos
+GitHub / Medium	Open-source contributions, engineering blogs
+News Portals	Product launches, acquisitions, partnerships
+Job Descriptions	Keywords, tech tools, soft skills mentioned
+🎯 Role-Specific Research Tips
+🔵 Web Developers
+Look for: Tech stack, frontend/backend frameworks, CI/CD tools, DevOps culture
+Use: GitHub repos, Dev blogs, browser console on their product
+🟡 Software Testers
+Look for: Automation vs manual split, tools (Selenium, Cypress), test coverage practices
+Use: Engineering blogs, interview reviews for test scenarios
+🟢 Data Analysts
+Look for: SQL, Python, BI tools, metrics culture, decision-making role
+Use: Public dashboards, Medium blogs, project case studies
+📌 Use Your Research to Stand Out
+In Your Resume:
+Align keywords from the JD
+Mention tools used by the company
+Show domain familiarity
+In Interviews:
+Quote company values & relate them to yourself
+Ask informed questions:
+“I saw you're migrating to microservices—I’d love to know how that’s impacted your workflow?”
+
+💬 Most Common Questions About the Company
+What do you know about our company?
+
+Share an overview, key products, services, or recent milestones
+Why do you want to work with us?
+
+Connect your skills and values with the company’s mission
+What do you know about this role?
+
+Refer to job description: duties, expectations, skills
+Who are our competitors? How do we stand out?
+
+Compare and highlight one differentiator
+How do you see yourself contributing to our goals?
+
+Relate your strengths to their focus areas (e.g., innovation, growth)
+What excites you most about joining us?
+
+Have you used our products/services? What is your opinion?
+
+What challenges do you foresee in this industry/company, and how would you tackle them?
+
+❓ Asking Questions to the Interviewer
+Be prepared with 2–3 meaningful questions
+✅ Shows interest and preparation
+✅ Helps you understand if the role is a good fit
+
+🔎 About the Role
+Can you describe a typical day/week in this role?
+What are the biggest challenges in this position?
+What metrics define success here?
+🏢 About the Company
+How does this department contribute to company goals?
+What upcoming projects or changes are exciting?
+How has company culture evolved recently?
+📈 Career Development
+What growth opportunities are available here?
+Any examples of people growing from this role?
+🚪 Closing the Interview
+Is there anything you'd like me to clarify from my resume?
+What are the next steps in the hiring process?

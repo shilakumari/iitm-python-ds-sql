@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact Form Only</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <main>
+    <h1>Contact Me</h1>
+    <form action="/submit" method="POST">
+      <!-- Name -->
+      <div>
+        <label for="name">Name</label>
+        <!-- TODO: required text input id="name" name="name" -->
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label for="email">Email</label>
+        <!-- TODO: required email input id="email" name="email" -->
+      </div>
+
+      <!-- Subject -->
+      <div>
+        <label for="subject">Subject</label>
+        <!-- TODO: required text input id="subject" name="subject" -->
+      </div>
+
+      <!-- Message -->
+      <div>
+        <label for="message">Message</label>
+        <!-- TODO: required textarea id="message" name="message" rows="4" -->
+      </div>
+
+      <!-- Preferred contact (radio) -->
+      <fieldset>
+        <legend>Preferred contact</legend>
+        <!-- TODO: two radios with same name="prefContact": email / phone -->
+        <!-- <input type="radio" id="pref-email" name="prefContact" value="email"> <label for="pref-email">Email</label> -->
+        <!-- <input type="radio" id="pref-phone" name="prefContact" value="phone"> <label for="pref-phone">Phone</label> -->
+      </fieldset>
+
+      <!-- Interests (checkboxes) -->
+      <fieldset>
+        <legend>Interests</legend>
+        <!-- TODO: any 2–3 checkboxes: HTML, CSS, JS -->
+      </fieldset>
+
+      <!-- Submit -->
+      <button type="submit">Send</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+1. Binary Equivalent - Recursive
+Given an integer n, you need to find out its binary representation using recursion.
+n = 15
+#Output = 1111
+	bin_val = ""
+	def binary_equivalent(n):
+	    if n > 1:
+	        binary_equivalent(n//2)
+	    global bin_val
+	    bin_val += str(n%2)
+	binary_equivalent(n)
+	print(bin_val)#1111
+
+2. Implement GCD using recursion. Given two integers a, b, find the greatest common divisor of a and b.
+The approach which uses logarithmic time complexity is expected here.
+a = 6, b = 9
+#Output: 3
+	def gcd(a, b):
+	    while b:
+	        a, b = b, a % b
+	    return a
+	print(gcd(a,b))
+
+3. Power Function - Recursive
+Given two integers a and b, we need o find the value of a^b recursively.
+Expected Time Complexity - O(logb).
+a = 2, b = 4
+#Output = 16
+	def powr_func(a, b, res):
+	    if b == 0:
+	        print(res)
+	        return
+	    res *= a
+	    powr_func(a, b - 1, res)
+	powr_func(a, b, 1)
+
+4. Tom and Nick are good friends. Once Tom asked Nick exactly N rupees, but Nick has only 1 rupee in his bank account.
+Nick wants to help his friend so he wrote two hacks First hack can multiply the amount of money he owns by 10, while the second can multiply it by 20.
+These hacks can be used any number of times. Can Nick help Tom with his hacks?
+n = 200
+	def solve(k, n):
+	    if n == k:
+	        return True
+	    if n < k:
+	        return False
+	    return solve(k * 10, n) or solve(k * 20, n)
+	flag = solve(1, n)
+	if flag:print("Yes")
+	else:print("No")

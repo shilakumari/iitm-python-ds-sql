@@ -1,0 +1,49 @@
+1. A message is encrypted using Bob's public key. An attacker intercepts the ciphertext.
+Which of the follwoing is guaranteed to be true, assuming the cryptographic system is secure?
+--> Only Bob private key can decrypt the message
+
+2. According to the Kerckhoff's principle, what is the most critical element of a secure cryptographic system?
+--> The secrecy of the key
+
+3. You are designing the system to ensure that a large file downloaded from a server has not been tampered with during transit. Which cryptographic primitive would be the most suitable for this purpose?
+--> Hashing
+
+4. What is the primary security challenge associated with using symmetric-key cryrography for communication between a large number of users?
+--> The key distribution and management problem scales poorly
+
+5. In a digital signature scheme, which key is used to create the signature on a document?
+--> The sender's private key
+
+6. A system uses a protocol where Alice sends a message, and Bob responds with a hash of that message. Why is this protocol vulnerable to a reply attack?
+--> The hash doesn't guarantee the freshness of the message
+
+7. A service stores user password by applying a slow hash function and unique salt for each user.
+What is the amin security benifit of this approach?
+--> It prevents attackers from using pre-computed rainbow tables.
+
+8. What is the most significant risk of reusing the same nonce or IV with the same key in an AEAD mode like AES-GCM?
+--> The  integrity guarantees of the system are broken
+
+9. In a symmetric encryption scheme with 50 users, how many unique pairwise keys would need to be managed in total?
+--> 1225
+
+10. Describes the purpose of a nonce in a cryptographic protocol:
+--> To guarantee the freshness and uniqueness of a message
+
+11. The CIA triad of security goals includes Confidentiality, Integrity, and Availability.
+What is a common example of an attack that primarily targets Availability?
+--> A Denial-od-Service(DDoS) attack
+
+12. A stream cipher like ChaCha20 is generally preferred over a block cipher like AES for which type of application?
+--> Encrypting real-time streaming data
+
+13. What is the main distinction between crytography and cryptanalysis?
+--> Crytography is the art of secret writing, while cryptanalysis is the art of breaking secret writing
+
+14. A protocol is designed for mutual authentication where Alice proves her identity to Bob and vice versa.
+Alice sends a challenge to Bob, who responds with a message that demostrates he knows the shared secret.
+If an attacker intercepts and re-sends Bob's response, what attack is this?
+--> Replay attack
+
+15. What is the primary purpose of a digital signature in the context of file integrity?
+--> To prove the file has not been altered since it was signed 

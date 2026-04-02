@@ -1,0 +1,61 @@
+1. Find me in sorted
+You are given an unsorted array of integers.
+You are also provided an index k. You have to return the position of the element stored at the kth index when the array is sorted. 
+Assume stable sort in case of duplicate elements.(Using 0 based indexing)
+Note: Sorting algorithm where in the case of a number of duplicated of a single element exists, 
+the relative order of equal elements before and after sorting the array, remains the same.
+Ex: [4', 1, 4'', 3, 4''', 2, 0] ==> stable sort [0, 1, 2, 3, 4', 4'', 4'''].
+arr = [4, 1, 4, 3, 4, 2, 0]
+k = 2
+	def stable_srt(arr):
+	    n = len(arr)
+	    #Insertion sort
+	    for i in range(n):
+	        min_idx = i
+	        for j in range(i + 1, n):
+	            if arr[min_idx] > arr[j]:
+	                min_idx = j
+	        arr[min_idx], arr[i] = arr[i], arr[min_idx]
+	    return arr
+
+	def find_new_position(arr, k):
+	    #pair values with the original indices
+	    n = len(arr)
+	    paired = [(arr[i], i) for i in range(n)]
+
+	    #sorting
+	    sorted_paired = stable_srt(paired)
+
+	    #find where the original index 'k' went
+	    for new_idx, (val, org_idx) in enumerate(sorted_paired):
+	        if org_idx == k:
+	            return new_idx
+
+	pos = find_new_position(arr, k)
+	print(pos)#5
+
+2. Pair less than k
+you are given an array A of N integers, and an integers K.
+Find the maximum value of  S, such S that S = a[i] + a[j], and S < K.
+If no such value exists, then print -1.
+n = 5
+arr = [1, 2, 3, 4, 5]
+#Ourput = 6
+def find_max_pair_sum_less_than_k(arr, k):
+    arr.sort()
+
+    left, right = 0, len(arr) - 1
+    max_sum = -1
+    while left < right:
+        curr_sum = arr[left] + arr[right]
+        if curr_sum < k:
+            max_sum = max(curr_sum, max_sum)
+            left += 1
+        else:
+            right -= 1
+    return max_sum
+
+print(find_max_pair_sum_less_than_k(arr, k))#6
+
+
+ 

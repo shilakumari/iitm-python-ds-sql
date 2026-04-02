@@ -1,0 +1,317 @@
+1. What is Isolation?
+	When multiple transactions run at the same time, the isolation ensures that they don't mess(effect) with each others data.
+
+
+2. Problems without Proper Isolation (and Why We Need It)
+	1. Dirty Read
+	2. Non-Repeatable Read
+	3. Phantom Read
+
+
+3. Dirty Read
+	Reading data that another transaction has modified but not yet commited.
+
+	--transaction T1
+	UPDATE BankAccount SET balance = balance - 100 WHERE account_id = 1;
+	--transaction T2 (before T1 commit)
+	SELECT balance FROM BankAccount WHERE account_id = 1;
+
+	Fix(Isolation):
+		Read Committed
+
+4. Non-Repeatable Read
+	Reading the same row twice in a transaction gives different results because another transaction modified it.
+
+	--transaction T1
+	SELECT balance FROM BankAccount WHERE account_id = 1; --return 1000
+
+	--transaction T2
+	UPDATE BankAccount SET balance = balance - 100 WHERE account_id = 1;
+	COMMIT;
+
+	--Back to T1
+	SELECT balance FROM BankAccount WHERE account_id = 1; --return 1000
+
+	Fix(Isolation):
+		Repeatable Read
+
+
+5. Phantom Read
+	A transaction reads a set of rows, and another transaction inserts or deletes a row that fits the same condition.
+	--transaction T1
+	SELECT * FROM Orders WHERE amount > 1000; --return 3 rows
+	
+	--transaction T2
+	INSERT INTO Orders (amount) VALUES(1500);
+	COMMIT;
+
+	--Back to T1
+	SELECT * FROM Orders WHERE amount > 1000; --now returns 4 rows
+
+	Fix(Isolation):
+		Only SERIALIZABLE prevents.
+
+6. ISOLATION LEVEL
+	1. Read Uncommitted
+	2. Read Committed
+	3. Repeatable Read
+	4. Serializable
+
+
+7. Read Uncommitted
+	(Lowest Isolation Level)
+	Allows one transaction to read uncommited changes made by others.
+
+	--transaction T1
+	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITED;
+	BEGIN;
+	UPDATE BankAccount SET balance = balance - 100 WHERE account_id = 1; --let balance = 500
+	
+	--transaction T2
+	SET TRANSACTION ISOLATION LEVEL READ UNCOMMITED;
+	BEGIN;
+	SELECT balance FROM BankAccount WHERE account_id = 1;
+	-- T2 reads 400 (even though T1 hasn't commited yet)
+
+
+8. Read Committed
+	(Default in many DBMS like Oracle, SQL Server)
+	Allows a transaction to only read data that has been committed by other transactions.
+	
+	--transaction T1
+	SET TRANSACTION ISOLATION LEVEL READ COMMITED;
+	BEGIN;
+	UPDATE BankAccount SET balance = 400 WHERE account_id = 1; --let balance = 500
+	--No commit yet
+	
+	--transaction T2
+	SET TRANSACTION ISOLATION LEVEL READ COMMITED;
+	BEGIN;
+	SELECT balance FROM BankAccount WHERE account_id = 1;
+	-- T2 sees the old balance 500, not 400 
+	
+
+9. Repeatable Read
+	(Default in MySQL InnoDB)
+	Ensures that if a transaction reads a row once, it will always get the same value for that row during the entire transaction.
+
+	--Transaction T1
+	SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+	BEGIN;
+	SELECT balance FROM BankAccount WHERE account_id = 1;
+	--Get 1000
+
+	--Transaction T2
+	BEGIN;
+	UPDATE BankAccount SET balance=1500 FROM BankAccount WHERE account_id = 1;
+	COMMIT;
+
+	--Back to T1
+	SELECT balance FROM BankAccount WHERE account_id = 1;
+	--Still sees 1000 due to repeatable read
+
+
+10. Serializable
+	(Highest Isolation Level)
+	Treats every transaction as if it is running one by one(serially). No other transaction can affect the data you read or write until you're done.
+	--Transaction T1
+	SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+	BEGIN;
+	SELECT * FROM Orders WHERE amount > 1000;
+	--T1 sees 2 rows
+	
+	--Transaction T2 (tries to insert matching row)
+	BEGIN;
+	INSERT INTO Orders (order_id, amount) VALUES (105, 1500);
+	--This will wait until T1 commits
+	
+	Drawback:
+		It is slow.
+
+
+11. Concurrency Control
+	 Multiple transactions can run at the same time without interfarying with each other and still maintaining correctness, consistancy and isolation.
+	Without Concurrency Control:
+		Data curruption
+		Inconsistance read, Dirty read:
+			A transaction reads uncommited data from another transaction.
+		lost update problem:
+			When two transactions read the same data and update it independently, once update gets overwritten or lost.
+
+
+12. Types of Concurrency Control Techniques
+	1. Lock-Based Concurrency Control
+		(SERIALIZABLE ISOLATION LEVEL uses range-lock)
+		Subtypes:
+		i. Shared Lock(S): Multiple transaction can read.
+		ii. Exclusive Lock(X): Only one transaction can write (and no reads allowed during write).
+
+		Ex:
+		Suppose we have an Accounts table
+			AccountNo		Balance
+			101			1000
+			Two transactions:
+				T1 wants to read the balance.(it uses Shared Lock)
+				T2 wants to update the balance.(it uses Exclusive Lock to update)
+			First T1 request for Shared Lock to read data, then T2 request for Exclusive Lock to update data untill T1 completes.
+
+		Drawback:
+			Deadlock condition may arrise (because there may be a condition that both transaction may wait for each other for a lock for long time).
+
+	2. Timestamp-Based Concurrency Control
+		Each transaction is assigned timestamp. All operation ordered based on timestamp.
+		Ex:
+			T1 (TS=5): Wants to read Account 101.
+			T2 (TS=10): Wants to write Account 101.
+		Suppose T2 writes before T1 reads.
+
+		Advantage:
+			Prevents Deadlock.
+
+	3. Optimistic Concurrency Control (OCC)
+		OCC assumes that 'conflicts are rear' and allows transactions to proceed without locking resources.
+		Instead, it detects conflicts at 'the end of the transaction' before committing.
+		Ex 1:
+			T1 reads Account 101 - sees 1000
+			T2 reads and updates Account 101 - 1200 - Commits
+			T1 tries to update based on old value - 900
+		Ex 2:
+		Scenario:
+		1. USER A retrieves customer record #101.
+			(at this time, the last_updated timestamp is 2025-08-01 12:00:00.)
+		2. USER B also retrieve the same customer record #101 shortly afterward.
+		3. USER B updates the customer's phone number and saves it.
+			The system checks: is the current last_updated timestamp still 2025-08-01 12:00:00? YES
+			So the update succeeds, and the last_updated timestamp is set to 2025-08-01 12:05:00.
+		4. USER A tries to update the customer's address and submits their changes.
+			Now the system checks the last_updated timestamp again.
+			It does not match 2025-08-01 12:00:00 - someone else (User B) has changed the record.
+		Outcome:
+			The system "rejects User A's update" and typically notifies them:
+			"The record has been modified by another user. Please reload and try again."	
+		
+
+	4. Multi-version Concurrency Control (MVCC)
+		It prevents read-write conflicts.
+		Reader never block writers and vice versa.
+		Used in:
+			MySQL, Oracle, postagreSQL
+		Drawback:
+			requires version-management overhead.
+			More storage space for multiple-version.
+
+		Ex: 
+		T1 starts at 10:00 AM -> Reads Account 101 -> 1000
+		T2 updates balance to 1200 at 10:01 AM and commits
+		T1 continues and still sees 1000 (version as of 10:00 AM)
+
+INDEXING
+13. Indexing
+	It is a database technique used to quickly retrieve records from a database table without scanning the entire table.
+	Indexing help the system quickly locate and access data in a table without scanning every row.
+	It makes fast and efficient.
+
+	Types of Indexes in Databases:
+	1. Single-Column Index
+		An index on a single column of a table.
+		Ex: CREATE INDEX idx_name ON Students(Name);
+
+	2. Composite Index (Multi-Column Index)
+		Index built on multiple columns.
+		Ex: CREATE INDEX id_name_marks ON Students(Name, Marks);
+
+	3. Clustered Index
+		The table is physically arranged according to the index.
+		Only one clustered index per table is allowed.
+		Ex: PRIMARY KEY (Roll_no); --Automatically creates a clustered index
+		
+	4. Non-Clustered Index
+		A seperate index structure that holds pointers to the table rows.
+		Ex: CREATE INDEX idx_marks ON Students(Marks);
+
+	5. Full-Text Index
+		Used for searching textual content (e.g., blogs, descriptions).
+		Ex:
+			CREATE FULLTEXT INDEX idx_description ON Articles(Description);
+			SELECT * FROM Articles WHERE MATCH(Descritpion) AGAINST ('quantum');
+	
+	6. Unique Index
+		Enforces uniqueness on the column (like a unique constraint).
+		Ex:
+			CREATE UNIQUE INDEX idx_unique_roll ON Students(Roll_No);
+
+
+14. When indexing can be a problem?
+	Indexes slow down INSERT/UPDATE/DELETE operations (since index also needs to update)
+	Too many indexes = high memory / disk usage
+	Can be ignored if the query planner thinks full scan is beter (small table). 
+
+
+Questions
+1. Suppose two transaction T1 and T2 try to withdraw 500 each from the same bank account which initially has 1000.
+	If there's no concurrency control, what could go wrong?
+	A. The final balance could be 0
+	B. The final balance could be 1000
+	C. The final balance could be 500
+	D. The final balance could be -500
+	Ans: C
+	Explaination:
+		T1 update 1000 to 500 and T2 also update 1000 to 500 at the same time.
+		There is Loss-update problem.
+		
+2. Which concurrency control technique allows readers to access data without blocking and writes to update data without waiting for readers to finish?
+	A. Two-Phase Locking
+	B. Optimistic Concurrency Control
+	C. Multiversion Concurrency Control
+	D. Deadlock Prevention
+	Ans: B
+
+3. A transaction T1 reads the same row twice and gets different results each time. Which concurremcy anomaly is this?
+	A. Dirty Read
+	B. Non-repeatable Read
+	C. Phantom Read
+	D. Lost Update
+	Ans: B
+
+4. Which of the following isolation levels allows Phantom Reads?
+	A. Serializable
+	B. Read Uncommitted
+	C. Repeatable Read
+	D. Read Commited
+	Ans: C, D.
+
+5. Which concurrency control method assumes conflicts are rare and checks for conflicts only at the time of committing a transaction?
+	A. Pessimistic Concurrency Control
+	B. Multiversion Concurrency Control
+	C. Two-Phase Locking
+	D. Optimistic Concurrency Control
+	Ans: D
+ 
+6. Transaction T1 reads a data item updated by T2, but T2 hasn't committed yet.
+	What is this anomaly called?
+	A. Dirty Read
+	B. Lost Update
+	C. Phantom Read
+	D. Non-repeatable Read
+	Ans: A
+
+7. Which isolation level allows all three anomalies: Dirty Reads, Non-repeatable Reads and Phantom Reads?
+	A. Read Uncommitted
+	B. Read Committed
+	C. Repeatable Read
+	D. Serializable
+	Ans: A
+
+8. What happens in the "Lost-Update" problem?
+	A. One transaction overwrites the result of another without knowing.
+	B. A transaction reads phantom rows inserted by another.
+	C. A transaction reads a dirty value and rolls back.
+	D. A transaction reads the same data but gets different results.
+	Ans: A
+
+9. Which concurrency control method uses timestamps to order transactions?
+	A. Lock-based
+	B. Optimistic Concurrency Control
+	C. Timestamp Ordering
+	D. Two-Phase Locking
+	Ans: C

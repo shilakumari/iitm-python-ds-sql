@@ -1,0 +1,352 @@
+Lecture Summary
+
+Overview of the Lecture
+The lecture was a comprehensive revision session covering various fundamental data structures including arrays, linked lists, stacks, queues, binary search trees, AVL trees, heaps, priority queues, and hash tables. The instructor discussed their definitions, properties, operations, time complexities, and some conceptual explanations with examples.
+
+Arrays
+Definition: A collection of elements stored in contiguous memory with a fixed size.
+Operations:
+Access by index: O(1)
+Search (unsorted): O(n)
+Search (sorted, binary search): O(log n)
+Insert at end (if space): O(1)
+Insert at position: O(n) (due to shifting)
+Delete from end: O(1)
+Delete from position: O(n) (due to shifting)
+Find min/max and traverse: O(n)
+Linked Lists
+Definition: Linear data structure where elements (nodes) contain data and a pointer to the next element.
+Types:
+Singly Linked List: Node has data and next pointer.
+Doubly Linked List: Node has data, next pointer, and previous pointer.
+Circular Linked List: Last node's next pointer points to the first node.
+Complexities:
+Access/Search: O(n) (no index-based access)
+Insert/Delete at head: O(1)
+Insert/Delete at tail: O(n) for singly, O(1) for doubly (due to previous pointer)
+Insert/Delete at position: O(n)
+Find min/max: O(n)
+Stack
+Definition: Linear data structure following LIFO (Last In First Out) principle.
+Operations:
+push: Add element on top, O(1)
+pop: Remove element from top, O(1)
+peek: Access top element, O(1)
+isEmpty: Check if stack is empty, O(1)
+Queue
+Definition: Linear data structure following FIFO (First In First Out) principle.
+Operations:
+enqueue: Add element at rear, O(1)
+dequeue: Remove element from front, O(1)
+front: Access front element, O(1)
+isEmpty: Check if queue is empty, O(1)
+Searching for min/max: O(n)
+Binary Search Tree (BST)
+Properties:
+Binary tree where left subtree nodes < root < right subtree nodes.
+No duplicates in standard BST.
+Operations:
+Search, Insert, Delete: Average O(log n), Worst O(n) (skewed tree)
+Find min/max: Average O(log n), Worst O(n)
+Traversal (in-order): O(n)
+Worst-case: BST may become skewed, making operations linear time.
+AVL Tree (Self-Balancing Binary Search Tree)
+Definition: Binary search tree with balancing to ensure height remains O(log n).
+Balance Factor: Difference in heights of left and right subtrees for each node (-1, 0, 1 allowed).
+Rotations to fix imbalance:
+LL Imbalance: Single right rotation.
+RR Imbalance: Single left rotation.
+LR Imbalance: Left rotation followed by right rotation.
+RL Imbalance: Right rotation followed by left rotation.
+Operations: Insert, Delete, Search all in O(log n) due to balance maintenance.
+Purpose: To avoid skewed trees and maintain efficient operation times.
+Heap
+Definition: Almost complete binary tree that satisfies heap property.
+Types:
+Max Heap: Parent node ≥ children.
+Min Heap: Parent node ≤ children.
+Used In: Priority queues, algorithms like Dijkstra's shortest path.
+Operations:
+Build heap: O(n)
+Insert: O(log n)
+Extract min/max: O(log n)
+Peek min/max: O(1)
+Priority Queue
+Similar to a queue but elements have priorities.
+The element with the highest priority is dequeued first.
+Can be implemented using a max or min heap.
+Operations enqueue and dequeue take O(log n) time using heaps.
+Hash Table
+Definition: Data structure with key-value mappings supporting average-case constant time operations.
+Operations:
+Insert: Average O(1)
+Search: Average O(1)
+Delete: Average O(1)
+Find min/max: O(n) (not efficient for min/max)
+Collisions: Handled by chaining and open addressing.
+Load Factor: Ratio of number of elements to table size affects performance.
+Worst case: O(n) if collisions are severe, practically average O(1).
+Additional Discussions
+Dijkstra's Algorithm: Utilizes min heap (priority queue) to select the next node with minimal distance. Despite multiple paths, it efficiently finds shortest paths due to edge relaxation and updating distances in priority queue.
+Rotations in AVL Tree: Explained with examples of imbalances and corresponding rotations to maintain balance and preserve BST properties.
+The lecture concluded with a Q&A session clarifying AVL rotations and concepts about graph traversal in Dijkstra's algorithm, followed by information on further support via LMS.
+
+
+*******Important Concept*******
+1. Array
+Array is a collection of elements stored in contiguous memory with a fixed size. Arrays allow accessing elements by index in constant time, which is a major advantage.
+
+Arrays store data elements sequentially in memory, meaning each element is placed after the other without gaps.
+Operations:
+Access by index: O(1) time complexity
+Search in unsorted array: O(n) linear scan
+Search in sorted array: O(log n) via binary search
+Insert at end (if space): O(1)
+Insert at position i: O(n) (due to shifting)
+Delete at end: O(1)
+Delete at position i: O(n) (due to shifting)
+Find min/max: O(n)
+Traverse: O(n)
+Binary Search Explanation: If the array is sorted, we can search in O(log n) time using binary search by repeatedly dividing the search interval in half.
+
+Example - Binary Search in a sorted array
+
+# Binary Search Function
+def binary_search(arr, target):
+    left, right = 0, len(arr) - 1
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+
+arr = [0, 2, 3, 3, 4, 8, 13]
+print(binary_search(arr, 3))  # Output: 2 or 3
+
+
+2. Linked List
+Linked List is a linear data structure where elements (nodes) point to next element via pointers, providing flexibility in dynamic memory use.
+
+Types:
+
+Singly Linked List: Each node contains data and a pointer to the next node.
+Doubly Linked List: Each node contains data, a pointer to the next node, and a pointer to the previous node.
+Circular Linked List: Last node points back to the first node, creating a loop.
+Operations complexity:
+
+Access/search by index: O(n) (no random access)
+Insert at head: O(1)
+Insert at tail: Singly list O(n), Doubly list O(1)
+Insert at position i: O(n)
+Delete at head: O(1)
+Delete at tail: Singly list O(n), Doubly list O(1)
+Delete at position i: O(n)
+Find min/max: O(n)
+Example - Singly linked list node in Python:
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+# Creating nodes
+head = Node(10)
+second = Node(20)
+third = Node(30)
+
+# Linking nodes
+head.next = second
+second.next = third
+
+
+3. Stack
+Stack is a linear data structure following LIFO (Last In First Out) principle.
+Operations:
+Push: Add element at the top (O(1))
+Pop: Remove element from the top (O(1))
+Peek: Access top element without removing (O(1))
+IsEmpty: Check if stack is empty (O(1))
+Example - Stack implementation in Python:
+
+stack = []
+# Push
+stack.append(10)
+stack.append(20)
+
+# Pop
+print(stack.pop())  # Output: 20
+
+# Peek
+print(stack[-1])    # Output: 10
+
+# IsEmpty
+print(len(stack) == 0)  # Output: False
+
+
+4. Queue
+Queue is a linear data structure following FIFO (First In First Out) principle.
+Operations:
+Enqueue (EnQ): Add element at rear (O(1))
+Dequeue (DeQ): Remove element from front (O(1))
+Front: Access front element (O(1))
+IsEmpty: Check if queue is empty (O(1))
+Example - Queue implementation using list in Python:
+
+from collections import deque
+queue = deque()
+
+# Enqueue
+queue.append(10)
+queue.append(20)
+
+# Dequeue
+print(queue.popleft())  # Output: 10
+
+# Front
+print(queue[0])  # Output: 20
+
+# IsEmpty
+print(len(queue) == 0)  # Output: False
+
+
+5. Binary Search Tree (BST)
+Binary Search Tree is a binary tree where each node has at most two children, and all nodes in the left subtree are less than the root, while all nodes in the right subtree are greater.
+
+Operations average time complexity:
+Search: O(log n)
+Insert: O(log n)
+Delete: O(log n)
+Find min/max: O(log n)
+Worst case for skewed trees becomes O(n).
+
+Example - BST insertion in Python:
+class Node:
+    def __init__(self, key):
+        self.left = None
+        self.right = None
+        self.val = key
+
+def insert(root, key):
+    if root is None:
+        return Node(key)
+    if key < root.val:
+        root.left = insert(root.left, key)
+    else:
+        root.right = insert(root.right, key)
+    return root
+
+root = None
+root = insert(root, 50)
+root = insert(root, 30)
+root = insert(root, 70)
+
+
+6. AVL Tree
+AVL Tree is a self-balancing Binary Search Tree where the difference between heights of left and right subtrees (balance factor) is at most 1 for every node.
+
+Balance factor = height(left subtree) - height(right subtree)
+If imbalance occurs (balance factor not in [-1,0,1]), rotations are used to rebalance.
+
+Types of Rotations:
+LL (Left Left): Single Right Rotation
+RR (Right Right): Single Left Rotation
+LR (Left Right): Left Rotation on child then Right Rotation on parent
+RL (Right Left): Right Rotation on child then Left Rotation on parent
+All operations take O(log n) due to balanced height.
+
+Example - Right Rotation (LL imbalance) pseudocode:
+def rightRotate(z):
+    y = z.left
+    T3 = y.right
+    y.right = z
+    z.left = T3
+    updateHeight(z)
+    updateHeight(y)
+    return y
+(Refer to AVL tree tutorials for detailed implementation and rotation cases.)
+
+
+7. Heap
+Heap is an almost complete binary tree used to implement priority queues.
+Types:
+Max Heap: Parent >= children
+Min Heap: Parent <= children
+Operations and complexities:
+
+Insert: O(log n)
+Extract Max/Min: O(log n)
+Peek Max/Min: O(1)
+Build heap: O(n)
+Example - Heap in Python using heapq (min heap):
+
+import heapq
+heap = []
+
+# Insert elements
+heapq.heappush(heap, 5)
+heapq.heappush(heap, 3)
+heapq.heappush(heap, 8)
+
+# Extract min
+min_element = heapq.heappop(heap)
+print(min_element)  # Output: 3
+
+# Peek min
+print(heap[0])  # Output: 5
+
+
+8. Priority Queue 
+Priority Queue is a special type of queue where every element is associated with a priority, and elements are dequeued based on highest priority first, not insertion order.
+Implemented using heaps for efficient priority management.
+
+Example - Priority Queue using heapq:
+import heapq
+pq = []
+
+# push with priority (lower value means higher priority)
+heapq.heappush(pq, (2, 'task2'))
+heapq.heappush(pq, (1, 'task1'))
+heapq.heappush(pq, (3, 'task3'))
+
+# Pop based on priority
+while pq:
+    priority, task = heapq.heappop(pq)
+    print(task)
+# Output:
+task1
+task2
+task3
+
+
+9. Hash Table
+Hash Table is a data structure that stores key-value pairs with an average O(1) time for search, insert, and delete operations.
+
+Uses a hash function to map keys to indices in an array.
+Collisions can occur when multiple keys hash to the same index.
+Collision resolution methods:
+Chaining (linked lists at each bucket)
+Open addressing (probing)
+Performance depends on load factor = number_of_elements / table_size.
+
+Worst case is O(n) if many collisions occur but average case is O(1).
+
+Example - Simple Hash Table in Python using dictionary:
+hash_table = {}
+
+# Insert
+hash_table['apple'] = 5
+hash_table['banana'] = 3
+
+# Search
+print(hash_table.get('apple'))  # Output: 5
+
+# Delete
+del hash_table['banana']
+
+# Find min/max (not efficient in hash table)
+min_value = min(hash_table.values())
+max_value = max(hash_table.values())

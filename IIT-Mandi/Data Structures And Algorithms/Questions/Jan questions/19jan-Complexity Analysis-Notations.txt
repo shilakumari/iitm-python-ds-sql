@@ -1,0 +1,78 @@
+Q1. India and New Zealand are going to be playing in the final of the world test championship, and virat kohali, the captain of the Indian Cricket Team, desperately wants to win the game now virat kohali is very superstitious. He has a superstitious that if the sum of the jerseys of the captain and the vice-captain of the team is exactly equal to k, the team wins one hundred percent.
+Now, he has N gersey numbers have been kept in strictly increasing order. Help him, accomplish this task.
+Print "Yes" if two jerseys numbers equals 'k', else print 'No'.
+
+n=5, k=31
+arr=[10, 11, 13, 17, 21]
+
+	Solution:
+	def is_two_jerseys_k(arr,n,k,l,r):
+	    while l<r:
+	        mid = (l+r)//2
+        	sm = arr[l] + arr[r]
+        	if sm == k:
+        	    print(arr[l], arr[r])
+        	    return True
+        	if sm > k:
+        	    r = mid
+        	elif sm < k:
+        	    l = mid
+    	return False
+
+Q2. Print the pattern E.
+	* * * * *
+	*
+	*****
+	*
+	* * * * *
+	n = 5
+
+	def solve(n):
+    		for i in range(n):
+        		if i == 0 or i == (n-1):
+        			print('*',end="")
+	            		print(' *'*(n-1))
+	        	elif i == n//2:
+	            		print('*'*n)
+	        	else:
+	            		print('*')
+
+Q3. Given an nXn binary matrix, flip the matrix horizontally, then invert it, and print the resulting matrix.
+To flip the matrix horizontally means that each row of the matrix is reversed.
+For example, flipping [1,1,0] horizontally results in [0,1,1].
+To invert the matrix means that each 0 is replaced by 1, and each 1 is replaced by 0.
+For example, inverting [0,1,1] results in [1,0,0].
+n=3
+matrix = [[1,0,0],[0,1,0],[1,1,1]]
+
+	#Reverse
+	def flipping(arr,m,l,r):
+	    if l==m//2:
+	        return
+	    #swap left, right data
+	    arr[l], arr[r] = arr[r], arr[l]
+	    flipping(arr, m, l + 1, r - 1)
+
+	for row in matrix:
+	    m = len(row)
+	    flipping(row, m, 0, m - 1)
+	#print(matrix)
+
+	#Invert the matrix
+	for i in range(n):
+	    for j in range(len(matrix[i])):
+	        if matrix[i][j] == 0:
+	            matrix[i][j] = 1
+	        else:
+	            matrix[i][j] = 0
+	print(matrix)
+
+Q4. Calculate the sum of boundry and diagonal elements of the matrix.
+Avoid adding an element twice, if it is counted in boundary elements then don't consider it twice in the diagonal element.
+n=5
+matrix = [[1,2,3,4,5],[6,7,8,9,1],[2,3,4,5,6],[7,8,9,1,2],[3,4,5,6,7]] 
+
+ 
+
+
+

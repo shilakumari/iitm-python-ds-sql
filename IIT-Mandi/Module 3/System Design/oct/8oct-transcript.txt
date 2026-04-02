@@ -1,0 +1,2629 @@
+Okay, so actually, today I'm going to discuss a very different thing.
+
+6:57
+
+That is an introduction to system design and system designs and
+
+7:02
+
+system design tools and techniques.
+
+7:05
+
+Okay, so I will cover these two parts of your syllabus.
+
+7:09
+
+So basically, what?
+
+7:10
+
+Basically, what will system design? Because this word like I think you all are familiar,
+
+7:17
+
+like system design is the process of planning and defining how different components of a software system work together
+
+7:25
+
+to meet functional and non-functional requirement.
+
+7:29
+
+So always remember, maybe this is not as important at other levels was in point of view competitive exams.
+
+7:39
+
+But if you talk about.
+
+7:40
+
+about like just just I was checking so I will also discuss with you a few questions
+
+7:47
+
+that I found like they are asked in this UPPCL exam one is in UKSS exam.
+
+7:55
+
+So they were also asked a few questions from these topics.
+
+7:58
+
+So I think that point of view it is very important.
+
+8:02
+
+So system design is the process of planning and defining how different parts of a software system
+
+8:10
+
+work together for what to meet functional and non-functional requirement.
+
+8:17
+
+Okay.
+
+8:18
+
+It focuses on both the structure, structure means architecture and component and the behavior that is data
+
+8:26
+
+flow interaction of the system.
+
+8:29
+
+It ensures that a software solution is scalable, maintainable, efficient and secure.
+
+8:36
+
+Okay.
+
+8:37
+
+For example, like you may say that.
+
+8:40
+
+it lays the foundation for how the system will function interact and scale.
+
+8:47
+
+Think of it like designing and building.
+
+8:50
+
+Before construction start, we plant the layout, structure and utilities.
+
+8:56
+
+So it's like similar to the system design.
+
+8:59
+
+Okay.
+
+9:01
+
+So what are the key focus area?
+
+9:04
+
+So maybe structure you should have like if you want to design a system, like you should have a
+
+9:09
+
+Like you should have a architecture, like in structure or behavior.
+
+9:14
+
+So in the structure you should have like full information about what type of components you are going to use,
+
+9:21
+
+how these components are connected and organized.
+
+9:25
+
+Okay, for example, how front and backend and database communicates in a web app.
+
+9:30
+
+Another is like behavior.
+
+9:32
+
+I'm just discussing the key focus area.
+
+9:35
+
+So behavior like describe how data moves through the system.
+
+9:38
+
+the system, how user components and external services will interact with each other.
+
+9:47
+
+For example, like how user requests travel from login to authenticate the server.
+
+9:52
+
+Okay, so these are the key focus area.
+
+9:55
+
+And if you talk about why system design is important.
+
+9:59
+
+So the next question, okay, sir, you are saying, okay, I know it's a process of planning and defining
+
+10:06
+
+in order to carry out some software above to make the functional and non-functional requirement.
+
+10:11
+
+But what is the main need? Why? It is important. Okay. So scalability system can
+
+10:18
+
+held like the first is scalability. Okay. So scalability is system can handle growth in user data.
+
+10:27
+
+Maintability like easier to update, debug and improve. Efficiency like resource are used optimally improving performance.
+
+10:36
+
+security is like proper design, ensure data protection and control access.
+
+10:42
+
+Then the next thing is okay sir, you are saying, could you please give me the real world analogy?
+
+10:47
+
+So imagine building a metro network.
+
+10:50
+
+Okay, so what you need?
+
+10:52
+
+First thing is that structure like station, tracks, control rooms, trains.
+
+10:57
+
+And the next is behavior.
+
+10:59
+
+How trains move, we have passengers board, how signal works.
+
+11:04
+
+So a good design.
+
+11:05
+
+ensure the metro can handle more passengers in the future and station.
+
+11:12
+
+It's like one example I'm talking in real time.
+
+11:16
+
+Like if I need to relate the things.
+
+11:21
+
+Okay.
+
+11:23
+
+The other thing is functional requirement.
+
+11:26
+
+So in terms of functional requirement,
+
+11:30
+
+like the first thing is that what are the functional requirements?
+
+11:34
+
+Actually,
+
+11:35
+
+From the definition, you can say system design is the process of planning and defining how different components of system work together to meet the functional and non-functional requirement.
+
+11:46
+
+So what are the functional requirement?
+
+11:49
+
+So functional requirement tell us what the system should do.
+
+11:54
+
+Okay?
+
+11:56
+
+Or you can say it defines what the system should do.
+
+12:00
+
+For example, a library management should allow adding new books.
+
+12:05
+
+searching, issuing and returning.
+
+12:09
+
+You can say the system, functional requirement are the core feature and functionalities that define the behavior of the system.
+
+12:17
+
+What about the non-functional requirement?
+
+12:21
+
+So non-function requirement is like defined how will the system should perform.
+
+12:29
+
+So just just try to understand.
+
+12:32
+
+Functional requirement, what the system should do.
+
+12:35
+
+First thing you have to determine what the system should do.
+
+12:39
+
+Second, like non-functional requirement, how will the system should perform?
+
+12:44
+
+Like libraries, systems should support hundreds of users sign and tally and ensure quick search responses.
+
+12:52
+
+Okay?
+
+12:54
+
+So these are the functional and non-functional requirement.
+
+12:59
+
+Now the thing is, sir, could you apply, like for me, like if I am discussing the functional requirement.
+
+13:04
+
+discussing the functional and non-functional requirement.
+
+13:08
+
+So what are the like real life example?
+
+13:11
+
+So imagine you are designing an online food delivery app.
+
+13:14
+
+Suppose, for example.
+
+13:17
+
+So if you are designing an online food delivery app,
+
+13:23
+
+so what are the functional requirement and what are the non-functional requirement?
+
+13:29
+
+So first I will discuss the functional requirement.
+
+13:33
+
+So functional requirement.
+
+13:34
+
+are users can browse restaurant, user can place in order,
+
+13:39
+
+user can track delivery, admin can add new restaurants.
+
+13:43
+
+These are the features or action the app can perform.
+
+13:47
+
+Okay, so the next is what is then non-functional requirements?
+
+13:53
+
+So non-function requirement are the app should handle
+
+13:57
+
+like maybe 1,000, 10,000 users at 1.
+
+14:01
+
+The order confirmation should be sent in under 3.
+
+14:03
+
+sent in under 3 seconds. Or you can say it must work 24 cross 7 with 99.99% uptime
+
+14:12
+
+and data must be secure and encrypted.
+
+14:17
+
+Okay.
+
+14:19
+
+So I think it's clear what are the functional and what are the non-functional requirement?
+
+14:33
+
+what is the system design then what are the functional requirement and what are the non-functional requirement?
+
+15:03
+
+What are the types of system design?
+
+15:06
+
+So we have four types of system design.
+
+15:11
+
+Logical design, physical design, high level design, low level design.
+
+15:18
+
+Okay? So one by one I will discuss with you and try.
+
+15:22
+
+So the first thing is what is logical design.
+
+15:26
+
+So why I'm saying, just see, system design is a process of planning and defining.
+
+15:32
+
+defining. So how we plan and define that the different component of a system
+
+15:39
+
+should work together. So for that we have types like logical design, physical design,
+
+15:46
+
+high level design and low level design. Okay. So logical design, like by definition,
+
+15:53
+
+logical design focuses on the extract view of the system. Remember this was. Logical design
+
+16:01
+
+focuses on the abstract view of the system, how data moves, what process occur, and how different part of the system conceptually innate.
+
+16:13
+
+Or you can say it is a platform independent, does not depend on hardware, software, detail.
+
+16:19
+
+Okay. So then the next question, okay, maybe you are saying that focuses on abstract representation of the system.
+
+16:28
+
+For example, this data.
+
+16:31
+
+flow diagram and the entity relations diagram. So you know that data flow diagram are used to show how data flows through the system and entity relationship diagram used to represent data and its relationship.
+
+16:49
+
+Okay. Now let's take an example, okay, to understand this logical design. For example, in a library system management.
+
+17:01
+
+logical design includes a data flow diagram showing how book issue requests flows from the user to the system and how it interacts with the book database.
+
+17:13
+
+So this is a kind of one example.
+
+17:15
+
+Now the next question is okay, so what are the advantages for the logical design?
+
+17:22
+
+So easy to understand for both technical and non-technical stakeholder.
+
+17:29
+
+provides a clear overview before any coding begins.
+
+17:34
+
+Reduce the risk of design errors at any early days.
+
+17:38
+
+Then what are the limitation?
+
+17:40
+
+So limitations cannot be implemented directly.
+
+17:45
+
+It does not cover performance or security consideration.
+
+17:49
+
+Okay.
+
+17:51
+
+So now the next question is if, because this logical has one limitation.
+
+17:57
+
+What is the limitation?
+
+17:58
+
+What is the limitation?
+
+17:59
+
+cannot be implemented directly.
+
+18:02
+
+So now it's physical design.
+
+18:05
+
+So deals with the actual details.
+
+18:08
+
+Okay? Or you can say physical design deals with the actual implementation details,
+
+18:14
+
+including hardware, software, network configuration and data scale.
+
+18:21
+
+Or you can say it is a platform space wheel.
+
+18:25
+
+While this logical was
+
+18:28
+
+was platform independent.
+
+18:31
+
+But this physical is, you can say it's a platform specific.
+
+18:36
+
+So okay, what are the like focus area for this physical?
+
+18:40
+
+Service, server architecture, storage system, database indexing, schema optimization, network topology, backup mechanism.
+
+18:50
+
+So for example, like deciding the server configuration and database structure to support thousands of users in the library system.
+
+18:57
+
+system.
+
+18:58
+
+Okay.
+
+18:59
+
+Then what is the advantages for this physical design?
+
+19:02
+
+So help in resource planning and performance give the realistic picture of how the system will
+
+19:08
+
+then what are the limitation?
+
+19:10
+
+Maybe require specialized technical knowledge and costly.
+
+19:15
+
+Okay.
+
+19:17
+
+So then the next like high level design.
+
+19:21
+
+So high level design gives a you can say per die.
+
+19:26
+
+But I view of the system.
+
+19:28
+
+It defines the architecture, major modules and interaction between components.
+
+19:35
+
+Or you can say it describes the architecture, module and interaction between the component.
+
+19:41
+
+Okay.
+
+19:43
+
+So it mainly focuses on what component exist and how they communicate.
+
+19:53
+
+For example, architectural diagram.
+
+19:55
+
+model specification, technology, test decision.
+
+20:00
+
+Okay. So just try to understand by an example. For an e-commerce system,
+
+20:06
+
+high-level design would show modules like user management, inventory, payment, and order tracking and how they connect through APIs.
+
+20:17
+
+So then what is the example like benefits?
+
+20:23
+
+So like provides a clear issue.
+
+20:25
+
+structure for developers help in estimating resource and effort useful for
+
+20:30
+
+early stage architectural decision.
+
+20:33
+
+Then what is the limitations?
+
+20:35
+
+So limitation is like may miss low level details, leading to gap during implementation.
+
+20:42
+
+So that's why we move on the another like a low level design.
+
+20:46
+
+This specifies detailed module logic, class diagram and database schema.
+
+20:52
+
+Or you can say low level.
+
+20:54
+
+Low level design focuses on detailed model design, including class diagram, database, table, interface, interface and algorithm.
+
+21:02
+
+That was a major limitation of the high level design.
+
+21:06
+
+Okay, so you can say it bridges the gap between high level design and 40.
+
+21:12
+
+Always remember, it bridges the gap between high level design and 40.
+
+21:18
+
+So then what are the key element for that?
+
+21:20
+
+So class diagram, maybe sequence diagram, database, schema,
+
+21:24
+
+discussed. So then what is the examples? So example in designing the exact table structure for order table, defining primary and foreign keys or writing logic for calculating discount in the shopping card, etc.
+
+21:42
+
+So then what are the advantages? Because everyone provides clarity for developers during implementation.
+
+21:50
+
+I mean, if I say what are the limitation for this, maybe you can say,
+
+21:54
+
+time consuming to create or you can say it frequently changes and can make documentation outdated.
+
+22:04
+
+Okay. So these are the different type of system designs.
+
+22:08
+
+So please let me know, these are clear to everyone.
+
+22:24
+
+box. So this is like a basic you can say like comparison. Okay.
+
+22:34
+
+So SILA just maybe just high level design. I am explaining maybe. So logical design focuses on the conceptual structure. Okay. And abstraction level is high
+
+22:53
+
+diagram and ER diagram. Physical level is like implementation design, abstraction level is low,
+
+22:59
+
+maybe database schema network configuration. High level design is system architecture modules, maybe medium, architecture
+
+23:07
+
+diagram and module maps. Then low level design detailed module design algorithm and abstraction is low
+
+23:13
+
+like class diagram and pseudo. Okay, so maybe just. Okay. So always remember.
+
+23:22
+
+that this high level design, high level design gives a bird eye view of the system.
+
+23:31
+
+Okay.
+
+23:32
+
+It more like it defines the architecture or you can say the major modules and interaction between components.
+
+23:39
+
+And what is the problem with the high level that is maybe low level details.
+
+23:47
+
+Okay. And leadings to gap during implementation.
+
+23:51
+
+So for that.
+
+23:52
+
+we go to the low level design.
+
+23:54
+
+So low level design focuses on detailed module design, including class diagram, database, table, interface,
+
+24:00
+
+interface and Gotham. So you can say it bridges the gap between high level design and coding.
+
+24:07
+
+So what is missing in high level design?
+
+24:10
+
+Using the low level design, we can fill the gap.
+
+24:13
+
+So that's the main difference.
+
+24:15
+
+Clear?
+
+24:22
+
+Okay, so component you can say for the high level design or architectural diagram,
+
+24:29
+
+module specification, technology, stack decisions, these are the, you can say the key elements for this.
+
+24:38
+
+They are clear?
+
+24:52
+
+Okay, so practically I gave you one example for this.
+
+25:01
+
+I will discuss, don't worry, I will discuss these things.
+
+25:05
+
+Don't worry, in upcoming slides, I will cover these things.
+
+25:08
+
+But if you want, like, if you want to show, maybe I haven't said,
+
+25:16
+
+if you want to like, I just showed you that if you have planned anything for any organizers,
+
+25:21
+
+I just will give you one example in the Funkosaker slide,
+
+25:26
+
+discuss, okay, in real-time system design is used for this kind of thing, maybe.
+
+25:32
+
+I took others, just maybe.
+
+25:38
+
+I think I discussed one example, I can show you.
+
+25:45
+
+So, let's play.
+
+25:51
+
+Yes.
+
+25:57
+
+So system design, okay.
+
+25:59
+
+So I took one example for this, like for a metro building.
+
+26:04
+
+Okay, structure.
+
+26:06
+
+First you have to create the structure.
+
+26:08
+
+So during how you will create the structure?
+
+26:11
+
+How will design the system for that?
+
+26:13
+
+So you need to follow these four steps.
+
+26:15
+
+Like you should have like logical design, then physical design, then high level design,
+
+26:20
+
+then high level design.
+
+26:21
+
+low level design, combining this would have proper infrastructure for that.
+
+26:30
+
+Okay, don't worry.
+
+26:32
+
+This thing, T.A. will tell you, like, how to do.
+
+26:35
+
+In the tutorial, we will practice this thing.
+
+26:37
+
+They will take one example and then we'll give you the whole detail,
+
+26:41
+
+how to implement these things, how to design these things.
+
+26:44
+
+So I will tell them.
+
+26:46
+
+So, okay.
+
+26:47
+
+So don't, I will discuss the, like, in theory, but they will give you one demo.
+
+26:51
+
+Okay, if this is the example, then how they will do these things.
+
+26:56
+
+Okay.
+
+27:05
+
+Okay.
+
+27:08
+
+So the next thing is
+
+27:13
+
+advantages.
+
+27:18
+
+You can say,
+
+27:20
+
+If you talk about the term of advantages, like it provides a clear structure before development.
+
+27:30
+
+So system design, like whenever it's kind, you can say, a well-defined system to give up
+
+27:36
+
+blue privilege for how various components will interact, what module will be built, and how data will flow.
+
+27:43
+
+For example, if you want to make a house, then you will go, okay, this is the area of the house,
+
+27:48
+
+and then we will have four rooms.
+
+27:50
+
+inside the room we will have like how many doors and how many you can say like other things these are the things so first you will plan that plan is like your system design
+
+28:02
+
+first you design then you start working on that so it's provide a clear structure before development business you can say help achieve scalability performance and security goals
+
+28:15
+
+reduce the user development cost and rework by detecting issue early
+
+28:20
+
+makes maintenance and future upgrade, acts as a blueprint for developer, testers and dev op teams.
+
+28:27
+
+Okay?
+
+28:29
+
+Maybe just like it provided a clear structure.
+
+28:38
+
+So clear structure means developer gets a shared vision of the system.
+
+28:43
+
+It avoids the confusing during implementation.
+
+28:47
+
+For example, in banking application,
+
+28:49
+
+defined model like authentication.
+
+28:51
+
+So transaction processing and reporting board hand ensure each team knows their responsibilities.
+
+28:58
+
+And for example, like it introduces the development and cost, like early detection of whenever you design you do a whole analysis of your home,
+
+29:08
+
+then you can at least estimate, okay, this is the estimated cost and based on that you can plan for other thing.
+
+29:17
+
+acts as a blue print for teams like system design services as a reference document for developers, testers and you can say engineers through development.
+
+29:29
+
+So it is important because it improves the coordination between cross functional teams, reduce miscommunication.
+
+29:37
+
+So maybe you can see that in a good system design is like a strong foundation.
+
+29:43
+
+It ensure the software remains.
+
+29:47
+
+stable, scalable and adoptive.
+
+29:51
+
+Okay.
+
+29:52
+
+Then there are some limitations.
+
+29:55
+
+Okay.
+
+29:56
+
+So what are the limitations?
+
+29:59
+
+So limitations are initial design can be time-consuming, especially for large project.
+
+30:06
+
+Okay.
+
+30:08
+
+So for large or complex system like creating a detail design involves multiple rounds of brainstorming,
+
+30:15
+
+architectural,
+
+30:16
+
+review documentation and validation.
+
+30:18
+
+So it may take lots of times.
+
+30:20
+
+So if you want to make small home, that is fine.
+
+30:23
+
+But if you want to make like a flash,
+
+30:25
+
+then you need like different type of components,
+
+30:28
+
+then it may take lots of work.
+
+30:32
+
+So maybe for example, like designing a national level healthcare information
+
+30:37
+
+system may take months before coding start.
+
+30:40
+
+The next thing requires experience designer to make correct trade-off.
+
+30:44
+
+Like you need some good engineers who can
+
+30:46
+
+If we will build this, there will not be any kind of issues or this is the actual estimated cost and this is the actual time.
+
+30:54
+
+Also, the important thing is wrong assumption in early design can lead to costly redesign.
+
+31:01
+
+That's a main important point in the system design.
+
+31:05
+
+And hard to keep up with frequent requirement changes.
+
+31:09
+
+Once you have designed your, like you can say the map for home,
+
+31:14
+
+it's very hard if you chain.
+
+31:15
+
+If you change, it will increase the cost.
+
+31:17
+
+Okay.
+
+31:19
+
+So also like, system design is powerful, but its effectiveness depends on realistic assumptions, experience, decision making, and adaptability to change.
+
+31:45
+
+Okay, so then the next step is what are the component of system design?
+
+31:54
+
+Okay, so you can say what are the component for the system design?
+
+32:01
+
+Okay, so for the component of the system design.
+
+32:06
+
+Okay, so for the component of system design, we have like architectural component.
+
+32:14
+
+The architectural component, in the architectural component, we can say that we have client server architecture and monolithic architecture.
+
+32:30
+
+Just give me two minutes. I will discuss this in detail.
+
+32:44
+
+Thank you.
+
+33:14
+
+Thank you.
+
+33:44
+
+Thank you.
+
+34:14
+
+Thank you.
+
+34:44
+
+Thank you
+
+35:14
+
+Thank you
+
+35:44
+
+Thank you
+
+36:14
+
+Okay, so am I audible now, now, am I audible now?
+
+36:26
+
+Now, am I audible now?
+
+36:30
+
+Am I audible now?
+
+36:32
+
+Okay, good.
+
+36:35
+
+So, okay, good.
+
+36:38
+
+So, architectural component, like, if we talk about?
+
+36:43
+
+what are the component for this means what are the architectural component we use in this part?
+
+36:51
+
+So there are three kind of component like first thing is architectural component.
+
+36:57
+
+The architectural component we have a client server architecture and the monolithic.
+
+37:02
+
+So client server architecture you can say.
+
+37:04
+
+The first thing is maybe what's component of system?
+
+37:07
+
+system design involves various components that defines how the system is structured
+
+37:13
+
+how it behaves and how different parts interact to mean the requirement.
+
+37:18
+
+Okay?
+
+37:19
+
+So one of the most fundamental aspect of architecture component is like this define the overall structure of the software.
+
+37:28
+
+Okay.
+
+37:29
+
+So for which like first one is you can say this client server.
+
+37:34
+
+So in the client server, the client request and server respond.
+
+37:41
+
+Because it is based on.
+
+37:42
+
+is based on client server.
+
+37:44
+
+So you can say a communication model where the clients can request for server services or data
+
+37:50
+
+and the server processes these requests and sends responses back.
+
+37:55
+
+Okay.
+
+37:56
+
+So why like for example, like let's take an example for this.
+
+38:00
+
+Like web browser.
+
+38:03
+
+Okay.
+
+38:04
+
+So a web browser acts as a client,
+
+38:06
+
+web server hosts a website and responds to the user request.
+
+38:10
+
+Okay.
+
+38:11
+
+Then.
+
+38:12
+
+What is the advantage?
+
+38:13
+
+Advantage is like separation of concerns like client and server can be developed and maintain independently.
+
+38:23
+
+Then what is scalability is also one of the factor like scalability means server can be scaled up or distributed to handle more clients.
+
+38:32
+
+Or the third one is like centralized control.
+
+38:35
+
+Like data and security policies can be managed centrally on the server.
+
+38:41
+
+So.
+
+38:42
+
+So then the next question is what are the limitations for this?
+
+38:46
+
+So there are some limitations.
+
+38:49
+
+Server borderline, like if many clients send the request simultaneously,
+
+38:54
+
+the server can become overbounded.
+
+38:58
+
+So this server portal link, like if I want to discuss this thing in attack,
+
+39:03
+
+can anyone, let me know,
+
+39:05
+
+this kind of attack is similar to this kind of problem.
+
+39:08
+
+Like if many clients sense requests simultaneously,
+
+39:11
+
+because simultaneously the server can become overloaded.
+
+39:15
+
+So could you please name this kind of attack?
+
+39:18
+
+Good.
+
+39:19
+
+That's a D2S or you may be tossed?
+
+39:22
+
+Good, good, very good.
+
+39:24
+
+Nasiz, money and so good.
+
+39:27
+
+So good.
+
+39:29
+
+So yeah, yeah, yeah.
+
+39:34
+
+But a dirty you can't say.
+
+39:39
+
+It is not a dirty read you can't say.
+
+39:40
+
+It is not a dirty.
+
+39:41
+
+I don't see it.
+
+39:43
+
+Okay, it's not a dirty.
+
+39:45
+
+It's a D2A, sorry, you can see that.
+
+39:49
+
+Then the single point of value.
+
+39:52
+
+It is also one of the limitations.
+
+39:55
+
+Like if the server goes down, all clients are affected,
+
+39:58
+
+because these all clients are connected to the same server.
+
+40:01
+
+Then, latency is also one of the limitations,
+
+40:05
+
+like network release can affect response time.
+
+40:11
+
+Okay. So the next one is like monolithic architecture.
+
+40:16
+
+So if you talk about the monolithic architecture means an architecture
+
+40:22
+
+where all modules and functionalities are integrated into a single unified system,
+
+40:29
+
+like a single code base and deployed unit.
+
+40:33
+
+For example, like everything from UI to business logic to data access is part of a large application.
+
+40:39
+
+And if you talk about a single code base and deployed unit.
+
+40:40
+
+If you talk about the example like a traditional e-commerce application where user authentication,
+
+40:46
+
+check catalog, payment processing, order tracking are all in one executive server.
+
+40:52
+
+So they have some advantages, but they are not currently used.
+
+40:57
+
+Why?
+
+40:59
+
+Although they are simple to use AG testing in early days, but the problem is difficult to scale.
+
+41:07
+
+Scaling requires duplicating.
+
+41:09
+
+requires duplicating the whole application even if only one part needs more capacity.
+
+41:15
+
+Another like hard to update individual parts.
+
+41:22
+
+So you can say a small change can require redeploying the entire system.
+
+41:28
+
+And the simple and obvious thing like tight coupling like code dependencies make it
+
+41:34
+
+you can say make it harder to adopt new technologies.
+
+41:38
+
+or like slower development over time and the system grows, build, and deploys
+
+41:43
+
+it becomes slower.
+
+41:45
+
+So, okay, so architecture like clients are monolithical then micro service architecture.
+
+41:54
+
+So micro service you can say that system is divided into independent service communication via API.
+
+42:03
+
+Okay, then a advantage like independent scaling.
+
+42:06
+
+There is no problem of scaling.
+
+42:08
+
+fault isolation, but the problem is more complex deployment.
+
+42:12
+
+Although we have a problem for scaling in other, but here we don't have the problem for scaling,
+
+42:18
+
+but the problem is complex deployment and management management.
+
+42:24
+
+Then like event drive and architecture, even driving, like components,
+
+42:29
+
+communicates using event, maybe published subscriber model.
+
+42:35
+
+So what are they want?
+
+42:37
+
+Lose coupling suitable for real time application.
+
+42:40
+
+Limitations like debugging event flow can be difficult.
+
+42:44
+
+Okay, so these are some architecture.
+
+42:47
+
+Now just what are the functional?
+
+42:52
+
+So now what are the functional component?
+
+42:57
+
+So there are five components like business logical model.
+
+43:01
+
+So like implement the core operation of the system, APIs, application interface like
+
+43:06
+
+like enable communication between modules and external system,
+
+43:11
+
+user interfaces like provide interaction between users and the system,
+
+43:15
+
+authentication and authorizes like ensure security by controlling access.
+
+43:20
+
+For example, in e-commerce platform, functional components
+
+43:24
+
+include product catalog, card system, checkout,
+
+43:28
+
+and payment gateway.
+
+43:30
+
+For the data component, like database is like a store structure structure or the data component,
+
+43:35
+
+structure or unstructured data, then data flow like manages how data moves between modules,
+
+43:43
+
+then catching like speed of data retrieval using temporary storage like radius or may match.
+
+43:52
+
+For example, a food delivery app may use a relational database for orders, no SQL.
+
+43:58
+
+What is no SQL?
+
+44:00
+
+I discussed in the class of what is no SQL.
+
+44:04
+
+You can tell you.
+
+44:05
+
+What is no sq?
+
+44:13
+
+No.
+
+44:17
+
+No, what do we mean by no sq?
+
+44:20
+
+Relational database is no SQL.
+
+44:49
+
+Yeah, SQL in relational.
+
+45:00
+
+No SQL is simple, not only SQL.
+
+45:04
+
+Like it's a category of database that are non-relational.
+
+45:08
+
+Meaning they don't use the traditional table-based structure like relational database.
+
+45:13
+
+Instead, they store and manage a flexible different type of database.
+
+45:18
+
+Okay.
+
+45:19
+
+Yeah, document based. Someone will answer non-relations good.
+
+45:24
+
+Okay. So these are the database component.
+
+45:49
+
+Now the infrastructure component, because these are important.
+
+45:54
+
+What are the functional component? What are the data component? What are the infrastructure
+
+45:58
+
+component? So if you talk about the infrastructure like servers, handle computations and request,
+
+46:04
+
+load balancer like distribute traffic to multiple servers and incidents like deliver static
+
+46:11
+
+content efficiently or you can say the monitoring tools that track system health and performance.
+
+46:19
+
+Okay, these are the some design principle like what are the scalability I will also discuss.
+
+46:26
+
+But before that, whatever I have discussed, it is clear to you or not.
+
+46:32
+
+Just let me know which point you are feeling difficulties.
+
+46:34
+
+So maybe I will discuss some questions.
+
+46:41
+
+Is there any kind of difficulties during any point, like any point?
+
+46:48
+
+Just let me know.
+
+46:49
+
+on.
+
+46:51
+
+Everything, like what comes under business logic?
+
+47:11
+
+Where is business logic?
+
+47:16
+
+Are you talking about this kind of?
+
+47:18
+
+I think.
+
+47:48
+
+Business logic component, I think you can, business logic modules like implement the core operation systems.
+
+47:56
+
+Are you talking about this?
+
+47:58
+
+Yeah, so business loading modules like suppose if you want to set up like any organization, then what type of component you know?
+
+48:11
+
+Suppose if you want to establish an organization or business organization.
+
+48:16
+
+So what are your pre-requirement for?
+
+48:17
+
+pre-requirement for those okay so it comes under the business logics
+
+48:24
+
+okay just now like just 10 minute like I will discuss with you some questions so that
+
+48:35
+
+whatever I have discussed we can discuss in detail so please I am expecting to answer
+
+48:40
+
+everyone it doesn't matter whether you are you answering the right or wrong but please try to answer
+
+48:46
+
+Which are the following best described system designing?
+
+48:50
+
+coding individual component, defining how different part of the system interact to meet requirement,
+
+48:56
+
+creating user interface layout without using a tool or testing the system for error.
+
+49:01
+
+Which one is a correct option?
+
+49:02
+
+Why? Why B, why not A, C, D?
+
+49:16
+
+The answer is in chat box.
+
+49:28
+
+Which of the following best describe the system design?
+
+49:31
+
+Coding individual components of the system, defining how different part of the system in tech to meet requirement,
+
+49:37
+
+creating UI layout using a tool of testing.
+
+49:40
+
+Please tell you.
+
+49:42
+
+Question is not visible?
+
+49:44
+
+Just just wait, wait, wait.
+
+49:46
+
+Okay, so now it's eligible to everyone?
+
+49:51
+
+Okay, just answer the question.
+
+49:57
+
+Okay, just answer the question.
+
+50:16
+
+Thank you.
+
+50:46
+
+Option B is correct. I think most of you have answered the correct one.
+
+51:07
+
+Not B is the correct one, what is the correct one? What is mean by it is?
+
+51:11
+
+Okay, I think everyone has...
+
+51:13
+
+Okay, it's very simple.
+
+51:15
+
+Good, good, good.
+
+51:17
+
+I'm saying.
+
+51:21
+
+Okay.
+
+51:25
+
+Okay.
+
+51:30
+
+Okay.
+
+51:32
+
+So which of the following.
+
+51:36
+
+Actually, the thing is that a system design focuses on the architecture and structure, not on coding or testing.
+
+51:44
+
+However, E is implementation, C is interface of design, D is a verification.
+
+51:51
+
+Okay, so which of the following is not a component of system design?
+
+52:14
+
+Can you hear me properly?
+
+52:19
+
+Question is not visible?
+
+52:23
+
+My question is visible?
+
+52:29
+
+The question is, which of the following?
+
+52:33
+
+Maybe I will just give me the answer.
+
+52:36
+
+I will list it again.
+
+52:39
+
+Which of the following is not a component of system design?
+
+52:44
+
+No, it is not in the slide, it is in the chat box.
+
+52:48
+
+Yeah, it is in the chat box.
+
+53:04
+
+Good.
+
+53:09
+
+No, A is not the correct answer.
+
+53:14
+
+Okay, why is not correct answer?
+
+53:18
+
+Data architecture, interface are the standard components.
+
+53:23
+
+User feedback design is like part of evaluation and requirement, not the core design component.
+
+53:29
+
+So is not the correct answer as is.
+
+53:35
+
+Okay, so sorry, A is the correct one, but if T is not the correct one, user feedback design is not part of the system.
+
+53:43
+
+system design, sorry.
+
+53:47
+
+Which of the following is not a component of system design.
+
+54:13
+
+Okay, so I think if not please let me know, then I will discuss.
+
+54:22
+
+I think these are just for practicing.
+
+54:24
+
+They are very simple.
+
+54:25
+
+Which of the following is the primary goal of which of the following is the primary goal of system design?
+
+54:31
+
+Make the system visually appealing, define implementation language,
+
+54:37
+
+translate the requirement into a structured solution bloopin, write down code models.
+
+54:42
+
+Which one is?
+
+54:43
+
+correct option for that.
+
+54:48
+
+If we are why not A, B, D?
+
+55:13
+
+Yeah, option C is correct. Everyone is giving the correct answer.
+
+55:28
+
+But what is the reason behind?
+
+55:32
+
+This is a core purpose means the system.
+
+55:38
+
+The system design is not used for implementing language.
+
+55:43
+
+Thank you.
+
+56:13
+
+Okay, so there were some practicing question now.
+
+56:20
+
+You have to use your brain.
+
+56:22
+
+So please read that carefully.
+
+56:24
+
+A bank wants to design a secure online loan processing system.
+
+56:29
+
+The design team first create a high level architecture
+
+56:33
+
+showing how different subsystem like user interface, loan,
+
+56:37
+
+in general risk analysis, database and third party APIs will communicate.
+
+56:41
+
+Which design components?
+
+56:42
+
+Design component are they focus on.
+
+56:47
+
+Data interface architectural program is design component.
+
+57:12
+
+Yeah, since he is correct, no, no, everyone is given the reason.
+
+57:37
+
+Why B is incorrect? Who can tell me?
+
+57:42
+
+Why option B is incorrect?
+
+57:46
+
+Another architectural design deals with the overall structure and communication between major systems.
+
+57:56
+
+Interface design is for user interaction.
+
+58:00
+
+So that's why B is the correct.
+
+58:12
+
+You know,
+
+58:14
+
+you know,
+
+58:16
+
+Okay.
+
+58:46
+
+I think you give the good correct answer.
+
+58:50
+
+Design principles and techniques and tools.
+
+58:52
+
+Maybe I will take 5 to 7 minute break.
+
+58:54
+
+Then I will discuss the other things.
+
+58:57
+
+So I will take 5 to 7 minute break.
+
+59:02
+
+Then I will meet you.
+
+59:16
+
+You know,
+
+59:46
+
+You know,
+
+1:0:16
+
+You know,
+
+1:0:46
+
+I'm
+
+1:1:16
+
+I'm
+
+1:1:46
+
+I'm
+
+1:2:16
+
+I'm
+
+1:2:46
+
+You
+
+1:2:48
+
+I'm
+
+1:2:50
+
+I'm
+
+1:2:52
+
+I'm
+
+1:2:54
+
+I'm
+
+1:2:56
+
+I'm
+
+1:2:58
+
+I'm
+
+1:3:00
+
+Thank you.
+
+1:3:30
+
+Thank you.
+
+1:4:00
+
+Thank you.
+
+1:4:30
+
+Thank you.
+
+1:5:00
+
+Thank you.
+
+1:5:30
+
+Thank you.
+
+1:6:00
+
+Thank you.
+
+1:6:30
+
+Thank you.
+
+1:7:00
+
+Thank you
+
+1:7:30
+
+Yes, so I will
+
+1:7:35
+
+Now I will start.
+
+1:8:00
+
+Okay. So now we'll see some other thing. What are the design principle for that?
+
+1:8:10
+
+So design principles is like scalability. Like I have already discussed with you.
+
+1:8:17
+
+Scalability this ability to handle increasing load. Okay. Maybe if you want to add more servers you can add. Reliability says system continues functioning without
+
+1:8:30
+
+failures, so system is reliable or not. Availability, the system remains accessible when it is needed.
+
+1:9:00
+
+like protect data from unauthorized access, maintainability like easy to update and fix and extend.
+
+1:9:06
+
+And the next is like cost effective. So if you talk about the cost effective, that means to say like if you have designed a system, that is a cost efficient or not.
+
+1:9:16
+
+Because I've discussed with you, if it is not cost efficient, maybe you have like if you want to change some plan or if you have like add something, then it may increase the cost also.
+
+1:9:28
+
+So while designing, so you have to
+
+1:9:30
+
+also maintain the cost efficiency like balance performance with the budget.
+
+1:9:34
+
+What are the supporting principle like loose coupling, like minimizing dependencies between components,
+
+1:9:40
+
+high cohesion, like keep related functions together in one module, single responsibility principle,
+
+1:9:48
+
+like each module should have one clear purpose and you can say drive with, don't repeat yourself, like avoid
+
+1:9:55
+
+code duplication. So these are the principle.
+
+1:9:59
+
+principle. Now, what are the system design tools and techniques? So I think you are familiar with this kind of tool. If I talk about the diagram and modeling tools like draw and I. How many of you know the draw. How many of you know the draw. How many of you know the draw. Are you familiar with this tool or not?
+
+1:10:29
+
+for like flow diagram, if you want to design any flow diagram, any system diagram.
+
+1:10:34
+
+So you can use this draw.
+
+1:10:36
+
+or diagram.net.
+
+1:10:38
+
+Amit, you can just type draw.
+
+1:10:41
+
+So you have everything.
+
+1:10:43
+
+If you want to draw any flow chart, any kind of thing, so you can do this.
+
+1:10:48
+
+Then you'll see chart or whimsical figma, like professional online tools for collaborative diagram.
+
+1:10:56
+
+You may also write these are very useful, especially for
+
+1:10:59
+
+for students, okay?
+
+1:11:01
+
+Yeah, it's open source.
+
+1:11:05
+
+Then plant UML and Mermad.
+
+1:11:07
+
+So text based dynamic for budget control.
+
+1:11:10
+
+So for example, I draw a microservice architecture for e-commerce system
+
+1:11:14
+
+using draw down I.O to visualize services and their interactions.
+
+1:11:18
+
+So these are like some tools or techniques like that are used for the system designing.
+
+1:11:23
+
+If you want to design anything,
+
+1:11:25
+
+and say these tools are very helpful.
+
+1:11:29
+
+Okay, so these are the like diagrammatic and modeling tool.
+
+1:11:33
+
+Remember, these are the diagrammatic if you want to make any diagram or any model, then you can use.
+
+1:11:40
+
+If you talk about the data design tool like DB, I think DB ever use, DB, like you all are familiar.
+
+1:11:47
+
+This tool is used for the, by the users.
+
+1:11:51
+
+Like if you don't want to write the queries, you can use this tool.
+
+1:11:55
+
+It is like user friendly.
+
+1:11:58
+
+friendly.
+
+1:11:59
+
+MySQL work page provides visual schema design and SQL.
+
+1:12:03
+
+ER or studio used to enterprise level based modeling.
+
+1:12:07
+
+So what are the advantage of these tools like easy to visualize a schema and relationship?
+
+1:12:12
+
+Automatically generate SQL scripts, synchronize changes between model and database.
+
+1:12:19
+
+And what are the limitations?
+
+1:12:20
+
+Like can become complex and very large schemas and geoite tools may not support.
+
+1:12:27
+
+tools may not support all database equally.
+
+1:12:31
+
+Then they are just as you may also like for diagrammatic, these are the tools for database.
+
+1:12:38
+
+D-Bever is like a very important tool.
+
+1:12:41
+
+For industry purpose, mostly like people use this D-B-B-WR.
+
+1:12:46
+
+Then what is the architecture and simulation tool?
+
+1:12:50
+
+The C-4 model.
+
+1:12:51
+
+I've described system and multiple level like contacts, container, component code.
+
+1:12:56
+
+and code.
+
+1:12:57
+
+Then the enterprise architecture, like comprehensive tool for large-scale system modeling, J-neeter
+
+1:13:03
+
+or location, they are very good.
+
+1:13:05
+
+Like tools for load and performance testing.
+
+1:13:07
+
+They are used for load and load.
+
+1:13:09
+
+So for example, use J-meter to simulate 10,000 concrete user for chat application to test
+
+1:13:16
+
+scalability.
+
+1:13:18
+
+So this is very important tool.
+
+1:13:20
+
+Like if you are to like in this system design models.
+
+1:13:25
+
+system design model subject like we have a lab in IT
+
+1:13:29
+
+until like we try to use these kind of tools.
+
+1:13:33
+
+Okay?
+
+1:13:34
+
+So it's very like user-friendly and user-efficient.
+
+1:13:38
+
+Then what are the prototyping tools like Figman, Bosmec,
+
+1:13:42
+
+like useful for wire framing, UI and UJX?
+
+1:13:46
+
+Adobe, like I think Adobe HD, like I think
+
+1:13:50
+
+Adobe HD is like different for creating interactive prototypes.
+
+1:13:54
+
+prototype.
+
+1:13:56
+
+Then what are the advantages like helps visualize user flow early,
+
+1:14:02
+
+encourages stack holders feedback.
+
+1:14:06
+
+Then the next question is what is the limitations.
+
+1:14:08
+
+So limitation like it does not cover
+
+1:14:12
+
+back of architectural design.
+
+1:14:15
+
+So the next is like if you say
+
+1:14:20
+
+what are the URL shortner system like case studies.
+
+1:14:23
+
+So first thing is like requirement.
+
+1:14:27
+
+So convert long URLs to short ones and redirect quickly.
+
+1:14:33
+
+Then design like huge hashing for keys, cash for speed and database,
+
+1:14:40
+
+spreading for scalability.
+
+1:14:43
+
+And then focus is low latency and scalability.
+
+1:14:47
+
+And maybe you can use the tools for draw.
+
+1:14:49
+
+I.O for architecture, DB,
+
+1:14:51
+
+and for databases.
+
+1:14:52
+
+database.
+
+1:14:53
+
+For example, like food delivery system, like if you want to design, like components may be like user
+
+1:15:01
+
+name, restaurant, menus, order processing, delivery payments.
+
+1:15:06
+
+What is the architecture like microservices with even private communication?
+
+1:15:11
+
+And what are the techniques like catching, load balancing, database parsing, and what kind of
+
+1:15:17
+
+tools you may use like this is lucid chart for architecture.
+
+1:15:21
+
+for architecture, J meter for performance testing.
+
+1:15:26
+
+So these are the things that today I want to discuss maybe the rest of the thing I will discuss
+
+1:15:36
+
+in the next class.
+
+1:15:38
+
+So Darsan are you there?
+
+1:15:41
+
+So just last minute, do you have any doubt?
+
+1:15:45
+
+Maybe in the next class I will continue and I will discuss it again.
+
+1:15:51
+
+Okay, so Ankara, I am done for today. I will discuss other things next class.
+
+1:16:21
+
+Thank you.

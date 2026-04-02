@@ -1,0 +1,255 @@
+1. Computer Networking
+	It's the process of interconnecting two or more.
+	Networking, interconnecting to remote computer devices like laptop, mobile, server, printers so that they can communicate and
+		share data resource and services.
+
+2. Need of Networking
+	Resource Sharing
+		(Ex: a single printer can serve an entire office)
+	Communication
+	Data Sharing
+		Its likefile, images, databases can be accessed by multiple users.
+	Scalability
+		(Businesses can be expand their operation across countries using global network)
+	Reliability
+		(if one server is fails, another in the network can take over).
+
+
+3. Basic Networking Components
+	IP Address
+		An IP Address is like the home address of your divice on a network.
+		It uniquely identifies a device so that data knows where to go.
+		It is basically two types: IPV4 32 bits, IPE6, 128bit.
+		(Whenever we connect to the network, everytime you get a new IP addresses.)
+	MAC Address
+		MAC Address is the fingureprint of your device, or serial number or permanent nameplate in your house.
+		(MAC Address is a fixed and unique to our device)
+	Router
+		It's like a traffic police of the internet so it's connect different network together and decides where data should go.
+	Switch
+		It connects many computer inside same network and make sure that data should goes to the right place.
+	Hub
+		It's like basic device that connects multiple computers but sends data to all, not just intended one.
+
+ 
+	Gateway:
+		It's like a translater b/w two different networks or protocol.
+		It translates data so that device from one network can talk to the device at another network.
+	DNS(Domain Name Server):
+		It converts human readable names into IP addresses.
+		Ex: DNS converts www.google.com to IP Address.
+	Modem:
+		It convert digital signal to analog signal.
+	Firewall:
+		It's like a security guard for your network.
+		It is between network and the devices. It decides what data is followed.
+	Access Point(AP):
+
+
+4. OSI(Open Systems Interconnection)
+	Its a conceptual framework that explains how data travel from one computer to another through network.
+	It developed by ISO(International Organization for the Standardization.
+	It has seven layers:
+	Application Layer
+	Presentation Layer
+	Session Layer
+	Transport Layer
+		:
+	Network Layer
+		:It is responsible for routing data between different networks. It uses logical addressing (like IP addresses) and routing protocols to determine
+		the best path for data to travel from the source to the destination.
+	Data Link Layer
+		:It's envelope with the receiver's address
+		Puts address on the data and ensures error free delivery between two directly connected devices.
+	Physical Layer
+		: It's the actual physical connection b/w devices. 
+		Responsible for sending row data in 0, 1 as elactrical signal, light, pulsar, radio waves through cables and wires.
+
+
+5. TCP(Transmission Control Protocol) / IP(Internet Protocol)
+	Its developed in 1970s by the U.S. Department Defense that is DARPA for ARPANET, early internet.
+	ARPANET known early internet.
+	All devices computers, Iots, smartphones, satellite uses the TCP/IP to connect to the internet.
+	Goal:
+		The data is send by the sender arrives safely and correctly at the receiver end,
+			to do this data is broken down into a smaller packets before being sent,
+			then data arrives safely and resembled in the correct order when they reach their destination.
+		This helps prevent errors.
+
+6. TCP / IP layers
+	Application Layer
+		HTTP, HTTPS, POP3, DNS, they all work on the application layer. 
+	Transport Layer
+		It ensures data is delivered currectly between applications. 
+	Network Layer
+		Its responsible for addressing and routing data across network.
+	Network Access Layer
+		Here harware label communication.
+
+1:44:00
+
+
+
+Questions
+1. If your laptop shows "Connected to Wi-Fi" but website doesn't open, which layer(s) of OSI are most likely working fine?
+a. Physical & Data link layer
+b. Transport & Application
+c. Network & Transport 
+d. Only Application
+Ans -> a
+	Explain:
+	It is connected but data is not transferring. If data is not tranfer then the 'Physical' & 'Data link layer' is working fine but 'Network Layer' is not woring.
+	So the above the 'Network layer' will not work properly.
+
+2. In WhatsApp communication, where does end-to-end encryption primarily occur?
+a. Network Layer
+b. Presentation Layer
+c. Application Layer
+d. Transport Layer
+Ans -> b
+	In the presentation Layer encryption and decryption handled.
+	In this layer we takecare about the safe conversation between two entities.
+
+3. Which OSI layer is responsible for reordering packets that arrives out of sequence?
+a. Data Link layer
+b. Transport Layer
+c. Network Layer
+d. Application Layer
+And -> b
+
+4. You are on a Skype call. Which protocol is most likely used at the Transport Layer?
+a. TCP(because reliability is critical)
+b. UDP(because speed is critical)
+c. IP(because routing is needed)
+d. HTTP(because it's used for all applications)
+Ans -> b
+
+5. Which layer ensures end-to-end delivery between processes running on two different computers?
+a. Network layer
+b. Transport layer
+c. Data link layer
+d. Session layer 
+Ans -> b
+	Network layer ensures host-to-host delivery, but transport layer ensures end-to-end delivery.
+
+6. An Ethernet frame is currupted during transamission. Which layer detects this error?
+a. Physical
+b. Data Link
+c. Transport
+d. Application
+Ans -> b
+	Data Link layer ensures data will be transfer error-free.
+
+7.Which two switched communicate directly, which OSI layer is involved?
+a. Physical + Data Link
+b. Physical + Network
+c. Network + Transport
+d. Application + Session
+Ans -> a
+	Switches only deal with the MAC addresses and signals.
+	MAC addresses means 'Data Link' and signals means 'Physical'.
+
+8. Two websites share the same IP address but still serve different content. Which protocol feature makes this possible?
+a. TCP Port Numbers
+b. HTTP Host Header (Application Layer)
+c. MAC Address Filtering
+d. DNS Cache
+Ans -> b
+
+9. If a network layer cable is unplugged which OSI layer fails first?
+a. Physical
+b. Data Link
+c. Network
+d. Transport
+Ans -> a
+
+10. A packet is transmmited successfully across the internet, the receiving application reports "Unsupported File Format". 
+Which OSI payer is responsible for this failure?
+a. Application
+b. Transport
+c. Presentation
+d. Network
+Ans -> c
+	File Format is takecare by Presentation Layer.
+
+11. If an IP packet is fragmented across multiple networks, Which OSI layer is responsible for reassembling the fragments?
+a. Data Link Layer
+b. Network Layer
+c. Transport Layer
+d. Application Layer
+Ans -> b
+	The network layer handles fragmentation.
+
+12. You are troubleshooting a network issue:
+The ping command (ICMP) works, but the web browser cannot load websites.
+Which OSI layer is likely failing?
+a. Physical
+b. Network
+c. Transport
+d. Application
+Ans -> d
+
+13. Which of the following is not the layer in TCP/IP model
+a. Application
+b. Transport
+c. Session
+d. Network
+Ans -> c
+
+14. In TCP/IP, the internet layer is equivalent to which OSI layer?
+a. Transport Layer
+b. Network Layer
+c. Data Link Layer
+d. Session Layer
+Ans -> b
+
+15.If the TCP/IP stack didnot have the Transport layer: what would most likely happen?
+a. No physical transmission would be possible
+b. IP Address would not be assigned
+c. Application would have no error control or reliable delivery
+d. DNS should stop working
+Ans -> c
+
+16. Which of the following correctly matches protocols to their TCP/IP layer?
+a. HTTP - Transport Layer
+b. IP - Internet Layer
+c. TCP - Internet Layer
+d. Ethernet - Application Layer
+Ans -> b
+
+17. A packet is sent from one computer to another. At which TCP/IP layer is the IP address checked?
+a. Application Layer
+b. Transport Layer
+c. Internet Layer
+d. Network Access Layer
+Ans -> c
+
+18. In TCP/IP, fragmentation is handled differently compared to OSI. At which layer does IP fragmentation occur, and why doesn't TCP handle it?
+a. TCP layer, because it manages reliable delivery
+b. IP Layer, because it deals with maximum transmission unit (MTU)
+c. Data link Layer, because MTU belongs here
+d. Application Layer, because large messages need to be split
+Ans -> b
+
+19. A packet is routed from source to destination across 5 routers.
+At which layers of the TCP/IP model do changes occur at every hop?
+a. Application and Transport layers
+b. Network and Data Link Layers
+c. Only Network Layer
+d. Transport and Session Layers
+Ans -> b
+
+20. A TCP connection is established using the three-way-handshake.
+Which OSI layers are involved in this process?
+a. Network + Transport
+b. Transport + Application
+c. Transport only
+d. Data Link + Transport
+Ans -> d
+
+21. You open a gmail in a browser. Which OSI layers are involved when the server encrypts your email before sending it to you?
+a. Application + Network
+b. Application + Presentation
+c. Presentation + Transport
+d. Session + Transport
+Ans -> b

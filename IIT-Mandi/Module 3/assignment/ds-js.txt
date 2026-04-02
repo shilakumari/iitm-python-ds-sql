@@ -1,0 +1,94 @@
+1. What is relation among following function? f1(n)=logn, f2(n)=n^0.00000000001
+	Answer: f1(n) = O(f2(n))
+2. What is the relation among following function: f1(n)=10n, f2(n)=nlog(n), f3(n)=2^n, f4(n)=n^n
+	Answer: n < nlog(n) < 2^n < n^n
+
+3. What algorithm will you use if your array is almost sorted?
+	Bubble Sort
+4. Which algorithm make more number of swap in case of already sorted array?
+	Selection Sort
+5. Is Bubble sort also in-place algorithm?
+	Yes.
+
+6. Least Recently Used(LRU) cache using "Doubly Linked List"
+	LRU Cache is a chaching mechanism that stores a limited number of elements and 
+		removes the least recently used item when the cache reaches its maximum capacity.
+	1. get(key):
+		Returns the value of the key if it exists in the cache, otherwise return -1.
+	2. put(key, value):
+		Insert new key,value pair into the cache. 
+		If the cache is full, remove the least recently used(LRU) key.
+
+7. Recurrence relation of binary search
+	T(n) = T(n/2) + 1
+8. When will the lowerbound(x)==upperbound(x)?
+	When the element is not present in the array.
+9. we divide by selecting the n/3 and 2n/3 elements and proceed? Will the complexity remain the same or change?
+	Recurrence relation is T(n)=T(n/3)+c
+	T(n)=O(logn)
+
+10. If both array sorted and arr2[0] is greater than arr1[len(arr1)-1],
+		It means every element of arr1 is smaller than the arr2.
+		And number of comparison = n, 
+		Coping = 2n (if both array has different size then (n+m)), that is merged array size.
+
+		Hence T.C=Ω(n)
+
+11. Quick sort time complexity
+	It is inplace because not uses extra space.
+	best and average: T(n) = 2T(n/2) + Θ(n), T.C. = O(n^2)
+	worst: T(n) = T(n-1) + Θ(n), T.C = O(nlogn)
+
+12. Queen Problem T.C and Space Complexity
+	T.C = O(n^n) or O(n!)
+	S.C = O(n^2)
+13. Subset sum problem
+
+
+14. Application of Greedy Algorithms
+	i. Kruskal's and prim's ALgorithm(Minimum Spanning Tree)
+	ii. Huffman Coding (Data Compression): peek to node with minimum frequncy to merge first.
+	iii. Dijkstra's Algorithm (Shortest Path): Expend the node with the smallest tentaive distance.
+	iv. Fractional Knapsack Problem: Always pick the item with highest value-to-weight ratio.
+15. Is MST(Minimum Spanning Tree) is unique?
+	Yes, if edge-weight are distinct.
+	If more edges with same weight then more than 1 MST is possible.
+	Ex: Edges = 3, same weights = 1.
+		no.of ways = n!/(n-1)!(n - (n-1))!
+		= 3!/2!(3-2)! = 3
+
+16. Prims Algorithm, kruskal's Algortihm data structure uses
+	Primes -> Priority Queue
+	Kruskal's -> Union-Find
+
+JAVASCRIPT
+1. Array Methods (push, pop, shift, unshift)
+	shif - remove from start, unshift - add from start 
+	splice():
+		// Remove two elements starting from index 1 (banana and orange)
+		let removed = fruits.splice(1, 2);
+		console.log(fruits); // ["apple", "grapes", "pineapple"]
+		console.log(removed); // ["banana", "orange"]
+	includes():
+		let fruits = ["apple", "banana", "orange"];
+		console.log(fruits.includes("banana")); // true
+
+2. string method:
+	toLowerCase(), toUpperCase()
+	let name = "BICKY";
+	console.log(name.toLowerCase()); // "bicky"
+
+3. HOF
+	Higher-Order Functions, instead of writing long loops, we use forEach, map, filter, and reduce to transform, filter, and aggregate data.
+
+4. Declare a number, a string ("10"). Try to use operators: +, -, *, /.
+	let m = 5
+	let n = "10"
+	console.log(m + n, typeof(m + n)) // 510 string
+	console.log(m / n, typeof(m / n)) // 0.5 numbr
+
+	let m = 5
+	let n = "abc"
+	console.log(m + n, typeof(m + n)) // 5abc string
+	console.log(m * n, typeof(m * n)) // NaN NaN
+	console.log(m / n, typeof(m / n)) // NaN NaN

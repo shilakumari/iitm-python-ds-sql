@@ -1,0 +1,244 @@
+1. HTML
+	HTML (HyperText Markup Language) is the standard language used to create and structure web pages.
+	It provides the skeleton or structure of a webpage by using different elements like 
+		headings, paragraphs, links, forms, tables, images, audio, and video.
+
+
+2. Analogy of Web Technologies
+	HTML can be thought of as the structural framework of a house (walls, floors, rooms).
+	CSS is like the paint and colors that decorate the house (styling).
+	JavaScript is equivalent to the electricity and switches that provide functionality.
+
+
+3. HTML Tags and Elements
+	Tags are pieces of code enclosed in angle brackets that instruct the browser on how to display content.
+	Example of a tag: <p>
+		Elements consist of the start tag, content, and end tag altogether. For example, <p>This is a paragraph</p> is an element.
+	Tags only: <p>
+	Element: <p>This is a paragraph</p>
+	Elements can be of three types:
+
+	Block-level elements (e.g., <div>, <p>, headings like <h1>) — These elements take up the full width available, starting on a new line.
+	Inline elements (e.g., <span>, <a>, <strong>, <img>) — These elements only take up as much width as necessary and do not start on a new line.
+	Empty elements (e.g., <br>, <img>, <input>) — These elements do not have closing tags.
+	
+	Example:
+		<p>This is a paragraph element with <strong>strong</strong> text inline.</p>
+		<br>
+		<img src="image.jpg" alt="Image description">
+	
+
+4. Attributes in HTML Elements
+	Attributes provide additional information about HTML elements and are included inside the opening tag.
+	Example attributes include src and alt for images, or href for anchor tags.
+
+	Example:
+		<img src="assets/images/profile.jpg" alt="My Profile Photo" width="150">
+		<a href="https://example.com">Visit Example</a>
+
+
+5. Basic HTML Document Structure
+	A basic HTML document has the following structure:
+	<!DOCTYPE html>
+	<html lang="en">
+	<head>
+	  <meta charset="UTF-8">
+	  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	  <title>Page Title</title>
+	</head>
+	<body>
+	  <!-- Page Content -->
+	</body>
+	</html>
+	<!DOCTYPE html> declares the HTML5 document type.
+	<html lang="en"> defines the root element and language.
+	<head> contains meta-information like encoding and viewport.
+	<title> sets the page title shown on the browser tab.
+	<body> contains the visible content.
+
+
+6. Semantic HTML Tags
+	Semantic tags clearly describe their meaning to the browser and developer.
+
+	Key semantic tags include:
+		<header>: Represents introductory content or navigation links.
+		<nav>: Contains navigation links.
+		<main>: The main content of the document.
+		<section>: A thematic grouping of content, usually with a heading.
+		<article>: A self-contained piece of content.
+		<footer>: Footer for the document or a section.
+
+	Example:
+		<header>
+		  <h1>My Profile</h1>
+		  <nav>
+		    <a href="#about">About</a>
+		    <a href="#skills">Skills</a>
+		    <a href="#projects">Projects</a>
+		    <a href="#contact">Contact</a>
+		  </nav>
+		</header>
+		<main>
+		  <section id="about">
+		    <img src="assets/images/profile.jpeg" alt="My Profile Photo" width="150">
+		    <p>Hello, I am Rich. I am learning HTML and CSS.</p>
+		  </section>
+		  <!-- Other sections -->
+		</main>
+		<footer>
+		  <p>© 2025 My Portfolio</p>
+		</footer>
+
+7. Creating Tables in HTML
+	Tables are used for displaying data in a tabular format.
+
+	Important tags:
+	<table>: Defines the table.
+	<tr>: Table row.
+	<th>: Table header cell.
+	<td>: Table data cell.
+
+	Example:
+	<section id="skills">
+	  <h2>My Skills</h2>
+	  <table border="1">
+	    <tr>
+	      <th>Skill</th>
+	      <th>Experience</th>
+	    </tr>
+	    <tr>
+	      <td>Python</td>
+	      <td>6 years</td>
+	    </tr>
+	    <tr>
+	      <td>JavaScript</td>
+	      <td>3 years</td>
+	    </tr>
+	  </table>
+	</section>
+
+
+8. Articles to Represent Projects
+	The <article> tag represents a self-contained composition.
+
+	Example:
+	<section id="projects">
+	  <h2>Projects</h2>
+	  <article>
+	    <h3>AI Chatbot</h3>
+	    <p>A simple chatbot prototype built with Python and API calls for demonstration.</p>
+	    <a href="#">Repository</a> | <a href="#">Live Demo</a>
+	  </article>
+
+	  <article>
+	    <h3>JavaScript DOM Manipulation</h3>
+	    <p>Built with vanilla JavaScript for learning DOM manipulation.</p>
+	  </article>
+	</section>
+
+
+9. Creating Forms in HTML
+	Forms allow user input and submitting data.
+
+	Important form elements:
+	<form>: Container for input elements, with attributes such as action (URL to send data) and method (GET or POST).
+	<label>: Defines labels for inputs, connected with for attribute.
+	<input>: Single-line input fields of types like text, email, radio, checkbox.
+	<textarea>: Multi-line input.
+	<fieldset>: Groups related inputs with a visible box.
+	<legend>: Title for a fieldset.
+	<button>: Button for submitting or resetting forms.
+
+	Example:
+	<section id="contact">
+	  <h2>Contact Me</h2>
+	  <form action="#" method="post">
+	    <fieldset>
+	      <legend>Send a Message</legend>
+	      <label for="name">Name:</label>
+	      <input type="text" id="name" name="name" placeholder="Your full name" required>
+	
+	      <label for="email">Email:</label>
+	      <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+	      <label for="subject">Subject:</label>
+	      <input type="text" id="subject" name="subject" placeholder="What is this about?" required>
+
+	      <label for="message">Message:</label>
+	      <textarea id="message" name="message" rows="5" placeholder="Write your message here" required></textarea>
+
+	      <p>Preferred Contact Method:</p>
+	      <input type="radio" id="contactEmail" name="contactMethod" value="email" checked>
+	      <label for="contactEmail">Email</label>
+	      <input type="radio" id="contactPhone" name="contactMethod" value="phone">
+	      <label for="contactPhone">Phone</label>
+
+	      <p>Interests:</p>
+	      <input type="checkbox" id="webDev" name="interest" value="webDev">
+	      <label for="webDev">Web Development</label>
+	      <input type="checkbox" id="machineLearning" name="interest" value="machineLearning">
+	      <label for="machineLearning">Machine Learning</label>
+
+	      <button type="submit">Send Message</button>
+	    </fieldset>
+	  </form>
+	</section>
+
+10. Audio and Video Elements
+	Modern HTML supports embedding audio and video files with built-in controls.
+
+	<audio> tag for audio files, supports controls attribute.
+	<video> tag for video files, supports attributes like width, height, and controls.
+	<source> tag specifies the media source and type inside the audio or video tag.
+
+	Example:
+	<section id="media">
+	  <h2>Media</h2>
+	  <audio controls>
+	    <source src="assets/media/greeting.mp3" type="audio/mpeg">
+	    Your browser does not support the audio element.
+	  </audio>
+
+	  <video width="320" height="240" controls>
+	    <source src="assets/media/intro.mp4" type="video/mp4">
+	    Your browser does not support the video tag.
+	  </video>
+	</section>
+
+
+11. Embedding YouTube Videos with <iframe>
+	Use the <iframe> tag to embed YouTube videos. Set width, height, source URL, and optional attributes like allowfullscreen.
+
+	Example:
+	<iframe width="560" height="315" src="https://www.youtube.com/embed/exampleVideoID" 
+		  title="HTML for Beginners" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 	allowfullscreen>
+	</iframe>
+
+
+12. Debugging Common HTML Errors
+	Common errors include:
+	Missing closing tags (e.g., </head>, </body>)
+	Improperly nested elements
+	Missing required attributes (e.g., href in anchor tags)
+	Not closing tags like <input> or <img> correctly (in HTML5 <input> and <img> are self-closing).
+	When debugging, ensure proper tag usage, correct nesting, and attribute presence.
+
+	Example of a corrected snippet:
+	<head>
+	  <title>My Page</title>
+	</head>
+	<body>
+	  <h1>Heading</h1>
+	  <p>Paragraph</p>
+	</body>
+	
+
+13. HTML Terms Quick Quiz
+	Q1: Which tag is used for hyperlinks?
+	Anchor tag <a>
+
+	Q2: What does the "alt" attribute mean?
+	"alt" stands for Alternate Text. It provides a textual description of an image when it fails to load.
+
+	Q3: Which tag is used to add line breaks?
+	<br> tag is used for line breaks.

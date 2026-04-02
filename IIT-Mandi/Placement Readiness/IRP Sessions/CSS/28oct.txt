@@ -1,0 +1,730 @@
+CSS Basics Complete Reference - Student Notes
+
+Table of Contents
+	CSS Fundamentals
+	Ways to Apply CSS
+	CSS Syntax
+	CSS Selectors
+	CSS Specificity
+	Element Types
+	Display Property
+	Box Model
+	Best Practices
+	Common Issues & Solutions
+
+
+1. CSS Fundamentals
+	What is CSS?
+		CSS = Cascading Style Sheets
+		Purpose: 
+			Controls the presentation and layout of HTML documents
+		Separation of Concerns:
+			HTML for structure, CSS for styling
+		Cascading:
+			Styles flow down from parent to child elements
+
+	Key Concepts
+		Selector: Targets HTML elements to style
+		Property: What aspect to style (color, size, etc.)
+		Value: How to style it (red, 16px, etc.)
+		Declaration: Property + Value pair
+		Rule: Selector + Declaration block
+
+
+2. Ways to Apply CSS
+	1. Inline CSS
+		Applied directly to HTML elements using the style attribute.
+	<h1 style="color: blue; font-size: 24px;">Inline Styled Heading</h1>
+	<p style="background-color: yellow; padding: 10px;">Inline styled paragraph</p>
+	Pros:
+		✅ Quick for testing
+		✅ Highest specificity
+	Cons:
+	❌ Hard to maintain
+	❌ No reusability
+	❌ Mixes content with presentation
+	❌ Not recommended for production
+
+	2. Internal CSS
+		CSS written inside <style> tags in the HTML document's head.
+		<!DOCTYPE html>
+		<html>
+		<head>
+		    <style>
+		        h1 {
+		            color: green;
+		            text-align: center;
+		        }
+		        .highlight {
+		            background-color: yellow;
+		            padding: 5px;
+		        }
+		    </style>
+		</head>
+		<body>
+		    <h1>Internal CSS Example</h1>
+		    <p class="highlight">This paragraph is highlighted.</p>
+		</body>
+		</html>
+	Pros:
+		✅ Better than inline
+		✅ Can use selectors and classes
+		✅ Good for single-page styling
+	Cons:
+		❌ Not reusable across pages
+		❌ Makes HTML files larger
+	
+	3. External CSS (Recommended)
+		CSS written in separate .css files and linked to HTML.
+	HTML file:
+		<!DOCTYPE html>
+		<html>
+		<head>
+		    <link rel="stylesheet" href="styles.css">
+		</head>
+		<body>
+		    <h1>External CSS Example</h1>
+		    <p class="intro">This uses external CSS.</p>
+		</body>
+		</html>
+	styles.css file:
+		h1 {
+		    color: navy;
+		    font-family: Arial, sans-serif;
+		}
+		.intro {
+    		    color: #666;
+    		    font-size: 18px;
+    		    line-height: 1.6;
+		}
+	Pros:
+		✅ Best practice for production
+		✅ Reusable across multiple pages
+		✅ Easier maintenance
+		✅ Better performance (browser caching)
+		✅ Clean separation of concerns
+
+
+3. CSS Syntax
+	Basic Rule Structure
+	selector {
+	    property: value;
+	    property: value;
+	}
+
+	Detailed Example
+	h1 {                    /* Selector */
+	    color: blue;        /* Declaration: property: value; */
+	    font-size: 24px;    /* Each declaration ends with semicolon */
+	    text-align: center;
+	}                       /* Closing brace */
+
+	CSS Comments
+	/* This is a single-line comment */
+
+	/*
+	This is a
+	multi-line comment
+	*/
+
+	h1 {
+	    color: blue; /* Inline comment */
+	}
+
+	Important Syntax Rules
+		Semicolons are required after each declaration
+		Colons separate properties from values
+		Braces group declarations for a selector
+		Case-insensitive but lowercase is convention
+		Whitespace is generally ignored
+
+
+4. CSS Selectors
+	Element Selectors
+		Target HTML elements by their tag name.
+		h1 { color: blue; }      /* All h1 elements */
+		p { font-size: 16px; }   /* All paragraphs */
+		div { border: 1px solid gray; }  /* All divs */
+
+	Class Selectors
+		Target elements by their class attribute (reusable).
+		.highlight { background-color: yellow; }
+		.button { padding: 10px 20px; }
+		.text-center { text-align: center; }
+
+	HTML Usage:
+		<p class="highlight">Highlighted paragraph</p>
+		<button class="button">Click me</button>
+		<div class="text-center">Centered text</div>
+
+	Multiple Classes:
+		<button class="button highlight">Button with multiple classes</button>
+
+
+5. ID Selectors
+	Target elements by their id attribute (unique per page).
+		#header { background-color: navy; }
+		#sidebar { width: 300px; }
+		#footer { text-align: center; }
+
+	HTML Usage:
+		<div id="header">Page Header</div>
+		<div id="sidebar">Sidebar Content</div>
+		<div id="footer">Page Footer</div>
+
+	Important: Each ID should be used only once per page!
+
+
+6. Attribute Selectors
+	Target elements based on their attributes.
+	/* Elements with specific attribute value */
+	input[type="text"] { border: 2px solid blue; }
+	a[target="_blank"] { color: red; }
+
+	/* Elements with any value for attribute */
+	[title] { border-bottom: 1px dotted; }
+
+	/* Partial attribute matching */
+	img[src*="thumb"] { border: 1px solid gray; }
+	a[href^="https"] { color: green; }
+	a[href$=".pdf"] { color: red; }
+
+
+7. Combinators
+	Descendant Selector (space)
+		/* Any p inside any div */
+		div p { color: blue; }
+
+	Child Selector (>)
+		/* Direct p children of div only */
+		div > p { color: red; }
+
+	Adjacent Sibling (+)
+		/* p immediately after h1 */
+		h1 + p { font-weight: bold; }
+
+	General Sibling (~)
+		/* All p elements after h1 */
+		h1 ~ p { margin-left: 20px; }
+
+
+8. Pseudo-classes
+	Target elements in specific states.
+
+	/* Link states */
+	a:link { color: blue; }
+	a:visited { color: purple; }
+	a:hover { color: red; }
+	a:active { color: orange; }
+
+	/* Form states */
+	input:focus { outline: 2px solid blue; }
+	input:valid { border-color: green; }
+	input:invalid { border-color: red; }
+
+	/* Structural pseudo-classes */
+	li:first-child { font-weight: bold; }
+	li:last-child { border-bottom: none; }
+	tr:nth-child(even) { background-color: #f2f2f2; }
+	tr:nth-child(odd) { background-color: white; }
+
+
+9. Pseudo-elements
+	Target specific parts of elements.
+
+	/* First letter and first line */
+	p::first-letter { font-size: 2em; }
+	p::first-line { font-weight: bold; }
+
+	/* Before and after content */
+	.quote::before { content: '"'; }
+	.quote::after { content: '"'; }
+
+
+10. CSS Specificity
+	Specificity Hierarchy (Most to Least Specific)
+		Inline styles - style="..." (1000 points)
+		IDs - #header (100 points)
+		Classes, pseudo-classes, attributes - .class, :hover, [type="text"] (10 points)
+		Elements and pseudo-elements - div, ::before (1 point)
+
+	Specificity Calculation
+	/* Specificity: 1 (1 element) */
+	p { color: black; }
+
+	/* Specificity: 10 (1 class) */
+	.highlight { color: yellow; }
+	
+	/* Specificity: 11 (1 class + 1 element) */
+	p.highlight { color: blue; }
+
+	/* Specificity: 100 (1 ID) */
+	#special { color: red; }
+
+	/* Specificity: 111 (1 ID + 1 class + 1 element) */
+	div#special.highlight { color: green; }
+
+	/* Specificity: 1000 (inline style) */
+	<p style="color: orange;">Inline style wins</p>
+
+	Specificity Example
+		<p id="special" class="highlight">What color will this text be?</p>
+	
+		p { color: black; }              /* Specificity: 1 */
+		.highlight { color: yellow; }    /* Specificity: 10 */
+		p.highlight { color: blue; }     /* Specificity: 11 */
+		#special { color: red; }         /* Specificity: 100 */
+	
+	Result: The text will be red because the ID selector has the highest specificity.
+
+	The !important Declaration
+		p { color: black !important; }
+		Overrides all other declarations regardless of specificity
+		Use sparingly - makes CSS harder to maintain
+		Avoid in production unless absolutely necessary
+
+	Tips for Managing Specificity
+		Keep specificity low - use classes more than IDs
+		Avoid !important - fix specificity issues properly
+		Use more specific selectors instead of !important
+		Organize CSS from least to most specific
+	
+	Element Types
+		Block Elements
+			Characteristics:
+				Take full width available
+				Start on a new line
+				Can set width, height, margin, padding
+				Stack vertically
+				Force line breaks before and after
+
+			Common Block Elements:
+				<div>Division</div>
+				<p>Paragraph</p>
+				<h1>Heading</h1>
+				<ul><li>List item</li></ul>
+				<section>Section</section>
+				<article>Article</article>
+				<header>Header</header>
+				<footer>Footer</footer>
+			CSS Example:
+				.block-example {
+				    width: 300px;
+				    height: 100px;
+				    background-color: lightblue;
+				    margin: 20px;
+				    padding: 15px;
+				    border: 2px solid navy;
+				}
+
+		Inline Elements
+			Characteristics:
+				Take only necessary width
+				Don't start on new line
+				Cannot set width or height
+				Vertical margin/padding may not work as expected
+				Flow with surrounding text
+			Common Inline Elements:
+				<span>Span</span>
+				<a href="#">Link</a>
+				<strong>Strong</strong>
+				<em>Emphasis</em>
+				<code>Code</code>
+				<img src="image.jpg" alt="Image">
+			CSS Example:
+				.inline-example {
+				    background-color: yellow;
+				    padding: 5px 10px; /* Horizontal padding works */
+				    margin: 0 15px;    /* Horizontal margin works */
+				    /* width: 200px; ❌ This won't work */
+				    /* height: 50px; ❌ This won't work */
+				}
+		Inline-Block Elements
+			Characteristics:
+				Combine benefits of both block and inline
+				Flow inline (don't start new line)
+				Accept block properties (width, height, etc.)
+				Useful for layouts
+			CSS Example:
+				.inline-block-example {
+				    display: inline-block;
+				    width: 150px;
+				    height: 50px;
+				    background-color: lightgreen;
+				    margin: 10px;
+				    padding: 10px;
+				    vertical-align: top; /* Controls alignment */
+				}
+			Comparison Example
+				<div class="block">Block Element</div>
+				<span class="inline">Inline</span>
+				<span class="inline">Inline</span>
+				<span class="inline-block">Inline-Block</span>
+				<span class="inline-block">Inline-Block</span>
+				.block {
+				    background: lightblue;
+				    width: 200px;
+				    height: 50px;
+				    margin: 10px;
+				}
+				.inline {
+				    background: yellow;
+				    padding: 10px;
+				    margin: 10px;
+				}
+				.inline-block {
+				    display: inline-block;
+				    background: lightgreen;
+				    width: 100px;
+				    height: 50px;
+				    margin: 10px;
+				}
+
+
+11. Display Property
+	Common Display Values
+	/* Hide element completely (removes from layout) */
+	.hidden {
+	    display: none;
+	}
+
+	/* Convert block element to inline */
+	.block-to-inline {
+	    display: inline;
+	}
+
+	/* Convert inline element to block */
+	.inline-to-block {
+	    display: block;
+	}
+
+	/* Inline-block for flexible layouts */
+	.flexible-box {
+	    display: inline-block;
+	}
+
+	/* Table-like behavior */
+	.table-layout {
+	    display: table;
+	}
+
+	.table-row {
+	    display: table-row;
+	}
+
+	.table-cell {
+	    display: table-cell;
+	    vertical-align: middle;
+	}
+
+	Display: none vs Visibility: hidden
+	/* Removes element from layout completely */
+	.display-none {
+	    display: none;
+	}
+
+	/* Hides element but preserves its space */
+	.visibility-hidden {
+	    visibility: hidden;
+	}
+
+	Example:
+	<p>Before hidden element</p>
+	<p class="display-none">This won't take space</p>
+	<p class="visibility-hidden">This will take space but be invisible</p>
+	<p>After hidden element</p>
+
+
+12. Box Model
+	Box Model Components
+	Every element is a rectangular box consisting of (from inside out):
+
+	Content - The actual content (text, images)
+	Padding - Space between content and border
+	Border - Line around the padding
+	Margin - Space outside the border
+Visual Representation
+┌─────────────────────────────────────┐
+│              MARGIN                 │
+│  ┌───────────────────────────────┐  │
+│  │           BORDER              │  │
+│  │  ┌─────────────────────────┐  │  │
+│  │  │        PADDING          │  │  │
+│  │  │  ┌─────────────────┐    │  │  │
+│  │  │  │     CONTENT     │    │  │  │
+│  │  │  └─────────────────┘    │  │  │
+│  │  └─────────────────────────┘  │  │
+│  └───────────────────────────────┘  │
+└─────────────────────────────────────┘
+Box Model Properties
+Content
+.content-example {
+    width: 200px;
+    height: 100px;
+}
+
+Padding (Inside Space)
+.padding-example {
+    /* All sides */
+    padding: 20px;
+    
+    /* Vertical | Horizontal */
+    padding: 10px 20px;
+    
+    /* Top | Horizontal | Bottom */
+    padding: 10px 20px 15px;
+    
+    /* Top | Right | Bottom | Left (clockwise) */
+    padding: 10px 15px 20px 25px;
+    
+    /* Individual sides */
+    padding-top: 10px;
+    padding-right: 15px;
+    padding-bottom: 20px;
+    padding-left: 25px;
+}
+
+Border
+.border-example {
+    /* Shorthand: width style color */
+    border: 2px solid blue;
+    
+    /* Individual properties */
+    border-width: 2px;
+    border-style: solid;
+    border-color: blue;
+    
+    /* Individual sides */
+    border-top: 1px solid red;
+    border-right: 2px dashed green;
+    border-bottom: 3px dotted blue;
+    border-left: 4px double black;
+}
+
+Border Styles:
+	solid - Solid line
+	dashed - Dashed line
+	dotted - Dotted line
+	double - Double line
+	groove - 3D grooved border
+	ridge - 3D ridged border
+	inset - 3D inset border
+	outset - 3D outset border
+	none - No border
+	hidden - Hidden border
+	Margin (Outside Space)
+	.margin-example {
+	    /* All sides */
+	    margin: 20px;
+	    
+	    /* Vertical | Horizontal */
+	    margin: 10px 20px;
+	    
+	    /* Top | Horizontal | Bottom */
+	    margin: 10px 20px 15px;
+    
+	    /* Top | Right | Bottom | Left (clockwise) */
+	    margin: 10px 15px 20px 25px;
+    
+	    /* Individual sides */
+	    margin-top: 10px;
+	    margin-right: 15px;
+	    margin-bottom: 20px;
+	    margin-left: 25px;
+	    
+	    /* Center horizontally */
+	    margin: 0 auto;
+	}
+
+Box Sizing
+Content-box (Default)
+.content-box {
+    box-sizing: content-box; /* Default */
+    width: 200px;
+    padding: 20px;
+    border: 5px solid black;
+    /* Total width = 200 + 40 + 10 = 250px */
+}
+Border-box (Recommended)
+.border-box {
+    box-sizing: border-box;
+    width: 200px;
+    padding: 20px;
+    border: 5px solid black;
+    /* Total width = 200px (padding and border included) */
+}
+
+/* Apply to all elements (common practice) */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+Complete Box Model Example
+.box-model-demo {
+    /* Content */
+    width: 300px;
+    height: 150px;
+    
+    /* Padding */
+    padding: 25px;
+    
+    /* Border */
+    border: 5px solid #333;
+    
+    /* Margin */
+    margin: 30px auto;
+    
+    /* Visual styling */
+    background-color: #f0f0f0;
+    text-align: center;
+    
+    /* Box sizing */
+    box-sizing: border-box;
+}
+
+
+13. Best Practices
+CSS Organization
+/* 1. Reset/Base styles */
+* {
+    box-sizing: border-box;
+}
+
+/* 2. Typography */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* 3. Layout components */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 4. UI components */
+.button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+}
+
+/* 5. Utilities */
+.text-center { text-align: center; }
+.margin-bottom { margin-bottom: 20px; }
+
+Naming Conventions
+/* Use meaningful class names */
+.navigation-menu { }        /* ✅ Good */
+.nav { }                   /* ✅ Acceptable */
+.blue-text { }             /* ❌ Bad - describes appearance */
+
+/* Use kebab-case */
+.user-profile-card { }     /* ✅ Good */
+.userProfileCard { }       /* ❌ Avoid camelCase */
+.user_profile_card { }     /* ❌ Avoid snake_case */
+Performance Tips
+/* Avoid expensive selectors */
+.container > .item { }     /* ✅ Good */
+* { }                      /* ❌ Slow - selects everything */
+.container .item .link { } /* ❌ Slow - deep nesting */
+
+/* Use shorthand properties */
+margin: 10px 20px;         /* ✅ Good */
+margin-top: 10px;          /* ❌ Verbose */
+margin-bottom: 10px;
+margin-left: 20px;
+margin-right: 20px;
+Common Issues & Solutions
+Specificity Problems
+/* Problem: Low specificity rule not applying */
+.button { color: blue; }
+a { color: red; }          /* This wins for <a class="button"> */
+
+/* Solution: Increase specificity */
+a.button { color: blue; }  /* Now this wins */
+Box Model Confusion
+/* Problem: Element larger than expected */
+.box {
+    width: 200px;
+    padding: 20px;
+    border: 5px solid black;
+    /* Total width = 250px */
+}
+
+/* Solution: Use border-box */
+.box {
+    box-sizing: border-box;
+    width: 200px;
+    padding: 20px;
+    border: 5px solid black;
+    /* Total width = 200px */
+}
+
+Margin Collapsing
+/* Problem: Margins between elements collapse */
+.item {
+    margin-bottom: 20px;
+}
+.item + .item {
+    margin-top: 20px;
+}
+/* Gap between items = 20px (not 40px) */
+
+/* Solution: Use padding or flexbox */
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+CSS Not Loading
+<!-- Check file path -->
+<link rel="stylesheet" href="styles.css">  ✅
+<link rel="stylesheet" href="style.css">   ❌ Wrong filename
+
+<!-- Check media type -->
+<link rel="stylesheet" href="styles.css" type="text/css">  ✅
+
+
+13. Quick Reference
+CSS Reset (Starter Template)
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+Common Selectors Cheat Sheet
+Selector	Example	Description
+element	p	All paragraphs
+.class	.highlight	Elements with class="highlight"
+#id	#header	Element with id="header"
+*	*	All elements
+element.class	p.intro	Paragraphs with class="intro"
+element, element	h1, h2	All h1 and h2 elements
+element element	div p	Paragraphs inside divs
+element > element	div > p	Direct paragraph children of divs
+element + element	h1 + p	Paragraph immediately after h1
+[attribute]	[title]	Elements with title attribute
+Box Model Shorthand
+/* Padding/Margin shorthand patterns */
+padding: 10px;              /* All sides */
+padding: 10px 20px;         /* Vertical | Horizontal */
+padding: 10px 20px 30px;    /* Top | Horizontal | Bottom */
+padding: 10px 20px 30px 40px; /* Top | Right | Bottom | Left */
+Helpful Resources
+MDN CSS Reference
+CSS Tricks
+W3Schools CSS Tutorial
+CSS Specificity Calculator
+Can I Use - Browser compatibility

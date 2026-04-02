@@ -1,0 +1,143 @@
+4 March
+1. Given a sorted array, our goal is to find an element x in the array.
+Find the middle index, compare the element with it, if it is less than consider the left half of array,
+	otherwise consider right half of array.
+	T(n) = T(n/2) + O(1)
+	By applying master theorm, T(n)=O(logn)
+
+	def find_x(arr,n):
+		l=0, h=n-1
+		while l<=h:
+			mid=(l+h)//2
+			if arr[mid]==x:
+				return mid
+			elif arr[mid]>x:
+				h=mid-1
+			else:
+				l=mid+1
+		return -1
+
+2. Given a set of n points on a circle p1,p2,...,pn, each having coordinates (xi, yi).
+The first point is the leftmost point and the point s are arranged in clockwise order as they appear
+on the circle.
+Find the rightmostpoint on the circle in O(logn) time.
+
+	def find_rightmost_point(points, l, h):
+		if low==high:
+			return points[low]
+		mid=(l+h)//2
+		if points[mid][0]<points[mid+1][0]:
+			return find_rightmost_point(points, mid+1, h)
+		else:
+			return find_rightmost_point(points, l, mid)
+
+	#Wrapper function to call the recursive function
+	def find_rightmost(points):
+		return find_rightmost_point(points, 0, len(points)-1)	
+
+	points = [(-5,0),(-3,4),(0,5),(3,4),(5,0),(3,-4),(0,-5),(-3,-4)]
+	rightmost = find_rightmost(points)
+	print(rightmost)
+
+
+6 March
+1.Q. find first element that appears in an array, x=19, arr=[11, 13, 16, 19, 19, 21, 29, 89, 90, 99].
+	Approach 1:
+		Apply linear search, once we found the element then return it's index.
+		But time complexity is O(n).
+	Approach 2:
+		Apply binary search, once the element is found towards the left.
+		Time complexity is O(logn)
+	def find_first_occurence(arr, x):
+		l=0, h=len(arr)-1
+		found_at=-1
+		while l<=h:
+			mid=l+(h-l)//2
+			if arr[mid]==x:	
+				found_at=mid
+				h=mid-1
+			elif arr[mid]>x:
+				h=mid-1
+			else:
+				l=mid+1
+		return found_at
+
+2. Lower Bound
+	Lower Bound of x is the position of the first element in an array that is greater than or equal to x.
+	x=19
+	arr=[11,12,19,19,19,21,29,89]
+	Lowerbound of x is equal to 3.
+	LB(arr,n, x){
+		l=1, h=n+1
+		while(l<h){
+			mid=(l+h)/2
+			if(arr[mid]<x){
+				l=mid+1
+			}else{
+				h=mid
+			}
+		}
+		return l
+	}
+	Time Complexity:
+		At each iteration of loop size of array is reducing to half.
+		Recurrence relation is T(n)=T(n/2)+c , or T(n)=T(n/2)+1
+			a=1, b=2, f(n)=1
+			According to Master Theorm:
+				Compare n^(log_b(a)) to f(n)
+				log_b(a)=log_2(1)=0
+				n^(log_b(a))=n^0=1
+			n^(log_b(a)) = f(n) case-2 satisfied
+			T(n)=O(n^(log_b(a))logn)
+			= O((1)logn)
+			= O(logn)	
+		T.C=O(logn)
+
+3. Upper Bound
+	Upper bound of x is the position of the first element in an array that is greater than x.
+	x=19
+	arr=[11,12,19,19,19,21,29,89]
+	Upperbound of x is equal to 6
+	UB(arr,n, x){
+		l=1, h=n+1
+		while(l<h){
+			mid=(l+h)/2
+			if(arr[mid]<=x){
+				l=mid+1
+			}else{
+				h=mid
+			}
+		return l
+	}
+	Time Complexity:
+		At each iteration of loop size of array is reducing to half.
+		Recurrence relation is T(n)=T(n/2)+c , or T(n)=T(n/2)+1
+			a=1, b=2, f(n)=1
+			According to Master Theorm:
+				Compare n^(log_b(a)) to f(n)
+				log_b(a)=log_2(1)=0
+				n^(log_b(a))=n^0=1
+			n^(log_b(a)) = f(n) case-2 satisfied
+			T(n)=O(n^(log_b(a))logn)
+			= O((1)logn)
+			= O(logn)	
+		T.C=O(logn)
+		
+4. Find the number of x's present in an sorted array.
+	Upperbound(x)-lowerbound(x)
+	Note:
+	It takes logarithmic time to find not only one element in a sorted array but also the whole
+	range of that element in that array.
+
+
+Q1.When will the lowerbound(x)==upperbound(x)?
+Ans: When the element is not present in the array.
+
+Q2. Suppose instead of selecting the middle element, 
+we divide the array into three parts by selecting the n/3 and 2n/3 elements and
+proceed with the search in the correspondingsegment?
+Will the complexity remain the same or change?
+Ans: Recurrence relation is T(n)=T(n/3)+c
+	T(n)=O(logn)
+
+

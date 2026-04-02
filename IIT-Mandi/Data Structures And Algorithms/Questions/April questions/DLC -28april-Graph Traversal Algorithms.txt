@@ -1,0 +1,29 @@
+1. The main characteristic of the BFS alforithm
+-> It explores vertices in layers, visiting all neighbors before going deeper
+
+2. Which data structure is used by BFS to keep track of the nodes to visit next?
+-> Queue
+
+3. Time complexity of BFS
+-> O(V+E)
+
+4. In the BFS algorithm, what happens when a node's neighbor is visited?
+-> It is marked as visited and enqueued
+
+5. What is a key use case of BFS?
+-> Finding the shortest path in an undirected, unweighted graph
+
+6. True about the DFS algorithm?
+-> It explores as far as possible along each branch before backtracking
+
+7. Which data structure can be used to implement DFS?
+-> Stack
+
+8. The primary difference between BFS and DFS
+-> BFS uses a queue while DFS uses a stack
+
+9. A correct pseudocode for BFS
+-> While the queue is not empty, dequeue the node, then explore all its neighbors
+
+10. Which graph feature can BFS help identify?
+-> Whether the graph is connected 

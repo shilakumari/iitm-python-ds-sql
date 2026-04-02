@@ -1,0 +1,271 @@
+1. Function
+	A function is a reusable block of code that performs a specific task.
+	Functions help to avoid repetition by allowing the same piece of code to be executed multiple times by simply calling the function using its name.
+
+	Why we need functions:
+	Reusability: Write once, use multiple times.
+	Easier maintenance: Changes are made in one place.
+	Modularity: Break complex problems into smaller chunks.
+
+	In JavaScript, functions have additional special qualities.
+	For example, functions are "first-class citizens," meaning they can be stored in variables, passed as arguments, and returned from other functions.
+
+
+2. Types of Functions in JavaScript
+	Functions in JavaScript can be categorized based on their declaration or usage. There are about ten types, including:
+
+	Function Declaration (Named Function): 
+		Traditional way to define a function.
+
+	Function Expression: Function assigned to a variable.
+
+	Arrow Function: Concise syntax with lexical this binding.
+
+	Anonymous Function: Function without a name.
+
+	Immediately Invoked Function Expression (IIFE): Executed immediately after creation.
+
+	Higher Order Function: Takes a function as argument or returns a function.
+
+	Fallback Function: Functions that provide default implementation.
+
+	Constructor Function: Used to create objects with new keyword.
+
+	Generator Function: Functions that can pause and resume.
+
+	Async Function: Functions that work with promises and asynchronous operations.
+
+	Examples
+	Function Declaration / Named Function
+		function add(a, b) {
+		  return a + b;
+		}
+		console.log(add(2, 3)); // 5
+
+	Function Expression	
+		const add = function(a, b) {
+		  return a + b;
+		};
+		console.log(add(2, 3)); // 5
+
+	Arrow Function	
+		const square = n => n * n;
+		console.log(square(5)); // 25
+
+
+3. Hoisting in Functions
+	Hoisting is JavaScript's default behavior of moving declarations to the top of a scope before code execution.
+
+	Function declarations are fully hoisted: 
+		both the function name and body are hoisted.
+	Function expressions and arrow functions are not hoisted like declarations; 
+		only their variable declarations are hoisted and initialized with undefined.
+
+	Example
+	Function Declaration Hoisting
+	sayHi(); // Works!
+	function sayHi() {
+	  console.log('Hi');
+	}
+
+	Function Expression Hoisting
+	sayHello(); // Error: sayHello is not a function
+	const sayHello = function() {
+	  console.log('Hello');
+	};
+	
+	Arrow Function Hoisting
+	square(5); // Error: Cannot access 'square' before initialization
+	const square = n => n * n;
+
+
+4. Arrow Functions: Features and `this` Binding
+	Arrow functions provide a concise syntax and do not have their own this context. 
+	Instead, they inherit this from the surrounding lexical scope.
+	Benefits:
+		Shorter syntax.
+		No own this, useful when you want to keep lexical scoping.
+	Important:
+		Arrow functions are not suitable as methods in objects when you want this to refer to the object.
+
+	Example of this issue with arrow function in object
+		const obj = {
+		  count: 0,
+		  increment: () => {
+		    this.count++;
+		  }
+		};
+	obj.increment();
+	console.log(obj.count); // 0 because arrow function does not bind `this` to obj
+
+	Fix with regular function
+		const obj = {
+		  count: 0,
+		  increment() {
+		    this.count++;
+		  }
+		};
+		obj.increment();
+		console.log(obj.count); // 1
+
+
+5. Function Parameters: Default, Rest, and Arguments Object
+	Default Parameters
+		Functions can have default values for parameters when arguments are not passed.
+	Example:
+		function greet(name = 'Guest') {
+		  console.log('Hello', name);
+		}
+		greet(); // Hello Guest
+		greet('Joel'); // Hello Joel
+
+	Dependency in Default Parameters
+		Parameters can depend on earlier parameters, but order matters.
+	Example:
+		function sum(a = 1, b = a + 1) {
+		  console.log(a + b);
+		}
+		sum(); // 3
+		sum(2, 3); // 5
+	
+	// Swapping order causes error
+	function sum(b = a + 1, a = 1) {
+	  console.log(a + b);
+	}
+	sum(); // ReferenceError
+
+	Rest Parameters
+		The rest parameter syntax ...args collects all remaining arguments into an array.
+	Example:
+		function sum(...nums) {
+		  return nums.reduce((a, b) => a + b, 0);
+		}
+	console.log(sum(1, 2, 3)); // 6
+
+	Arguments Object
+	An array-like object representing the arguments passed to a function.
+	Not a real array; limited methods.
+	Not available in arrow functions.
+	Example:
+		function show() {
+		  console.log(arguments);
+		  console.log(arguments.length);
+		  console.log(arguments[0]);
+		}
+		show('A', 'B', 'C');
+
+
+6. Spread Operator
+	The spread operator ... expands elements of an iterable (like array or object) into individual elements.
+
+	Difference between Rest and Spread:
+		Rest collects multiple elements into an array (used in function parameters).
+		Spread expands an array or object into individual elements (used in function calls, array/object literals).
+	Spread with Array
+		const arr = [1, 2, 3];
+		console.log(Math.max(...arr)); // 3
+	Spread with Object
+		const base = {
+		  name: 'A',
+		  meta: { team: 'X' }
+		};
+		const user = {
+		  ...base,
+		  role: 'admin'
+		};
+		user.meta.team = 'Y';
+		console.log(base.meta.team); // 'Y' because meta object is referenced, not copied
+		console.log(user.role); // 'admin'
+	Note: Spread creates a shallow copy. Nested objects still reference the same memory.
+
+
+7. `this` Binding in JavaScript Functions
+	this keyword usually refers to the object from which a function is called.
+
+	In regular functions, this depends on how the function is called.
+	Arrow functions do not have their own this; they use this from lexical scope.
+	Losing this context when extracting method
+		const obj = {
+		  x: 1,
+		  say() { console.log(this.x); }
+		};
+		const s = obj.say;
+		s(); // undefined or error because `this` is lost
+		obj.say(); // 1
+
+	Binding a function to a specific this using call, apply, and bind:
+		call : Calls the function immediately with a specified this and arguments.
+		apply : Same as call but arguments are passed as an array.
+		bind : Returns a new function with this bound to the specified object.
+	Examples:
+	function show(prefix) {
+	  console.log(prefix, this.x);
+	}
+	const obj = { x: 42 };
+
+	// call
+	show.call(obj, 'call'); // 'call 42'
+
+	// apply
+	show.apply(obj, ['apply']); // 'apply 42'
+
+	// bind
+	const boundShow = show.bind(obj, 'bind');
+	boundShow(); // 'bind 42'
+
+
+8. setTimeout with Regular vs Arrow Functions and `this`	
+	When using setTimeout, the behavior of this differs between regular functions and arrow functions.
+
+	Regular functions have their own this. When called inside setTimeout, this is either global or undefined (in strict mode).
+	Arrow functions inherit this from the enclosing scope.
+	Example:
+		const mod = {
+		  x: 1,
+		  bad: function() {
+		    setTimeout(function() {
+		      console.log(this.x); // undefined because `this` here is not mod
+		    }, 100);
+		  },
+		  good: function() {
+		    setTimeout(() => {
+		      console.log(this.x); // 1 because arrow function uses `this` from 'good' function
+		    }, 100);
+		  }
+		};
+		mod.bad(); // undefined
+		mod.good(); // 1
+
+
+9. Closures in JavaScript
+	A closure is a function that remembers the environment in which it was created,
+	allowing access to outer function's variables even after the outer function has finished executing.
+	Example:
+		function outer() {
+		  let x = 10;
+		  return function inner() {
+		    console.log(x);
+		  };
+		}
+		const fn = outer();
+		fn(); // 10
+	Here, inner forms a closure that keeps the variable x alive and accessible even after the outer function has returned.
+
+
+10. Var vs Let in Loops and Closures
+	var is function-scoped, while let is block-scoped. This affects closures inside loops, especially with asynchronous calls like setTimeout.
+	Example with var:
+		for (var i = 1; i <= 3; i++) {
+		  setTimeout(() => console.log(i), 100);
+		}
+		// Output: 4 4 4
+	
+	// Explanation: single `i` variable is shared and after loop ends `i` becomes 4.
+	Example with let:
+		for (let i = 1; i <= 3; i++) {
+		  setTimeout(() => console.log(i), 100);
+		}
+		// Output: 1 2 3
+	
+	// Explanation: each iteration has a new `i` due to block scope.
+	Using let fixes the closure problem in loops

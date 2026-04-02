@@ -1,0 +1,157 @@
+1. Quickly Sort it
+Write Quick sort algorithm to sort the numbers in ascending order.
+arr = [3, 5, 0, 9, 8]
+#Output = [0, 3, 5, 8, 9]
+n = len(arr)
+	def partition(arr, low, high):
+	    i = low - 1
+	    pivot = arr[high]
+	    for j in range(low, high):
+	        if arr[j] < pivot:
+	            #swap i, j
+	            i += 1
+	            arr[i], arr[j] = arr[j], arr[i]
+	    #At the end place the pivot at the correct position
+	    arr[i + 1], arr[high] = arr[high], arr[i + 1]
+	    return i + 1
+
+	def quick_srt(arr, n, low, high):
+	    if low < high:
+	        pi = partition(arr, low, high)
+	        quick_srt(arr, n, low, pi - 1)
+	        quick_srt(arr, n, pi + 1, high)
+
+	quick_srt(arr, n, 0, n - 1)
+	print(arr)#[0, 3, 5, 8, 9]
+
+2. Merge Sorting
+Write Merge sort algorithm to sort the numbers in ascending order.
+arr = [3, 5, 0, 9, 8]
+#Output = [0, 3, 5, 8, 9]
+n = len(arr)
+	def  merge_arr(arr, l, mid, h):
+	    n1 = mid - l + 1
+	    n2 = h - mid
+	    left = arr[l:mid+1]
+	    right = arr[mid+1:h+1]
+	    i = 0
+	    j = 0
+	    k = l
+	    while i < n1 and j < n2:
+	        if left[i] <= right[j]:
+	            arr[k] = left[i]
+	            i += 1
+	        else:
+	            arr[k] = right[j]
+	            j += 1
+	        k += 1
+	    #Remaining elements from left
+	    while i < n1:
+	        arr[k] = left[i]
+	        i += 1
+	        k += 1
+	    #Remaining elements from right
+	    while j < n2:
+	        arr[k] = right[j]
+	        j += 1
+	        k += 1
+
+	def merge_srt(arr, l, h):
+	    if l < h:
+	        mid = (l + h) // 2
+	        merge_srt(arr, l, mid)
+	        merge_srt(arr, mid + 1, h)
+	        merge_arr(arr, l, mid, h)
+	merge_srt(arr2, 0, n - 1)
+	print(arr2)#[0, 3, 5, 8, 9]
+
+3. Count Inversions!(Using Merge Sort)
+Given an array of n integers, find its inversion count.
+Inversion Count for an array indicates - how far (or close) the array is from being sorted.
+If the array is already sorted then inversion count is 0. If the array is sorted in reverse order that inversion count is the maximum.
+Formally speaking, two elements a[i] and a[j] form an inversion if a[i] > a[j] and i < j.
+arr = [8, 4, 2, 1]
+n = len(arr)
+#Explaination: given array has six inversions (8,4),(8,2),(8,1),(4,2),(4,1),(2,1)
+#Output = 6
+	def merge_subarray(arr, l, mid, r):
+	    n1 = mid - l + 1
+	    n2 = r - mid
+	    left = arr[l:mid+1]
+	    right = arr[mid+1:r+1]	
+	    i = 0
+	    j = 0
+	    k = l
+	    count = 0
+	    while i < n1 and j < n2:
+	        if left[i] <= right[j]:
+	            arr[k] = left[i]
+	            i += 1
+	        else:
+	            arr[k] = right[j]
+	            j += 1
+	            count += (n1 - i)
+	        k += 1
+	    #Remaining element from left
+	    while i < n1:
+	        arr[k] = left[i]
+	        i += 1
+	        k += 1
+	    #Remaining element from right
+	    while j < n2:
+	        arr[k] = right[j]
+	        j += 1
+	        k += 1
+	    return count
+
+	def mrg_srt(arr, l, r):
+	    c = 0
+	    if l < r:
+	        mid = (l + r) // 2
+	        c += mrg_srt(arr, l, mid)
+	        c += mrg_srt(arr, mid + 1, r)
+	        c += merge_subarray(arr, l, mid, r)
+	    return c
+	count_inversion = mrg_srt(arr, 0, n - 1)
+	print(count_inversion)#6
+
+4. Opp Merge Sort
+Write a program for merge sort algorithm such that it reverses the list in descending order.
+n = 5
+arr = [2, 3, 1, 4, 5]
+#Output = [5, 4, 3, 2, 1]
+	def  merge_arr(arr, l, mid, h):
+	    n1 = mid - l + 1
+	    n2 = h - mid
+	    left = arr[l:mid+1]
+	    right = arr[mid+1:h+1]	
+	    i = 0
+	    j = 0
+	    k = l
+	    while i < n1 and j < n2:
+	        if left[i] >= right[j]:
+	            arr[k] = left[i]
+	            i += 1
+	        else:
+	            arr[k] = right[j]
+	            j += 1
+	        k += 1
+	    #Remaining elements from left
+	    while i < n1:
+	        arr[k] = left[i]
+	        i += 1
+	        k += 1
+	    #Remaining elements from right
+	    while j < n2:
+	        arr[k] = right[j]
+	        j += 1
+	        k += 1
+
+	def merge_srt(arr, l, h):
+	    if l < h:
+	        mid = (l + h) // 2
+	        merge_srt(arr, l, mid)
+	        merge_srt(arr, mid + 1, h)
+	        merge_arr(arr, l, mid, h)
+	merge_srt(arr, 0, n - 1)
+	print(arr)#[5, 4, 3, 2, 1]

@@ -1,0 +1,351 @@
+1. Linkedlist
+A linked list is a non-primitive linear data structure where elements are stored in nodes. Key properties include:
+
+Dynamic Size: The size changes during runtime by adding or deleting nodes.
+Non-contiguous Memory Allocation: Nodes are stored in scattered memory locations.
+Sequential Access: Data cannot be accessed randomly by index as arrays; traversal starts from the head node sequentially.
+Example: Consider linked list with elements 10 -> 20 -> 30 -> 40 -> null, head points to 10. To access 40, you start from head and traverse sequentially through each node.
+
+
+Linked List vs Array
+
+expand_less
+Comparison between arrays and linked lists:
+
+Property	Array	Linked List
+Memory Allocation	Contiguous	Non-contiguous
+Size	Fixed	Dynamic
+Access Method	Random Access by index	Sequential Access
+Memory Overhead	No extra memory	Extra memory for pointer in each node
+Cache Performance	Better	Worse
+Use Cases:
+
+Use array if size is fixed and random access is required.
+Use linked list when frequent insertions/deletions happen, especially at the beginning.
+Linked lists are commonly used to implement stacks and queues for efficient insertions/deletions.
+
+Node Structure and Linked List Class
+
+expand_less
+The basic building block of a linked list is a Node which contains the data and a pointer to the next node.
+
+Node class example:
+
+class Node {
+  constructor(data) {
+    this.data = data;
+    this.next = null;
+  }
+}
+The LinkedList class maintains the head node and size.
+
+LinkedList class example:
+
+class LinkedList {
+  constructor() {
+    this.head = null;
+    this.size = 0;
+  }
+}
+
+Insertion in Linked List
+
+expand_less
+Insertion can be done in three ways:
+
+Insert at Beginning (Head) - Time Complexity: O(1)
+
+Create new node.
+Make new node's next point to current head.
+Update head to new node.
+Increment size.
+Example:
+
+insertAtBeginning(data) {
+  const newNode = new Node(data);
+  newNode.next = this.head;
+  this.head = newNode;
+  this.size++;
+}
+Insert at End - Time Complexity: O(n)
+
+Create new node.
+If list empty, head = new node.
+Else traverse to last node and set its next to new node.
+Increment size.
+Example:
+
+insertAtEnd(data) {
+  const newNode = new Node(data);
+  if (!this.head) {
+    this.head = newNode;
+  } else {
+    let current = this.head;
+    while(current.next) {
+      current = current.next;
+    }
+    current.next = newNode;
+  }
+  this.size++;
+}
+Insert at Position - Time Complexity: O(n)
+
+Check if position is valid.
+If position is 0, call insertAtBeginning.
+Traverse to node at position-1.
+Insert new node at that position by updating pointers.
+Increment size.
+Example:
+
+insertAtPosition(data, position) {
+  if(position < 0 || position > this.size) return false;
+  if(position === 0) {
+    this.insertAtBeginning(data);
+    return true;
+  }
+  const newNode = new Node(data);
+  let current = this.head;
+  for(let i = 0; i < position - 1; i++) {
+    current = current.next;
+  }
+  newNode.next = current.next;
+  current.next = newNode;
+  this.size++;
+  return true;
+}
+
+Displaying Linked List Elements
+
+expand_less
+To display linked list elements:
+
+Initialize a pointer current to head.
+Traverse nodes while current is not null.
+Append each node's data to a result string.
+Example:
+
+printList() {
+  if (!this.head) {
+    console.log('List is empty');
+    return;
+  }
+  let current = this.head;
+  let result = '';
+  while(current !== null) {
+    result += current.data + (current.next ? ' -> ' : '');
+    current = current.next;
+  }
+  console.log(result);
+}
+
+Deletion in Linked List
+
+expand_less
+Deletion can be performed in three ways:
+
+Delete from Beginning - Time Complexity: O(1)
+
+If list empty, return.
+Store head data.
+Move head to head.next.
+Decrement size.
+Return deleted data.
+Example:
+
+deleteFromBeginning() { if (!this.head) return null; const deletedData = this.head.data; this.head = this.head.next; this.size--; return deletedData; }
+
+
+2. **Delete from End** - Time Complexity: O(n)
+   - Traverse to second last node.
+   - Store last node's data.
+   - Set second last node's next to null.
+   - Decrement size.
+   - Return deleted data.
+
+   **Example:**
+   ```javascript
+deleteFromEnd() {
+  if (!this.head) return null;
+  if (!this.head.next) {
+    const deletedData = this.head.data;
+    this.head = null;
+    this.size--;
+    return deletedData;
+  }
+  let current = this.head;
+  while(current.next.next !== null) {
+    current = current.next;
+  }
+  const deletedData = current.next.data;
+  current.next = null;
+  this.size--;
+  return deletedData;
+}
+Delete at Position - Time Complexity: O(n)
+
+Check if position is valid.
+If position = 0, call deleteFromBeginning.
+Traverse to node before the position.
+Update pointers to remove target node.
+Decrement size.
+Return deleted data.
+Example:
+
+deleteAtPosition(position) { if(position < 0 || position >= this.size || !this.head) return null; if(position === 0) return this.deleteFromBeginning(); let current = this.head; for(let i = 0; i < position - 1; i++) { current = current.next; } const deletedData = current.next.data; current.next = current.next.next; this.size--; return deletedData; }
+
+
+Searching in Linked List
+
+expand_less
+To find the position of a data element:
+
+Initialize current pointer at head.
+Traverse nodes.
+If node data matches search value, return position.
+If not found, return -1.
+Time Complexity: O(n)
+
+Example:
+
+search(data) {
+  let current = this.head;
+  let position = 0;
+  while(current !== null) {
+    if(current.data === data) return position;
+    current = current.next;
+    position++;
+  }
+  return -1;
+}
+
+Finding Middle Node of a Linked List
+
+expand_less
+To find the middle node:
+
+Use two pointers: slow (moves one step) and fast (moves two steps).
+Initialize both at head.
+Move slow one step, fast two steps in a loop until fast is null or fast.next is null.
+Slow will point to the middle node.
+If the list has even length, return the second middle node.
+Example:
+
+findMiddle() {
+  let slow = this.head;
+  let fast = this.head;
+  while(fast !== null && fast.next !== null) {
+    slow = slow.next;
+    fast = fast.next.next;
+  }
+  return slow ? slow.data : null;
+}
+
+Reversing a Linked List
+
+expand_less
+To reverse the linked list:
+
+Use three pointers: previous (initially null), current (head), and next.
+Iterate through the list:
+Save next node.
+Change current's next pointer to previous.
+Move previous to current and current to next.
+Update head to previous.
+Time Complexity: O(n)
+
+Example:
+
+reverseList() {
+  let previous = null;
+  let current = this.head;
+  while(current !== null) {
+    let next = current.next;
+    current.next = previous;
+    previous = current;
+    current = next;
+  }
+  this.head = previous;
+}
+
+Detecting Cycle in a Linked List
+
+expand_less
+To detect if a cycle exists:
+
+Use slow and fast pointers.
+Move slow one step, fast two steps.
+If they meet at some node, cycle exists.
+If fast reaches null, no cycle.
+Example:
+
+hasCycle() {
+  if (!this.head || !this.head.next) return false;
+  let slow = this.head;
+  let fast = this.head;
+  while(fast !== null && fast.next !== null) {
+    slow = slow.next;
+    fast = fast.next.next;
+    if(slow === fast) return true;
+  }
+  return false;
+}
+
+Finding the Start Node of a Cycle
+
+expand_less
+Once a cycle is detected (slow == fast), to find the start node:
+
+Reset slow to head.
+Move both slow and fast one step at a time.
+The node where they meet is the start of the cycle.
+Example:
+
+detectCycleStart() {
+  if (!this.head) return null;
+  let slow = this.head;
+  let fast = this.head;
+  // Detect cycle
+  while(fast !== null && fast.next !== null) {
+    slow = slow.next;
+    fast = fast.next.next;
+    if (slow === fast) {
+      slow = this.head;
+      // Find cycle start
+      while(slow !== fast) {
+        slow = slow.next;
+        fast = fast.next;
+      }
+      return slow.data;
+    }
+  }
+  return null;
+}
+
+Doubly Linked List
+
+expand_less
+In a doubly linked list, each node has two pointers:
+
+next: points to the next node.
+previous: points to the previous node.
+This allows two-way traversal unlike singly linked lists.
+
+Properties:
+
+The previous pointer of the head node is null.
+The next pointer of the tail node is null.
+Insertion, deletion and search algorithms are similar to singly linked lists but require handling of two pointers for each operation.
+
+Node structure in doubly linked list example:
+
+class DoublyNode {
+  constructor(data) {
+    this.data = data;
+    this.next = null;
+    this.prev = null;
+  }
+}
+Benefits:
+
+Easier to navigate backward.
+Efficient insert/delete operations at both ends if head and tail pointers are maintained.

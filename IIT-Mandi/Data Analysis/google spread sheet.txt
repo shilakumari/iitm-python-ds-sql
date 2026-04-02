@@ -1,0 +1,94 @@
+1. Google spread sheet:
+	google- sheets.new
+	alternative to google spread sheet- Microspft excel
+
+	Prefered for quick analysis:
+		Spread sheet, database (Table form) 
+		
+2. chatgpt
+	It'a a LLM(Large Language Model). It has huge number of datasets.
+	Based on question, related data reproduced by chatgpt.
+
+Ex: 
+Q1. Create Employee-performance-rating sheets using google spread-sheet and fill the details using chatgpt.
+------	Created  with Employee id, performance rating and performance bucket.
+
+	Use chatgpt- I am looking to fill column in my google spread sheets.
+		I want to fill random numbers rating between 1 to 100.
+		how to do this?
+	Ans:
+		Select the cell- Enter formula:RANDBETWEEN(1, 100)
+		Press Enter
+		Drag the fill handle to fill additional cell.
+ 
+	chatgpt- I have a google spreadsheet with 3 columns in it.
+		Column A is called Employee Id and data in it ranges from 1 to 90 in increamenting fashion.
+		Column B is called Performance rating and data in it is random numbers ranging from 1 to 100.
+		Column C is an empty column which is called Performance Bucket.
+		I want to autometically assign the following buckets to each row which following the set of rules:
+			Outstanding if performance Rating is greater than or equal to 95.
+			Exceeded Expectations if greater than 80.
+			Met Expectations if greater than 70.
+			And did not meet expectations for all other cases.
+			How do i do this? i don't know code.
+	Ans:
+		Click on cell C- Enter formula: =IF(B2 >= 95, "Outstanding", 
+				IF(B2 > 80, "Exceeded Expectations", IF(B2 > 70, "Met Expectations", "Did Not Meet Expectations")))
+		Press Enter
+		Drag the fill handle to fill additional cell.
+
+	chatgpt- I would also like if you can add different color to each bucket that is assigned in the third column.
+		How can i do this autometically?
+		Can you code it for me and in such a way that i don't have to get into the specifics of the code.
+	Ans: 
+ 		Click on Extensions in the menu, then Apps Script.
+		Delete any code in the script editor and paste the following code:
+		function assignPerformanceBuckets() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var range = sheet.getRange("B2:B90"); // Adjust this range based on your data
+  var values = range.getValues();
+  var performanceBuckets = [];
+  
+  for (var i = 0; i < values.length; i++) {
+    var rating = values[i][0];
+    if (rating >= 95) {
+      performanceBuckets.push(["Outstanding"]);
+    } else if (rating > 80) {
+      performanceBuckets.push(["Exceeded Expectations"]);
+    } else if (rating > 70) {
+      performanceBuckets.push(["Met Expectations"]);
+    } else {
+      performanceBuckets.push(["Did Not Meet Expectations"]);
+    }
+  }
+  sheet.getRange(2, 3, performanceBuckets.length, 1).setValues(performanceBuckets); // Set values in column C
+  // Apply conditional formatting
+  var rules = sheet.getConditionalFormatRules();
+  rules.push(SpreadsheetApp.newConditionalFormatRule()
+    .whenTextEqualTo("Outstanding")
+    .setBackground("#00FF00") // Green
+    .setRanges([sheet.getRange("C2:C90")])
+    .build());
+  rules.push(SpreadsheetApp.newConditionalFormatRule()
+    .whenTextEqualTo("Exceeded Expectations")
+    .setBackground("#0000FF") // Blue
+    .setRanges([sheet.getRange("C2:C90")])
+    .build());
+  rules.push(SpreadsheetApp.newConditionalFormatRule()
+    .whenTextEqualTo("Met Expectations")
+    .setBackground("#FFFF00") // Yellow
+    .setRanges([sheet.getRange("C2:C90")])
+    .build());
+  rules.push(SpreadsheetApp.newConditionalFormatRule()
+    .whenTextEqualTo("Did Not Meet Expectations")
+    .setBackground("#FF0000") // Red
+    .setRanges([sheet.getRange("C2:C90")])
+    .build());
+
+  sheet.setConditionalFormatRules(rules);
+}
+		Save and run the script
+
+
+			
+	

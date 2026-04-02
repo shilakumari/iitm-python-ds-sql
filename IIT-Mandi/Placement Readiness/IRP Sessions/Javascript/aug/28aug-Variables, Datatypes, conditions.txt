@@ -1,0 +1,133 @@
+JavaScript is a case-sensitive language.
+//JavaScript essentials - Variables
+//In Java, C++:
+//int x = 10
+	
+//JavaScript Variables: var, let, const
+//'var' allows re-declaration.
+var a = 10
+var a = 25
+//'var' allows reassignment.
+a = 30	
+console.log(a)	
+
+//'let' doesnot allow re-declaration.
+let b = 20
+let y = 50
+//'let' allow re-assignment.
+b = 35
+console.log(b)
+
+//'const' doesnot allow re-declaration and reassignment.
+const c = 30
+console.log(c)
+		
+
+2. Datatypes
+	number, string, boolean, undefined, null, arrays, objects
+		let a = 10; //number
+		let name = "Bicky Dutta" //string
+		let char = 'a' //string
+	
+		//boolean
+		let isAdult = true
+		let isMale = false
+	
+		//undefined
+		let x;
+
+		//null
+		let y = null;
+
+		//array: It's dynamic in nature in JavaScript.
+		let list = [1, 2, 3, 4, 5, "Bicky", false, null]
+
+		//object: key-value pair
+		let obj = {name : "Bicky", age : 29, isMarried : true}
+
+	typeof: To check the type of the variable
+		colsole.log(typeof a) //number
+		colsole.log(typeof obj) //object
+
+
+3. Operators
+	Arithmetic Operator (multiplication and division > subtraction and addition)
+		: If both multiplication, division then execution will be left to right.
+		: If both subtraction, addition then execution will be left to right.
+	Logical Operator
+	Comparison Operator
+	Ex:
+	let a = 5
+	let b = 10
+	let c = 2
+	console.log(a+b) //15
+	console.log(b-a) //8
+	console.log(3*2) //6
+	console.log(10/2) //5
+	console.log(a + b * c) //25
+
+	
+4. Concatenation
+	let first = "Bicky"
+	let last = "Dutta"
+	console.log(first + " " + last) //Bicky Dutta
+	console.log(10 + '2') //102
+	
+	Type coersion:
+		JavaScript changing a type to a different type implicitly.
+		Ex:
+			console.log(10 + '2') //102
+			In this, 10 is converted to string by JavaScript.
+
+	Type Casting:
+		Changing a type to a different type explicitly by the programmer.
+		Ex:
+			let num = ''10'
+			num = Number(num)
+			console.log(num + 2) //12
+			
+5. Comparison Operators
+	let a = 10
+	let b = '10'
+	console.log(a < b) //false
+	console.log(a > b) //false
+	console.log(a <= b) //true
+	console.log(a >= b) //true
+	//loose equality
+	console.log(a == b) //true
+	//strict equality, it checks value and datatype both
+	console.log(a === b) //false
+	
+6. Logical Operators
+	console.log(true && true) //true
+	console.log(false && true) //false
+	console.log(true && false) //false
+	console.log(false || true) //true
+	console.log(false || true && false) //false
+
+
+
+
+Questions
+1. Declare a number, a string ("10"). Try to use operators: +, -, *, /.
+//use console.log(value and typeof)
+	let m = 5
+	let n = "10"
+	console.log(m + n, typeof(m + n)) // 510 string
+	console.log(m - n, typeof(m - n)) // -5 number
+	console.log(m * n, typeof(m * n)) // 50 number
+	console.log(m / n, typeof(m / n)) // 0.5 numbr
+
+	let m = 5
+	let n = "abc"
+	console.log(m + n, typeof(m + n)) // 5abc string
+	console.log(m - n, typeof(m - n)) // NaN NaN
+	console.log(m * n, typeof(m * n)) // NaN NaN
+	console.log(m / n, typeof(m / n)) // NaN NaN
+
+
+2. let x = 10
+   let y = typeof x
+   What will be the outout of "typeof y"?
+	console.log(typeof x)//number
+	console.log(typeof y)//string

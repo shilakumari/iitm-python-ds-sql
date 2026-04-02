@@ -1,0 +1,213 @@
+1. What will be the output?
+for (let i = 0; i < 2; i++) {
+    for (let j = 0; j < 2; j++) {
+        console.log('Hello');
+    }
+}
+--> "Hello" (printed 4 times)
+
+2. What will be the output?
+--> let result = '';
+for (let i = 1; i <= 3; i++) {
+    for (let j = 1; j <= 3; j++) {
+        result += (i * j) + ' ';
+    }
+}
+console.log(result)
+--> "1 2 3 2 4 6 3 6 9"
+
+3. How many times will the inner loop execute in the following code?
+for (let i = 0; i < 3; i++) {
+    for (let j = 0; j < 2; j++) {
+        // Some code
+    }
+}
+--> 6
+
+4. What will be the output
+for (let i = 0; i < 2; i++) {
+    for (let j = 0; j < 2; j++) {
+        console.log(i, j);
+    }
+}
+--> (0,0) (0,1) (1,0) (1,1)
+
+5. What is nested loop?
+--> A loop inside another loop
+
+6. Print pattern
+*
+*
+*
+*
+* * * * *
+function patternOfL(N) {
+  for(let i = 1; i <= N; i++){
+        if(i == N){
+            console.log(("* ").repeat(N));
+            break;
+        }
+        console.log("*");
+    }
+}
+
+const fs = require("fs");
+const input = fs.readFileSync(0, "utf8").trim();
+const N = Number(input);
+//console.log(N);
+
+patternOfL(N);
+
+7. Pattern Print- Binary Square
+Write a program to print a square pattern with alternating numbers based on the input number, N.
+Each row in the square pattern should alternate between the numbers 0 and 1.
+Note: Check Sample Input Output for better understanding
+input=2
+output=1 0
+       0 1
+function binarySquare(N){
+  for(let i = 1; i <= N; i++){
+        let str = ""
+        for(let j = 0; j < N; j++){
+            str += ((i + j) % 2)+" ";
+        }
+        console.log(str);
+    }
+}
+
+let fs = require("fs");
+let input = fs.readFileSync(0, "utf8").trim();
+let N = Number(input);
+//console.log(N);
+
+binarySquare(N);
+
+8. Print the pattern
+Input:n=1, m=2
+Output:
++/\/\+
++\/\/+
+function strangePattern(N,M){
+    for(let i = 1; i <= N; i++){
+        let str1 = "+";
+        let str2 = "+";
+        for(let j = 1; j <= M; j++){
+           str1 += "/\\"
+           str2 += "\\/"
+        }
+        str1 += "+";
+        str2 += "+";
+
+        console.log(str1 +"\n"+ str2);
+    }
+}
+
+
+let fs = require("fs");
+let input = fs.readFileSync(0, "utf8").trim().split(" ");
+let N = Number(input[0]);
+let M = Number(input[1]);
+//console.log(N, M);
+
+strangePattern(N,M);
+
+9. Print Square Pattern
+Given an integer N, you need to print a square pattern.
+Input: 4
+Output:
+* * * *
+*     *
+*     *
+* * * *
+function solve(n) {
+     for(let i = 1; i <= n; i++){
+        let str = "*"
+        for(let j = 1; j <= n; j++){
+            if(i == 1 || i == n){
+                str += "*".repeat(n - 2);
+                break;
+            }else{
+                str += " ";
+                break;
+            }
+
+        }
+
+        str += "*"
+        console.log(str);
+    } 
+}
+
+let fs = require("fs");
+let input = fs.readFileSync(0, "utf8").trim();
+let n = Number(input);
+//console.log(n);
+
+solve(n);
+
+10. Print the following pattern.
+n=5
+output:
+1
+12
+123
+1234
+12345
+1234
+123
+12
+1
+function numberPattern(N){
+      for(let i = 1; i <= N; i++){
+        let str = ""
+        for(let j = 1; j <= i; j++){
+            str += j;
+        }
+        console.log(str);
+    }
+
+    for(let i = N - 1; i >= 1; i--){
+        let str = ""
+        for(let j = 1; j <= i; j++){
+            str += j;
+        }
+        console.log(str);
+    }
+}
+let fs = require("fs");
+let input = fs.readFileSync(0, "utf8").trim();
+let N = Number(input);
+//console.log(N);
+numberPattern(N);
+
+11. Print the pattern of Inverted L
+n=5
+output:
+* * * * *
+*
+*
+*
+*
+function invertedL(N) {
+    for(let i = 1; i <= N; i++){
+        let str = ""
+        for(let j = 1; j <= N; j++){
+            if(i == 1){
+                str += "* ".repeat(N);
+                break;
+            }else{
+                str += "*";
+                break;
+            }
+
+        }
+        console.log(str);
+    }
+}
+
+let fs = require("fs");
+let input = fs.readFileSync(0, "utf8").trim();
+let N = Number(input);
+//console.log(N);
+
+invertedL(N);

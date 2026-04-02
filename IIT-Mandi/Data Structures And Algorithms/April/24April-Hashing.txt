@@ -1,0 +1,192 @@
+1. Why one more data structure (hashing)?
+	BST, AVL trees supports insert, delete, search in O(logn) time.
+	By using Hashing, can done in O(1) on an average.
+
+2. Direct Address Table
+	Store the key at the address
+	Ex: 4, 5, 6, 10, 100
+		create a 100 size table because the maximum value here is 100.
+		initialize all indices with 0.
+		then mark as 1 in the table corresponding to the given value.
+		A 	[0,0,0,1,1,1,0,0,0,1,0,0,0,0,0,0,...,1]
+		index    1,2,3,4,5,6,7,8,9,10,11,12,13,14,...,100
+	By this approach:
+		search:
+			print("Data available") if A[4]==1 else ("Not available data") 
+		insert:
+			#Just update 0 to 1
+			A[4]=1
+		delete:
+			#Just update 1 to 0
+			A[4]=0
+	Drawback:
+		Space complexity, creating big-size array but storing few data.
+		Suppose, number of element to be stored = 5
+			In this largest value is 1000, then created 1000 sized array.
+			Stored 5 and other space is unused.
+
+3. Hash Function
+	A hash function is a special function that takes some inputs and converts into fixed-size value(in some range),
+	often called a "Hash Function".
+	Ex: n mod 5
+		For any 'n', 'n mod 5' will give the range '0 to 4'.
+		Now it creates the hash table of size 5(0 to 4).
+		Then insert the value in corresponding table.
+		ht = [ | | | | ]
+		      0 1 2 3 4	
+		insert 1:
+			1 mod 5 = 1
+			[ |1| | | ]
+		      	 0 1 2 3 4	
+		insert 20:
+			20 mod 5 = 0
+			[20|1| | | ]
+		      	 0 1 2 3 4	
+		insert 18:
+			18 mod 5 = 3
+			[20|1| |18| ]
+		      	  0 1 2 3 4
+
+4. Property of Good Hash Function
+	Deterministic: Same input => Same output
+	Uniform distribution: Distributes the input uniformaly among the range.
+	Fast computation
+	Low collision chance.
+
+5. What happend if there is a collision??
+	Collision resolution techniques:
+	1. Chaining
+	2.Open Addressing
+		Linear Probing
+		Quadratic Probing
+
+6. Collision resolution techniques
+	1. Chaining
+		How it works??
+		Each slot in the table holds a linked list.
+		If multiple items hash to the same slot, we just append them to the list.
+		HF = n mod 7
+		x = 7, 14, 21, 25
+		      0 1 2 3 4	5 6
+		ht = [ | | | | | | ]
+		insert 7:
+			7 mod 7 = 0
+			 0 1 2 3 4 5 6 
+			[.| | | | | | ]	
+			 |
+			[7|null]
+			 0001
+		insert 14:
+			14 mod 7 = 0
+			 0 1 2 3 4 5 6
+			[.| | | | | | ]
+			 |
+		      	 [7|0002]->[14|null]
+			  0001	    0002
+		insert 21:
+			21 mod 7 = 0
+			 0 1 2 3 4 5 6
+			[.| | | | | | ]
+			 |
+		      	 [7|0002]->[14|0003]->[21|null]
+			  0001	    0002	0003
+		insert 25:
+			21 mod 7 = 0
+			 0 1 2 3 4 5 6
+			[.| | | | | | ]
+			 |
+		      	 [7|0002]->[14|0003]->[21|0004]->[25|null]
+			  0001	    0002	0003	   0004 
+				
+		Pros and cons of chaining:
+		pros:
+			Simple and flexible.
+			Can handle lots of collisions.
+	 	cons:
+			Worst case time complexity = O(n)
+
+7. Collision resolution techniques (Open Addressing)
+	All items live inside the table itself.
+	if collision occurs, find another one using probing technique.
+	1. Linear Probing
+		If a slot is fill, try the next one.
+		Keep going until you find an empty spot.
+		Formulae:
+			new index = (h(k) + i ) mod table-size.
+				where h(k) = original hash index.
+				i = number of attempts (0, 1, 2, ...)
+
+		Ex: 10, 15, 16, 18, 20, 28, 38
+		HF = n mod 10
+		      0 1 2 3 4	5 6 7 8 9
+		ht = [ | | | | | | | | | ]
+		insert 10:
+			10 mod 10 = 0
+			       0 1 2 3 4 5 6 7 8 9
+			ht = [10| | | | | | | | | ]
+		insert 15:
+			15 mod 10 = 5
+			       0 1 2 3 4 5  6 7 8 9
+			ht = [10| | | | |15| | | | ]
+		insert 16:
+			16 mod 10 = 6
+			       0 1 2 3 4 5  6  7 8 9
+			ht = [10| | | | |15|16| | | ]
+		insert 18:
+			18 mod 10 = 8
+			       0 1 2 3 4 5  6  7 8  9
+			ht = [10| | | | |15|16| |18| ]
+		insert 20:
+			20 mod 10 = 0 (h(k))
+			'0' position is occupied, need probing.
+				h(k) + i where i=1,2,3,...
+			= 0 + 1 = 1
+			'1' position is empty, so that we place 20 here. 
+			       0 1  2 3 4 5  6  7 8  9
+			ht = [10|20| | | |15|16| |18| ]
+		insert 28:
+			28 mod 10 = 8 (h(k))
+			'8' position is occupied, need probing.
+				h(k) + i where i=1,2,3,...
+			= 8 + 1 = 9
+			'9' position is empty, so that we place 28 here. 
+			       0 1  2 3 4 5  6  7 8  9
+			ht = [10|20| | | |15|16| |18|28]
+		insert 38:
+			38 mod 10 = 8 (h(k))
+			'8' position is occupied, need probing.
+				h(k) + i where i=1,2,3,...
+			h(k)=8, i=1
+			= 8 + 1 = 9
+			'9' position is occupied, this is the last index and need to check from start. 
+				Formulae = (h(k) + i ) mod table-size
+					(h(k) + i) mod 10
+			h(k)=8, i=2
+			= (8+2) mod 10 = 0, index '0' occupied, need probing
+			h(k)=8, i=3
+			= (8+3) mod 10 = 1, , index '1' occupied, need probing
+			h(k)=8, i=4
+			= (8+4) mod 10 = 2, , index '2' empty, so we place 38 here.
+			       0  1  2  3 4 5  6  7 8  9
+			ht = [10|20|38 | | |15|16| |18| ]
+
+
+	2. Quadratic Probing
+		When a collision occurs, we use a quadratic function to probe the next index.
+		Formulae:
+			 new index = (h(k) + i^2 ) mod table-size.
+				where h(k) = original hash value of key k
+				i = prob number (0, 1, 2, 3,...)
+
+8. Linear vs Quadratic Probing
+	Feature			Linear Probing		Quadratic probing
+	Probing formula		(h(k)+i)		h(k)+i^2)
+	Start of Probing	Next index		Skips in squares
+	Clustering Type		Primary			Secondary
+	Easy of implementation	Easy			Medium
+	Avoids Clustering	X			X(partial)
+
+	It all depends on the quality of Hash function.
+
+	Other collision resolution technique is "Double Hashing".
+

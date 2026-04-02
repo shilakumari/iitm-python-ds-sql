@@ -1,0 +1,41 @@
+1. Which statement best summarizes the Halting Problem?
+--> An uncomputable problem of determining if any given program will stop or run forever
+
+2. According to the notes, if a problem can be described by a mathematical function, it is:
+--> Not necessarily computable
+
+3. What is the currect relationship between an alphabet(E), a sring(w), and a language(L)?
+--> A language is a set of sting, where each string is a finite set of symbols from an alphabet
+
+4. Which of the following statements about strings in the Theory of Computation is correct?
+--> Strings are always finite, but a language can contain an infinite number of them
+
+5. How is a computational problem formally defined within automata theory?
+--> As a decision problem that answers YES/NO for a string's membership in a language
+
+6. What is the language describes by the regular expression (0+1)*1?
+--> All binary strings that end with 1
+
+7. The Kleene star operator (*) when applied to an alphabet E (i.e., E*) represents:
+--> Any finite sequence of symbols from E, including the empty string
+
+8. What is the regural expression Φ* represent?
+--> The language containing only the empty string
+
+9. According to rules for a DFA, which of the following configurations is permitted?
+--> One start state and zero final state
+
+10. In the example DFA for the language L={w∈{0,1}*|w ends with 1}, what is the state of the machine after processing the input string '001'?
+--> q0
+
+11. A DFA formally accepts an input string if and only if:
+--> The machine is in an accepting state after the entire string has been processed
+
+12. For the DFA that accepts binary strings with an even number of 0', what is the machine's final state after processing the string '10101'?
+--> q even
+
+13. What is the primary role of the transition function, δ, in a DFA?
+--> To define the rules for moving from one state to another based on an input symbol
+
+14. Which statement accurately reflects the 'physics of computing' analogy for theory of Computation?
+--> It establishes the fundamental laws and limits of what is possible with computation

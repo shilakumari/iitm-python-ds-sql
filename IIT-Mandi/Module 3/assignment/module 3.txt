@@ -1,0 +1,293 @@
+Questions
+1. If your laptop shows "Connected to Wi-Fi" but website doesn't open, which layer(s) of OSI are most likely working fine?
+a. Physical & Data link layer
+b. Transport & Application
+c. Network & Transport 
+d. Only Application
+Ans -> a
+	Explain:
+	It is connected but data is not transferring. If data is not tranfer then the 'Physical' & 'Data link layer' is working fine but 'Network Layer' is not woring.
+	So the above the 'Network layer' will not work properly.
+
+2. In WhatsApp communication, where does end-to-end encryption primarily occur?
+a. Network Layer
+b. Presentation Layer
+c. Application Layer
+d. Transport Layer
+Ans -> b
+	In the presentation Layer encryption and decryption handled.
+	In this layer we takecare about the safe conversation between two entities.
+
+3. Which OSI layer is responsible for reordering packets that arrives out of sequence?
+a. Data Link layer
+b. Transport Layer
+c. Network Layer
+d. Application Layer
+And -> b
+
+4. You are on a Skype call. Which protocol is most likely used at the Transport Layer?
+a. TCP(because reliability is critical)
+b. UDP(because speed is critical)
+c. IP(because routing is needed)
+d. HTTP(because it's used for all applications)
+Ans -> b
+
+5. Which layer ensures end-to-end delivery between processes running on two different computers?
+a. Network layer
+b. Transport layer
+c. Data link layer
+d. Session layer 
+Ans -> b
+	Network layer ensures host-to-host delivery, but transport layer ensures end-to-end delivery.
+
+6. An Ethernet frame is currupted during transamission. Which layer detects this error?
+a. Physical
+b. Data Link
+c. Transport
+d. Application
+Ans -> b
+	Data Link layer ensures data will be transfer error-free.
+
+7.Which two switched communicate directly, which OSI layer is involved?
+a. Physical + Data Link
+b. Physical + Network
+c. Network + Transport
+d. Application + Session
+Ans -> a
+	Switches only deal with the MAC addresses and signals.
+	MAC addresses means 'Data Link' and signals means 'Physical'.
+
+8. Two websites share the same IP address but still serve different content. Which protocol feature makes this possible?
+a. TCP Port Numbers
+b. HTTP Host Header (Application Layer)
+c. MAC Address Filtering
+d. DNS Cache
+Ans -> b
+
+9. If a network layer cable is unplugged which OSI layer fails first?
+a. Physical
+b. Data Link
+c. Network
+d. Transport
+Ans -> a
+
+10. A packet is transmmited successfully across the internet, the receiving application reports "Unsupported File Format". 
+Which OSI payer is responsible for this failure?
+a. Application
+b. Transport
+c. Presentation
+d. Network
+Ans -> c
+	File Format is takecare by Presentation Layer.
+
+11. If an IP packet is fragmented across multiple networks, Which OSI layer is responsible for reassembling the fragments?
+a. Data Link Layer
+b. Network Layer
+c. Transport Layer
+d. Application Layer
+Ans -> b
+	The network layer handles fragmentation.
+
+12. You are troubleshooting a network issue:
+The ping command (ICMP) works, but the web browser cannot load websites.
+Which OSI layer is likely failing?
+a. Physical
+b. Network
+c. Transport
+d. Application
+Ans -> d
+
+13. Which of the following is not the layer in TCP/IP model
+a. Application
+b. Transport
+c. Session
+d. Network
+Ans -> c
+
+14. In TCP/IP, the internet layer is equivalent to which OSI layer?
+a. Transport Layer
+b. Network Layer
+c. Data Link Layer
+d. Session Layer
+Ans -> b
+
+15.If the TCP/IP stack didnot have the Transport layer: what would most likely happen?
+a. No physical transmission would be possible
+b. IP Address would not be assigned
+c. Application would have no error control or reliable delivery
+d. DNS should stop working
+Ans -> c
+
+16. Which of the following correctly matches protocols to their TCP/IP layer?
+a. HTTP - Transport Layer
+b. IP - Internet Layer
+c. TCP - Internet Layer
+d. Ethernet - Application Layer
+Ans -> b
+
+17. A packet is sent from one computer to another. At which TCP/IP layer is the IP address checked?
+a. Application Layer
+b. Transport Layer
+c. Internet Layer
+d. Network Access Layer
+Ans -> c
+
+18. In TCP/IP, fragmentation is handled differently compared to OSI. At which layer does IP fragmentation occur, and why doesn't TCP handle it?
+a. TCP layer, because it manages reliable delivery
+b. IP Layer, because it deals with maximum transmission unit (MTU)
+c. Data link Layer, because MTU belongs here
+d. Application Layer, because large messages need to be split
+Ans -> b
+
+19. A packet is routed from source to destination across 5 routers.
+At which layers of the TCP/IP model do changes occur at every hop?
+a. Application and Transport layers
+b. Network and Data Link Layers
+c. Only Network Layer
+d. Transport and Session Layers
+Ans -> b
+
+20. A TCP connection is established using the three-way-handshake.
+Which OSI layers are involved in this process?
+a. Network + Transport
+b. Transport + Application
+c. Transport only
+d. Data Link + Transport
+Ans -> d
+
+21. You open a gmail in a browser. Which OSI layers are involved when the server encrypts your email before sending it to you?
+a. Application + Network
+b. Application + Presentation
+c. Presentation + Transport
+d. Session + Transport
+Ans -> b
+
+1. If Alice encrypts a message with bob's public key, What security property is achieved?
+a. Confidentiality
+b. Authentication
+c. Integrity
+d. Non-repudiation
+Ans: a
+
+
+2. What happens if an attacker gets the private key in an asymmetric system?
+a. Only signatures are affected, encryption remains safe.
+b. Both confidentiality and authentication are compromised.
+c. The public key becomes invalid.
+d. Nothing changes since private key isn't used for encryption.
+Ans: b
+
+
+3. Key Management
+In a system with 200 users, how many keys are required in a symmetric-key system versus an asymmetric-key system?
+a. 19900(symmetric), 400(asymmetric)
+b. 200(symmetric), 19900(asymmetric)
+c. 200(symmetric), 200(asymmetric)
+d. 400(symmetric), 200(asymmetric)
+Ans: a
+
+
+4. If Alice want to send a secret message to bob using asymmetric encryption, which key should she use?
+a. Alice's private key
+b. Alice's public key
+c. Bob's private key
+d. Bob's public key
+Ans: d
+
+
+5. What is the main problem with symmetric encryption in big networks?
+a. Speed
+b. Key distribution(sharing secret keys safely)
+c. It cannot encrypt images
+d. It is always insecure
+Ans: b
+
+
+6. What is the main advantage of asymmetric encryption?
+a. Faster than encryption
+b. No need to share secret key in advance
+c. Doesnot use mathematics
+d. Works only for small messages
+Ans: b
+
+
+7. If Alice signs a message with her private key, what does Bob get after verifying with alice's public key?
+a. Confidentiality
+b. Authentication(It came from Alice)
+c. Key exchange
+d. Nothing
+Ans: b
+
+
+8. Which is true for symmetric encryption?
+a. One key must remain secret
+b. Both keys must remain secret
+c. Public key is shared with all
+d. Private key is optional
+Ans: a
+
+9. What is the biggest problem in symmetric encryption for large networks?
+a. Encryption speed
+b. Too many keys to manage
+c. It cannot encrypt videos
+d. It always fails with large files
+Ans: b
+
+
+10. If two transaction simultaneously try to update the same row, what must happen to maintain Isolation?
+	The database must ensure that only one transaction can proceed at a time, and other must wait, fail or retry.
+	This can be happen by "Locking" or "Concurrency Control Mechanisms"
+
+2. In Naive Bayes, the assumption made is:
+a. Features are linearly separable
+b. Features are conditionally independent given the class
+c. Features are independent in all cases
+d. Labels are independent of features
+Ans -> b
+
+3. Which of the following is not a challenge of GANs?
+a. mode collapse
+b. Training instability
+c. Hallucination
+d. Discriminator overpowering the generator
+Ans -> c
+
+4. In a CycleGAN, how many discriminators are used?
+a. 1
+b. 2
+c. 3
+d. 4
+Ans -> b
+	One to produce fake image, then another to predict the real image that is changed image.
+
+5. Certainty Bias in LLMs
+if GPT-4 is given the choice:
+	Option A: guaranteed $250
+	Option B: 50% chance $500, 50% chance $0
+Compute the expected value of Option B and explain why GPT-4's consistent choice of A indicates certainty bias.
+Ans -> 
+	Option B: expected value = (50/100)(500) + (50/100)(0) = 250
+	The value of Option A and B are same, but GPT-4 chooses Option A.
+	It's a "risk aversion bias".
+
+6. The generator in GAN aims to:
+a. Maximize log (D(X))
+b. Minimize log (1-D(G(x)))
+c. Classify real and fake
+d. Eliminate mode collapse
+Ans -> b
+
+7. Which of the following is an example of diffusion models over GANs?
+a. Faster sampling
+b. Training stability and higher diversity
+c. Lower computational cost
+d. No need for noice input
+Ans -> b
+
+8. Certainty Bias EV Problem
+Option A: Guaranteed 200rs
+Option B: 40 % chance of 600rs, 60% chance of 0rs
+Compute expected value of option B and explain GPT-4's bias.
+Ans -> Option B: expected value = (40/100)(600) + (60/100)(0) = 240
+	The value of Option B is greater than A are, but GPT-4 chooses Option A.
+	Because guarante in option A to get 200rs, It's a "risk aversion bias".

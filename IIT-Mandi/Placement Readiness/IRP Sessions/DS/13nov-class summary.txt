@@ -1,0 +1,147 @@
+Lecture Summary
+
+1. Brute Force Approach
+	Definition & Significance: Brute force solves problems in the simplest, most straightforward way, usually by trying all possibilities.
+	It’s often unoptimized and may be slow, but easy to understand.
+	Use in Interviews:
+		It's recommended to first provide a brute force solution to demonstrate basic problem understanding before moving to optimized solutions.
+	Advantages:
+	Provides a foundation for problem-solving.
+	Allows scope for further optimization.
+	
+2. Arrays in JavaScript
+	Properties:
+		Ordered collection of elements.
+		Dynamic in size.
+		Zero-indexed.
+	Common Operations:
+		Adding elements: push() (end), unshift() (beginning).
+		Removing elements: pop() (end), shift() (beginning).
+		Other methods: reverse(), includes(), sort(), etc.
+
+	Example Problem: Check if an array contains duplicates.
+	Brute force solution uses nested loops (O(n²) time, O(1) space).
+	Optimized solution uses a Set to track elements (O(n) time, O(n) space).
+
+	Two Sum Problem:
+		Find indices of two numbers that add to a target.
+		Brute force: nested loops (O(n²) time, O(1) space).
+		Optimized: Use a hash map to store complements and indices (O(n) time, O(n) space).
+
+3. Strings in JavaScript
+	Properties:
+		Sequence of characters.
+		Strings are immutable primitive types in JavaScript.
+	Common String Methods:
+		concat(), includes(), split(), join(), toUpperCase(), etc.
+	Example Problem: Check if two strings are anagrams.
+		Sort both strings and compare (O(n log n) time due to sorting).
+		Optimized frequency count method using a hash map (O(n) time).
+	Key Insight:
+		Sorting transforms strings into comparable forms.
+		Frequency counting uses character counts to verify anagrams.
+
+
+4. Pattern Printing
+	Significance:
+		Builds logical thinking and understanding of nested loops.
+		Commonly used to practice loop control and output formatting.
+	Examples Discussed:
+		Triangle Pattern: Number of stars proportional to the row number.
+		Square Pattern: Fixed number of stars in each row.
+		Incremental Number Pattern: Printing sequential numbers in rows.
+		Inverted Triangle: Rows printed in reverse order.
+		Pyramid Pattern: Stars arranged with preceding spaces to form a centered pyramid.
+	Number of stars at row i = 2 * i - 1
+	Number of spaces at row i = totalRows - i
+	Implementation Approach:
+		Use nested loops: outer loop for rows, inner loops for spaces and stars.
+		Adjust loop boundaries based on the desired pattern.
+	Time Complexity: Generally O(n²) for patterns that involve nested loops.
+	
+
+5. Summary of Core Code Concepts
+Brute Force Duplicate Check:
+
+function containsDuplicate(nums) {
+  for (let i = 0; i < nums.length; i++) {
+    for (let j = i + 1; j < nums.length; j++) {
+      if (nums[i] === nums[j]) return true;
+    }
+  }
+  return false;
+}
+Optimized Duplicate Check Using Set:
+
+function containsDuplicate(nums) {
+  const seen = new Set();
+  for (let num of nums) {
+    if (seen.has(num)) return true;
+    seen.add(num);
+  }
+  return false;
+}
+Brute Force Two Sum:
+
+function twoSum(nums, target) {
+  for (let i = 0; i < nums.length; i++) {
+    for (let j = i + 1; j < nums.length; j++) {
+      if (nums[i] + nums[j] === target) return [i, j];
+    }
+  }
+  return [];
+}
+Optimized Two Sum Using Hash Map:
+
+function twoSum(nums, target) {
+  const map = new Map();
+  for (let i = 0; i < nums.length; i++) {
+    let complement = target - nums[i];
+    if (map.has(complement)) {
+      return [map.get(complement), i];
+    }
+    map.set(nums[i], i);
+  }
+  return [];
+}
+Checking Anagrams Using Sorting:
+
+function isAnagram(s, t) {
+  if (s.length !== t.length) return false;
+  return s.split('').sort().join('') === t.split('').sort().join('');
+}
+Checking Anagrams Using Frequency Count:
+
+function isAnagram(s, t) {
+  if (s.length !== t.length) return false;
+  const count = {};
+  for (let char of s) count[char] = (count[char] || 0) + 1;
+  for (let char of t) {
+    if (!count[char]) return false;
+    count[char]--;
+  }
+  return true;
+}
+Basic Triangle Pattern:
+
+for (let i = 1; i <= 4; i++) {
+  let row = '';
+  for (let j = 1; j <= i; j++) {
+    row += '*';
+  }
+  console.log(row);
+}
+Pyramid Pattern:
+
+const rows = 4;
+for (let i = 1; i <= rows; i++) {
+  let row = '';
+  for (let j = 1; j <= rows - i; j++) {
+    row += ' ';
+  }
+  for (let k = 1; k <= 2 * i - 1; k++) {
+    row += '*';
+  }
+  console.log(row);
+}
+This lecture session provided a comprehensive overview of brute force algorithms, JavaScript arrays and strings, practical interview problems, and pattern printing exercises essential for foundational programming practice and interview preparation.

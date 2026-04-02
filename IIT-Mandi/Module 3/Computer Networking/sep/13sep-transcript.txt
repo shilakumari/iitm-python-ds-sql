@@ -1,0 +1,4429 @@
+So today we will see some of the things that are
+
+3:30
+
+related to the cloud security.
+
+3:32
+
+And before starting, before going to the cloud network
+
+3:36
+
+cloud security, we will see firewalls and intrusion detection systems.
+
+3:42
+
+And also like we are reported in the cloud securities.
+
+3:45
+
+We will also see what are the other different kinds of data protection and identity
+
+3:52
+
+access management tools in the cloud security.
+
+3:55
+
+So I will discuss one by one, all these things.
+
+3:59
+
+Okay.
+
+4:00
+
+So firewall, I think you all know the firewall.
+
+4:05
+
+So firewall is a security system that monitors and controls incoming and outgoing network traffic based on predefined security rules.
+
+4:18
+
+Okay?
+
+4:19
+
+So it's a basic definition or you may say that a network firewall is a system or group of system used to control access between two networks.
+
+4:29
+
+two network.
+
+4:31
+
+Okay.
+
+4:32
+
+So please note this.
+
+4:34
+
+It's like used to control access between two networks.
+
+4:37
+
+So what are the two network?
+
+4:39
+
+A trusted network and an untrusted network.
+
+4:45
+
+Using a pre-configured, pre-configured rules of filters.
+
+4:50
+
+Okay.
+
+4:51
+
+So this is like firewalls.
+
+4:54
+
+Suppose you use your device, okay, and your device is
+
+4:58
+
+and your device is connected with the internet.
+
+5:01
+
+So firewall works in between the device and the internet.
+
+5:05
+
+Okay, so its primary purpose is to establish a barrier between a trusted internal network
+
+5:24
+
+and untrusted external network and untrusted external.
+
+5:27
+
+external network, such as internet.
+
+5:31
+
+So if I am talking about the untrusted network means internet.
+
+5:36
+
+If I am talking about the trusted network means our own device.
+
+5:43
+
+Okay.
+
+5:44
+
+So we will see why firewalls is important and what is the need of the firewall and
+
+5:51
+
+what are the need of the firewall and what are the other factors or other things that we use?
+
+5:57
+
+except this firewall or along with this firewall.
+
+6:00
+
+Okay.
+
+6:01
+
+So firewall helps protect system from unauthorized access, cyber attack and other security features.
+
+6:10
+
+Okay.
+
+6:12
+
+So I hope it's clear.
+
+6:14
+
+So firewall is a security system.
+
+6:16
+
+So always I think you all know.
+
+6:18
+
+So the firewall is a security system that monitors and controls incoming and outweighing network traffic
+
+6:25
+
+based on the
+
+6:27
+
+based on predefined security rules.
+
+6:32
+
+So this is the basic firewall definition.
+
+6:36
+
+Maybe like in technical but more technical word you can say
+
+6:40
+
+a network firewall is a system
+
+6:46
+
+or group of system used to control access between two networks.
+
+6:52
+
+So what are the two networks, trusted and untrusted.
+
+6:54
+
+untrusted. So I told you trusted means your device.
+
+6:58
+
+Untrusted means your internet.
+
+7:00
+
+Okay.
+
+7:01
+
+So firewall helps it.
+
+7:03
+
+Firewall help protect,
+
+7:06
+
+firewalls help protect system and unauthorized access
+
+7:09
+
+from cyber attacks,
+
+7:11
+
+from unauthorized access, cyber attacks and others.
+
+7:14
+
+So this is the very basic thing.
+
+7:16
+
+I don't think like that there is like a very key thing.
+
+7:21
+
+So maybe one may ask for what is the
+
+7:24
+
+main goal of the firewall.
+
+7:26
+
+So the main goal of the firewall is to
+
+7:29
+
+allowing or blocking traffic rules,
+
+7:33
+
+traffic based on the rule.
+
+7:35
+
+So if I am saying it monitors and controls
+
+7:39
+
+incoming and all, whatever you are
+
+7:42
+
+sending a request to the network
+
+7:44
+
+or whatever you are receiving response from the network.
+
+7:48
+
+So firewall sitting in between system and the network
+
+7:51
+
+measures, monitors and controls the information.
+
+7:53
+
+the information. In what basis? On the basis of traffic rules. Okay. Maybe one may ask, sir,
+
+8:03
+
+where this firewall is placed. So usually place as the boundary between internal and external.
+
+8:11
+
+Okay. And firewall works on allow and deny policy. Okay. And this allow and deny policies.
+
+8:21
+
+is if you want to access, you can access the access control list.
+
+8:26
+
+Okay.
+
+8:28
+
+So this is basic of firewalls.
+
+8:32
+
+Maybe one may say, okay, sir, could you please let me know what are the key function?
+
+8:44
+
+So you can say key functions are traffic filtering.
+
+8:50
+
+network address translation, logging and monitoring, VPN support, intrusion prevention.
+
+8:58
+
+Okay. So the next question is what is real what examples?
+
+9:03
+
+So me personal wirefalls like window defaulter, Mac OS firewall,
+
+9:09
+
+enterprise firewall like Cisco ASA, Palo Alto network, checkpoints, cloud firewalls,
+
+9:17
+
+is like AWSWF, Azure firewalls,
+
+9:20
+
+GCA firewall loads. So these are some real work firewalls.
+
+9:26
+
+So this is the basic diagram. You can say these are the devices, maybe laptop, desktop,
+
+9:32
+
+any devices that is connected with the internet.
+
+9:35
+
+So fireball is placed between the internet and the devices.
+
+9:40
+
+These devices, this network, so sometimes like I just told you one definition that was
+
+9:47
+
+Firewall like it is placed between two networks like trusted and untrusted.
+
+9:53
+
+So you can say internet is untrusted and your device is obviously trusted network.
+
+9:59
+
+Okay.
+
+10:01
+
+So this is the basic figure.
+
+10:05
+
+Now some interesting fact, Firewall is the device that provides secure connectivity between networks.
+
+10:12
+
+It is used to implement and enforce a security policy for communication
+
+10:17
+
+between networks.
+
+10:18
+
+Now the next question is, sir, it is a hardware or it is a software.
+
+10:23
+
+How is it placed?
+
+10:24
+
+I told you.
+
+10:25
+
+How is it placed?
+
+10:26
+
+So a firewall may be a hardware, software or a combination of both that is used to prevent unauthorized
+
+10:34
+
+program or internet user from accessing a private network or a single computer.
+
+10:41
+
+Okay.
+
+10:43
+
+So most of the time it is asked like, uh,
+
+10:47
+
+firewall is a hardware. So remember it may be hardware or it may be a software or we will see like types of the firewalls.
+
+10:55
+
+Okay. Or combination of both that is used to prevent unauthorized program or internet user
+
+11:02
+
+from accessing a private network or a single computer.
+
+11:07
+
+Okay.
+
+11:17
+
+clear. So all messages entering or leaving the internet pass through the firewall,
+
+11:25
+
+which examine each messages, block those that do not meet the specific security criteria.
+
+11:34
+
+So the next question is why do we need a firewall?
+
+11:41
+
+So to protect confidential information from those who do we need a firewall?
+
+11:46
+
+those who do not explicitly need to access you. Or you can say to protect our network
+
+11:53
+
+and get resources from malicious users and accidents that originate outside of our network.
+
+12:02
+
+So suppose this is the basic architecture like devices are connected with the internet.
+
+12:07
+
+Okay. And firewall is placed in between.
+
+12:16
+
+So just there, maybe I am connecting the spread there.
+
+12:23
+
+So I'm connecting this building back. So I'm discussing.
+
+12:44
+
+So firewall is like this is a firewall.
+
+12:49
+
+Suppose the device sends any message to the internet, okay?
+
+12:54
+
+So the in between this firewall examines this message.
+
+12:59
+
+And whenever the internet send any response to the device, in that case also firewalls examines the message.
+
+13:06
+
+So how firewall works, firewalls has the set of rules and set of like rules you can say.
+
+13:14
+
+Whenever he received like incoming or outgoing request, he checks controls,
+
+13:21
+
+monitors and controls.
+
+13:24
+
+What happens?
+
+13:27
+
+Am I audible properly?
+
+13:32
+
+Okay.
+
+13:37
+
+My screen is visible?
+
+13:41
+
+Okay.
+
+13:43
+
+Okay.
+
+13:44
+
+Yes, sir.
+
+13:45
+
+Okay.
+
+13:46
+
+Okay.
+
+13:47
+
+Okay.
+
+13:48
+
+So in that case, firewalls have set of rules and based on that set of rules, it decides whether he will
+
+13:59
+
+allow enter the message inside the user device or not.
+
+14:03
+
+So it depends on the firewalls.
+
+14:05
+
+So this is the basic.
+
+14:06
+
+Now the next question we will see.
+
+14:14
+
+Okay. So this is the like basic firewall.
+
+14:23
+
+Now we will see I told you what are the types of the firewalls.
+
+14:28
+
+Okay.
+
+14:29
+
+So there are two types, hardware, software, and I told you the combination of both.
+
+14:37
+
+So combination of both, I will also discuss.
+
+14:42
+
+So hardware.
+
+14:43
+
+hardware firewalls, it is a physical device.
+
+14:47
+
+It cannot be installed.
+
+14:49
+
+It can be installed between the modem and the computer.
+
+14:54
+
+It can be incorporated into a broadband router being used to share the internet connection, protects an entire network.
+
+15:02
+
+Or you can say hardware firewall is a dedicated physical device.
+
+15:07
+
+Mostly in enterprises or at network boundaries it is used.
+
+15:11
+
+For example, Cisco.
+
+15:12
+
+Cisco ASA and Paul to this Cisco ASA is a very known firewalls.
+
+15:25
+
+So this is like these are hardware firewalls like these are the devices and this is the router
+
+15:34
+
+and this firewall is this hardware device is placed in between.
+
+15:39
+
+Or you may say a separate physical device.
+
+15:41
+
+device like a special box or a router that sits between your network and the internet.
+
+15:48
+
+So now the question is how it works.
+
+15:51
+
+So it gets every packet going in and out of the network, decide whether to allow or block it.
+
+15:58
+
+So where it is used mostly in offices, companies or big organization.
+
+16:03
+
+And I told you the Cisco.
+
+16:06
+
+So the next one is okay, then this is the hardware, then what is the software, then what is the software?
+
+16:10
+
+What is the software?
+
+16:12
+
+So usually more expensive harder to configure because you need a physical device and they need to be installed somewhere.
+
+16:22
+
+Okay?
+
+16:23
+
+Software.
+
+16:24
+
+So a software, it is a software application.
+
+16:29
+
+It is installed.
+
+16:31
+
+It is installed onto the computer system where you want the protection.
+
+16:38
+
+Hardware system.
+
+16:39
+
+Hardware system, just measure one thing.
+
+16:41
+
+Suppose if you are using the software firewall, you will install in your system.
+
+16:47
+
+So that will protect only your system, not the others.
+
+16:51
+
+So suppose in my office, we are three people, we are using different systems.
+
+16:56
+
+So we need three software firewalls.
+
+16:59
+
+However, in the hardware firewall, we need only one physical device.
+
+17:04
+
+That's why in big organization like office, schools, they use the hardware.
+
+17:08
+
+firewall instead of software firewall.
+
+17:12
+
+Okay.
+
+17:14
+
+So maybe the software firewall is a program installed on a computer, laptop or server.
+
+17:24
+
+So how it works?
+
+17:26
+
+So it controls the data going in and out that specific device.
+
+17:31
+
+Okay.
+
+17:32
+
+For example, if an unknown app on your laptop
+
+17:36
+
+tries to connect to the internet, the software can block it.
+
+17:41
+
+Okay.
+
+17:42
+
+So I and when known firewall is like drone alarm, like there are various software firewalls.
+
+17:51
+
+And he will wait for some time.
+
+17:58
+
+I told you, I just started the firewall and you just started asking the question.
+
+18:04
+
+Just wait.
+
+18:05
+
+Just let me finish.
+
+18:06
+
+things, then I will ask you, then we will discuss these kind of questions.
+
+18:11
+
+But let me finish, at least give me some time.
+
+18:14
+
+I started class on 3.30, you asked me a question on 332.
+
+18:18
+
+I know you are a genius person and you know everything.
+
+18:22
+
+Because you don't want to discuss the things with others.
+
+18:26
+
+I believe that you are stopping me to discuss.
+
+18:29
+
+You are not only one in the panel.
+
+18:31
+
+There are more than 50 students.
+
+18:34
+
+So I have to consider all those.
+
+18:35
+
+to consider all those. I have to discuss from basic to heart. Not I will just start the hard thing.
+
+18:41
+
+Okay. If you know the basics, it's good. And whenever I ask the question, I don't think you
+
+18:48
+
+are able to answer those questions. But I don't know why you ask this kind of question.
+
+18:53
+
+Every day, you know me every day. Like I give you the time, I give you some potion, then I give you the time.
+
+18:58
+
+Okay, just ask me a question. This is clear or not. But it's very, it's not good.
+
+19:02
+
+That you are asking just, I am discussing the farewell. You are asking,
+
+19:05
+
+I start asking the question.
+
+19:06
+
+So maybe you are giving impressions to your friend that you know everything.
+
+19:10
+
+So you know, I can understand you, you may know, but I will, I have to think about all students.
+
+19:17
+
+Okay. I will discuss these things, but in the last.
+
+19:23
+
+Okay. So now that this is a software. Now the third, let's see another one.
+
+19:35
+
+an internet. I think we everyone knows this not an internet security. This is a very well-known software, this software firewall.
+
+19:46
+
+Okay. So now we will see the types of the firewall. What are the different types of the firewall? Okay.
+
+19:56
+
+So the first one is like packet filtering firewall.
+
+20:04
+
+So what is the packet filtering firewall?
+
+20:09
+
+So the function is like inspects packets of data sent between computers on a network.
+
+20:16
+
+It checks the packet header for the source, destination IP address, and port number.
+
+20:23
+
+Okay. So you may ask, okay, sir, now you are discussing the different types of the firewall.
+
+20:29
+
+Okay, sir. But how they work? What are the functionality? What are the advantage and disadvantage?
+
+20:34
+
+So now we will discuss the types of the firewall in detail.
+
+20:46
+
+So this is going to be very interesting because now I will discuss the real time example also.
+
+20:55
+
+So the first one is packet filtering. So I suppose you have used.
+
+21:03
+
+you have used the firewall between the trusted network and untrusted network.
+
+21:10
+
+Okay. So how this packet filtering firewall works. So basically it inspects packets of data
+
+21:20
+
+send between computers on a network. So it checked the packet header for the source, destination
+
+21:27
+
+IP addresses and port number. Okay. So what are the major factors based on that?
+
+21:32
+
+it allows incoming and outgoing packets that are packet header for the source, destination IP address, and fort number.
+
+21:43
+
+Okay. So you can say what are the advantages? Like what are the benefits for this? So it's very simple because it only checks few things like if you have installed in between. So it checks only the destination.
+
+22:02
+
+IP addresses, port number, packet headers for the source. So it is simple.
+
+22:08
+
+Then the thing is fast and effective for basic filtering. So please mark my word.
+
+22:14
+
+For basic filtering. Okay, it is not useful in everywhere. So it is for basic.
+
+22:21
+
+What are that limitations? Limitation is like limited inspection does not examine packet content,
+
+22:28
+
+were unable to attack that bypass header rules.
+
+22:32
+
+Okay.
+
+22:33
+
+So you can say it passes the packets based on these three parameters,
+
+22:41
+
+source, header of the source, destination IP address and port number.
+
+22:45
+
+So if any of attacker is able to play with these three parameters,
+
+22:49
+
+so in that case this firewall will not able to work properly.
+
+22:54
+
+Okay.
+
+22:55
+
+Although it is a simple, fast and effective,
+
+22:58
+
+Okay.
+
+23:16
+
+Okay.
+
+23:28
+
+Thank you.
+
+23:58
+
+Okay, so now the next one is state full inspection firewall.
+
+24:10
+
+So in stateful infection firewall, so in the stateful infection firewall, like, attracts the state of active connection and makes the decision based on the state of the connection, not just individual packet.
+
+24:24
+
+So in the packet filtering, you can say, uh, this type of active connection, uh, this type of
+
+24:28
+
+firewalls works only based on the packets.
+
+24:33
+
+Okay, it was like it considers the packet and when he controls and monitor.
+
+24:41
+
+However, stateful inspection firewall tracks the state of active connection and makes
+
+24:47
+
+decision based on the state of connection, not just individual packet.
+
+24:52
+
+Okay. So, you just said, okay, it is a one more advanced
+
+24:58
+
+thing from the packet filtering.
+
+25:00
+
+So we are taking care more things like we are taking the states into the consideration as well as the other things, not just only the packet information IP addresses and header addresses.
+
+25:15
+
+So they are more secure than packet filtering can track the context of the network traffic.
+
+25:22
+
+Also the disadvantage like cons is more resource instances.
+
+25:28
+
+then packet filtering. Because in the packet filtering, the firewall cannot see the content or cannot see or cannot see or cannot feel the what where it is going and what what what the what packet contained.
+
+25:44
+
+Somehow in a stateful infection, they know like remember ongoing, remembers ongoing connection sessions. So suppose it is like a very good like suppose one person sends some
+
+25:58
+
+So it keeps information, okay, this message goes to the this person and then he again transfer.
+
+26:05
+
+So he gives all the track, it's active connection information.
+
+26:10
+
+Okay.
+
+26:12
+
+The next one is proxy firewall or you can say the application level gateway.
+
+26:17
+
+So what is the function?
+
+26:19
+
+So act as an intermediary between the internal network and the external work filtering request at the application level.
+
+26:27
+
+So this firewall works at the application level.
+
+26:32
+
+Okay.
+
+26:33
+
+You can see these are the devices, maybe laptop, desktop, desktop and system, and then this is the like proxy firewall, proxy server.
+
+26:42
+
+And then it is placed between the proxy server and the internet.
+
+26:47
+
+So that is called, this is why it is called as a proxy firewall.
+
+26:51
+
+And we are using the proxy server.
+
+26:53
+
+So that's why it is basically work on the application layer.
+
+26:56
+
+So at an intermediary between the internet network and the external word by filtering request at the application level.
+
+27:04
+
+Proz provides deep inspection of data can block malicious content at the application level.
+
+27:11
+
+But what is the disadvantage?
+
+27:13
+
+Can slow down traffic requires more resources.
+
+27:16
+
+Because it is like it is placed on the network and it is basically used at the application level.
+
+27:24
+
+So when the request comes, so if it is attached,
+
+27:25
+
+So if attackers sends more requests at sign, so it may possible that this firewall sometimes slow down.
+
+27:32
+
+Due to this firewall, the speed of function may be slow down.
+
+27:37
+
+So the next is network generation firewalls.
+
+27:44
+
+So it is a combination of traditional firewall function with advanced features such as deep tacked infection, intrusion prevention section,
+
+27:54
+
+systems and application awareness.
+
+27:57
+
+What are the pros?
+
+27:59
+
+High level of security integrates multiple security features.
+
+28:03
+
+But the thing is it is very expensive.
+
+28:06
+
+So you can say it's a hybrid kind of thing.
+
+28:09
+
+It contains intrusion detection system.
+
+28:13
+
+Also, intrusion prevention system, IPS, deep packet infection and also
+
+28:21
+
+also anti-ball.
+
+28:23
+
+So it is considered as a more secure.
+
+28:26
+
+Nowadays, most of the applications uses this.
+
+28:31
+
+So it is considered as a more secure firewall.
+
+28:38
+
+Apart from that, we have a cloud firewall also like firewall and services.
+
+28:45
+
+So that runs on the cloud to protect cloud applications.
+
+28:49
+
+So basically, whatever I have a cloud firewall.
+
+28:50
+
+Basically, whatever I have discussed till now, they are placed between trusted and untrusted network.
+
+28:56
+
+However, the cloud firewalls is used at the cloud site to protect cloud applications and services, just like a Google Cloud, AWS, Azure.
+
+29:11
+
+Okay.
+
+29:13
+
+So firewall functions, so what are the basic firewall?
+
+29:19
+
+basic firewall, traffic filters. It controls what traffic can pass between network based on IP addresses, port and protects.
+
+29:27
+
+It also provides the intrusion prevention.
+
+29:30
+
+It detects and block potential attacks or unauthorized access.
+
+29:34
+
+VPN self-support, which is virtual private network.
+
+29:37
+
+I will discuss in upcoming slides, maybe today or maybe tomorrow.
+
+29:41
+
+So secure remote connection by encrypting data over the internet.
+
+29:45
+
+Also, logging and monitoring, record traffic logs for auditing.
+
+29:48
+
+logs for auditing and identifying suspicious activity.
+
+29:52
+
+You know, if I am saying that firewall is placed in between the trusted network and untrusted
+
+29:58
+
+network, the question may arise that how firewall decides which network he has to pass or this network
+
+30:04
+
+he has to block.
+
+30:06
+
+So it keeps track of all the traffic logs, okay?
+
+30:13
+
+And this traffic logs are used for auditing and identifying suspicious activity.
+
+30:18
+
+and after audit this data is given to the fireball okay this is the previous year data based on that
+
+30:26
+
+these are the okay activities and these are the suspicious activities if you receive any kind of
+
+30:31
+
+packets and you have to mass the properties so if any packets contains the property
+
+30:38
+
+similar to the suspicious kind of activities so you may block or if it has okay property
+
+30:44
+
+and you will pass okay and also like
+
+30:48
+
+it monitors, I told you, it monitors and controls. Why it monitors? It monitors
+
+30:53
+
+the packets incoming and augments so that it can keep the traffic lag, locks off all the report
+
+31:00
+
+and can give it to the database administration who can do the auditing and identify of suspicious and
+
+31:09
+
+okay activities. So what a personal firewall can do? So stop hacker.
+
+31:18
+
+from accessing your computer, protect your personal information, blocks, pop-up,
+
+31:25
+
+ads and certain cookies, determines which program can access the internet, blocks, invalid
+
+31:31
+
+packets. So these are some features that I believe firewalls can do. Now the next question
+
+31:41
+
+is, okay, sir, you are saying firewall can do this thing, firewall can do that thing. So what
+
+31:48
+
+What personal firewall cannot do? What are the things?
+
+31:51
+
+So cannot prevent email viruses, they are in encrypted form.
+
+31:55
+
+So only an antivirus protect the updated definition can prevent email viruses.
+
+32:00
+
+After setting it initially, you cannot forget about it.
+
+32:03
+
+So firewall will require periodic updates.
+
+32:05
+
+So that's why I'm saying it monitors.
+
+32:08
+
+So during the monitoring, it gives the data to the database administration for the like study and
+
+32:17
+
+also it keeps some tracks based on the tracks it decides whether to pass a block.
+
+32:27
+
+So maybe I will say some example like huge case, imagine you are running, imagine you are running
+
+32:34
+
+a web server that force your company's website, you set up a firewall on your network,
+
+32:40
+
+parameter to block any incoming portion other than 80 and 433.
+
+32:47
+
+Okay? So again, imagine you are running a web server that hosts your company's website.
+
+32:55
+
+You set up a firewall on your network parameters to block any incoming traffic on ports other than 80 and 443.
+
+33:04
+
+So what are the rules?
+
+33:06
+
+Only allow HTTP and HTTPS, that is 80 and 8443 and block all other ports like port 22, 23, 25.
+
+33:16
+
+this is so that only web traffic is allowed in and out protecting your server from other type.
+
+33:24
+
+So one more thing I will suggest you.
+
+33:27
+
+Whenever you use any website, any website, like, and when you open your browser,
+
+33:36
+
+so when you type and you are like, for example, SBI Netbanking, so you see different kind of, there are like different kinds of, there are like different
+
+33:46
+
+kind of websites. So if you're clicking on any website, please make sure that it is operating
+
+33:52
+
+on STTPS. Means it is using the TLS 1.3. Okay, that is secure, not the STTP. If the website is operating
+
+34:05
+
+on STTP, don't use that website. You are on high risk. Okay. So real word example scenario, you want to block
+
+34:15
+
+external access to your internal network from specific IP addresses that are known to belong to malicious sectors or simply not supposed to have access.
+
+34:26
+
+So what are the firewall actions for this?
+
+34:29
+
+The firewall will block the traffic from these IPs, preventing them from communicating with your network.
+
+34:36
+
+Okay.
+
+34:38
+
+So this is the like features like packet filtering, state pole inspection, proxy, network,
+
+34:45
+
+So I have also told like layer of operation in which like packet fact filtering work on the layer three.
+
+34:52
+
+Stateful infection work on the layer four, proxy, and I'm going to application next generation, it works on multiple layer.
+
+34:59
+
+Also next generation where a fireball is a combination of traditional modern firewall.
+
+35:06
+
+Okay, so you can see I will share, I will share you this thing.
+
+35:13
+
+this thing. Most of the firewalls nowadays are based on the next generation firewalls.
+
+35:20
+
+Okay. So it's clear.
+
+35:43
+
+So in the state for firewalls, so in the state for firewalls, so in the state for firewalls, what we do,
+
+35:56
+
+tracks the state of active connection and made decision based on the state of the connection, not just individual packets.
+
+36:06
+
+So similar, just like in packet filtering, if we have placed the firewall,
+
+36:13
+
+it was just getting the like it was allowing and denying based on the IP addresses,
+
+36:20
+
+port number and source. However, in this in this state, it gives tracks of the active connection.
+
+36:33
+
+Active connection means if a user is communicating with the server, so it keep tracks of all the messages, like whether
+
+36:43
+
+the communication is going on. So whenever you use the Gmail or any other website,
+
+36:50
+
+so you have measured that a green button is on and it says your session is alive.
+
+36:57
+
+Okay. So similarly, so a state for firewalls keep tracks of all the state of active state.
+
+37:07
+
+Okay, so means it knows whether a packet is a part of an existing, valid connection,
+
+37:13
+
+or it is a new suspicious one because it has a track records of active states so when for example like let's see when a connection start like maybe you are using the TCP handsick so the firewall records detail in a stable table like IP address and destination port and connection state whether it is active and desirable so if any further packets are checked against this table so if they match an existing state then allow otherwise block
+
+37:43
+
+Okay.
+
+37:45
+
+So maybe for example, if I take an example like, suppose you are not using the stateful infection.
+
+37:53
+
+Okay, maybe state less firewall.
+
+37:55
+
+So if you request a web page, the firewall may block the server response because it looks like an inbound traffic.
+
+38:02
+
+However, like with the stateful infection, like firewall remembers, oh, this computer requested data from the server on the port 80.
+
+38:12
+
+because this fact the state of active connection.
+
+38:16
+
+It is not only examining the incoming and outgoing packet.
+
+38:20
+
+It also examines, okay, when this user communicated with this server.
+
+38:23
+
+It has all the information.
+
+38:26
+
+So maybe you can say it as a smarter than the other.
+
+38:30
+
+Clear, Vivier?
+
+38:33
+
+Any other?
+
+38:42
+
+Any questions?
+
+39:01
+
+Okay, so I am asking, maybe let's start some discussions.
+
+39:07
+
+So I am asking, maybe let's start some discussions.
+
+39:08
+
+So I am asking a question, which firewall, tight can block, malicious, SQL,
+
+39:12
+
+injection inside STTP traffic.
+
+39:15
+
+Okay, so just give me the answer if you know.
+
+39:26
+
+Just remember I discussed one thing.
+
+39:29
+
+So you have to first thing, Malicious SQL injection.
+
+39:33
+
+In which layer it happens?
+
+39:36
+
+Okay, based on then you may answer this question.
+
+39:42
+
+Thank you.
+
+40:12
+
+Pradeh.
+
+40:19
+
+So, Pradeh, why application layer?
+
+40:42
+
+So like Divya and everyone is asking this question.
+
+40:49
+
+So why this application here?
+
+41:12
+
+Thank you.
+
+41:42
+
+Thank you.
+
+42:12
+
+The answer is this application.
+
+42:22
+
+Okay.
+
+42:24
+
+Any doubt.
+
+42:29
+
+Any doubt?
+
+42:42
+
+No, no, then maybe I can move.
+
+43:11
+
+So which statement?
+
+43:41
+
+Firewall is a vision.
+
+43:52
+
+Firewall is a type of thing that only that is placed between your system and between the network.
+
+44:01
+
+Okay.
+
+44:02
+
+It observes the incoming and outgoing packets.
+
+44:07
+
+And its only work is to block is to block and monitor.
+
+44:10
+
+monitor control and monitor how it controls okay so it controls
+
+44:18
+
+based on the predefined rules so it is like if you have installed any kind of
+
+44:25
+
+firewall it doesn't means that it can do anything it can it can just allow or deny
+
+44:31
+
+remember when I will discuss the intrusion detection system then I will discuss the
+
+44:37
+
+the thing but it is just allow and
+
+44:40
+
+it can just allow a deny.
+
+44:45
+
+Okay, I'll be clear.
+
+44:47
+
+Okay, so a very interesting thing.
+
+44:52
+
+I asked the question which statement about packet filtering?
+
+44:56
+
+Fireball is false.
+
+44:58
+
+And I don't know someone is answering A.
+
+45:01
+
+Why A?
+
+45:10
+
+Yes, here are why A.
+
+45:14
+
+That's why I told you, in the last class I also told you that please have some patience.
+
+45:21
+
+Please read the questions carefully and please like I know what I have to cover and I will cover everything.
+
+45:31
+
+Okay?
+
+45:32
+
+So you have to tell about the false thing.
+
+45:35
+
+If I ask correct thing, then you may say A.
+
+45:38
+
+Why B?
+
+45:39
+
+Who is saying B?
+
+45:40
+
+they are very fast with b nickel y b
+
+45:50
+
+just let me know if they are saying that a b and d just read the question carefully
+
+46:02
+
+which statement about packet filtering firewall is false okay so exactly
+
+46:09
+
+exactly whatever you are doing mistake, like exactly the same thing.
+
+46:14
+
+Maybe when you give the exam of the RDO and YSRO, so they may, they know that you know everything.
+
+46:23
+
+I also know that you know everything, but they set a trap for you.
+
+46:27
+
+What is trap?
+
+46:28
+
+You will just first what is statement about packet waiver?
+
+46:31
+
+You will see they check the IP addresses and code.
+
+46:34
+
+So in your mind, you will know only one thing that in the packet filtering they check based on the
+
+46:39
+
+pre-addresses and posts you will just clean okay i will suggest you when if you are solving
+
+46:46
+
+any mcq because it's my experience of three-time gate two times ugc net jr-f i give okay i i qualified
+
+46:56
+
+two times ujc net jrf i qualified three-time gate my gate rank is 696 all india okay so that's
+
+47:04
+
+why i am saying i learned from first attempt then second attempt then third attempt i achieved this
+
+47:09
+
+track. Okay. So that's why I'm saying whenever you solve the MCQ question, please
+
+47:16
+
+once check, like suppose you have to pick correct, then also check why they are wrong.
+
+47:21
+
+So please try to do these things. Option C is correct. As he is saying YD, I think there is a
+
+47:30
+
+miscombe like me, they have not seen this false. So that's why maybe they are. So I knew this thing.
+
+47:39
+
+That's why I kept this question because I know that I will ask about true, you will suddenly give the answer.
+
+47:48
+
+But if I ask false, so in, because some peoples are in very hurry.
+
+47:56
+
+Last question is which of the following is a disadvantage of hardware firewalls?
+
+48:09
+
+advantage of hardware firewalls.
+
+48:11
+
+Good.
+
+48:13
+
+Okay, B is correct. I think it's clear to everyone.
+
+48:39
+
+Okay, so one hard question to you, maybe who can answer?
+
+49:09
+
+This is a like a complex one.
+
+49:16
+
+Who can answer this question?
+
+49:39
+
+What is the region?
+
+49:41
+
+Goro, what is the region?
+
+49:43
+
+Yes, whoever is saying B, just let me know what is the region?
+
+50:09
+
+opened in front of you and I have mentioned one thing.
+
+50:18
+
+Correct. So it, you may say that it tracks the state of active connections. So if you have
+
+50:28
+
+fragmented, so it has all the information like you are, okay, good, narrated.
+
+50:39
+
+Good, good. I think you are all, you all are doing the good answer for that.
+
+50:48
+
+Yeah, today, you all are given the correct, okay, good.
+
+50:57
+
+Okay, so maybe just come back.
+
+51:05
+
+So, final setting, like, I know, I know, I know, I know, I know.
+
+51:09
+
+you all know how to set the firewall. So you have to open control panel, then system and setting, then you can see this firewall, window firewall of second.
+
+51:18
+
+So you can set firewalls.
+
+51:21
+
+So now next I will discuss what is intrusion detection. I don't worry.
+
+51:27
+
+I will discuss the things like related to SQL in this part.
+
+51:32
+
+Why SQL injection like firewall can do or cannot do? Don't worry. I will discuss in detail when I will discuss in detail when I will
+
+51:39
+
+this ideas because there is a tricky portion like if we have the fire boss then why we use the ideas so maybe I will take five to seven minute break then I will continue this IDS intruder detection system
+
+52:09
+
+Thank you.
+
+52:39
+
+Thank you.
+
+53:09
+
+Thank you.
+
+53:39
+
+Thank you.
+
+54:09
+
+Thank you.
+
+54:39
+
+Thank you
+
+55:09
+
+Thank you
+
+55:39
+
+Thank you
+
+56:09
+
+Thank you
+
+56:39
+
+Thank you
+
+57:09
+
+Thank you
+
+57:39
+
+Okay
+
+57:43
+
+Okay.
+
+57:46
+
+So I think
+
+57:47
+
+So I think back back
+
+57:48
+
+I think come back,
+
+57:49
+
+come back,
+
+58:09
+
+Okay, shall I start?
+
+58:13
+
+Okay, so now I'm going to discuss.
+
+58:18
+
+Now I'm going to discuss the next thing, intrusion detection system.
+
+58:24
+
+So one may say, sir, if we are saying, sir, if we are having,
+
+58:33
+
+So if one may say, one may ask, sir, if we are having, sir, if we are asking, sir, sir, if we are having the fire, if we are saying, if we are
+
+58:39
+
+then what is the need of the ideas?
+
+58:43
+
+Okay.
+
+58:45
+
+So why you are discussing the ideas?
+
+58:48
+
+If firewall is not alone sufficient, then what is the need of the ideas?
+
+58:53
+
+What extra features he have that firewall doesn't have?
+
+59:00
+
+Okay.
+
+59:01
+
+So basically,
+
+59:02
+
+firewall, block, unauthorized access based on rules.
+
+59:08
+
+Remember this word.
+
+59:09
+
+firewall, blocks, unauthorized access based on rules, examples, IP and codes, and protect
+
+59:16
+
+the network parameters.
+
+59:19
+
+However, intrusion detection system monitors
+
+59:24
+
+monitors network and device behavior for suspicious activity.
+
+59:30
+
+That might bypass
+
+59:39
+
+that might bypass firewalls like internal thread,
+
+59:47
+
+malware spreading on advanced attack like SQL injection DOS attacks.
+
+59:53
+
+Okay, so that's why I told you, I think he'll ask this portion, so maybe he can get the answer in this part.
+
+1:0:02
+
+So clear, Firewall, block anathroid axis based on
+
+1:0:09
+
+the rules, examples, IP and boards, and protect network parameters.
+
+1:0:14
+
+Intrudent detection monitors network and device behavior for suspicious activity that might bypass
+
+1:0:24
+
+firewall, like internal threat, malware, spreading of advanced attacks, for example, SQL injection
+
+1:0:31
+
+and data.
+
+1:0:32
+
+So maybe what are the key difference between the firewalls?
+
+1:0:36
+
+So firewall means block accesses.
+
+1:0:38
+
+Block accesses controls traffic.
+
+1:0:41
+
+However, ideas detects malicious behavior, provides alerts, and helps identifying threat that pass through the firewall or happen inside the network.
+
+1:0:54
+
+So maybe in-solve firewalls protect the network boundary and ideas helps detect an alert alert about the threat that bypassed.
+
+1:1:07
+
+that bypass or occur inside the network.
+
+1:1:11
+
+Both are needed for complete security.
+
+1:1:14
+
+I hope it's clear.
+
+1:1:16
+
+So I'm repeating it again.
+
+1:1:18
+
+Firewall protects the network boundary and ideas helps detects and alert about threat that bypass or occur inside the network.
+
+1:1:30
+
+Both are needed for complete security system.
+
+1:1:34
+
+Maybe you can say firewall act like a security system.
+
+1:1:36
+
+like a security gates.
+
+1:1:38
+
+It filters and controls the traffic between network based on the rules.
+
+1:1:43
+
+Okay. However, ideas is more like a security camera.
+
+1:1:48
+
+So security gate is like a firewall.
+
+1:1:52
+
+Security camera is like an intrusion detection system.
+
+1:1:56
+
+So that is a main difference between the intrusion detection system and the fire.
+
+1:2:02
+
+So intrusion detection system is like
+
+1:2:05
+
+Ideas is a tool that monitors, networks, computers or application to find sign of suspicious or harmful activity.
+
+1:2:16
+
+However, the fireball was placed in between network and your systems.
+
+1:2:22
+
+Why ideas?
+
+1:2:24
+
+The goal is to catch bad activities like hacking or malware before they can cause careless.
+
+1:2:33
+
+Okay?
+
+1:2:34
+
+So ideas is more like a watchdog or security monitor.
+
+1:2:40
+
+So instead of blocking traffic like firewall, it monitors traffic for suspicious activity like unusual pattern,
+
+1:2:51
+
+known attack signature or abnormal behavior.
+
+1:2:56
+
+So ideas can alert you if an attack is happening even if has not been blocked by the firewall.
+
+1:3:02
+
+It works by analyzing traffic for sign of attacks that could slip through the fireballs.
+
+1:3:09
+
+Okay?
+
+1:3:11
+
+So you may say this thing like devices, then we have an intrusion detection system, then we have a
+
+1:3:18
+
+firewall, then router, then interact.
+
+1:3:20
+
+Remember always one thing that firewall acts like a security gates.
+
+1:3:25
+
+However, IDS acts like a security camera.
+
+1:3:32
+
+So then the types of the firewall, what are the different types of the firewall?
+
+1:3:37
+
+You may see.
+
+1:3:39
+
+So the types of firewalls are number one host based ideas.
+
+1:3:51
+
+It is a security system that is a installed on individual computer.
+
+1:3:58
+
+It means name itself says host based ideas.
+
+1:4:01
+
+ideas.
+
+1:4:02
+
+Okay?
+
+1:4:03
+
+So it is a security system that is installed on an individual computer to monitor and protect it.
+
+1:4:15
+
+So then what is the use?
+
+1:4:16
+
+So it focuses on what's happening inside the computer, like changes to files, system settings,
+
+1:4:24
+
+or any activity that would indicate a security threat.
+
+1:4:30
+
+Okay.
+
+1:4:31
+
+So host means the name you have to remember.
+
+1:4:34
+
+So you can say, so this is the system and ideas, then firewalls, then routers, then the internet.
+
+1:4:42
+
+Okay?
+
+1:4:43
+
+So if checks the incoming and outgoing factors and system files.
+
+1:4:48
+
+The firewall, I think this difference is clear to agreement between the firewalls and the
+
+1:4:53
+
+irides.
+
+1:4:54
+
+Firewall were just observing the incoming and outgoing factors.
+
+1:4:57
+
+It was not inspecting the internal thing.
+
+1:5:00
+
+Internal things.
+
+1:5:02
+
+Ideas do these things.
+
+1:5:06
+
+Okay?
+
+1:5:07
+
+So it focuses on what's happening inside the computer, like changes to files, system, settings or any activity that could indicate a security threat.
+
+1:5:21
+
+Example of real code.
+
+1:5:23
+
+So monitoring a server like considering a web server running on a website.
+
+1:5:29
+
+The server might have important files that handle sensitive data.
+
+1:5:34
+
+HIDS installed on the server can watch for changes in the file.
+
+1:5:39
+
+For example, changes to the database of configuration file or abnormal mock-wing attempts.
+
+1:5:46
+
+So if a hacker tries to alter files, HIDIS will detect that and reason allow enabling the administrator
+
+1:5:55
+
+to take immediate action before the hacker can cause any damage.
+
+1:5:58
+
+any damage.
+
+1:5:59
+
+Okay, so you can say here this RDS is also monitoring the internal activity inside your system, inside the server.
+
+1:6:09
+
+Okay, but it depends where it is installed.
+
+1:6:12
+
+Home computer protection.
+
+1:6:14
+
+So on your personal computer, as RDS can protect against malicious software.
+
+1:6:19
+
+I'm not trying to access your personal file or any system setting being alerted by your virus.
+
+1:6:27
+
+by a virus.
+
+1:6:28
+
+For example, if a ransomware program tries to encrypt your personal file, okay?
+
+1:6:34
+
+So HIDA will detect that changes and alert you to stop the process before it spreads.
+
+1:6:42
+
+So I think you all know the ransomware attack.
+
+1:6:45
+
+You know or you don't know the ransomware attack.
+
+1:6:48
+
+What is ransomware attack?
+
+1:6:50
+
+Who can answer me?
+
+1:6:55
+
+What is ransomware attack?
+
+1:6:56
+
+What is ransomware attack?
+
+1:6:57
+
+Okay.
+
+1:7:13
+
+Prith, demand money.
+
+1:7:16
+
+Okay.
+
+1:7:18
+
+So it's kind of malware in which, it's kind of mal-attack, in this, a malware, in which a malware is installed in this, a malware is installed in your, in your
+
+1:7:27
+
+system and that encrypts all your important files or data and demands you money.
+
+1:7:36
+
+So aim of this is to get money from you.
+
+1:7:38
+
+So he encrypts this virus, encrypts all the files and then he demands you the money.
+
+1:7:44
+
+That gives me the money.
+
+1:7:45
+
+Then only I can give you the decryption key and everything.
+
+1:7:49
+
+So that's the ransom.
+
+1:7:50
+
+It's a very dangerous and a
+
+1:7:53
+
+okay.
+
+1:7:57
+
+What are the advantages of HIDS?
+
+1:8:02
+
+So detailed more neatly.
+
+1:8:03
+
+So HIDS focuses on the internal behavior of a host, making it ideal for detecting suspicious activity
+
+1:8:11
+
+that might not be visible from the outside through the network.
+
+1:8:16
+
+Real time alert means it gives immediate alert when something suspicious happened on the host,
+
+1:8:22
+
+like a file being changed or unauthorized access attempt.
+
+1:8:26
+
+Focus on system level threat means it's a great for detecting attacks.
+
+1:8:31
+
+Okay, these are the some benefit, detailed monitoring, real-time alerts, focus on system level thread.
+
+1:8:37
+
+Okay, this is a main important thing.
+
+1:8:39
+
+Focus on a system level threat.
+
+1:8:41
+
+It's great for detecting attacks like malware infection,
+
+1:8:45
+
+privilege escalation, like where attackers gain higher permission and other local threat.
+
+1:8:51
+
+So now what are the limitations?
+
+1:8:54
+
+So while HIDIS is great.
+
+1:8:55
+
+Well, HIDDS is great for protecting individual computer.
+
+1:8:58
+
+It does not, it does have some limitations like cannot protect again network based attacks.
+
+1:9:03
+
+So actually it is a host base.
+
+1:9:06
+
+So either it is installed on the Android device or it is installed on the server.
+
+1:9:10
+
+Okay?
+
+1:9:11
+
+So if attacker attacks your network by exploiting vulnerability in the router and other devices,
+
+1:9:17
+
+HIDS on an individual computer would not able to detect it until the attack reaches to the computer itself.
+
+1:9:24
+
+resource instance means it can consume a lot of system resource, especially if it is monitoring multiple activities constantly
+
+1:9:35
+
+this could slow down the performance.
+
+1:9:37
+
+So these are the some limitations.
+
+1:9:40
+
+So okay, so when the HIDS had some kind of limitations, then there was another like application-based intrusion detection system.
+
+1:9:53
+
+So an application-based intrusion detection is a security system that focuses specifically on monitoring application,
+
+1:10:03
+
+like web browser, web server or software application to detect and protect against attacks targeting these apps.
+
+1:10:14
+
+Okay, so what it does to it looks for malicious activity or attacks happening within application.
+
+1:10:22
+
+Okay?
+
+1:10:23
+
+In the previous one, we were mainly concerned about the system.
+
+1:10:28
+
+Here we can see it looks for a malicious activity or attacks happening within application.
+
+1:10:35
+
+Why it is important?
+
+1:10:37
+
+Applications are often a target for hackers because they can have vulnerability.
+
+1:10:43
+
+Application-based intrusion detection helps to detect an attack that try to exploit these ways.
+
+1:10:49
+
+For example, monitoring STTP or HTTP
+
+1:10:53
+
+traffic for web application vulnerability, detecting malicious activity within an email server,
+
+1:11:01
+
+identifying unacquired access to a database.
+
+1:11:05
+
+So advantage like protects web applications, always remember this application basis for the
+
+1:11:12
+
+web applications, okay?
+
+1:11:14
+
+So API DS is specifically designed to protect web server and apps, focusing on attacks that are
+
+1:11:23
+
+the software itself like SQL injection when accesses.
+
+1:11:28
+
+Real-time detection, it can catch attacks as they happen and alert security teams in real-time
+
+1:11:34
+
+preventing damage, however firewalls can't do.
+
+1:11:37
+
+Can be configured to specific applications like API ideas can be customized for specific apps or website,
+
+1:11:45
+
+making it highly effective at monitoring unique threats that may affect those particular systems.
+
+1:11:52
+
+Also,
+
+1:11:53
+
+detects complex attacks.
+
+1:11:55
+
+What are the limitations?
+
+1:11:57
+
+So limited to application only protects the application, it's monitoring.
+
+1:12:02
+
+It does not protect the network or operating system.
+
+1:12:05
+
+If an attack targets the network and operating system, it will not work.
+
+1:12:10
+
+The second thing is resource instances.
+
+1:12:14
+
+Since it focuses on monitoring application in detail, API ideas can use a lot of system resource,
+
+1:12:21
+
+especially on large or cost.
+
+1:12:23
+
+complex website which could slow down performance.
+
+1:12:26
+
+False positive.
+
+1:12:27
+
+Some time AP IDS might raise alert for estimate action that seems suspicious and require regular updates.
+
+1:12:37
+
+Now, what are the ideas for networks?
+
+1:12:43
+
+So basically a network intrusion detection based system is a security tool that monitors the entire network of computer and devices to detects
+
+1:12:49
+
+entire network of computer and devices to detect suspicious or malicious activity.
+
+1:12:56
+
+What it does?
+
+1:12:57
+
+It watches over the traffic, data moving between the devices, on a network or identify bad behavior
+
+1:13:07
+
+that could affect multiple devices.
+
+1:13:10
+
+Why it is important?
+
+1:13:12
+
+It helps detects and stop attacks that target network itself or try to split from one device
+
+1:13:19
+
+to another.
+
+1:13:19
+
+So host base is like you can say it was installed on your system or either on host side,
+
+1:13:26
+
+maybe system or server.
+
+1:13:28
+
+So it can only give you the alert or check only system.
+
+1:13:33
+
+Application means only web application.
+
+1:13:37
+
+Okay.
+
+1:13:38
+
+So not for the application network and operating.
+
+1:13:41
+
+So for the network, this network-based ideas works.
+
+1:13:45
+
+So how the network-based intelligence works?
+
+1:13:48
+
+and works.
+
+1:13:49
+
+So an ideas works by monitoring all the data called network traffic passing through your network
+
+1:13:56
+
+looking for side of malicious activity.
+
+1:13:59
+
+So it changes the unusual network traffic, their suspicious behavior, then known attack signature,
+
+1:14:06
+
+then spreading malware.
+
+1:14:09
+
+So these are the something like unknown if there is a sudden surge of traffic and ideas might
+
+1:14:15
+
+detect as an indication of denial of service.
+
+1:14:18
+
+attack. So you all know that denial of service attack is a kind of attack in this
+
+1:14:23
+
+attacker sets like a bulk of request to the server and the server is not able to respond
+
+1:14:28
+
+those requests. Okay. Suspicious behavior like NIDS looks for behavior that don't match
+
+1:14:35
+
+and normal activity of the network. Known attack signature NIDS compares network traffic
+
+1:14:41
+
+again known attack pattern like certain times of malware hacking attempts because he has previous
+
+1:14:47
+
+data based on that it checks.
+
+1:14:50
+
+Spreading malware is like if malware is trying to spread across the network.
+
+1:14:56
+
+So NIDIS can catch it early and alert the security team before.
+
+1:15:00
+
+So what are the, how example, how NIDIS works?
+
+1:15:05
+
+So imagine you have a company network with several computers and servers connected to the internet.
+
+1:15:12
+
+Scenario 1, database attack.
+
+1:15:14
+
+A hacker tries to overload your network by sending massive
+
+1:15:17
+
+of data to your servers without if you are not using any network intrusion detection,
+
+1:15:22
+
+the server might get overwhelmed and press affecting your entire business.
+
+1:15:26
+
+With an idea.
+
+1:15:28
+
+So detect the sudden surging traffic and immediately alert the security team to take
+
+1:15:32
+
+action such as blocking the malicious staffing or redirecting it.
+
+1:15:36
+
+The next level malware is spreading across the network.
+
+1:15:39
+
+So a malware infection starts on the one computer and tries to spread to the device on the
+
+1:15:45
+
+another network.
+
+1:15:46
+
+if a file contains any kind of malware, if it is forwarded to the other users, so other
+
+1:15:52
+
+user may also got affected by the malware.
+
+1:15:56
+
+So without NIDIS, malware could infect several devices before anyone notices.
+
+1:16:03
+
+With NIDES, NIDES detects the unusual network behavior, example one, computer
+
+1:16:08
+
+communicate with too many devices and sense and alert is stopping.
+
+1:16:13
+
+Advantage is like NIDES.
+
+1:16:15
+
+network wide protection can detect spread of attack,
+
+1:16:19
+
+it's a scalable and real-time alert.
+
+1:16:22
+
+Limitations is like can't see inside encrypted traffic.
+
+1:16:26
+
+It also gives the false positive.
+
+1:16:29
+
+Cannot monitor internal attacks needs proper configuration.
+
+1:16:32
+
+So these are the like you can say
+
+1:16:36
+
+basically
+
+1:16:39
+
+difference like H-A-B-D-S, API-D-D-S.
+
+1:16:44
+
+Your ideas?
+
+1:16:46
+
+Okay.
+
+1:16:47
+
+So let me know if you are having any questions from the ideas.
+
+1:17:14
+
+Any questions from this host base, application base, network field?
+
+1:17:44
+
+So, first question, where is an IDAS placed?
+
+1:17:49
+
+You can see.
+
+1:17:51
+
+You can see this.
+
+1:17:53
+
+So maybe you can say an IDAS is placed in the network,
+
+1:17:59
+
+and behind the firewall or at the network into your exit.
+
+1:18:04
+
+So watch all traffic and detects attacks.
+
+1:18:08
+
+Okay.
+
+1:18:11
+
+And limitations.
+
+1:18:13
+
+See lights clear?
+
+1:18:14
+
+Okay.
+
+1:18:16
+
+So these are the limitations.
+
+1:18:20
+
+I think limitations cannot see encrypted traffic, false positive.
+
+1:18:25
+
+Okay, cannot monitor internal attacks.
+
+1:18:29
+
+Okay.
+
+1:18:30
+
+So it can see and examine its false behavior or malicious behavior.
+
+1:18:34
+
+But it cannot see the data inside that is encrypted.
+
+1:18:43
+
+Okay.
+
+1:18:44
+
+And Kossi is asking like why it is not okay.
+
+1:18:50
+
+Firewall is not enough.
+
+1:18:52
+
+So firewall is like only to monitor and control.
+
+1:18:56
+
+Okay.
+
+1:18:57
+
+So Firewall, like I just told you, Firewall has limitations.
+
+1:19:03
+
+So Firewall has had missed in the first slide I think I had discussed with you.
+
+1:19:09
+
+Okay.
+
+1:19:10
+
+So, you know, Firewall.
+
+1:19:13
+
+Firewall like works based on the rules, predefined rules.
+
+1:19:18
+
+What are the rules?
+
+1:19:19
+
+Rules are like based on IP, ports, and protects.
+
+1:19:22
+
+However, IDS monitors network or device behavior
+
+1:19:27
+
+for suspicious activity.
+
+1:19:29
+
+That might bypass firewall.
+
+1:19:32
+
+Firewall doesn't check or monitor the behavior
+
+1:19:37
+
+of suspicious activity.
+
+1:19:39
+
+Okay?
+
+1:19:40
+
+Like internet threats,
+
+1:19:42
+
+net threads, malware spreading, advanced attirework can only block accesses control traffic
+
+1:19:49
+
+traffics.
+
+1:19:50
+
+Okay.
+
+1:19:51
+
+Ideas, detects malicious behavior provides alerts and helps identifying threads that pass through the
+
+1:19:58
+
+firewall happened.
+
+1:20:01
+
+So I hope it is clear.
+
+1:20:12
+
+So maybe we can discuss some questions, maybe some questions, maybe some topics, then we will move further.
+
+1:20:42
+
+Okay, so D2S attack, okay, just give me a minute, I can explain you.
+
+1:21:04
+
+Siwam is having, I think we want to know the denial of service attack.
+
+1:21:11
+
+So just wait.
+
+1:21:12
+
+for one minute. If I can get some space anywhere.
+
+1:21:19
+
+Okay, so I will discuss it.
+
+1:21:22
+
+You know, both, both attack I will discuss.
+
+1:21:25
+
+Suppose this is a user and this is a server.
+
+1:21:29
+
+Okay?
+
+1:21:30
+
+And users sends a request to the server.
+
+1:21:32
+
+Maybe there are different user, user 1, user 2, user 3, maybe.
+
+1:21:37
+
+And server at a time can only take maybe 1,000 request.
+
+1:21:41
+
+request.
+
+1:21:42
+
+Okay.
+
+1:21:43
+
+Suppose there is a EVE, EVE means attacker.
+
+1:21:46
+
+He creates like maybe 50,000 requests at a time.
+
+1:21:51
+
+Okay?
+
+1:21:53
+
+50,000 at a time and sense to the server.
+
+1:21:56
+
+In that case, server will receive.
+
+1:21:59
+
+So when server will receive more 1,000 he can respond, but more than 1,000?
+
+1:22:03
+
+Because there are also other users, then the speed will be slow down.
+
+1:22:08
+
+Speed of working slow.
+
+1:22:10
+
+slow down. The speed, when speed will be slow down, then at a point there is a condition of jamming attack.
+
+1:22:16
+
+Server will stop responding due to the heavy load on the website.
+
+1:22:20
+
+Denial of service attack means, you know what happens?
+
+1:22:24
+
+If you are using the network software, then it says if large number of packets are coming from same source,
+
+1:22:31
+
+then what we can do? We can block this.
+
+1:22:34
+
+So for this, attacker have identified new what we will do now?
+
+1:22:39
+
+do now, he will create a bots, like different parts, and from the different parts, he will launch the request.
+
+1:22:46
+
+Now earlier he was launching the request, 50,000 from source, same source may be.
+
+1:22:51
+
+Now he will launch the 500, 500 app resource.
+
+1:22:55
+
+In that case, this intrusion detection of firewall may fail.
+
+1:22:59
+
+So this is a kind of distributed denial of service attack.
+
+1:23:03
+
+Okay, clear so now?
+
+1:23:09
+
+I don't.
+
+1:23:11
+
+Okay.
+
+1:23:13
+
+So denial of service attack is an extended version of this.
+
+1:23:39
+
+If I am asking, please don't just, just answer me this answer me this question.
+
+1:23:56
+
+Which of the IDS run on operating system, itself and monitor files?
+
+1:24:09
+
+Thank you.
+
+1:24:39
+
+Thank you.
+
+1:25:09
+
+Thank you.
+
+1:25:39
+
+Okay.
+
+1:26:09
+
+In the previous one, the B answer was correct, not the D or C.
+
+1:26:14
+
+So this NIDIS is placed on the network, not on the database or cloud.
+
+1:26:18
+
+Okay?
+
+1:26:19
+
+So now the next question is this ideas would best detect and attack modifying system files.
+
+1:26:26
+
+Please read the question carefully.
+
+1:26:29
+
+Which ideas I am just, I am also trying to give you some idea like how to what are the best
+
+1:26:37
+
+best way to solve the MCQ?
+
+1:26:38
+
+the MCQ.
+
+1:26:39
+
+Okay.
+
+1:26:40
+
+So if you know the definition working, you may, you have to just think.
+
+1:26:44
+
+You have to, okay.
+
+1:26:45
+
+YB, Q is?
+
+1:26:48
+
+Why be?
+
+1:26:53
+
+Why be?
+
+1:26:54
+
+I says, why be?
+
+1:27:08
+
+Thank you.
+
+1:27:38
+
+Thank you.
+
+1:28:08
+
+Okay, so I think B is the correct answer.
+
+1:28:15
+
+Okay, so I think B is the correct answer.
+
+1:28:30
+
+No, so.
+
+1:28:44
+
+So maybe let's see some some real time.
+
+1:28:51
+
+Maybe.
+
+1:28:52
+
+Okay.
+
+1:28:53
+
+If an ideas deployed inside the land report brute force as such as attempts on a server.
+
+1:28:59
+
+The firewall lock shows no faith connection from outside.
+
+1:29:03
+
+What is the most likely cause?
+
+1:29:14
+
+and ideas deployed inside the land reports brute force assault attack on server.
+
+1:29:23
+
+The firewall logs show no files.
+
+1:29:27
+
+Why we
+
+1:29:44
+
+Okay, just let me know.
+
+1:29:47
+
+So, firewall can see this attack?
+
+1:29:50
+
+Pradeep Priya, Pridhansu, sorry.
+
+1:29:56
+
+Why?
+
+1:29:58
+
+Why?
+
+1:30:03
+
+Firewall cannot, can't see?
+
+1:30:06
+
+Actually, ideas can detect this firewall cannot, means the attack is happening inside, not on the internet.
+
+1:30:25
+
+So if attack is happening inside, okay?
+
+1:30:28
+
+So that's the correct answer for that.
+
+1:30:35
+
+I think now I'm going to ask a very well-known and most asked question.
+
+1:30:50
+
+Like, an idea space behind the firewall cannot detect certain malicious traffic that was already blocked.
+
+1:31:00
+
+Why would an organization still keep it there?
+
+1:31:05
+
+For the above answer, this, for the answer, this, for the one's the answer was,
+
+1:31:34
+
+Which question I asked? Just wait for a minute.
+
+1:31:41
+
+Okay, so the correct answer was be an insider attacker
+
+1:31:45
+
+attacker within the land.
+
+1:31:48
+
+So if insider attack is happening means it cannot be seen by the firewall but ideas can see.
+
+1:32:04
+
+So an IDS placed behind the firewall cannot detect certain malicious traffic that was already blocked.
+
+1:32:13
+
+Why do an organization still keep it there?
+
+1:32:18
+
+A is the correct answer?
+
+1:32:20
+
+Pussi, why? Siva?
+
+1:32:25
+
+Shiva?
+
+1:32:55
+
+Correct answer is the even behind the firewall, an IDS acts as a second layer to catch a second layer to catch allowed or misconfigure, misconfigured traffic.
+
+1:33:09
+
+To reduce false force to correct to detect OS level file tempering and ideas.
+
+1:33:16
+
+Just read the question.
+
+1:33:18
+
+I'm asking about NIDIS. It is placed on the network.
+
+1:33:22
+
+Prudip, it's clear.
+
+1:33:24
+
+It's clear.
+
+1:33:25
+
+Pridip is clear.
+
+1:33:36
+
+Correct answer is A to cache.
+
+1:33:39
+
+Okay.
+
+1:33:40
+
+So I am saying we are taking two layer of security, the firewall as well as the ideas.
+
+1:33:47
+
+The question is an ideas placed behind the firewall cannot detect certain maliceous task.
+
+1:33:53
+
+staffing. That was already blocked. Why would an organization still keep it there?
+
+1:33:59
+
+So organization, why use this? So reason we had this, in order to provide the second layer
+
+1:34:04
+
+security to cash allowed or misconfigured traffic. Okay? Even sometimes we know that firewall
+
+1:34:13
+
+can do this thing, but ideas can't do, but sometimes we say ideas can do, firewall cannot do.
+
+1:34:19
+
+That's why we use, we use both like firewall plus
+
+1:34:23
+
+ideas.
+
+1:34:25
+
+Okay?
+
+1:34:27
+
+No, D is not the correct answer. Why D?
+
+1:34:53
+
+Why do? False post is a totally different thing.
+
+1:35:23
+
+Okay, so now I'm going to discuss the another thing.
+
+1:35:47
+
+Okay, so virtual private network.
+
+1:35:49
+
+So what is like, so virtual private network?
+
+1:35:51
+
+What is like you all are familiar with this VPN?
+
+1:35:56
+
+So a virtual private network is a crucial technology that ensures secure and private communication
+
+1:36:04
+
+or public and untrusted network.
+
+1:36:08
+
+Okay, so don't get confused because we have discussed the firewall,
+
+1:36:14
+
+uh, intrusion detection system.
+
+1:36:18
+
+So VPN is totally different.
+
+1:36:21
+
+Okay.
+
+1:36:23
+
+So virtual private network, virtual private network is a crucial technology that ensures secure and private communication over public and untrusted network.
+
+1:36:35
+
+In today's digital world, where cyber threats, data surveillance and privacy breaches are increasing.
+
+1:36:42
+
+VPN provide a shield against malicious actor unauthorized access and network monitoring.
+
+1:36:50
+
+By creating an encrypted tunnel between a user device and a remote server, VPN mask IP addresses prevent data interception and allow user to doves the internet anonymously.
+
+1:37:06
+
+Okay. So I think this is this line is most important.
+
+1:37:10
+
+By creating an encrypted tunnel between a user device and a remote server, VPN's mask IP address,
+
+1:37:20
+
+prevent data interception and allows user to browse the internet and on a scale.
+
+1:37:27
+
+Okay. So suppose if you are using the normal internet.
+
+1:37:33
+
+Okay. So in the normal internet, what you have?
+
+1:37:39
+
+So in the normal internet, you can see you have data device and the internet.
+
+1:37:46
+
+Okay. And this is there are three layer architecture.
+
+1:37:49
+
+architecture like first one is user you just sends a request to the you can say base station or serving network where tower is placed and that internet where all the information and application servers are placed okay. So these are the three layers. So if user requests, so first request goes to the base station, then base station forwards this to the internet or you can see the internet or you can say the internet.
+
+1:38:19
+
+internet response this request to the internet service provider and then internet service providers change this to user.
+
+1:38:26
+
+So this is the basic process. Okay. So now if you are using the VPN, so VPN says like user device, so in between we have a VPN client that is installed on the device, then it improves and assigns new IP address or you mask IP address, then goes to the internet service provider, from the internet service provider, it goes to the internet service provider, it goes to the VPN service provider, it goes to the VPN.
+
+1:38:49
+
+server and from the VPN server that goes to the internet.
+
+1:38:53
+
+So you can say if attacker is in between, so he cannot get the original article.
+
+1:38:59
+
+Maybe, for example, in this case, in the normal case, suppose if user sets a packet M1.
+
+1:39:07
+
+So if attacker is setting like EV setting, so you can get the real identity, real IP address of this.
+
+1:39:14
+
+Okay. However, in the other part you can say,
+
+1:39:19
+
+that when device sends M1, so VPN client takes this and VPN client generates a mass IP address, again mask IP address.
+
+1:39:28
+
+That is a unique for every.
+
+1:39:30
+
+And then set the internet service provider and then the VPN server, VPN server again reconvert into original IP, then send into the IP.
+
+1:39:40
+
+So this process happens.
+
+1:39:42
+
+So you can say that if attack the measures, like normal communication and the VPN use, so in the VPN use,
+
+1:39:48
+
+So in the VPN use, in the normal, both conditions you can get the IP addresses of the packet.
+
+1:39:53
+
+But in the VPN, like where the VPN is used, in that case, he will not get the original.
+
+1:40:00
+
+He can get the mask of false, like new generated VPN client identity.
+
+1:40:07
+
+And in the second case, like classical, he can get everything, every detail of the user.
+
+1:40:15
+
+Okay, so this is the like basic difference.
+
+1:40:17
+
+between the like if you are using the VPN and if you are not within the virtual private network.
+
+1:40:25
+
+So communication without virtual private network, like without a VPN, when a user accesses the internet, the following happens.
+
+1:40:33
+
+So user requests, a user sends a request to visit a website from your device, the computer and the smartphone.
+
+1:40:41
+
+So data transmission via international, the request first will through the user's router and extend to the
+
+1:40:47
+
+internet service provider, internet service provider acts as a gateway,
+
+1:40:51
+
+forwarding the request to the appropriate web server.
+
+1:40:55
+
+So you can say IPS is like internet service provider is monitoring and tracking.
+
+1:41:01
+
+So ISP can screen and log all browser activity including visited websites,
+
+1:41:09
+
+search query and personal data.
+
+1:41:13
+
+Okay.
+
+1:41:17
+
+and data sent to the web server now ISP routes the request to the website server,
+
+1:41:27
+
+which processes the request and sends to the base data, responds back to the user,
+
+1:41:32
+
+like websites data written through the ISP and now the user device.
+
+1:41:38
+
+Okay, so now what are the security consequences if we are not using the virtual private network?
+
+1:41:45
+
+So data interception and hacking.
+
+1:41:48
+
+So public Wi-Fi networks such as those in cafes, airports and hotels are often unsecured,
+
+1:41:55
+
+allowing hackers to intercept data using tools like packet snappers.
+
+1:42:00
+
+So sensitive information including login, credential and financial details can be stolen.
+
+1:42:06
+
+ISP and government service providers and governments can monitor
+
+1:42:11
+
+project activity, crack user behavior and store.
+
+1:42:14
+
+and store internet users data.
+
+1:42:17
+
+In some countries, government agencies impose strict surveillance limiting online freedom and the
+
+1:42:24
+
+geo-restriction of censorship.
+
+1:42:26
+
+Fishing and identity theft like without encryption, cyber criminals can lost fishing attack
+
+1:42:32
+
+and steal users' personal information such as banking credits and email,
+
+1:42:37
+
+workplace and remote as excessive risk like employees,
+
+1:42:41
+
+working remotely without a VPN exposure.
+
+1:42:43
+
+VPN exposed their company's sensitive data to the cyber threat.
+
+1:42:47
+
+Online activity tracking and targeted apps.
+
+1:42:50
+
+This is a main problem.
+
+1:42:52
+
+Many websites track users online activity using Kukkid IPA applications,
+
+1:42:59
+
+creating details, user profiling.
+
+1:43:01
+
+This data is often sold to advertisers leading to excessive targeted ads
+
+1:43:07
+
+and loss of online anonymity.
+
+1:43:10
+
+Okay.
+
+1:43:11
+
+So these are the problem if we will not use.
+
+1:43:12
+
+we will not use the virtual private network.
+
+1:43:15
+
+Okay.
+
+1:43:17
+
+So the next question, okay.
+
+1:43:19
+
+So how to cater these things?
+
+1:43:22
+
+So in order to cater these things,
+
+1:43:24
+
+the virtual private network is used,
+
+1:43:26
+
+means a secure tunnel or you can say encrypted tunnel
+
+1:43:30
+
+is generated between the user and the server.
+
+1:43:34
+
+So user requests through VPN clients,
+
+1:43:37
+
+the user initiate a request through a VPN application
+
+1:43:40
+
+which encrypts.
+
+1:43:41
+
+all outgoing traffic before sending it.
+
+1:43:45
+
+So data is encrypted before reaching ISP.
+
+1:43:48
+
+So instead of sending unprotected data to the ISP,
+
+1:43:52
+
+the VPN encrypts all communications,
+
+1:43:55
+
+making it unredable to third party.
+
+1:43:58
+
+Remember that.
+
+1:44:00
+
+Instead of sending unprotected data to the ISP,
+
+1:44:03
+
+the VPN encrypts all communications,
+
+1:44:06
+
+making it unreadable to the third parties.
+
+1:44:09
+
+When data trolls the data throws the data.
+
+1:44:10
+
+data trolls through the VPN server,
+
+1:44:12
+
+the encrypted request is set to the secure VPN server,
+
+1:44:16
+
+which acts as an intermediative between the user and the destination website.
+
+1:44:21
+
+So in that case, ISP can see activity,
+
+1:44:24
+
+ISP can see only encrypted data stream going to the VPN server,
+
+1:44:30
+
+but it cannot read the contents or determine the final destination.
+
+1:44:36
+
+Why?
+
+1:44:37
+
+So VPN server forwards request
+
+1:44:39
+
+I will tell you the VPN server decrys the request and send it to the destination website.
+
+1:44:45
+
+website responds, send securely, like website sent backs the requested data to the VPN server,
+
+1:44:52
+
+which then encrypts it and forwards it securely to the user.
+
+1:44:58
+
+User receives secure data like the VPN application on the user, divide decryps.
+
+1:45:03
+
+So this is the basic working.
+
+1:45:06
+
+Now we see it's a basic.
+
+1:45:08
+
+Like it's a basic working. I just showed you the figure.
+
+1:45:11
+
+So in the figure I showed you how the working.
+
+1:45:13
+
+So now, we'll just have a look.
+
+1:45:15
+
+Like VPN function by rerouting internet traffic through a secure server before reaching is finally.
+
+1:45:21
+
+When a user connects to a VPN, their internet request first encrypted and sent to the VPN server.
+
+1:45:29
+
+VPN server that assign the user on new IP addresses
+
+1:45:34
+
+and forward their request to the intended website or online.
+
+1:45:37
+
+website or online service.
+
+1:45:39
+
+As a result, the user's real IP address remain hidden.
+
+1:45:44
+
+And all transmitted data is encrypted,
+
+1:45:47
+
+making it difficult for hackers, government agencies,
+
+1:45:51
+
+or internet services provider to track or intercept online activity.
+
+1:45:56
+
+I hope it's clear.
+
+1:45:58
+
+Okay?
+
+1:45:59
+
+So VPN server then assign the user a new IP.
+
+1:46:02
+
+You can say mask IP.
+
+1:46:04
+
+Addresses and forward their request to the
+
+1:46:07
+
+intended website or online services.
+
+1:46:10
+
+As a result, the user's real IP address remain hidden and all transmitted data is encrypted,
+
+1:46:16
+
+making it difficult for hackers, government agencies or internet service providers to track or intersect online activities.
+
+1:46:26
+
+So the encryption used in VPN is a vital security mechanism.
+
+1:46:31
+
+Most modern VPN use robust encryption standards such as AES-256,
+
+1:46:37
+
+and additionally different VPN protocols such as these are some protocol.
+
+1:46:43
+
+So in terms of security, data encryption and secure browsing, VPN encrypts
+
+1:46:49
+
+internet traffic using strong encryption protocol like AES-256, preventing hackers,
+
+1:46:56
+
+internet service providers and government agencies from intercepting sensitive information.
+
+1:47:02
+
+Even on public Wi-Fi, users remain protected.
+
+1:47:06
+
+protected from cyber thread.
+
+1:47:09
+
+So they use a very strong encryption mechanism.
+
+1:47:13
+
+So no one can decrypt until analysis has the key.
+
+1:47:18
+
+An anonymity and IP masking,
+
+1:47:20
+
+a VPN hides the user's real IP address,
+
+1:47:25
+
+and assigns some new one from different locations,
+
+1:47:29
+
+preventing websites, ISPs and third parties from tracking online activities.
+
+1:47:35
+
+Because
+
+1:47:36
+
+If I know your real IP address, I can know your location.
+
+1:47:42
+
+IP address contains different things.
+
+1:47:45
+
+So this IP masking ensures that if attacker is monitoring the internet,
+
+1:47:53
+
+then even he cannot get your sure location and actual IP address so he can get the other thing.
+
+1:48:00
+
+So by passing geo-restriction and censorship users can access blog content such as
+
+1:48:06
+
+streaming services, Netflix, solo, BBC, I-player, social media, other things.
+
+1:48:11
+
+Protection against Fishing and CyberGets, VPN reduce the risk of phishing attacks
+
+1:48:16
+
+by encrypting logging credentials and preventing man-in-the-middle attacks.
+
+1:48:21
+
+Some VPN servers offer building security features like ad blocker and malware protection.
+
+1:48:27
+
+Secure remote access for employees, especially for company employees.
+
+1:48:32
+
+So VPN allows employees to securely access company resources,
+
+1:48:35
+
+resources, database and cloud.
+
+1:48:38
+
+So these are the I think I will share with you.
+
+1:48:40
+
+So maybe you can have a look on that.
+
+1:48:42
+
+So maybe I can ask one or two questions to, so that we, you can have a better understanding
+
+1:48:50
+
+of VPN.
+
+1:48:51
+
+Otherwise, in the next class I will discuss the types of the VPN.
+
+1:48:56
+
+So I just want to know, the basic of VPN is clear.
+
+1:49:05
+
+Just basic, not the type.
+
+1:49:12
+
+Because type I will discuss in that because it will take.
+
+1:49:16
+
+Okay, maybe, maybe just have a look.
+
+1:49:28
+
+If you got the correct thing, if you got the correct thing.
+
+1:49:33
+
+If a company uses a VPN, where should the firewall ideally be placed?
+
+1:50:03
+
+Yes, if a company uses a VPN.
+
+1:50:10
+
+Good.
+
+1:50:25
+
+So firewall is still got the network parameters.
+
+1:50:29
+
+VIP only increased traffic.
+
+1:50:32
+
+So it is clear.
+
+1:50:34
+
+B is the correct answer.
+
+1:50:35
+
+If not, please let me know.
+
+1:50:40
+
+It is clear to everyone.
+
+1:50:51
+
+Maybe if I will make a exam question for you, so be careful, like in difference.
+
+1:51:02
+
+I will give the questions from these topics.
+
+1:51:07
+
+Don't worry.
+
+1:51:08
+
+Question will be like whatever I have.
+
+1:51:09
+
+like whatever I have discussed with you.
+
+1:51:13
+
+So I will give only those.
+
+1:51:17
+
+But they will be very logical.
+
+1:51:20
+
+So what is it is clear to everyone?
+
+1:51:36
+
+because only three people have answered.
+
+1:52:06
+
+Yes, masking means it hides our original IP addresses.
+
+1:52:14
+
+Because if attacker knows our original IP addresses, because if attacker knows our original IP addresses, he can trace you.
+
+1:52:31
+
+No, C is not the correct answer. B is the correct answer.
+
+1:52:35
+
+correct answer. Why says on each client device only no, says she doesn't make sense.
+
+1:53:05
+
+while she is not the correct answer.
+
+1:53:11
+
+Okay, so just which is statement is true.
+
+1:53:15
+
+I'm just giving you.
+
+1:53:17
+
+Okay.
+
+1:53:18
+
+So just one minute, Sheila.
+
+1:53:20
+
+I ask you
+
+1:53:25
+
+We use that VPN client as well as the VPN server.
+
+1:53:34
+
+And if we do anything like if we send any request from source to destination,
+
+1:53:40
+
+so something is happened on the source on the other size, like I just showed you this figure.
+
+1:53:45
+
+I think you have not seen this this.
+
+1:53:49
+
+Okay, so VPN client does everything, sends to the ISP, then it goes to the VPN server,
+
+1:53:55
+
+Reconverts.
+
+1:53:56
+
+It means VPN server knows, okay, what is the mass real identity of the user device or user macad?
+
+1:54:03
+
+Okay.
+
+1:54:05
+
+Okay.
+
+1:54:07
+
+Okay, see is the correct answer I think you all know.
+
+1:54:32
+
+So this is one last question.
+
+1:55:02
+
+which is the weaknesses if you only rely on VPN plus firewall without ideas.
+
+1:55:32
+
+Thank you.
+
+1:56:02
+
+Thank you.
+
+1:56:32
+
+First one is you can't stop D DDoS attack.
+
+1:56:43
+
+The second one is you can't detect insider misuse or malware are already installed.
+
+1:56:49
+
+This is a little bit tricky question.
+
+1:56:53
+
+The correct answer is B.
+
+1:56:57
+
+Okay.
+
+1:57:00
+
+And the next thing is,
+
+1:57:01
+
+thing is why not A? Okay? So because somewhere firewalls can block some systems.
+
+1:57:20
+
+So D2S like somewhere sometimes they are very productive because firewall can block. If he knows,
+
+1:57:30
+
+packets are coming from same ports, then E by blog. So A is not correct.
+
+1:57:37
+
+Because VPN plus firewalls. So we can stop due to us using the firewall.
+
+1:58:00
+
+Since I have already discussed these things, even three to four times.
+
+1:58:25
+
+Then someone has asked three to four times.
+
+1:58:30
+
+Right, application, this is the main use down the application, next generation firewalls.
+
+1:58:40
+
+Okay, so I think I am done for today.
+
+1:58:44
+
+Thank you.
+
+1:58:45
+
+Thank you for nice answers.
+
+1:58:48
+
+And thank you.
+
+1:58:49
+
+So I am done for today.
+
+1:59:00
+
+So, sir, I'm done

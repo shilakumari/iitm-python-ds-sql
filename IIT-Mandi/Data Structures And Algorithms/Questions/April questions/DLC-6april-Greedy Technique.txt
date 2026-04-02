@@ -1,0 +1,37 @@
+1. What is the key property of the MaxHeap?
+Ans -> The parent node must be greater than or equal to its children
+
+2. What is the time complexity of inserting an element into a MaxHeap?
+Ans -> O(logn)
+
+3. Which operation on a MaxHeap has a time complexity of O(1)?
+Ans -> Find Max
+
+4. What does the MAX-HEAPIFY function do?
+Ans -> It restore the MaxHeap property when it is violated
+
+5. What is the main purpose of Huffman Coding?
+Ans -> To compress data based on frequency of characters
+
+6. In the process of building a MaxHeap from an unsorted array, Which step should you start with?
+Ans -> Start with the last non-leaf node and work upwards
+
+7. Which of the following is NOT a property of MaxHeap?
+a. It must be a complete binary tree
+b. The parent node is always greater than or equal to its children
+c. The left and right subtrees are not required to be heaps
+d. The root of the contains the maximum element
+Ans -> c
+
+8. What is the time complexity of 'Extract Max' operation in a MaxHeap?
+Ans -> O(logn)
+
+9. In the context of a binary tree, which of the following types of binary trees ensures every node has either 0 to 2 children?
+a. Complete Binary Tree
+b. Full (Strict) Binary Tree
+c. Binary Search Tree
+d. Balanced Binary Tree
+Ans -> b
+
+10. Which step is involved in the process of Huffman Coding?
+Ans -> Construct a MinHeap based on the frequency of characters

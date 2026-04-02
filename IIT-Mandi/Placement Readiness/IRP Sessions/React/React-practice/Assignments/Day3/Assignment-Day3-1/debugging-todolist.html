@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Hook</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root">Hello From DOM</div>
+</body>
+</html>
+<script type="text/babel">
+    const {useState} = React;
+    function TodoList() {
+        const [tasks, setTasks] = useState([]);
+        const [input, setInput] = useState('');
+
+        const addTask = () => {
+            //Prevented adding empty tasks
+            if(input.trim() === '') return
+            setTasks([...tasks, { text: input, completed: false }]);
+            setInput('');
+        };
+
+        const toggleComplete = (index) => {
+            const newTasks = [...tasks];
+            newTasks[index].completed = !newTasks[index].completed;
+            setTasks(newTasks);
+        };
+
+        const deleteTask = (index) => {
+            //Ensure the "Delete Task" button always removes the correct task
+            const newTasks = tasks.filter((task, i) => i !== index);
+            setTasks(newTasks);
+        };
+
+        return (
+            <div>
+                <input
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    placeholder="Add new task"
+                />
+                <button onClick={addTask}>Add Task</button>
+                <ul>
+                    {tasks.map((task, i) => (
+                        <li key={i}>
+                            <span 
+                                onClick={() => toggleComplete(i)}
+                                style={{textDecoration:task.completed ? 'line-through':'none'}}>
+                                {task.text}
+                            </span>
+                            <button onClick={() => deleteTask(i)}>Delete</button>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        );
+    }
+    let root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<TodoList/>)
+</script>

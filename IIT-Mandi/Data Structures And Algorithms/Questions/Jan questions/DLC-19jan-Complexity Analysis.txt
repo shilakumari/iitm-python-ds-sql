@@ -1,0 +1,59 @@
+1. What is the purpose of asymptotic notation in algorithm analysis?
+a)Describe the memory usage of an algorithm
+b)To express exact runtime of an algorithm
+c)To compare algorithm based on their growth rates
+d)To debuge algorithm effectively
+Ans -> c)
+
+2. Which of the following is not the asymptotic notation?
+a)Big O notation
+b)Theta notation
+c)Omega notation
+d)Phi notation
+Ans -> d)
+
+3. What is the primary function of an algorithm in computer science?
+a)To organize data
+b)To provide a step-by-step solution
+c)To store information permanently
+d)To define programmin syntax
+Ans -> b)
+
+4. Consider the following algorithm:
+for i in range(n):
+	for j in range(n):
+		print(i,j)
+What is the time complexity?
+Ans -> O(n^2)
+
+5. Which of the following best describe Theta notation?
+Ans -> It tightly bounds the growth of an algorithm between upper and lower bound.
+
+6. What does constant time complexity mean?
+Ans -> The runtime is constant, regardless of input size.
+
+7. def search(arr,x):
+	for i in range(len(arr)):
+		if arr[i]==x:
+			return True
+	return False
+What is the best-case time complexity?
+Ans -> Constant time
+
+8. Which asymptotic notation describe the worst case scenario of an algorithm?
+Ans -> Big O notation
+
+9. If an algorithm has a time complexity of logerithmic time, which of the following operations best fit this growth?
+a)Linear Search
+b)Binary Search
+c)Bubble Sort
+d)Matrix multiplication
+Ans -> c)
+
+10. What is the main drawback of analyzing an algorithm using asymptotic notations?
+a)It requires precise coding
+b)It doesnot account for lower-level system optimizaion
+c)It cannot compare two algorithms.
+d)It is only valid for small input sizes.
+Ans -> b)
+

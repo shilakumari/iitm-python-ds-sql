@@ -1,0 +1,188 @@
+1. What is Data?
+	Data means raw facts or figures.
+	It has no meaning until we process or organize it.
+	Data can be numbers, words, symbols.
+	Example:
+		75
+		John
+		Physics
+		1234
+
+2. What is information?
+	Information is processed or organized data.
+	It has meaning and help us understand something.
+	Information is useful for taking decisions or solving problems.
+	Example:
+		John scored 75 marks in Physics.
+
+3. difference between data and information
+	Data			Information
+	Row and unprocessed	Processed and meaningful
+	Cannot be used directly	Used for understanding or decisions
+
+4. Database
+	Its a collection of related data items stored at one place.
+	Its nothing but set of data having some relation between them.
+
+5. DBMS
+	DBMS is a software that helps in the process of defining, constructing and manipulating the database.
+	Its known as computerized record-keeping system.
+	
+6. Flat File System
+	Its a simple way to store data, using a plain text, spreadsheet.
+	Features:
+		Often saved as .txt, .csv, or excel file.
+		Easy to create and read manually
+
+7. Need of data in Database system
+	Data as-a corporate resource
+	Data availability
+	Maintaining complex data
+	Data independence and efficient access
+	Data integrity and security
+	Concurrent access, recovery from craches
+
+8. Benifites of Database System over file system
+	Redundency can be reduced(Repetition cab avoid)
+	Inconsistency can be avoided
+	Data can be shared:
+		Multiple users can login and they can manipulate in a controlled environment.
+	Security restrictions can be applied
+	Integrity can be maintained
+		Through integrity, one can enure only accurate data is stored (One person changes can not affect other).
+
+9. Types of Databases
+			Hierarchical
+		Network 	Relational	Document
+		Object-Oriented	Graph		ER Model
+
+	Based on data model or structure can be divided into three areas:
+		navigational
+		Sql/relational
+		Post-relational
+
+	1. Hierarchical dbms
+		In the form of tree (parent, child relationship).
+		One to Many relationship
+		Ex:
+			IBM information management system
+			Window ragistry
+	2. Network dbms
+		Use a network to create relationship b/w entity.
+		Many to Many relationship
+		Ex:	
+			Integrated Data Stores
+			CA -IDMS
+	3. Relational:
+		Data stores in tabular form.
+		disadvantage:
+			For very large-scale or unstructured data	
+		Ex:
+			MySQL
+	4. Object Oriented
+		Seamless integration with object-oriented languages.
+		Good for application involving multimedia, CAD, AI etc.
+		Ex:
+			ObjectDB
+	5. Graph
+		Data stores in the form of node, edges and properties.
+		Ex:
+			Amazon neptune
+			JanusGraph
+	6. Entity Relational Model (ER)
+		Each row represents one instance of an entity type.
+		Each field represent attributes type.
+	7. Document DB
+		Document database are also NoSQL database that store data in form of documents. 
+		It store data in a key value form.
+		It is popular due to their document storage and NoSQL properties.
+		It provide faster mechanism to store and search documents.
+
+10. Database Abstraction
+	Data abstraction simplifies database design.
+	The system hides certain details of how data is stored, created and maintained complexity should be hidden from database user.
+
+	Three levels of Abstractions:
+	1. Physical level (Internal Level or Low Level)
+		: It defines how data is stored.
+		: Used by developer.
+		It deals with,
+			How the data is stored e.g. Index, B-tree, Hashing.
+			Interface b/w OS and record srtucture.
+		 
+	2. Conceptual Level
+		:It defines data in terms of a data model.
+		:Used by DBA(Database administrator)
+		It deals with,
+			Next highest level of abstraction.
+			Describes what data are stored.
+			Describes relationships among data.
+			Database administrator level.
+
+	3. External Level (View Level)
+		It defines a number of simplified domain-specific views.
+		It describes only part of databases.
+		This level used by the users.
+			Highest level.
+			Desribes part of the database for a particular group of users.
+			Can be many different views of a database.
+		E.g. In a school get a view of Student details, but not of payroll data of employees or teachers of the school.
+
+11. Data Independence
+	The ability to modify a schema definition in one level without affecting a scheme definition in the next higher level is called "Data Independence".
+
+	1. Logical Data Independence	
+		It indicates that the "conceptual sachema" can be changed without affecting "existing external schemas".
+		Its a data about database, it stores informatrion about how the data is managed inside
+	2. Physical Data Independence
+		It indicates that the "physical storage structures or devices" could be changed without affecting the "Conceptual schema".
+		Physical Data Indipendence is the power to change the physical data without impacting the schema or logical data.
+		Ex:
+			In case if want ot upgrade storage system itself, using SSD instead Hard-disks should not have any impact on logical data or schema.
+
+12. Data Model
+	A database model is a specification described how a database is structured and used.
+	It organizes data element and standardizes how the data elements relate to one another.
+	Its a funcdamental entities to introduce abstraction in DBMS.
+
+13. Data Model Types
+	Relational Model
+	Network Model
+	Hierarchical Model
+
+14. Relational Model
+	:Its a "Primary data model", used for data storage and processing.
+		All data must be stored in relations(tables), and each relation consists of rows and columns.
+		Each relation musy have a header(columns) and body(rows).
+		The junction of one column and one row will result in a unique value, this value is called a  "Tuple".
+		Domain: A pool of values from which the actual values appearing in a given column are drawn.
+
+	:The second major thing is "the usage of keys".
+	a)Primary Key - 
+		Used to uniquely identify each row of data.
+		It cannot contain "null" values.
+	b)Foreign Key (Referential Integrity)- 
+		It a column or group of columns in a relational database table  that provide link between data in two table.
+		Foreign keys relate data in one relation to the primary of another relation.
+	c)Candidate Key - 
+		A set of one or more columns in a table that uniqely identify a row, called Candidate key.
+		It should not be null.
+	d)Alternate Key - 
+		A candidate key that is not the primary key is called Alternate Key.
+
+15. Network Model
+	Developed in mid 1960s as a part of work "CODASYL(Conference of Data System Languages)":
+		which proposed programming language "COBOL(1966)" and then "Network Model(1971)".
+	
+	Objective:
+		To seperate data-structure from physical storage.
+		Eliminate unnecessary duplication of data with associated errors and costs.
+	
+	Uses concept of: DDL(Data Definition Language), DML(Data Manipulation Language)
+
+	Restrictions:
+		Linked b/w records of the same type are not allowed while a record can be owned by several records of different types.
+		it cannot be owned by more than one record of the same type(patient can have only one doctor, only one ward).
+
+16. SUMMARY:
+	The network model has greater flexibility than the hierarchical model for handling complex special relationships.

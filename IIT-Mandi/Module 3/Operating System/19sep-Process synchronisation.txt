@@ -1,0 +1,173 @@
+1. Synchronization
+	Synchronization in OS is the coordination of processes to ensure correct execution when they access shared resources.
+
+	Process1 ----Read----> Shared Memory <-----Write---Process2
+				   ^
+				   |Read
+				   |
+				Process3		
+
+
+2. Why needed Synchronization?
+	Prevent race conditions.
+	Ensures data consistency.
+	Provides process coordination.
+
+	Real-world example:
+		Two people editing the same Google Doc at the same time. Without synchronization, text could be overwritten.
+
+
+3. Concurrent Access to Shared Data
+	If two processes A, B have access to a shared variable "Balance".
+	PROCESS A:				PROCESS B:
+	Balance=Balance-100			Balance=Balance+200
+
+	Further, assume that Process A and Process B are executing concurrently in a time-shared, multi-programmed system.
+
+
+4. Race Conditions
+	Obeserve: In a time-shared system the "exact instruction execution order" cannot be predicted.
+	Scenario 1:			Scenario 2:
+	A1. load $t0, BALANCE		A1. load $t0, BALANCE
+	A2. sub $t0, t0, 100		A2. sub $t0, $t0, 100
+	A3. sw $t0, BALANCE		  Context Switch
+	  Context Switch		B1. load $t1, BALANCE
+	B1. load $t1, BALANCE		B2. add $t1, $t0, 200
+	B2. add $t1, $t1, 200		B3. sw $t1, BALANCE
+	B3. save $t1, BALANCE		 A3. sw $t0, BALANCE
+	Balance is increased by 100	Balance is decreased by 100
+
+	Sequence of Operation:
+		Certain code sections must run without interruption.
+		Such operations are called atomic operations.
+		Atomic=completes fully or not at all, no iterference from other processes.
+
+5. The critical section problem:
+	Critical Section 
+		Part of a program where shared resources are accessed.
+		do{
+			Entry Section
+			Critical Section
+			Exit Section
+			Remainder Section
+		}while(TRUE);
+	Goal:
+		Allow only one process in the critical section at a time.
+
+
+	Requirements(3 conditions)
+		Mutual Exclusion
+		Progress
+		Bounded Waiting
+
+	Example: Two friends sharing a study desk
+
+	1. Mutual Exclusion
+		Rule: Only one process can be in the critical section at a time.
+		Example:
+			Only one friend can sit at the desk and study at a time.
+			THe other must wait until the desk is free.
+
+	2. Progress
+		Rule:
+			If no one using the critical section, and some want to enter,
+			the decision of who goes next must mot be delayed.
+		Example:
+			If the desk is empty and one friend wants to study, he.she should be able to sit immediately.
+			If both want, they should decide fairly who goes first, not keep waiting forever.
+
+	3. Bounded Waiting
+		Rule:
+			A process should not wait forever; after a certain number of turns, it must get a chance.
+		Example:
+			If both friends keep wanting the desk, they should take turns.
+			One friend should not keep using it again and again while the other never gets a chance.
+
+
+6. Mechanism to Solve Critical Problem
+	Provided by the OS: Semaphores
+	OS provides wait(), signal() operations.
+
+	wait(S) -> if S>0, decrement and enter CS
+		   else block process
+	signal(S) -> increment S, wake one waiting process
+
+	Process Flow:
+		Calls wait(S) before entering CS.
+		Enters CS if resource available.
+		Calls signal(S) ag=fter leaving CS.
+
+	Analogy: A traffic light at a one-line bridge.
+		Green = one car (process) can enter.
+		Red = other must wait in line (blocked, not moving).	
+		When the car leaves, the light turns green for the next car.
+
+	Working: OS uses signals(green/red) to control access -> no busy waiting.
+
+
+7. Issues in Synchronization
+	Deadlock:
+		Processes wait forever for resources.
+	Real-life analogy:
+		Two people trying to pass through a narrow door from opposite directions and neither backs out.
+
+
+8. Necessary conditions for Deadlock
+	Deadlock occurs if all 4 hold:
+	Mutual Exclusion
+		-> Atleast one resource is non-sharable.
+	Hold and Wait
+		-> A process holds art least one resource and requests others.
+	No Preemption
+		-> A resource cannot be forcibly taken; only released voluntarily.
+	Circular Wait
+		-> A set of processes wait in a circular chain for resources.
+
+
+9. Deadlock Example
+	Process P1 holds Printer, waiting for Scanner.
+	Process P2 holds Scanner, waiting for Printer.
+	Both wait forever -> Deadlock
+
+10. Handling Deadlock
+	Prevention:
+		Stop one of the 4 conditions from happening.
+	Avoidance:
+		Use algorithms (e.g., Banker's Algorithm) to avoid unsafe states.
+	Detection:
+		Let deadlock happen, then detect it.
+	Recovery:
+		Break deadlock by killing process or preempting resources.
+
+   
+11. Thread
+	A thread is the smallest unit of execution within a process.
+	Also called a lightweight process (LWP).
+
+	Why Threads?
+		Efficient use of CPU -> parallelism.
+		Easier resource sharing -> threads of the same process share memory.
+		Faster context switchingcompared to processes.
+
+	Example:
+		A web browser uses multiple threads:
+			One for rendering text/images.
+			One for handing user input.
+			One for network communication. 
+
+
+
+
+MCQs
+1. Progress condition means:
+	-> If no process is in its critical section, the system must decide which process enters next
+
+2. A solution to the critical section problem must satisfy all of the following EXCEPT:
+A. mutula Exclusion
+B. Progress
+C. Bounded Waiting
+D. Deadlock
+	-> D
+  
+3. Which of the following ensures that no two processes are in their critical section at the same time?
+	-> Mutual Exclusion

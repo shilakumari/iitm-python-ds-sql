@@ -1,0 +1,131 @@
+1. In 2D Binary matrix dimensions NxM, consisting only os and 1s, Bob's house is present at cell (bob_i, bob_j), a candy shop is present at (shop_i, shop_j).
+Today, the candy shop owner announces a great game of "candies giveaway" to attract new kids.
+Those who finish the game will get some candies for free.
+In this game, your task is to reach the candy shop from your house, but there are some restrictions.
+	A cell consisting of 0 means that cell is blocked and you cannot move to this cell,
+	whereas a cell with 1 as a value means it is unblocked and you can move to this cell.
+If you are currently at cell (i, j),
+	you can only move in four direction north((i, j) to (i-1, j)), south((i, j) to (i, j-1)), east((i, j) to (i+1, j)), west((i, j) to (i, j+1)).
+	You cannot visit a cell twice.
+Once you reach the shop, the owner will give you x number of candies, where x is the number of 1's present on the path you took to reach the shop.
+Bob is candy lover, and he participates in the game.
+What is the maximum number of candies he can get by completing this game? print -1 if Bob can't reach the shop.
+Note: the initial position must not be counted while calculating the total number of 1's.
+
+N = 3, M = 10
+arr = [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 
+       [1, 1, 0, 1, 1, 0, 1, 1, 0, 1], 
+       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]
+
+
+2. Betty loves candies, so she went to the store to buy some. she has some coins and she wants to spend all of them.
+The store has N distinct candies each having some cost and there infinite amount of each candy in the store.
+Betty can choose the same candy any number of times as long as she have coins greater than or equal to the cost of that candy.
+Find and display the unique combinations in which she can buy candies such that the sum of cost of all the candies is equal to number of coins she has.
+Two combinations are unique if the frequency of at least one of the chosen candies is different.
+The input array is sorted in ascending order.
+Candies = 4
+amount = 7
+cost_of_each_candy = [2, 3, 6, 7]
+	#Output:
+		2 2 3
+		7
+	#Output Explanation : (2+2+3 = 7) 1st way
+			(7) 2nd way
+
+
+3. Minimum number of pages
+Let's talk about Shinchan's childhood. He had two types of notebooks, When he was a kid.
+* 10 problem could be solved in one pages, in the first notebook.
+* 12 problem could be solved in one page, in the second notebook.
+Shichan remembered how in order to maintain symmetry, if he was given n problems in total to solve, he tore out pages from both notebooks,  so no space was wasted.
+Given N number of questions, print the minimum number of pages he need to tear out from the combination of both the notebooks, so that no space is wasted.
+questions =32
+#Output: 3 (2 pages from the notebook where 10 can be solved, 1 page from the notebook where 12 can be solved)
+
+
+4. Sudoku
+Sudoku is one of the most popular puzzle games of all time. The goal of sudoku is to fill 9x9 grid with numbers so that each row, column and 3x3 section contains
+all of the digits between 1 and 9.
+The goal of Sudoku is to fill in a 9x9 grid with digits so that each column, row, and 3x3 section contain the numbers between 1 to 9.
+at the beginning of the game, the 9x9 grid will have some of the squares filled in.
+Your job is to use logic to fill in the missing digits and complete the grid.
+Don't forget, a move is incorrect if:
+	Any row contains more than one
+	Any column contains more than one
+	Ant 3x3 grid contains more than one
+arr = [[0, 4, 0, 0, 0, 0, 1, 7, 9],
+	[0, 0, 2, 0, 0, 8, 0, 5, 4],
+	[0, 0, 6, 0, 0, 5, 0, 0, 8],
+	[0, 8, 0, 0, 7, 0, 9, 1, 0],
+	[0, 5, 0, 0, 9, 0, 0, 3, 0],
+	[0, 1, 9, 0, 6, 0, 0, 4, 0],
+	[3, 0, 0, 4, 0, 0, 7, 0, 0],
+	[5, 7, 0, 1, 0, 0, 2, 0, 0],
+	[9, 2, 8, 0, 0, 0, 0, 6, 0]]
+	def is_safe(arr, row, col, num):
+	    #Check duplicate in row and column
+	    for i in range(9):
+	        if arr[i][col] == num:
+	            return False
+	        if arr[row][i] == num:
+	            return False
+	    #Check duplicate in 3x3 grid
+	    st_row, st_col = 3 * (row // 3), 3 * (col // 3)
+	    for i in range(st_row, st_row + 3):
+	        for j in range(st_col, st_col + 3):
+	            if arr[i][j] == num:
+	                return False
+	    return True
+
+	def solve_sudoku(arr, row, col):
+	    if row == 9:
+	        return True
+	    if col == 9:
+	        return solve_sudoku(arr, row + 1, 0)
+	    if arr[row][col] != 0:
+	        return solve_sudoku(arr, row, col + 1)
+
+	    for num in range(1,10):
+	        if is_safe(arr, row, col, num):
+	            arr[row][col] = num
+	            if solve_sudoku(arr, row, col + 1):
+	                return True
+	            arr[row][col] = 0
+	    return False
+
+	solve_sudoku(arr, 0, 0)
+	print(arr)
+
+
+5. Unique Subsets
+You are given an array A of size N.
+Find out if there exists a subset of this array, such that the size of the subset is no lesser than k, 
+and the number of distinct numbers in the subset is 1 if such a subset exists, print 'True', else print 'False'.
+n = 3
+arr = [1, 2, 1]
+k = 2
+	def solve(arr):
+	    if not arr:
+	        return {}
+	    elif len(arr) == 1:
+	        return {arr[0] : 1}
+	    else:
+	        mid = len(arr) // 2
+	        left = solve(arr[:mid])
+	        right = solve(arr[mid:])
+	        combined = left.copy()
+
+	        for key in right:
+	            if key in combined:
+	                combined[key] += right[key]
+	            else:
+	                combined[key] = 1
+	        return combined
+
+	result = solve(arr)
+	
+	if any(k == 1 and result[k] >= k for k in result):
+	    print("True")
+	else:
+	    print("False")

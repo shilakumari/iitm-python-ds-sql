@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Using React</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+</head>
+<body>
+    <!-- View -->
+    <div id="root">Hello From DOM</div>
+    <button onclick="clickMe()">Click Me from DOM</button>
+    <script>
+        function clickMe(){
+            alert("Clicked from DOM")
+        }
+    </script>
+    
+    <script type="">
+        let button = React.createElement("button", {
+            id:"heading",
+            onClick: ()=>alert("Clicked from React"),
+        }, "Click Me")
+	        
+        let root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(button)
+    </script>
+</body>
+</html>

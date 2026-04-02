@@ -1,0 +1,71 @@
+1. Data Structure
+	Store, organize and manipulate data efficiently.
+	Ex: Suppose maintaining names of all students in alphabetical order.
+		Update: A new student can join the course at any point of time and 
+		existing student can leave the course at any point of time.
+	One Way:
+		Storing Student's name in "Array of String".
+		But when new student join, to maintain in alphabetical order, need O(n) time complexity in worst-case.
+		When a student want to leave the course, also took O(n) time complexity in shift operation.
+		Hence, this is very inefficient way to store data.
+
+2. Algorithms
+	Input -> A step-by-step procedure to solve a problem -> output
+	Ex: arr=["Arav","Aish","Rohan","Kavya","Meera"]
+	1. start from first on the array.
+	2. Repeat step 3-5 until the end of the array.
+	3. Compare the current name with x.
+	4. if the cuurent name is same as x, output "Yes" and stop
+	5. if the cuurent name is not x, goto the next element in the array
+	6. output "No", stop
+	This algorithm took O(n) time complexity.
+
+3. Asymptotic Notation
+	Performance of an algorithm is often described as a function, say, f(n) where n denotes the number of input size.
+
+3. Big O 
+	Describe worst case running time of an algorithms.
+	f(n)=O(g(n)), if eventually for all sufficiently large values of n,
+		f(n) is upper bounded by some constant multiple of g(n).
+		f(n)<=c.g(n)
+	(It calculates the maximum time taken by the algorithm.)
+	Ex:
+		f(n)=1000n+24, g(n)=n, hence f(n)=O(n)
+		f(n)=2n^3, g(n)=n^3, hence f(n)=O(n^3)
+		f(n)=25, hence f(n)=O(1)
+
+4. Omega Notation
+	f(n)=Ω(g(n)), if there exist positive constans c and n0 such that 0<=cg(n)<=f(n),
+		for all n>=n0.
+	f(n)>=c.g(n)
+	(It calculates the minimal time complexity of an algorithm.)
+	Ex:
+		f(n)=2n^3
+			let g(n)=n^2, then f(n)>=c.g(n), f(n)=Ω(n^2)
+			let g(n)=n, then f(n)>=c.g(n), f(n)=Ω(n)
+			let g(n)=n^3, then f(n)>=c.g(n), f(n)=Ω(n^3)
+		But we say that, f(n)=Ω(n^3) because of this is more tight one time complexity.
+
+5. Theta Notation
+	f(n)=Θ(g(n)), if there exist positive constant c1,c2 and n0 such that
+	0<=c1g(n)<=f(n)<=c2g(n), for all n>=n0.
+	It mesures the average time complexity of an algorithm.
+	Ex 1:
+		f(n)=2n^3
+			let c1=1, c2=3, g(n)=n^2
+			1n^2 <= 2n^3 >= 3n^2
+			g(n) is not satisfied the condition c1g(n) <= f(n) <= c2g(n),
+				so that f(n)!=Θ(g(n)).
+
+			let c1=1, c2=3, g(n)=n^3
+			1n^3 <= 2n^3 <= 3n^3
+			c1g(n) <= f(n) <= c2g(n), so that f(n)=Θ(g(n)) or, f(n)=Θ(n^3).
+		Hence, f(n)=Θ(n^3)
+	We can say, f(n)=O(g(n)) and f(n)=Ω(g(n)) will be f(n)=Θ(g(n))
+
+	Ex 2:
+		f(n)=3n^3logn
+		f(n)=Θ(n^3logn)
+	Ex 3:
+		f(n)=25
+		f(n)=Θ(1)

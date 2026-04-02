@@ -1,0 +1,191 @@
+1. BFS(Breadth-First Search)
+	BFS is a graph traversal algorithm that explores vertices in layers:
+		It visites all neighbors of a vertex before going deeper.
+		It uses a queue to track the order of visiting nodes.
+
+	Algorithm:
+		1. start from the source node
+		2. Mark the node as visited and enqueue it.
+		3. While rthe queue is not empty:
+			Dequeue the front node.
+			Visit all unvisited neighbours.
+			Mark them as visited and enqueue them.
+	Ex:
+		0...............1.......
+		.		..	 .
+		.		. .    	  .	
+		.		.  .       5
+		.		.   .     . 
+		.		.    .  .
+		3...............2......
+		.		.      .
+		 .	       .        .
+		  .   	      .          6
+		   .	     .         .
+		     .      .        .
+		       . 4 ......... 
+	enqueue 0 and mark as visited:
+		visited = [True, False, False, False, False, False, False]
+		--------------------------
+		|0|  |  |  |  |  |  | ... 
+		--------------------------
+		
+	dequeue and process '0', enqueue their neighbors those are not visited and mark as visited.
+		print: 0
+		visited = [True, True, False, True, False, False, False]
+		----------------------
+		|1|3|  |  |  |  | ... 
+		----------------------
+	dequeue and process '1', enqueue their neighbors those are not visited and mark as visited.
+		print: 0 1
+		visited = [True, True, True, True, False, True, True]
+		-------------------
+		|3|2|5|6|  | ... 
+		------------------- 	 
+	dequeue and process '3', enqueue their neighbors those are not visited and mark as visited.
+		print: 0 1 3
+		visited = [True, True, True, True, True, True, True]
+		--------------
+		|2|5|6|4| ... 
+		-------------- 
+	dequeue and process '2', enqueue their neighbors those are not visited and mark as visited.
+		print: 0 1 3 2
+		visited = [True, True, True, True, True, True, True]
+		-----------
+		|5|6|4| ... 
+		----------- 
+	dequeue and process '5', enqueue their neighbors those are not visited and mark as visited.
+		print: 0 1 3 2 5
+		visited = [True, True, True, True, True, True, True]
+		-----------
+		|6|4| ... 
+		----------- 
+	dequeue and process '6', enqueue their neighbors those are not visited and mark as visited.
+		print: 0 1 3 2 5 6
+		visited = [True, True, True, True, True, True, True]
+		-----------
+		|4| ... 
+		----------- 
+	dequeue and process '4', enqueue their neighbors those are not visited and mark as visited.
+		print: 0 1 3 2 5 6 4
+		visited = [True, True, True, True, True, True, True]
+		-----------
+		|... 
+		----------- 
+
+2. BFS Pseudocode
+	BFS(graph, start_node):
+		create an empty queue Q
+		mark start_node as visited
+		enqueue start_node into Q
+		while Q is not empty:
+			curr_node = dequeue from Q
+			process curr_node (e.g print)
+			for each neighbour of curr_node:
+				if neighbor is not visited:
+					mark neighbor as visited
+					enqueue neighbour into Q 
+
+3. BFS Complexity
+	T.C = O(V+E) where V and E are vertices and edges of a graph.
+	Note:
+		BFS can be used to identify whether graph is connected or not.
+		BFS can be used to find shortest path in undirected and unweighted graph.
+	
+4. DFS (Depth-First Search)
+	DFS is graph traversal algorithm.
+	It explores as far as possible along each branch before backtracking.
+	Can be implemented recursively or iteratively using "Stack".
+	Analogy:
+		Like exploring a maze by following one path all the way until it ends, and backtrack to track other path.
+
+	Algorithm:
+		Start at a node.
+		Mark it as visited.
+		Visit each unvisited neighbors recursively.
+		Backtrack when no unvisited neighbors remain.
+	Ex:
+		0...............1.......
+		.		..	 .
+		.		. .    	  .	
+		.		.  .       5
+		.		.   .     . 
+		.		.    .  .
+		3...............2......
+		.		.      .
+		 .	       .        .
+		  .   	      .          6
+		   .	     .         .
+		     .      .        .
+		       . 4 ......... 
+			0 1 2 3 4 5 6
+		stack: [ | | | | | | ]
+		visited: [False, False, False, False, False, False, False]
+		mark visited and insert: 0
+			visited: [True, False, False, False, False, False, False]
+			stack: [0| | | | | | ]
+			print 0
+
+			if neightbor of 0, mark visited and insert in stack: 1
+			visited: [True, True, False, False, False, False, False]
+			stack: [0|1| | | | | ]
+			print 0 1
+
+			if neightbor of 1, mark visited and insert in stack: 2
+			visited: [True, True, True, False, False, False, False]
+			stack: [0|1|2| | | | ]
+			print 0 1 2
+
+			if neightbor of 2, mark visited and insert in stack: 3
+			visited: [True, True, True, True, False, False, False]
+			stack: [0|1|2|3| | | ]
+			print 0 1 2 3
+
+			if neightbor of 3, mark visited and insert in stack: 4
+			visited: [True, True, True, True, True, False, False]
+			stack: [0|1|2|3|4| | ]
+			print 0 1 2 3 4
+
+			if neightbor of 4, mark visited and insert in stack: 6
+			visited: [True, True, True, True, True, False, True]
+			stack: [0|1|2|3|4|6| ]
+			print 0 1 2 3 4 6
+			
+			if neightbor of 6, no (all visited), so need backtrack to check any unvisited node 
+				stack.pop()#6
+			if neightbor of 4, no (all visited), so need backtrack to check any unvisited node 
+				stack.pop()#4
+			if neightbor of 3, no (all visited), so need backtrack to check any unvisited node 
+				stack.pop()#3
+			Now, stack: [0|1|2| ]
+
+			if neightbor of 2, mark visited and insert in satck: 5
+			visited: [True, True, True, True, True, True, True]
+			stack: [0|1|2|5]
+			print 0 1 2 3 4 6 5
+
+			if neightbor of 5, no (all visited), so need backtrack to check any unvisited node 
+				stack.pop()#5
+			if neightbor of 2, no (all visited), so need backtrack to check any unvisited node 
+				stack.pop()#2
+			if neightbor of 1, no (all visited), so need backtrack to check any unvisited node 
+				stack.pop()#1
+			if neightbor of 0, no (all visited), so need backtrack to check any unvisited node 
+				stack.pop()#0
+			Now, stack: []
+			When stack becomes empty then DFS ends.	
+
+5. DEF pseudocode
+	def dfs(graph, start_node):
+		visited = set()
+		stack = [start_node]
+		while stack:
+			node = stack.pop()
+			if node not in visited:
+				print(node)#process the node
+				visited.add(node)
+				neighbors = list(graph[node])
+				neighbors.reverse()
+				stack.extends(neighbors)
+	#example graph
+	graph = {'A':['B','C'], 'B':['D','E'], 'C':['F'], 'D':[], 'E':['F'], 'F':[]}

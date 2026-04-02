@@ -1,0 +1,5 @@
+pip install bcrypt
+python main.py
+
+pip install pytest
+python -m pytest tests/test_issue_return.py

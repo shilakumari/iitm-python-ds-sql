@@ -1,0 +1,291 @@
+1. What is relation among following function?
+	f1(n)=logn
+	f2(n)=n^0.00000000001
+	Answer: f1(n) = O(f2(n))
+	Solution:
+		f1(n) = logn
+		f2(n) = n^10^-10
+		If there exist some constant c, n0,
+			for all n>=n0
+		f1(n)=c.f2(n)
+		hence f1(n)=O(f2(n)) 
+
+2. What is the relation among following function:
+	f1(n)=10n
+	f2(n)=nlog(n)
+	f3(n)=2^n
+	f4(n)=n^n
+	Solution:
+		Order of above function: n < nlog(n) < 2^n < n^n
+		f1(n)=O(f2(n))
+			because f1(n)<=c.f2(n)
+		f2(n)=O(f3(n))
+			because f2(n)<=c.f3(n)
+		f3(n)=O(f4(n))
+			because f3(n)<=c.f4(n)
+		Transitive Property:
+			if f(n)=O(g(n)) and, g(n)=O(h(n))
+			then f(n)=O(h(n))
+		According to Transitive Property:
+		f1(n)=O(f3(n))
+		f1(n)=O(f4(n))
+		f2(n)=O(f4(n))
+
+3. Time Complexity Example:
+	Ex 1:
+	void function(int n):
+	{ // 1 time
+		int i, j, k, count=0; //1 time
+		while(i<=n)
+		{ //n times
+			while(j<n)
+			{ //n^2 times
+				count++; //n^2 times
+				j++; //n^2 times
+			}
+			i++; //n times
+		}
+	}
+	Time complexity
+		= 1 + 1 + n times + n^2 times + n^2times + n^2 times + n times
+		=3n^2 + 2n + 2
+		=O(n^2)
+
+	Ex 2:
+	void function(int n):{//1 time
+		int i, j, k, count=0;//1 time
+		for(int i=1;i<=n;i++){ //n times
+			for(int j=1;j<=n;j++){ //n2 times
+				count++; //n^2 times
+			} //n^2 times
+		} //n times
+	} //1 times
+	Time complexity
+		=3n^2 + 2n + 3	
+		=O(n^2)
+
+4. Time Complexity: Examples
+	#include<stdio.h>
+	void constantTime(int n){
+		printf("Constant time function\n");//1 time
+		int x=5;//1 time
+		printf("x=%d\n",x);//1 time
+	}
+	void linearTime(int n){
+		printf("Linear time function\n");//1 time
+		for(int i=0;i<n;i++){//n time
+			printf("i=%d\n",i);
+		}
+	}
+	void quadraticTime(int n){
+		printf("Quadratic time function\n");
+		for(int i=0;i<n;i++){ //n^2 time
+			for(int j=0;j<n;j++){
+				printf("i=%d\n, j=%d\n",i,j);
+			}
+		}
+	}
+	int main(){
+		int n=5;
+		constantTime(n);//1 time
+		linearTime(n);//n time
+		quadraticTime(n);//n^2 time
+		return 0;//1 time
+	}
+
+	Time Complexity:
+		n^2 + n + 2
+		=O(n^2)
+
+5. Time complexity example
+	void function(int n){
+		int i,j,k,count=0;//1 time
+		if(n%2==1){
+			while(i<=n){//n time
+				count++;//n time
+			}// n time
+		}else{
+			while(i<=n){//n time
+				while(j<n){//n^2 times
+					count++;//n^2 times
+					j++;//n^2 times
+				}//n^2 times
+				i++;//n times
+			}
+		}
+	}
+	Time Complexity
+		=1+3n <= T(n) <= 4n^2+2n+1
+		=3n <= T(n) <= 4n^2
+	T(n)>=3n
+	T(n)>=c.g(n)
+	T(n)=Ω(n)
+
+	T(n)<=cn^2
+	T(n)=O(n^2)
+	
+
+6. RECURSIVE FUNCTION TIME COMPLEXITY
+	int factorial(int n){ 
+		if(n==0||n==1){ //Base case: factorial of 0 or1 is 1 -> 1 time
+			return 1;
+		}
+		return (n*factorial(n-1)); //Recursive case:n*factorial of (n-1) -> T(n-1) times
+	}
+
+	Analysing recursive function:
+		T(n) = time taken by the factorial function on input "n".
+		T(n) = 1 + T(n-1)					 		
+
+7. Methods to calculate Recursive function time complexity
+	1. Recurrence relations
+		a. Back Substitution Method
+		
+		T(n)=T(n-1)+1, if n>1
+			= 1, if n==1
+		
+		Solving T(n)=T(n-1)+1:
+			T(n-1)=T([n-1]-1)+1 = T(n-2)+1 ...equ(1)
+			T(n-2)=T([n-1]-2)+1 = T(n-3)+1 ...equ(2)
+			
+			Using "Back Substitution" method:
+				T(n)=T(n-1)+1
+				=[T(n-2)+1]+1, =T(n-2)+2
+				=[T(n-3)+1]+2, =T(n-3)+3
+			Let's 3=k;
+				T(n)=T(n-k)+k
+			we substitute upto n-k=0 or n-k=1,because 0 or 1 satisfy base condition of this algo.
+			if n-k=0, k=n
+				T(n)=T(0)+n, =1+n
+				T(n)=O(n)
+			if n-k=1, k=n-1
+				T(n)=T(n-[n-1])+n-1
+				=T(1)+n-1
+				=1+n-1, =n
+				T(n)=O(n)
+				
+8. Recursive Function Example
+	int func(n){
+		if(n==1){ //1 time
+			return 1;
+		for(int i=1;i<=n, i++){ //n time
+			printf("hi")
+		}
+		return (func(n-1)); //T(n-1) time
+	}
+	T(n)=T(n-1)+n, if n>1
+	    =1, if n=1		
+
+	Equations:
+		T(n)=T(n-1)+n	...equ1
+		T(n-1)=T(n-2)+n-1	...equ2
+		T(n-2)=T(n-3)+n-2	...equ3
+	Using "Back Substitution Method" of Recurrence Relation:
+		T(n)=T(n-1)+n
+		=[T(n-2)+n-1]+n
+		=[{T(n-3)+n-2}+n-1]+n
+		=T(n-3)+(n-2)+(n-1)+n
+	Let k=3
+		T(n)=T(n-k)+(n-(k-1))+...+n
+	substiute n-k=1, because it satisfy base case as 1
+	if n-k=1, k=n-1:
+		T(n)=T(n-(n-1))+(n-(n-1-1))+...+n
+		=T(1)+2+...+n
+		=1+2+...+n
+	Formula: 1+2+3+4+5+...+n = n(n+1)/2
+		T(n)=n(n+1)/2
+		=n^2+n/2
+		T(n)=O(n^2)
+	
+
+9.Recursive function: Example
+	int func(n){
+		if(n==1){//1 time
+			return 1
+		}
+		return (func(n/2)+func(n/2)); //T(n/2)+T(n/2)=2T(n/2) times
+	}
+	T(n)=2T(n/2)+1, ifn>1
+	    =1, if n=1
+	If the T(n) in the form of T(n)=aT(n/b)+n, then use "Master Method".
+
+10. Master Method
+	The master method applies to recurrences of the form
+		T(n)=aT(n/b)+f(n)
+		where a>=1, b>1 and f is asymptotically positive.
+	Three common cases
+		Compare f(n) with n^[(log_b)a]:
+		1. f(n)=O(n^([log_b]a-Epcilon)) for some constant Epcilon>0
+			Solution: T(n)=Θ(n^[(log_b)a]).
+		2. f(n)=Θ(n^([log_b]a))
+			Solution: T(n)=Θ(n^[(log_b)a]logn)
+		3. f(n)=Ω(n^([log_b]a+Epcilon)) for some constant Epcilon>0
+			and f(n) satisfies regularity condition that-
+			af(n/b)<=cf(n) for some constant c<1.
+			Solution: T(n)=Θ(f(n))
+	 
+11. Master Method Case 1 Example
+	Ex: T(n)=4T(n/2)+n
+		a=4, b=2, f(n)=n
+		Now compare f(n) with n^[(log_b)a]:
+		(log_b)a = (log_2)4 = (log_2)2^2 = 2[(log_2)2]
+		log Formula: (log_a)a=1
+			(log_b)a = 2*1 = 2
+		
+		Substitute value of (log_b)a:
+			n^[(log_b)a] = n^2
+	Now, f(n)=n
+	n^[(log_b)a] = n^2
+	Case1: f(n)=O(n^[2-Epcilon]) for Epcilon=1
+		n^[2-Epcilon]
+		=n^[2-1]
+		=n
+		Now, n^[2-Epcilon]=n
+			f(n)=O(n^[2-Epcilon]) satisfied.
+		Then,
+		Solution: T(n)=Θ(n^[(log_b)a])
+			T(n)=Θ(n^2) Time Complexity
+
+12. Master Method Case 2 Example
+	Ex: T(n)=4T(n/2)+n^2
+		a=4, b=2, f(n)=n^2
+		Now compare f(n) with n^[(log_b)a]:
+		(log_b)a = (log_2)4 = (log_2)2^2 = 2[(log_2)2]
+		log Formula: (log_a)a=1
+			(log_b)a = 2*1 = 2
+		
+		Substitute value of (log_b)a:
+			n^[(log_b)a] = n^2
+	Now, f(n)=n^2
+	n^[(log_b)a]=n^2
+	Case 2. f(n)=Θ(n^([log_b]a))
+			satisfied because both value n^2.
+		then,
+		Solution: T(n)=Θ(n^[(log_b)a]logn)
+			T(n)=Θ(n^2[logn]) Time Complexity
+
+
+13. Master Method Case 3 Example
+	Ex: T(n)=4T(n/2)+n^3
+		a=4, b=2, f(n)=n^3
+		Now compare f(n) with n^[(log_b)a]:
+		(log_b)a = (log_2)4 = (log_2)2^2 = 2[(log_2)2]
+		log Formula: (log_a)a=1
+			(log_b)a = 2*1 = 2
+		
+		Substitute value of (log_b)a:
+			n^[(log_b)a] = n^2
+	Now, f(n)=n^3
+	n^[(log_b)a]=n^2
+	Case 3. f(n)=Ω(n^([log_b]a+Epcilon)) for Epcilon=1
+		n^([log_b]a+Epcilon
+		=n^[2+1]
+		=n^3
+		Now, Ω(n^([log_b]a+Epcilon))=n^3
+			f(n)=Ω(n^([log_b]a+Epcilon)) satisfied.
+		And 4(n/2)^3<=cn^3 (reg. cond.) for c=1/2.
+			4n^3/8<=(1/2)n^3
+			n^3/2<=n^3/2
+		then,
+		Solution: T(n)=Θ(f(n))
+			T(n)=Θ(n^3) Time Complexity

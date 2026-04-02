@@ -1,0 +1,187 @@
+reactrouter.com/home
+1.react-router-dom
+	Installing react-router-dom
+		npm i react-router-dom
+	(We can track/see in package.json file)
+	: It is kind of a google map of your website that will guide users for the different path that are present in your website.
+
+2. BrowserRouter, Routes, Route
+	BrowserRouter:
+		Wraps your app and manages the navigation.
+	Routes:
+		It is a container that will hold multiple route.
+	Route:
+		It will tell which component should be loaded and at which route or path.
+
+3. Wrapping App with BrowserRouter
+	In App.jsx: 
+		<BrowserRouter>
+      			<RoutersComponent />
+		</BrowserRouter>
+	
+	Created a component RoutersComponent.jsx
+		function RoutersComponent(){
+    			return (<>
+            			<Routes>
+                			<Route path="/home" element={<Home/>}/>
+                			<Route path="/contact" element={<Contact/>}/>
+                			<Route path="/about" element={<About/>}/>
+            			</Routes>
+        		</>);
+		}
+
+	In <Home/>, contains <h1>Home</h1>.
+	In <Contact/>, contains <h1>Contact</h1>.
+	In <About/>, contains <h1>About</h1>.
+
+	Now, BrowserRouter provide that, 
+		if http://localhost:5174/home, then we go to the Home component so that in browser we see "Home".
+		if http://localhost:5174/contact, then we go to the Contact component so that in browser we see "Contact".
+		if http://localhost:5174/about, then we go to the About component so that in browser we see "About".
+
+	Without BrowserRouter we see all these components at a time.
+
+
+4. Home, Contact, About Navigation-bar in every page
+	Created Navbar.jsx component:
+		function Navbar(){
+    			return (
+        			<nav >
+            				<a href="/home" style={{color:"red", margin:"10px"}}>Home</a>
+            				<a href="/contact" style={{color:"orange", margin:"10px"}}>Contact</a>
+            				<a href="/about" style={{color:"green", margin:"10px"}}>About</a>
+        			</nav>
+    			);
+		}
+		export default Navbar;
+
+	Adding Navbar component in RouterComponent component outside the <Routes>, so that all page have same navbar.
+		function RoutersComponent(){
+    			return (<>
+            			<Navbar/>
+            			<Routes>
+                			<Route path="/home" element={<Home/>}/>
+                			...
+		            	</Routes>
+        		</>);
+	Now, if http://localhost:5174/about, page will look like:
+		Home	Contact	   About
+		     About
+
+
+5. <a> vs <Link>
+	<a>:
+		It redirect to somewhere and refresh the whole page.
+		The default behaviour of <a> tag is to refresh the page and take the user to the new page.
+		<a> created for HTML.
+	<Link>:
+		It came from react-router-dom.
+		If we see in browser /inspect, then we get <a> instead of <Link>.
+			because <Link> is <a> only, but modified for React.
+		<Link> will not refresh the whole page, only required data will reload.
+
+	So that we use <Link> instead of <a> tag.
+		Navbar.jsx component:
+		function Navbar(){
+    			return (
+        			<nav >
+            				<a href="/home" style={{color:"red", margin:"10px"}}>Home</a>
+            				<a href="/contact" style={{color:"orange", margin:"10px"}}>Contact</a>
+            				<a href="/about" style={{color:"green", margin:"10px"}}>About</a>
+        			</nav>
+    			);
+		}
+		export default Navbar;
+
+
+6. Handle Unknown url
+	We use - path='*'
+		<Route path="*" element={<Unknown/>}/>
+	And defining here <Unknown/> component to display something to user.
+		Navbar.jsx component:
+		function Navbar(){
+    			return (
+        			<nav >
+            				<a href="/home" style={{color:"red", margin:"10px"}}>Home</a>
+            				...
+            				<Route path="*" element={<Unknown/>}/>
+        			</nav>
+    			);
+		}
+	
+		Unknown.jsx
+		const Unknown = () => {
+    			return (<div><h1>Unknown: 404 Route not found</h1></div>);
+		};
+
+
+https://fakestoreapi.com/
+
+
+7. Create a Product component
+	ProductList.jsx
+
+	RoutersComponents.jsx	
+	Dynamic Route:
+		if we write :(colon) with path <Route path="/product/:id"/>,
+		then browser understand that  -> (:id)that-value is not static, it will change.
+		That route is Dynamic Route.
+
+		function RoutersComponent2(){
+	    		return (<>
+	        	    <Navbar2/>
+	        	    <Routes>
+	        	        <Route path="/" element={<ProductList/>}/>
+	        	        <Route path="/product/:id" element={<ProductDetails/>}/>
+	        	        <Route path="*" element={<UnknownUrl/>}/>
+	        	    </Routes>
+	        	</>);
+		}
+		export default RoutersComponent2;
+
+	useParams() hook:
+		To extract above id (:id) from the URL and have to pass this id from another API to get data that is load on the UI.
+ 		(this done in ProductDetails.jsx)
+		useParams() capture the URL and extract id from that URL.
+
+	useNavigate() hook:
+		In useNavigate() we pass URL, by this we are able to navigate that URL in that page easily.
+		const navigate = useNavigate()
+		(this done in ProductDetails.jsx)
+	
+	ProductDetails.jsx
+		import React, { useEffect, useState } from "react";
+	import { useNavigate, useParams } from "react-router-dom";
+
+	const ProductDetails = () => {
+	    //http://localhost:5173/product/2
+	    const {id} = useParams();
+	
+	    const [product, setProduct] = useState(null);//pass either null or object, 	because above URL returns data in (json)object format
+ 
+	    const navigate = useNavigate();//to navigate URL
+	    
+	    async function fetchData() {
+	        let response = await fetch(`https://fakestoreapi.com/products/${id}`);
+	        let result = await response.json();
+	        console.log(result);
+	        setProduct(result);
+	    }
+
+	    useEffect(()=>{
+	        fetchData();
+	    }, [])
+	
+	    if(!product) return <h1>Loading...</h1>;
+	
+	    return (
+	        <div>
+	            <button onClick={()=>navigate(`/`)}>Go Back</button>
+	            <h1>{product.title}</h1>
+	            <img src={product.image} width="200px" alt="" />
+	            <p>{product.description}</p>
+	            <h3>{product.price}</h3>
+	        </div>
+	    );
+	};
+	export default ProductDetails;

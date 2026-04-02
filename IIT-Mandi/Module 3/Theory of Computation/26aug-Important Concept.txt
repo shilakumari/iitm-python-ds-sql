@@ -1,0 +1,150 @@
+1. Theory Of Computation Overview
+	The Theory of Computation is a core subject of computer science that deals with understanding the nature and limits of what problems can be solved using 	algorithms and machines. 
+	It is a branch of theoretical computer science and helps to understand which problems are computable using any possible computational model.
+	Key points:
+	It formalizes the notion of 'solving a problem' as the computability of functions or decision problems.
+	It addresses the question: What subset of problems are computable by any machine?
+	Most problems (about 99%) are not computable; only a small fraction (about 1%) are computable.
+	The subject reveals the limitations of computation, such as the existence of problems that cannot be solved by any algorithm or machine 
+		(e.g., the Halting Problem).
+	Example:
+		Consider the problem of checking if a number n is prime. 
+		This problem is computable because there exists an algorithm that can determine if n is prime by testing divisibility up to ( \sqrt{n} ). 
+		However, there also exist well-defined functions for which no algorithm can decide their output for all inputs.
+
+
+2. Role of Models of Computation
+	A model of computation is an abstract mathematical machine that defines how computations are performed on inputs and produce outputs. 
+	It allows us to analyze the power and limits of different computational frameworks.
+	Important elements of a model of computation:
+		Input Alphabet (Σ): A finite set of symbols.
+		States: Set of states machine can be in.
+		Transition Function: Defines how the machine changes states based on input.
+		Start State: The state at which computation begins.
+		Accepting (Final) States: States which indicate acceptance of input.
+	Using these models, we can categorize problems by their computational difficulty and decide which problems are solvable.
+	Example:
+		The Turing Machine is a powerful model of computation that captures the notion of algorithmic computability. 
+		It is widely believed that anything computable by any machine is computable by a Turing Machine (Church-Turing Thesis).
+
+
+3. Computability and Decision Problems
+	In theory of computation, problems are often studied in the form of decision problems or membership problems, which have yes/no answers.
+	Any computational problem can be represented as a function mapping inputs (domain) to outputs (range).
+	The graph of a function consists of input-output pairs (tuples).
+	We convert general problems into decision problems by considering the graph of the function and asking if a given tuple belongs to that graph.
+	This formalism simplifies the theoretical study because algorithms essentially decide membership in languages.
+	Example: 
+		Sorting a list is a problem, but can be converted into a decision problem: 
+		Given a list and a candidate sorted list, decide if the candidate list is a sorted permutation of the given list. 
+		This yes/no question captures the sorting problem in decision form.
+
+
+4. Alphabets, Strings, languages
+	These are foundational concepts in the theory of computation.
+	Alphabet (Σ):
+		A finite, non-empty set of symbols.
+	String:
+		A finite sequence of symbols from an alphabet. For example, if Σ = {0, 1}, possible strings include "0", "1", "01", "110" etc.
+	Language:
+		A set (collection) of strings over an alphabet.
+	Languages represent computational problems. 
+	Deciding whether a string belongs to a particular language equates to solving the decision problem associated with that language.
+	Example: 
+		If Σ = {0,1}, the language L can be defined as strings that have an even number of zeros. Strings in L include "11", "00", "1010" etc.
+		# Example in Python: check if a binary string has even number of zeros
+		def has_even_zeros(s):
+		    return s.count('0') % 2 == 0
+		
+		print(has_even_zeros("1010"))  # Output: True
+		print(has_even_zeros("1001"))  # Output: False
+
+
+5. Regular Expression
+	Regular expressions provide a formal way to specify regular languages using symbols and operators:
+	Operators include:
+		Union (+): Represents choice between alternatives.
+		Concatenation: Strings formed by appending strings from expressions.
+		Kleene Star (*): Zero or more repetitions.
+		Special symbols:
+		( \phi ): Denotes empty set.
+		( \varepsilon ): Denotes empty string.
+	Examples:
+		a + b represents the language {"a", "b"}.
+		aa represents the language containing the string "aa".
+		(a + \varepsilon) represents the language {"a", ""}.
+		(0 + 1)* denotes the set of all strings over alphabet {0, 1} including empty string.
+	Properties of Regular Expressions:
+		Commutativity of union: R1 + R2 = R2 + R1
+		Associativity: R1 + (R2 + R3) = (R1 + R2) + R3
+		Concatenation distributive over union: R1(R2 + R3) = R1R2 + R1R3
+		R \varepsilon or \varepsilon R equals R.
+		R \phi or \phi R equals \phi.
+	Example in Python using regex:
+		import re
+		pattern = '^(0|1)*$'  # Matches any binary string
+		print(re.match(pattern, '10101'))  # Match
+		print(re.match(pattern, '10201'))  # None, invalid symbol '2'
+	
+
+6. DFA
+	Deterministic Finite Automata (DFA) is a fundamental model of computation used to recognize regular languages.
+	A DFA is formally defined as a 5-tuple ( (Q, \Sigma, \delta, q_0, F) ):
+		(Q): Finite set of states
+		(\Sigma): Finite input alphabet
+		(\delta): Transition function (( Q \times \Sigma \to Q ))
+		(q_0): Initial state (one of the states in (Q))
+		(F): Set of final or accepting states (subset of (Q))
+	How a DFA works:
+		Starts at state (q_0)
+		For each input symbol, moves to the next state based on (\delta)
+		After input is consumed, if the automaton is in an accepting state, the input is accepted; otherwise rejected.
+	Example: 
+		Consider the language of strings over {0,1} that end with a '1'. A DFA for this language has:
+		States: Q0 (start), Q1 (accepting)
+		Transitions:
+		From Q0: 0 -> Q0, 1 -> Q1
+		From Q1: 0 -> Q0, 1 -> Q1
+	Illustration:
+		  --> (Q0) 
+		       |0
+		       |      
+		       v
+		     (Q0) --1--> (Q1)*
+		       ^          |
+		       |0         |1
+		       |          |
+		       +----------+
+
+	Python pseudocode simulating DFA transition:
+	def dfa_accepts(s):
+	    state = 'Q0'
+	    for ch in s:
+	        if state == 'Q0':
+	            if ch == '0':
+	                state = 'Q0'
+	            else:
+	                state = 'Q1'
+	        else:  # state == 'Q1'
+	            if ch == '0':
+	                state = 'Q0'
+	            else:
+	                state = 'Q1'
+	    return state == 'Q1'
+	
+	print(dfa_accepts('101'))  # True
+	print(dfa_accepts('100'))  # False
+
+	This DFA accepts all strings that end with '1'.
+
+
+7. Summary and Framework Setup
+	The lecture sets up a theoretical framework for studying computation by:
+	Formalizing problems as languages, which are sets of strings over an alphabet.
+	Introducing alphabets, strings, and languages as the vocabulary of computation.
+	Introducing regular expressions as a compact formalism to describe languages.
+	Introducing deterministic finite automata as one of the simplest models of computation to recognize regular languages.
+	Emphasizing the importance of models to understand what problems are computationally solvable.
+	This structured approach will be used to explore deeper computational models and their powers.
+
+Conceptual tip: Problems ↔ Language ↔ Automaton/Algorithm — understanding the equivalences and conversions among these concepts is crucial in computation theory.

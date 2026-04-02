@@ -1,0 +1,170 @@
+1. Callback
+	A callback function is a function that is passed as an argument to another function and is invoked inside that other function. 
+	It enables asynchronous operations, avoiding blocking of code execution.
+	Explanation:
+	The function that receives another function as a parameter is called the higher-order function.
+	The passed function is called the callback function.
+	Callbacks can be synchronous or asynchronous.
+
+	Synchronous callback example:
+		function greet(name, callback) {
+		  const message = `Hello, ${name}`;
+		  callback(message);
+		}
+	
+		greet('Rohit', (message) => {
+		  console.log(message); // Output: Hello, Rohit
+		});
+	
+	Asynchronous callback example using setTimeout:
+		console.log('Start');
+		setTimeout(() => {
+		  console.log('Executed after 2 seconds');
+		}, 2000);
+		console.log('End');
+	Here, the setTimeout function is asynchronous and takes a callback function that executes after a delay. The output would be:
+	Start End Executed after 2 seconds
+
+	Use case for callbacks:
+		Performing operations like reading files, network requests where the completion time is uncertain.
+		Avoid blocking the main thread and improving performance.
+
+	Limitation: Callback Hell
+		Calling multiple callbacks inside callbacks creates deeply nested structures known as callback hell, which is hard to read and maintain.
+	Example of callback hell:
+		firstFunction((err, result) => {
+		  if (err) return console.error(err);
+		  secondFunction(result, (err, result2) => {
+		    if (err) return console.error(err);
+		    thirdFunction(result2, (err, result3) => {
+		      if (err) return console.error(err);
+		      // and so on...
+		    });
+		  });
+		});
+	To overcome this, promises and async/await are used.
+
+
+2. Higher-Order Functions (HOF)
+	A higher-order function (HOF) is a function that either:
+	Takes one or more functions as arguments,
+	Returns a function,
+	Or both.
+	Higher-order functions allow functions to be used as data, enabling powerful functional programming techniques.
+
+	Important:
+		Callback functions are often used as arguments to higher-order functions.
+	Example of a higher-order function:
+		function higherOrder(fn) {
+		  console.log('Before calling the function');
+		  fn(); // calling the callback function
+		  console.log('After calling the function');
+		}
+
+		function sayHello() {
+		  console.log('Hello!');
+		}
+
+	higherOrder(sayHello);
+	Common JavaScript higher-order functions on arrays:
+	map - transforms each element by applying a function
+	filter - returns elements that satisfy a condition
+	reduce - reduces elements to a single value
+	sort - sorts elements
+	find, some, every - search or test elements
+	These functions take a callback function as an argument.
+
+	Example of map (transforming elements):
+		const numbers = [1, 2, 3];
+		const squares = numbers.map(x => x * x);
+		console.log(squares); // [1, 4, 9]
+	Example of filter (filtering elements):
+		const numbers = [1, 2, 3, 4, 5];
+		const evenNumbers = numbers.filter(x => x % 2 === 0);
+		console.log(evenNumbers); // [2, 4]
+	Example of reduce (aggregating elements):
+		const numbers = [1, 2, 3, 4];
+		const sum = numbers.reduce((acc, current) => acc + current, 0);
+		console.log(sum); // 10
+
+
+3. Destructuring in JavaScript
+	Destructuring is a syntax that allows unpacking values from arrays or properties from objects into distinct variables.
+
+	Why use destructuring?
+		It simplifies extracting multiple values from an object or array.
+		Helps avoid mutation of original object references.
+
+	Object Destructuring Example:
+		const user = {
+		  id: 7,
+		  name: 'Mia',
+		  email: 'mia@example.com'
+		};
+
+		const { id, name } = user;
+		console.log(id);   // 7
+		console.log(name); // Mia
+
+	Renaming variables while destructuring:
+		const { id: userId, name: userName } = user;
+		console.log(userId);   // 7
+		console.log(userName); // Mia
+
+	Default values in destructuring:
+		const { role = 'guest' } = user;
+		console.log(role); // guest (since user.role is undefined)
+
+	Nested Destructuring:
+		const user = {
+		  name: 'Mia',
+		  address: {
+		    city: 'Pune',
+		    country: 'India'
+		  }
+		};
+		
+		const { address: { city, country } } = user;
+		console.log(city);    // Pune
+		console.log(country); // India
+	Array Destructuring Example:
+		const colors = ['red', 'green', 'blue'];
+		const [firstColor, secondColor] = colors;
+		console.log(firstColor);  // red
+		console.log(secondColor); // green
+	Skipping elements in array destructuring:
+		const numbers = [1, 2, 3, 4, 5];
+		const [first, , third, , fifth] = numbers;
+		console.log(first, third, fifth); // 1 3 5
+
+4. Spread and Rest Operators
+	The spread operator (...) is used to expand elements of an iterable (like an array or object) into individual elements.
+	The rest operator (...) collects multiple elements and condenses them into a single array or object.
+
+	Spread in arrays:
+		const arr1 = [1, 2];
+		const arr2 = [3, 4];
+		const combined = [...arr1, ...arr2];
+		console.log(combined); // [1, 2, 3, 4]
+	
+	Spread in objects:
+		const user = { id: 7, name: 'Mia' };
+		const updatedUser = { ...user, role: 'guest' };
+		console.log(updatedUser); // { id: 7, name: 'Mia', role: 'guest' }
+	
+	Rest in object destructuring (collect remaining properties):
+		const user = { id: 7, name: 'Mia', email: 'mia@example.com', role: 'guest' };
+		const { id, ...rest } = user;
+		console.log(id);          // 7
+		console.log(rest);        // { name: 'Mia', email: 'mia@example.com', role: 'guest' }
+
+	Rest in array destructuring:
+		const numbers = [1, 2, 3, 4];
+		const [first, second, ...others] = numbers;
+		console.log(first, second); // 1 2
+		console.log(others);         // [3, 4]
+
+	Use cases:
+		Copying arrays or objects without mutations.
+		Combining arrays or objects.
+	Selecting parts of an object or array and preserving the rest.

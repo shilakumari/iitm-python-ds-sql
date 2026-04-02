@@ -1,0 +1,228 @@
+1. JavaScript Object
+	In JavaScript, an object is a collection of key-value pairs. 
+	It acts as a container that stores data by associating keys to corresponding values. 
+	Objects fall under the non-primitive data type category, meaning they store references rather than actual values.
+	Example
+		const user = {
+		  id: 1,
+		  name: 'Om',
+		  role: 'admin'
+		};
+		console.log(user['name']); // Access using bracket notation
+		console.log(user.role);    // Access using dot notation
+	
+	2 ways to access properties of an object:
+	Dot notation:
+		object.key (works only with valid identifiers)
+	Bracket notation:
+		object['key'] (works with strings, expressions, or special characters)
+
+	A valid identifier in JavaScript starts with a letter, underscore (_), or dollar sign ($), and cannot start with a number or special character like '!'.
+
+
+2. Primitive vs Non-Primitive Data Types
+	JavaScript data types are broadly divided into primitive and non-primitive types:
+	Primitive types: 
+		Store actual values directly (e.g., string, number, boolean).
+	Non-primitive types: 
+		Store references to their data instead of the data itself (e.g., objects, arrays).
+	Objects and arrays are non-primitive, which affects how copying and manipulation work.
+
+
+3. Checking Key Existence in Objects
+	There are different ways to check if a key exists in an object:
+	Using the 'in' operator:
+		Checks both own properties of the object and inherited properties from its prototype chain.
+		Returns true if the key exists anywhere in the prototype chain.
+
+	Using 'hasOwnProperty' method:
+		Checks only the object's own properties, not inherited ones.
+	Example
+		const animal = { type: 'mammal' };
+		const dog = Object.create(animal);
+		dog.name = 'Rex';
+		dog.age = undefined;
+
+		console.log('name' in dog); // true (own property)
+		console.log('type' in dog); // true (inherited property)
+		console.log(dog.hasOwnProperty('name')); // true
+		console.log(dog.hasOwnProperty('type')); // false
+	Note: Checking for existence by comparing to undefined is not reliable since the property may exist but hold undefined value.
+
+
+4. Object Inheritance and Prototype Chain
+	JavaScript objects can inherit properties from other objects via the prototype chain. 
+	When a key is looked up, JavaScript checks the object itself first, then its prototype,
+	and continues up the chain until the key is found or the end is reached.
+
+	The 'in' operator respects prototype inheritance, whereas hasOwnProperty only looks at the object itself.
+
+	Example
+		const animal = { type: 'mammal' };
+		const dog = Object.create(animal);
+		dog.name = 'Buddy';
+
+		console.log('type' in dog); // true
+		console.log(dog.hasOwnProperty('type')); // false
+	Here, dog does not have its own type property, but inherits it from animal.
+
+
+5. Iterating Over Arrays - Avoid `for...in` Loop
+	The for...in loop should be avoided for iterating arrays because:
+	It iterates over all enumerable properties, including inherited properties from the prototype chain, 
+	which can lead to unexpected keys (e.g., custom prototype properties).
+	The keys (indices) are treated as strings rather than numbers.
+	for...in is designed for objects (whose keys are strings).
+	Example
+		Array.prototype.extra = 'extra';
+		const arr = ['a', 'b'];
+		for (const i in arr) {
+		  console.log(i); // logs '0', '1', 'extra'
+		}
+	The prototype property 'extra' shows up due to for...in enumerating inherited keys.
+
+	Recommended Iteration Methods for Arrays:
+		for loop
+		forEach method
+		for...of loop
+	Example using forEach with index
+		const arr = ['a', 'b', 'c'];
+		arr.forEach((value, index) => {
+		  console.log(index, typeof index); // 0 'number', 1 'number', etc.
+		  console.log(value);//a b c
+		});
+
+
+6. Copying Objects and Arrays - Shallow vs Deep Copy
+	Shallow copy copies only the top-level properties of an object or array. 
+	Nested objects or arrays are copied by reference.
+
+	The JavaScript spread operator (...) performs a shallow copy.
+	Example Shallow Copy
+		const u1 = {
+		  id: 1,
+		  meta: {
+		    city: 'Pune'
+		  }
+		};
+		const u2 = { ...u1, role: 'admin' };
+		u2.meta.city = 'Delhi';
+		console.log(u1.meta.city); // Outputs 'Delhi' due to shared reference
+
+	Deep copy copies all levels recursively, ensuring nested objects are also copied by value, not reference.
+		One way to create a deep copy is using structuredClone (modern browsers):
+		const u1 = {
+		  id: 1,
+		  meta: {
+		    city: 'Pune'
+		  }
+		};
+		const u2 = structuredClone(u1);
+		u2.role = 'admin';
+		u2.meta.city = 'Delhi';
+		console.log(u1.meta.city); // Outputs 'Pune'
+		console.log(u2.meta.city); // Outputs 'Delhi'
+	Deep copy prevents changes in one object affecting the other.
+
+
+7. Array Mutation Methods and Copying
+	Array methods in JavaScript can be mutating or non-mutating:
+	Non-mutating methods: 
+		Return a new array without modifying the original
+		Examples: map, filter, reduce, slice, concat, flat, sort (if used carefully), toSorted, toReversed, toSpliced
+
+	Mutating methods: Modify the original array
+		Examples: push, pop, shift, unshift, splice, sort, reverse, fill, copyWithin
+	If you copy an array by direct assignment, it's just copying the reference:
+		const a = [1, 2, 3];
+		const b = a;
+		b.sort();
+		console.log(a); // Output: [1, 2, 3] -- sorted in place (mutated)
+		console.log(b); // Output: [1, 2, 3] -- same array as a
+	To safely sort and create a new sorted array without mutating the original, use spread-operator(...) to create a shallow copy:
+		const a = [3, 1, 2];
+		const b = [...a].sort();
+		console.log(a); // [3, 1, 2]
+		console.log(b); // [1, 2, 3]
+	Similarly, methods like slice() create a shallow copy without modifying the original array.
+
+
+8. Array Length and Sparse Arrays Behavior
+	JavaScript arrays can have empty slots (sparse arrays).
+	The .length property counts empty slots.
+	Iteration methods differ in behavior with empty slots:
+	forEach ignores empty slots.
+	map processes empty slots producing empty slots in the output array.
+	Example
+		const a = [, , 3];
+		console.log(a.length); // 3
+	
+		a.forEach(v => console.log(v)); // Logs only 3 (skips empty slots)
+
+		const b = a.map(v => v);
+		console.log(b); // [ <2 empty items>, 3 ]
+	This is important to understand when working with sparse arrays and iterating them.
+
+
+9. Destructuring Assignment in Arrays and Objects
+	Destructuring allows unpacking values from arrays or properties from objects into variables.
+
+	For arrays, variables can be assigned based on position.
+	You can skip elements using commas.
+	You can provide default values that are used if the unpacked value is undefined.
+	Example array destructuring:
+		const arr = [1, undefined, 3];
+		const [a, b = 2, c = 4] = arr;
+		console.log(a, b, c); // Output: 1 2 3
+			->	Default values are only used when the unpacked value is undefined, not null.
+		const [x = 1] = [null];
+		console.log(x); // Output: null
+	Object destructuring allows extracting properties into variables:
+		const order = {
+		  customer: { city: 'Pune' }
+		};
+		const { customer: { city } } = order;
+		console.log(city); // Pune
+	The 'rest' operator can be used to collect remaining properties:
+		const user = { id: 1, name: 'Om', role: 'admin' };
+		const { id, ...rest } = user;
+		console.log(rest); // { name: 'Om', role: 'admin' }
+
+
+10. Copying Date Objects and Undefined Values
+	Using JSON.parse(JSON.stringify(obj)) for deep copying has limitations:
+
+	Non-serializable types like Date are converted to strings.
+	undefined values are omitted or converted.
+	Example
+		const obj = { d: new Date(), u: undefined };
+		const copy = JSON.parse(JSON.stringify(obj));
+		console.log(typeof copy.d); // 'string' (date converted to string)
+		console.log(copy.u);         // undefined lost
+	Using structuredClone preserves datatypes and undefined values:
+		const obj = { d: new Date(), u: undefined };
+		const copy = structuredClone(obj);
+		console.log(copy.d instanceof Date); // true
+		console.log(copy.u);                  // undefined
+	Thus, structuredClone is a preferred method for deep copying complex objects.
+
+
+11. Array Concatenation and Mutability
+	The Array method concat is non-mutating; it returns a new array combining elements.
+	Direct assignment copies the reference.
+	Example
+		const a = [1];
+		const b = a.concat(3);
+		b[0] = 9.9;
+		console.log(a[0]); // 1 (original unaffected)
+	Because concat returns a new array, modifications to it do not affect the original array.
+
+
+12. Summary Points
+	Spread operator (...) creates a shallow copy of objects and arrays.
+	Use structuredClone for deep cloning objects or arrays to avoid unwanted shared references.
+	Avoid for...in loops for arrays due to prototype pollution and string indexing; use for, for...of, or forEach instead.
+	Use in operator to check keys including inherited properties, and hasOwnProperty to check only own properties.
+	Mutable array methods like sort() modify the original array, use spread operator to create a copy before sorting to avoid side effects.
+	Destructuring with default values only applies to undefined, not null.
+	Sparse arrays have special behavior with length, forEach, and map.

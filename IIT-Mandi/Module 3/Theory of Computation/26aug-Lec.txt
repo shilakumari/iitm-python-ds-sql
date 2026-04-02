@@ -1,0 +1,21 @@
+Outline
+1. Introduction
+2. Regular Expression
+3. Deterministic finite Automata
+4. Non-deterministic Finite Automata (NFA)
+5. Computational Power comparison
+6. Non-Regular Language
+
+
+1. Theory of Computation
+	this is actually the heart of the "Theoretical Computer Science" and this subject actually breaks most of your intuition and actually present a very clear picture about the computer science.
+
+	Input -> Algorithm -> Output
+
+	In Theory of computation:
+		Algorithm = function
+		Input = Domain
+		Output = Range		
+	f = Domain -> Range 
+
+4:02

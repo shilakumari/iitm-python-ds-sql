@@ -1,0 +1,3543 @@
+7:27
+
+And today I'm going to discuss a very interesting topic topic to you.
+
+7:33
+
+That is a low level design.
+
+7:36
+
+So here I will discuss how to design the low level and what are the designing classes, what are the designing interfaces, what are the design patterns, and then some examples and case statistics.
+
+7:50
+
+is. So what the means of the designing classes? Okay, so designing classes means planning and creating the blueprint for objects in object oriented programming. So I believe all you all know the object related program, oops, okay? So again, so again, so designing
+
+8:20
+
+class, you can say, is the process for planning and creating a blueprint.
+
+8:26
+
+Blueprint means structure and behavior of the object.
+
+8:30
+
+So designing classes is the process of defining the structure and behavior of object in object-oriented program.
+
+8:41
+
+Class acts as a blueprint for creating objects.
+
+8:47
+
+That is, it defines the attributes
+
+8:50
+
+means data and methods, means functions and behaviors that represents a real word, entity or concept.
+
+8:58
+
+Or in another one, maybe, class tells the computer what kind of data and objects should have and what action it can do.
+
+9:11
+
+Okay? So for example, like, I think of a class like a class like a recipe.
+
+9:19
+
+So it showed how to make an object, but the actual object is created when you follow the recipe.
+
+9:26
+
+Okay. So for example, in a library system, if you talk about the library system.
+
+9:33
+
+So we might have a like class, class called a book. So, okay, so class is book. Attributes are title, author, ISBN.
+
+9:45
+
+methods are you can say the borrow and return book means if we create an object like book okay so book one equal to book harry potter j k rowling one to three it will have all feature defined in the book class
+
+10:03
+
+so then the next question is sir why it is important what is the mean so you are saying this then could you please explain the importance i just told you the means
+
+10:15
+
+So.
+
+10:17
+
+So importance is.
+
+10:24
+
+Now, first importance is, reugability.
+
+10:43
+
+when you create many objects, okay?
+
+10:48
+
+So you create many objects from one class without rewrite it.
+
+10:54
+
+So maybe can, it is important in point of view, reusable.
+
+10:58
+
+Then the next one is organization.
+
+11:13
+
+Am I audible property to everyone?
+
+11:17
+
+No, I think he asked before like at 5.3.
+
+11:20
+
+Okay.
+
+11:21
+
+So next one organizes, so classes make your program neat and easy to understand.
+
+11:39
+
+Then encapsulation the third encapsulation.
+
+11:42
+
+encapsulation is they keep data and methods together which makes your code safer and more control.
+
+12:01
+
+Then the next one is easy maintenance.
+
+12:12
+
+Easy maintenance, if you need to make a change, you only update the class, all objects will follow the new design.
+
+12:20
+
+Real word connections.
+
+12:29
+
+So classes help you represent things like book inside your program.
+
+12:34
+
+So this is like what is the actual means of the defining class.
+
+12:39
+
+Then what are the importance?
+
+12:41
+
+importance, why we, like what is the main importance?
+
+12:45
+
+Okay.
+
+12:51
+
+So now the next is clear to everyone.
+
+12:59
+
+So then what is the mean?
+
+13:03
+
+Why we need to design class?
+
+13:06
+
+What is the, I guess, okay, sir, these are the few points that shows the importance
+
+13:10
+
+shows the importance, but what is the actual need if we talk about.
+
+13:15
+
+So design classes is important because it helps programmers to build software that is well organized, easy to understand
+
+13:29
+
+and similar to the real life system.
+
+13:32
+
+For example, I think in the Java, like when we use classes to represent real-world things like
+
+13:38
+
+student books or cars.
+
+13:39
+
+So in a logical way in a sense.
+
+13:42
+
+So when classes are designed carefully, our code become clean, reuseable and easy to fix or improve.
+
+13:50
+
+But if classes are designed poorly, okay, for example, doing too many tasks or depending too much on other classes, the program becomes hard to manage an update.
+
+14:08
+
+Okay?
+
+14:09
+
+So I think I have already gave you, like, the main reason, I think they were a better organization,
+
+14:17
+
+reusability, easy maintenance.
+
+14:20
+
+There are some kind of importance, okay?
+
+14:24
+
+Avoiding duplication, like by designing classes poorly, we avoid same code again.
+
+14:32
+
+And scalability means easy to grow.
+
+14:35
+
+So when new features are needed, we can easily add.
+
+14:38
+
+can easily add new class or existing one without breaking old.
+
+14:43
+
+So how many of you are familiar with the OOPS?
+
+14:53
+
+Yes, you guys, I am asking to you, how many of you are familiar or some, like, you know, the OOPS language of the Prodiento.
+
+15:08
+
+How many of you? Only one?
+
+15:24
+
+Okay.
+
+15:27
+
+So, till now, I have discussed
+
+15:32
+
+what is, what do you mean by designing class?
+
+15:36
+
+What is the importance?
+
+15:37
+
+importance, why we need this. So these are some to organize system into meaningful
+
+15:44
+
+modules to promote reusability to simplify maintenance, to ensure scalability or you can set
+
+15:52
+
+reduce duplication and improve consistency.
+
+15:56
+
+So what may ask, okay, sir, if you are asking, okay, I know how to design the class,
+
+16:02
+
+what is the importance, why we needed this. What actually class contains?
+
+16:06
+
+contains so so a simple like a class is object-oriented programming, like a template
+
+16:19
+
+or blueprint that defined how an object will look and behave. So every class
+
+16:27
+
+usually contains a few key parts that describes both the data and
+
+16:36
+
+and access. So data means what the object knows, actions mean, what the object can do.
+
+16:43
+
+So a class typically contains attribute.
+
+16:47
+
+So attribute means data members.
+
+16:52
+
+So data members like these are the variable inside a class that store information about the objects.
+
+17:00
+
+And they represent the state or characteristic of
+
+17:05
+
+objects. So for example, suppose you have made the, suppose for example, you have
+
+17:14
+
+attribute maybe in car, what kind of attribute could be who can answer? In car, what kind of attribute
+
+17:35
+
+Yes, Prid, model, Brad, type.
+
+17:47
+
+So suppose class, okay?
+
+17:52
+
+So I'm taking the example of the car.
+
+17:56
+
+So in a car, class, attributes could be, because attribute means data members.
+
+18:04
+
+These are the variable.
+
+18:05
+
+inside a class that is store information about the objects.
+
+18:10
+
+So, swastik, some of good.
+
+18:13
+
+They represent the state or characteristic of the object.
+
+18:21
+
+Yes, any guesses while in India and good.
+
+18:27
+
+Good, good, good.
+
+18:29
+
+So in a car like there may be color, brand, speed, speed,
+
+18:35
+
+engine, so there might be different kind of attribute possible for the car.
+
+18:40
+
+Okay.
+
+18:42
+
+So then the next is methods.
+
+18:46
+
+So methods or you can say function represents the behavior or actions that the object can perform.
+
+18:56
+
+For example, what are the like, in other word, methods means these are the actions or behavior that
+
+19:04
+
+or behavior that the object can perform.
+
+19:07
+
+So actually they define what the object can do.
+
+19:11
+
+Remember my words.
+
+19:13
+
+What the object can do or how it interacts with other objects.
+
+19:18
+
+That is a method.
+
+19:22
+
+Okay.
+
+19:23
+
+So now, for example, save the same.
+
+19:25
+
+So suppose in the same car class methods could be
+
+19:30
+
+like this is the speed.
+
+19:34
+
+Okay, color.
+
+19:36
+
+Now if you talk about this, now what about the methods?
+
+19:41
+
+So if in method class, sorry, in this car class, methods could be.
+
+19:48
+
+What are the, like, who can answer this?
+
+19:54
+
+Yes, Sila, Pridip, swastik.
+
+20:04
+
+Yeah, good.
+
+20:06
+
+So in the same car, class method can be start, start, stop.
+
+20:19
+
+These are the functions.
+
+20:22
+
+Accelerate.
+
+20:25
+
+So please try to understand the things.
+
+20:29
+
+Methods means actions or behavior.
+
+20:33
+
+Attribute.
+
+20:34
+
+represent the state of an object.
+
+20:36
+
+Okay.
+
+20:39
+
+Then the third one is Constructors.
+
+20:42
+
+Means a Constructor is a special method
+
+20:46
+
+that is automatically called when an object is created.
+
+20:50
+
+Constructor is a special method that is automatically called when an object is created.
+
+21:00
+
+It is used to
+
+21:03
+
+it is used to set initial value of the object's attribute.
+
+21:09
+
+Okay.
+
+21:11
+
+Then access modifier.
+
+21:22
+
+So access modifier means access modifier actually controls who can access or change the data inside
+
+21:33
+
+class.
+
+21:35
+
+They help protect the objects data from being changed accidentally.
+
+21:44
+
+So maybe public, anyone can accept it, private, only the class itself can access it, protect
+
+21:52
+
+only protect means can accessible by others.
+
+21:58
+
+Okay.
+
+22:03
+
+Clear to everyone?
+
+22:10
+
+Clear?
+
+22:13
+
+If not, please let me know what the class.
+
+22:17
+
+Till now I have covered.
+
+22:21
+
+What is the class?
+
+22:23
+
+What is the importance?
+
+22:25
+
+Why we need this?
+
+22:27
+
+What a class contains?
+
+22:33
+
+Amosu, this is for what?
+
+22:40
+
+Okay, this is for this constructors?
+
+22:46
+
+Good, I want, okay, very good.
+
+22:56
+
+So just like, I have two questions for you.
+
+23:03
+
+Yeah, yeah, method.
+
+23:15
+
+So I have like, I am expecting answer to everyone.
+
+23:19
+
+You are designing a class called book, which of these is the most logical attribute?
+
+23:33
+
+You are so good. What about others?
+
+23:38
+
+Yeah, and it's for everyone.
+
+23:56
+
+Not for everyone.
+
+24:01
+
+Yeah.
+
+24:02
+
+what not visible?
+
+24:07
+
+Question is not visible to you or chat for others is not visible to you?
+
+24:10
+
+No, so what you want to do you?
+
+24:17
+
+I don't know.
+
+24:19
+
+So, okay, so what is the correct answer for this?
+
+24:23
+
+Okay, so Hemansu, correct C part is the correct option?
+
+24:31
+
+is the correct option because they are the methods, borrow, return, display, functions.
+
+24:38
+
+So title is the correct option for this.
+
+25:01
+
+Listen, I am just giving you the question just for your practice.
+
+25:10
+
+Okay?
+
+25:11
+
+So if you want to answer the question using the AI, it's not my problem.
+
+25:15
+
+My work is to convey you the topic as well as I have some question.
+
+25:19
+
+I believe that, okay, if you are teaching anything, you will get the things.
+
+25:26
+
+And then based on then I ask the question, okay, I just want to know, okay, maybe you have skipped the topic.
+
+25:30
+
+skip the topic you can use.
+
+25:32
+
+But this is not the, it doesn't matter, I can't stop, stop anyone.
+
+25:37
+
+So I don't have any kind of logic so I can check, okay, whether he's answering from the chat GPT
+
+25:42
+
+or any other area.
+
+25:44
+
+So it depends upon you are, you know what is right and what is wrong.
+
+25:49
+
+Okay.
+
+25:50
+
+So earlier I told I know most of you answered from the chat GPT, but the thing is at least you try,
+
+25:55
+
+but I need some person who generally give the answer.
+
+26:00
+
+Okay, so it's not my, I can't, you can say, I can't stop anyone using AI.
+
+26:09
+
+Okay, so rather focusing on his giving answer from AI, this, this, this, this, this, just try to, you should, like, if he's answering from AI, he will not learn anything, but you have to more focus on this topics.
+
+26:23
+
+Okay, so one more question to you.
+
+26:29
+
+Okay, good.
+
+26:30
+
+Manus, one more question.
+
+26:32
+
+When designing a class, what is the main purpose of identifying its attribute and methods?
+
+26:47
+
+What is the main purpose of identifying its attribute and methods?
+
+27:00
+
+Yeah, just give me the region.
+
+27:30
+
+Okay, good, good.
+
+27:33
+
+Okay, so B part is the correct.
+
+27:36
+
+Why?
+
+27:38
+
+The first part is to decide what color the program should have.
+
+27:44
+
+So we have to show the main purpose of attributes and methods.
+
+27:48
+
+So it is not correct.
+
+27:50
+
+Correct is to define what the object node and what it can do.
+
+27:55
+
+So object nodes means attributes about the attribute information.
+
+28:00
+
+What it can do is like functions.
+
+28:02
+
+That's the main purpose of this.
+
+28:10
+
+Okay.
+
+28:12
+
+Okay.
+
+28:13
+
+So at any point, if you're not getting anything, please let me know.
+
+28:20
+
+So then the process of designing classes.
+
+28:24
+
+So, okay, so now we'll see what are the different process.
+
+28:30
+
+to design a class.
+
+28:31
+
+Also you can do by using OPS programming,
+
+28:34
+
+but I'm not going to the OPS programming.
+
+28:38
+
+So the first one is,
+
+28:41
+
+this is always like identify entities from required.
+
+28:47
+
+So first you have to identify the problem or requirement.
+
+28:54
+
+And find real word entities that the program,
+
+28:58
+
+that the program needs to represent.
+
+29:02
+
+And then these entities become the classes in your examples.
+
+29:07
+
+Okay.
+
+29:07
+
+For example, like if you're, for example, like, if you're, let's take an example for the school.
+
+29:15
+
+So if the problem is about a school system, the individuals could be student, teacher,
+
+29:22
+
+course at school.
+
+29:26
+
+Okay.
+
+29:27
+
+Then.
+
+29:28
+
+define responsibility once you have identified your requirement and the entities,
+
+29:34
+
+means you have already the class and attributes,
+
+29:36
+
+then define responsibilities means
+
+29:40
+
+each class have a clear purpose, like what is supposed to do.
+
+29:46
+
+And the class responsibilities describe its main task or function.
+
+29:51
+
+For example, the student.
+
+29:53
+
+So register for course, view, grades.
+
+29:56
+
+For teacher, like assignment, like assignment.
+
+29:58
+
+marks and what subject they will teach.
+
+30:02
+
+The third one is determine attributes and behavior.
+
+30:06
+
+So actually attributes means attributes represents the data.
+
+30:14
+
+Data means what object knows and behaviors are methods or function that represents the action.
+
+30:20
+
+What the object can do?
+
+30:23
+
+For example, suppose you have taken an example that I showed you car.
+
+30:27
+
+So attributes are.
+
+30:28
+
+color, brand, and speed.
+
+30:31
+
+Then behavior are or function or methods are start.
+
+30:35
+
+Function, stop and accelerate.
+
+30:40
+
+Okay.
+
+30:42
+
+Then establish relationship between classes.
+
+30:47
+
+Okay.
+
+30:47
+
+So for example, association, composition,
+
+30:50
+
+Inheritance.
+
+30:51
+
+So these are some relationships.
+
+30:53
+
+I think I had discussed.
+
+30:55
+
+I had discussed these things.
+
+30:56
+
+Then I discussed the entity.
+
+30:58
+
+diagram okay so association mean how how we can connect one object to the
+
+31:04
+
+another and uh composition is like uh one object is uh you can send a for another
+
+31:13
+
+object inheritance means how a subclass share features of a parent class okay
+
+31:28
+
+So these are the thing I establish the composition, association, inheritance.
+
+31:36
+
+After that, like apply object-oriented principles.
+
+31:40
+
+Okay, so what kind of object-oriented principles we have?
+
+31:44
+
+So basically, uh, the most we have, like, but most, uh, mostly we use encapsulation,
+
+31:51
+
+like keep data safe inside classes, abstraction, like hide complex detail, details, details, details.
+
+31:58
+
+Inheritance means we use code by creating subclasses and polymorphism like
+
+32:04
+
+write flexible code that can handle different object types and then at last was that designed it
+
+32:12
+
+complete a review it to find issue or unnecessary complexity okay clear clear to everyone
+
+32:28
+
+Okay, so just, I think, I have one question for you.
+
+32:44
+
+So why designing a class for a library, uh, management system, which are the following steps should come first.
+
+32:58
+
+Thank you.
+
+33:28
+
+Okay, so the thing is that one question is asked by the question is asked by the
+
+33:42
+
+they can be inherited from many classes.
+
+33:45
+
+It depends on this language.
+
+33:47
+
+Are you using like in c plus per multiple inheritance is allowed?
+
+33:52
+
+I think in Java, they don't allow multiple instances.
+
+33:57
+
+with classes, okay? So you can use the interface, I think, if I'm not wrong.
+
+34:04
+
+It allows multiple inheritance when you use the interfaces, okay? But not directly through the interface.
+
+34:18
+
+Okay, so correct option is obviously to be. Why, what is the reason behind this?
+
+34:27
+
+Who can tell me the main reason?
+
+34:34
+
+Nehra's book?
+
+34:45
+
+Okay, maybe if Java do not allow, what is the reason?
+
+35:03
+
+Thank you.
+
+35:33
+
+So I'm just asking simply Java doesn't allow multiple inheritors.
+
+35:46
+
+Why? What is the reason?
+
+35:48
+
+We are at this.
+
+35:53
+
+Method names, what do you mean by method name same?
+
+35:56
+
+What do you mean by method name same?
+
+36:02
+
+Actually, there is just a very well known, the diamond problem.
+
+36:07
+
+Just give me one minute.
+
+36:09
+
+I don't know, your family.
+
+36:10
+
+I think if you have done like object-oriented programming code.
+
+36:14
+
+So what is like for, suppose, a very well-known example is like,
+
+36:18
+
+A, B, C, and then D.
+
+36:26
+
+Okay.
+
+36:27
+
+So here, class B and C both inherit from A.
+
+36:32
+
+Okay, the first one is like class B and C both inherit from A. No issue.
+
+36:48
+
+If we talk about the D, so class D may be inherits from from B and.
+
+37:02
+
+and see both okay then there's a problem what problem we may face if we call
+
+37:13
+
+like for example if a if a has math had so okay okay okay and B calls so
+
+37:32
+
+So when A and D goes, in the case of D, the Java will confuse whether to use B or whether to use C.
+
+37:49
+
+Okay?
+
+37:50
+
+So this is like ambiguity in the method situation.
+
+37:57
+
+And also as I know, Java does.
+
+38:02
+
+not allow multiple inheritance with class to prevent this ambiguity.
+
+38:06
+
+Instead, you can use the interface.
+
+38:09
+
+So, Interfair.
+
+38:11
+
+Okay.
+
+38:21
+
+I think you know the ambiguity is also like multiple classes may have methods with the same name.
+
+38:27
+
+That's an ambiguity.
+
+38:29
+
+Ambiguity.
+
+38:30
+
+Ambiguity can be.
+
+38:31
+
+Ambiguity can be, there's no proper definition.
+
+38:34
+
+Like you can define the ambiguity in various ways.
+
+38:38
+
+Clear to everyone?
+
+38:42
+
+Yes, really.
+
+38:45
+
+This is clear? Why?
+
+38:47
+
+What is the ambiguity? What is the problem and all?
+
+38:55
+
+Any question?
+
+39:00
+
+So now, what are the principle behind good class design?
+
+39:09
+
+Okay?
+
+39:12
+
+So when designing classes, certain principle, you can say, guide us towards maintainable and scalable system.
+
+39:28
+
+So the first one is like,
+
+39:30
+
+single responsibility principle.
+
+39:33
+
+It means a class should have only one reason to change.
+
+39:42
+
+Means one job or one responsibility.
+
+39:46
+
+Or you can say it should have a single responsibility or a job.
+
+39:51
+
+Okay.
+
+39:58
+
+Why?
+
+39:59
+
+Then question is, sir.
+
+40:00
+
+only single, why are you saying only single responsibility principle?
+
+40:05
+
+Because if a class does too many things, a small change in one responsibility can break other unrelated parts.
+
+40:18
+
+Okay?
+
+40:20
+
+Then other one is like open, closed principle means classes should be open for extensive but closed for modification.
+
+40:29
+
+It means you can say if you have a shape class with a method draw,
+
+40:38
+
+like if you want to draw anything, so instead of modifying it in new shape, you extend with subclass
+
+40:44
+
+like a shape is in a rectangular and circles.
+
+40:47
+
+So basically we can add new functionality without changing existing code.
+
+40:54
+
+So that reduces the risk of the flux.
+
+40:58
+
+Then LSP, this LSP is like LISCO substitution principle.
+
+41:03
+
+Like I am saying you can create a subclasses, so subclasses should be replaceable by their parent classes without affecting the program.
+
+41:19
+
+Okay.
+
+41:20
+
+Then interface segregation principle like a
+
+41:25
+
+prefer smaller specific interfaces over large journal ones.
+
+41:32
+
+And it is basically, it means classes only implement what they actually need.
+
+41:38
+
+So they avoid unnecessary method.
+
+41:41
+
+And the last one is like you can say dependency inversion principle, like depends on abstraction
+
+41:50
+
+not the concrete implementation.
+
+41:53
+
+That means instead of, for example, it reduces the coupling that's make the system flexible and easier to extend, instead of make it very hard or very time-consuming.
+
+42:10
+
+So these are the some principle that helps you to ensure that classes are flexible, reusable and robust.
+
+42:22
+
+So flexible means easy to extend or you can say modify, reusable means can be used in multiple parts of a object.
+
+42:31
+
+A robust means less prone to bugs and easier to maintain.
+
+42:35
+
+Clear to everyone?
+
+42:52
+
+Responsibility principle means class should have only one reason to change.
+
+42:58
+
+Or you can say it should have only a single responsibility or single.
+
+43:03
+
+Suppose if you are designing a class, so try to give only single responsibility or single job to the class.
+
+43:09
+
+Because if a class does too many things, so a small change is one responsibility can break other unrelated parts.
+
+43:19
+
+On the other side, the another one like,
+
+43:22
+
+LISCO substitution principle means, suppose in the open closed principle we are saying classes should be open for extension but close for modification.
+
+43:32
+
+So we can add new functionality without changing existing code.
+
+43:37
+
+So new functionality we are adding subclasses.
+
+43:40
+
+So in the LISCO substitution principle, subclasses should be replaced with their parent classes without affecting the program.
+
+43:50
+
+Why?
+
+43:51
+
+So violating LSP can cause unexpected behavior when using the polymorph.
+
+43:57
+
+Polymorphase. Clear?
+
+43:59
+
+Interface Segregation principle. Okay. Interface segregation principle.
+
+44:11
+
+Prefer smaller or you can say specific interface interface or large or general one. Don't use the general one or very large or very large.
+
+44:20
+
+large interfaces.
+
+44:22
+
+Okay.
+
+44:23
+
+So just one question.
+
+44:37
+
+Please give your answer with proper reasoning, not just options.
+
+44:43
+
+A class report both calculates data and prints report.
+
+44:49
+
+According to this solid, solid principle, single, open, list queue, interface dependency.
+
+44:57
+
+What is the main problem with the design?
+
+45:19
+
+Yes, can you, am I audible properly to you?
+
+45:28
+
+Hello? Yes, guys, I am audible properly properly?
+
+45:48
+
+Okay.
+
+45:49
+
+So a class report both calculates, a class report both calculates, data and print reports according to solid principle, what is the main problem with the design?
+
+46:19
+
+reason, could you please explain this by this example by taking one example?
+
+46:49
+
+Good, good, I think explanation is good.
+
+47:06
+
+So it violates the single responsibility principle.
+
+47:11
+
+Why?
+
+47:12
+
+what single?
+
+47:13
+
+Like a class should have only one reason to change.
+
+47:16
+
+Okay, means you can assign only one job, but.
+
+47:18
+
+Only one job.
+
+47:48
+
+One more, the last one is, okay, just try to understand the things.
+
+48:01
+
+Are you like, if I'm delivering anything, so based on that, you are able to answer the question or not.
+
+48:08
+
+You want your payment processor class to work with credit card, PayPal and Bitcoin without modifying its code.
+
+48:15
+
+What solid principle does this follow?
+
+48:18
+
+I think I just give you, I am asking the question, you can see the screen, like all the answers are written in the screen itself.
+
+48:27
+
+But I'm asking from anyone like solid proof principles.
+
+48:32
+
+Why see Amit?
+
+48:48
+
+Thank you.
+
+49:18
+
+Thank you.
+
+49:48
+
+Thank you.
+
+50:18
+
+Okay, so you can see here you can see here, you can see here.
+
+50:48
+
+In the open closed principle class, it should be open for extension, but closed for modification means, if you want to do update, don't do the update, means you can add a subclass.
+
+51:02
+
+Like class is open for extension, but close for modification means I was told you that instead of extending the class, you can add a new class.
+
+51:18
+
+This question is clear to the correct option is C, not the B.
+
+51:48
+
+Clear to everyone? Any doubt?
+
+51:59
+
+Please, if you have any doubt?
+
+52:03
+
+Please, if you have any doubt, please ask them.
+
+52:17
+
+advantages of beginning a class or sorry, designing a class. So I think there's no big deals.
+
+52:28
+
+They are very clear and straightforwards. So encapsulation means data and data and behavior are
+
+52:38
+
+under together so that reducing the risk of accidental misuse. Modulatory like this class represented
+
+52:47
+
+and independent you need, making the code, making the code easier to manage.
+
+52:55
+
+So re-useability, maintain stability, interest, so I think they are very, let's come to the
+
+53:01
+
+disadvantage or you can say the common pitfalls. They are very important.
+
+53:07
+
+Okay, so, limited, so, okay, these are the benefits. So what are the, you can say,
+
+53:14
+
+So the class-based design is powerful.
+
+53:17
+
+But there are a few things that affect the class design.
+
+53:21
+
+So what are those things?
+
+53:25
+
+Okay, so the first one is,
+
+53:31
+
+so the main question like, okay, why, like, what, like,
+
+53:37
+
+like, suppose we are designing a class,
+
+53:41
+
+so maybe poor design can create problems.
+
+53:43
+
+create problems, okay? So how like over-designing?
+
+53:47
+
+Like creating too many unnecessary classes, abstraction and layers, okay?
+
+53:55
+
+So if you are creating too many classes or abstractions,
+
+53:59
+
+so you may make the system about complex, confusing or harder to manage.
+
+54:06
+
+Okay? Then the tight coupling.
+
+54:13
+
+So tight coupling is like when one class depends heavily on another class.
+
+54:21
+
+That means if you change, if you do any changes in one class, it may break other class.
+
+54:29
+
+Okay? Low cohesion means a class trying to do many unrelated tasks.
+
+54:38
+
+So it's harder to understand test or modified.
+
+54:42
+
+Improper encapsulation means exposing internal data directly instead of using
+
+54:50
+
+getters and setters can cause security and reliability issues.
+
+54:54
+
+So maybe they lead to duplicate logic, confusing and inconsistent behavior.
+
+55:01
+
+Okay.
+
+55:04
+
+Again, ignoring relationships to poor understanding of how class classes should attract
+
+55:12
+
+and can lead to confusing duplicity.
+
+55:14
+
+So I think they are not good.
+
+55:17
+
+So I have always already discussed with you
+
+55:20
+
+that what are the best principles?
+
+55:25
+
+Maybe for best practice, you can say always design around responsibilities,
+
+55:30
+
+not only for data, keeps classes small and focused,
+
+55:34
+
+prefer composition, height, internal detail,
+
+55:38
+
+use meaningful names for classes,
+
+55:41
+
+ensure consistency across the design, documents and purpose of each class,
+
+55:47
+
+and regularly re-factor the design as new system.
+
+55:52
+
+Okay.
+
+55:55
+
+So this is from one, like, okay, what is the designing of class?
+
+56:01
+
+So I have one or two questions to discuss with you.
+
+56:09
+
+Then I will discuss the interface.
+
+56:10
+
+I will discuss the interfaces.
+
+56:12
+
+So it's clear. Any question till now?
+
+56:40
+
+Any questions?
+
+56:52
+
+Okay, okay.
+
+56:53
+
+Okay, okay.
+
+56:57
+
+I have only two questions.
+
+57:01
+
+I have only two questions for you.
+
+57:06
+
+So, which design principle or best practice is most clearly violated?
+
+57:31
+
+You know,
+
+58:01
+
+You know,
+
+58:31
+
+You know
+
+59:01
+
+Okay.
+
+59:31
+
+Like, suppose you are designing a vehicle system and you
+
+59:37
+
+you initially create one large class
+
+59:40
+
+that you initially create one large class vehicle that handles
+
+59:42
+
+that handles fuel management, engine diagnosis or GPS,
+
+59:46
+
+okay, and if you want to add new tracking, then which one is violated?
+
+59:55
+
+I think I gave you a new tracking.
+
+59:59
+
+I think I gave you
+
+1:0:00
+
+give you, I just want to check. That's why I give you a half question. I didn't explain the
+
+1:0:08
+
+environment.
+
+1:0:09
+
+It's still like most of you have answered wrong, but some of you give the correct answers.
+
+1:0:14
+
+So I am a little bit confused.
+
+1:0:17
+
+I did not give you like, I just gave you the half answer and only Pradeep has asked me,
+
+1:0:23
+
+okay, which, like which condition, why it is general.
+
+1:0:28
+
+What does the like, to which condition you are talking?
+
+1:0:33
+
+Others are just giving the answer.
+
+1:0:36
+
+So I just want to check, like, it's not good.
+
+1:0:43
+
+Please don't use the charge APT.
+
+1:0:48
+
+And for me, it's fine, but it is not good for you and your future.
+
+1:0:54
+
+You are designing a vehicle system.
+
+1:0:56
+
+You initially create one last class.
+
+1:0:57
+
+one large class vehicle that handles fuel management engine diagnostic GPS tracking and
+
+1:1:02
+
+maintenance schedules.
+
+1:1:04
+
+Later you notice adding a new feature breaks existing method.
+
+1:1:08
+
+Now the question is complete.
+
+1:1:10
+
+Which design principle or best practice is most clearly violated?
+
+1:1:27
+
+Okay.
+
+1:1:31
+
+Okay.
+
+1:1:32
+
+Yes, if you don't predict correct, what about others?
+
+1:2:02
+
+Now B is the correct option, not the C.
+
+1:2:17
+
+Why B is correct?
+
+1:2:21
+
+Because
+
+1:2:23
+
+small or focus class like fuel system, engine diagnosis,
+
+1:2:28
+
+make system easier to maintain it.
+
+1:2:31
+
+Okay?
+
+1:2:32
+
+So prefer composition over inheritance, it is not correct also.
+
+1:2:39
+
+Yes, yes, good.
+
+1:2:44
+
+Okay. So I will start the designing interface.
+
+1:3:01
+
+Okay.
+
+1:3:02
+
+So I think I will take 10 minute break.
+
+1:3:05
+
+Then we will again meet 6.10.
+
+1:3:08
+
+Then I will start the designing interface.
+
+1:3:11
+
+Okay, so please, it's like just for you like 5 to 10 minute break.
+
+1:3:17
+
+Then please come back.
+
+1:3:32
+
+Thank you.
+
+1:4:02
+
+Thank you.
+
+1:4:32
+
+Thank you.
+
+1:5:02
+
+Thank you
+
+1:5:32
+
+Thank you
+
+1:6:02
+
+Thank you
+
+1:6:32
+
+Thank you
+
+1:7:02
+
+Thank you
+
+1:7:32
+
+I'm
+
+1:8:02
+
+Thank
+
+1:8:04
+
+Thank
+
+1:8:06
+
+Thank
+
+1:8:08
+
+Thank you.
+
+1:8:38
+
+Thank you.
+
+1:9:08
+
+Thank you.
+
+1:9:38
+
+Thank you.
+
+1:10:08
+
+Thank you.
+
+1:10:38
+
+Thank you.
+
+1:11:08
+
+Thank you.
+
+1:11:38
+
+Thank you.
+
+1:12:08
+
+Thank you
+
+1:12:38
+
+Thank you
+
+1:13:08
+
+Okay, so, yeah, so I hope, so now I hope, so now I'm going to discuss a very new thing. So, and just I have discussed a very new thing. So, and just I have discussed with you, what are the designing classes.
+
+1:13:38
+
+Okay. So now I'm going to discuss with you what is designing interfaces. So I will discuss like everything. Okay. So when we design classes, we are defining how something works.
+
+1:13:57
+
+It means it's internal structure and behavior. Okay. When we design interfaces, we define different.
+
+1:14:08
+
+what something can do without specifying what it does it. How does it? So you can say a interface in octetorian design is a contract or blueprint that tells classes what methods they must implement.
+
+1:14:29
+
+Okay, in another one like classes and interfaces serves
+
+1:14:38
+
+different but complementary purpose. Like a class is used to define the implementation means how something works while an interface is used to define the implementation means how something works.
+
+1:15:02
+
+So it's a simple. So basically.
+
+1:15:05
+
+an interface focuses only on the behavior and not on how the behavior is implemented.
+
+1:15:16
+
+So you can say the class provides the implementation.
+
+1:15:22
+
+Now interface defines the rules or contract that a class must follow.
+
+1:15:29
+
+Okay. So I just had discussed with you class like
+
+1:15:34
+
+For a class, like, if I ask like what are the methods, like start and stops, okay.
+
+1:15:45
+
+But for the interface, like, uh, okay, I'm just coming. Just commit two minutes. Okay. So.
+
+1:16:04
+
+For, okay, you want to know the example. Like, example is like, uh, for example, there are derivable interfaces, uh,
+
+1:16:14
+
+specifies like stop and start methods. So car and bike classes provide implementation of those.
+
+1:16:22
+
+Interfaces are like a derivable means, uh, if for the driver, it's like either he can start, stop or accelerate.
+
+1:16:30
+
+So that's all interfaces.
+
+1:16:34
+
+Okay, clear what is class and what is interface and difference between class and interface.
+
+1:16:42
+
+Okay, so just, so, why I just have, I discussed with you a class says how, uh, here's how I do it.
+
+1:16:52
+
+And interface is here's what needs to be done.
+
+1:16:57
+
+Okay, so I just discuss the things with you.
+
+1:17:01
+
+So then the next thing is,
+
+1:17:04
+
+Why we use the interface?
+
+1:17:09
+
+Okay.
+
+1:17:11
+
+What is the problem we face in the class?
+
+1:17:15
+
+Or what is the main purpose?
+
+1:17:18
+
+So the first is like
+
+1:17:34
+
+use of interpaces.
+
+1:17:47
+
+You may be first one is, separation of concern.
+
+1:18:03
+
+Some means the interface focuses purely on what, without worrying about how.
+
+1:18:14
+
+Okay.
+
+1:18:16
+
+The another one is like flexibility and extensibility.
+
+1:18:29
+
+So means by defining behavior interface.
+
+1:18:32
+
+interface we can change or extends the behavior without modifying existing class.
+
+1:18:38
+
+Because I am discussing why we use the interfaces.
+
+1:18:41
+
+The obvious like polymorphism.
+
+1:18:46
+
+So interfaces enable polymorphis where different classes can be treated in uniform way as long as they implement.
+
+1:18:59
+
+Then maybe loose coupling is in all.
+
+1:19:01
+
+coupling is also like interfaces.
+
+1:19:08
+
+Help reduce dependencies between classes.
+
+1:19:11
+
+So you don't need to exact class type when working with objects.
+
+1:19:17
+
+So then the next thing, okay, sir, these are the
+
+1:19:22
+
+these are the use cases like why we use the interfaces.
+
+1:19:27
+
+Then what are the characteristics?
+
+1:19:31
+
+So characteristic are key characteristics like behavior definitions.
+
+1:19:36
+
+So interface defines, so what method must be implemented, not how to implement.
+
+1:19:42
+
+Only what method?
+
+1:20:01
+
+Okay, no implementation, like interfaces do not contains method implementation,
+
+1:20:09
+
+but they only defines multiple implementations like a class can implement multiple interfaces.
+
+1:20:17
+
+Okay?
+
+1:20:19
+
+So these are like key characteristic for the interfaces.
+
+1:20:27
+
+Okay, so I have like two questions for you.
+
+1:20:30
+
+These are like two questions for you.
+
+1:20:31
+
+that clear, what is the interface and what is the main difference between these?
+
+1:20:37
+
+Clear any question, then I will give you the question to ask.
+
+1:21:01
+
+Okay, so I want to ask one portion.
+
+1:21:14
+
+Suppose you are designing a system where both car and truck need to implement the method, start engine.
+
+1:21:21
+
+But they also need their own specific implementation of that method.
+
+1:21:26
+
+And you decide to use interface engine startable with the method.
+
+1:21:30
+
+with the method star engine. Later you notice that car and track has similar methods
+
+1:21:35
+
+with only slightly different code duplication. So what is the most logical solution to eliminate
+
+1:21:41
+
+redundancy while preserving the flexibility of using an interface?
+
+1:22:00
+
+So what is the correct answer for this?
+
+1:22:30
+
+Yes, what is the correct option?
+
+1:23:00
+
+Your answer is wrong?
+
+1:23:04
+
+Debbie, why, what is, why you think?
+
+1:23:07
+
+Why you think?
+
+1:23:30
+
+Okay.
+
+1:23:32
+
+What about others? Just take your one or two minutes, then try to explain.
+
+1:23:40
+
+First leave the question carefully.
+
+1:23:43
+
+Then give the question carefully.
+
+1:24:00
+
+Thank you.
+
+1:24:30
+
+Thank you.
+
+1:25:00
+
+Thank you.
+
+1:25:30
+
+Okay, so the correct option is in why
+
+1:25:42
+
+move the common logic into a shared Indian class and have car and truck use competition.
+
+1:25:49
+
+So well, listen, interfaces define what the class
+
+1:25:54
+
+and how should be handled by the class itself.
+
+1:25:58
+
+So if both car and truck has car and truck use competition.
+
+1:25:59
+
+Both car and track have similar implementation for start and engine.
+
+1:26:03
+
+So you can extract the common functionality into a separate file.
+
+1:26:07
+
+Maybe like you can make any file in there and use composition to avoid the reader.
+
+1:26:12
+
+So it clear and set.
+
+1:26:14
+
+I don't know, I just have given the like I just confused by the languages then you, I think you are now confused.
+
+1:26:29
+
+Thank you.
+
+1:26:59
+
+Thank you.
+
+1:27:29
+
+option D is missing.
+
+1:27:45
+
+Maybe it is missing.
+
+1:27:47
+
+Maybe is possible I told me.
+
+1:27:50
+
+From my side, it is clear.
+
+1:27:59
+
+But then you are a little bit confused.
+
+1:28:06
+
+And just just in that between the class and I don't know why.
+
+1:28:29
+
+To be sure the following statement correctly describe the main difference between a class and interface in Java.
+
+1:28:38
+
+Maybe I think that's, I give this because I think you have a little bit confusion, like the working of the...
+
+1:28:46
+
+Okay, so please try to answer then.
+
+1:28:59
+
+Thank you.
+
+1:29:29
+
+Thank you.
+
+1:29:59
+
+Thank you.
+
+1:30:29
+
+Okay.
+
+1:30:33
+
+Okay, so correct.
+
+1:30:39
+
+Okay, so correct option is B.
+
+1:30:57
+
+I think it's clear to everyone.
+
+1:30:58
+
+clear to everyone clear and it out in Pridh.
+
+1:31:05
+
+Classes tried the implementation of methods.
+
+1:31:11
+
+Defines like how the functional interface only defines the behavior.
+
+1:31:16
+
+Okay.
+
+1:31:17
+
+So that's why B is the correct.
+
+1:31:21
+
+Everyone last question.
+
+1:31:26
+
+I think is still.
+
+1:31:27
+
+I think it's still here people have some confusion.
+
+1:31:35
+
+Which other following is true about interface in Java.
+
+1:31:57
+
+Thank you.
+
+1:32:27
+
+Thank you.
+
+1:32:57
+
+Last two minutes.
+
+1:33:27
+
+Then I will start discussing the things.
+
+1:33:57
+
+An interface you can say defines the method that a class must implement.
+
+1:34:04
+
+But it does not provide the actual implementation of those methods.
+
+1:34:09
+
+You can say it takes like a contract agreement that
+
+1:34:14
+
+we can say it's like a contract agreement that guarantees that any class implementing the interpretation of those methods.
+
+1:34:23
+
+Nothing.
+
+1:34:25
+
+Okay.
+
+1:34:26
+
+Any doubt in this question?
+
+1:34:27
+
+Is there anyone? No.
+
+1:34:31
+
+And implemented say, no, it's wrong.
+
+1:34:35
+
+Correct option is C.
+
+1:34:39
+
+Okay. Clear to everyone what question I have asked. They are cleared.
+
+1:34:56
+
+So then let's see how, what is the process of design in the interfaces?
+
+1:35:05
+
+Okay.
+
+1:35:14
+
+So, designing, good interfaces requires thoroughful, thoroughful analysis.
+
+1:35:25
+
+analysis of the systems needs an expected variation.
+
+1:35:31
+
+For example, I just try to think in a normal like designing.
+
+1:35:40
+
+Good interfaces is essential for creating flexible, modular and scalable system.
+
+1:35:50
+
+So a well-designed interface, he finds what a class should do.
+
+1:35:54
+
+should do. Remember, identify what a class should do.
+
+1:35:57
+
+It means behavior. Without a specific, how it should do it.
+
+1:36:02
+
+So first is like identifying common behavior.
+
+1:36:06
+
+It means before you start creating an interface,
+
+1:36:12
+
+you need to identify behaviors that multiple classes might sell.
+
+1:36:19
+
+So these are typically actions or behaviors that different types of
+
+1:36:24
+
+object will perform in a similar way.
+
+1:36:27
+
+For example, maybe in drawing application,
+
+1:36:33
+
+like both the circle and rectangular say the common behavior.
+
+1:36:37
+
+They can be draw.
+
+1:36:39
+
+So you can create a like draw.
+
+1:36:42
+
+Draw.
+
+1:36:43
+
+Then define method
+
+1:36:46
+
+like once you have identified common behaviors.
+
+1:36:51
+
+The next is to define the method and signature.
+
+1:36:53
+
+and signature. So method signature basically defines what method
+
+1:36:59
+
+the class must implement to fulfill the contract of the interface.
+
+1:37:04
+
+But they don't specify how those methods should work.
+
+1:37:09
+
+Then that is like avoid implementation details.
+
+1:37:15
+
+It means an interface should focus on behavior, not on how those behaviors are
+
+1:37:23
+
+implemented. So it is essential to avoid including any implementation logic inside the interface.
+
+1:37:30
+
+Why? Because if you include implementation details in an interface,
+
+1:37:37
+
+you defeat the purpose of using interfaces.
+
+1:37:42
+
+Implementation interfaces, so I think, like, suppose now you have designed your interfaces and
+
+1:37:52
+
+Now only left thing is like classes to implement for the implementations.
+
+1:37:58
+
+And last one is this program to interface, not the implementation.
+
+1:38:03
+
+Like one of the key advantages is the ability to program the interface rather than the concrete implementation.
+
+1:38:13
+
+Okay.
+
+1:38:15
+
+So instead of relying on a specific class, you should depend on interface.
+
+1:38:19
+
+So this allows you to for easy.
+
+1:38:22
+
+Swapping. Okay. Clear to everyone?
+
+1:38:27
+
+So one. We have a very interesting thing. I was expecting that maybe you people ask clear any question? In that designing method. So you should ask this to me.
+
+1:38:51
+
+this to me, whatever I am giving, I was expecting that you people.
+
+1:38:55
+
+So every time I am saying, why should an interface avoid implementation details?
+
+1:39:00
+
+What is the region behind this? This is a question asked in DRD10.
+
+1:39:05
+
+So, okay, just let me know. Why should an interface avoid implementation detail? I give you the four options.
+
+1:39:20
+
+options because it is asked. Like one time I saw 2016 it is asked.
+
+1:39:33
+
+Why is Sila? What is the reason?
+
+1:39:50
+
+Thank you.
+
+1:40:20
+
+Thank you.
+
+1:40:50
+
+Okay.
+
+1:41:20
+
+option is, you know, interfaces should only define what behaviors the class should have. Now how they are implemented.
+
+1:41:27
+
+Now how they are implemented. Why? This allows for the way flexibility,
+
+1:41:39
+
+because different classes can implement the interface in their own.
+
+1:41:44
+
+Okay, clear to everyone, P is the correct option.
+
+1:41:53
+
+It's very important question.
+
+1:41:55
+
+You will say class and interfaces, he may ask then he will definitely ask you, why should an interface
+
+1:42:01
+
+avoid, why should an interface avoid implementation detail?
+
+1:42:05
+
+So now the examples like I have already discussed with you,
+
+1:42:12
+
+advantages of using interfaces like loose coupling, flexible and scalability,
+
+1:42:18
+
+reusability, improved testability.
+
+1:42:21
+
+So I think they are very basic. You can go through, you can get nothing is big in these advantages.
+
+1:42:33
+
+So now the next one is disadvantages or you can say the common mistakes.
+
+1:42:48
+
+Okay.
+
+1:42:51
+
+So interfaces can be misused if not designed carefully.
+
+1:42:58
+
+Why?
+
+1:43:00
+
+So we know that interfaces.
+
+1:43:02
+
+interfaces provides great flexibility and promote model, sorry.
+
+1:43:12
+
+So interfaces provides great flexibility and promote modular in software design.
+
+1:43:19
+
+So they can also introduce problem if they are not properly or carefully designed.
+
+1:43:24
+
+Why?
+
+1:43:25
+
+So first is an over abstraction.
+
+1:43:29
+
+Okay.
+
+1:43:30
+
+So then the question is what is, sir, over abstraction?
+
+1:43:31
+
+over abstraction.
+
+1:43:35
+
+So over abstraction occurs when interfaces are designed too abstracting.
+
+1:43:40
+
+It means they defines behavior of methods that do not necessarily apply to all classes
+
+1:43:48
+
+that implemented.
+
+1:43:51
+
+So that makes difficult to understand and maintain because the interfaces become unnecessarily
+
+1:43:59
+
+and complex.
+
+1:44:00
+
+And also like since it is a flexible, so if you are not getting and it's complex,
+
+1:44:08
+
+so it also limit the flexibility that interfaces are meant to offer.
+
+1:44:14
+
+Then two broad interfaces means an interface become too broad when it attempts to define
+
+1:44:24
+
+methods for unrelated behaviors that do not fit together to
+
+1:44:29
+
+fit together logically.
+
+1:44:31
+
+So why it's a problem?
+
+1:44:34
+
+So two broad interfaces can lead to tight coupling because the implementing classes are forced
+
+1:44:44
+
+to provide methods that don't fit their domain.
+
+1:44:50
+
+Then the right rigid contracts.
+
+1:44:55
+
+So basically rigid contracts
+
+1:44:58
+
+occurs when in interface forces and class to adhere to specific methods or behaviors
+
+1:45:06
+
+that may not be prepared or flexible for every case.
+
+1:45:11
+
+Then what is the problem? What may ask?
+
+1:45:14
+
+Rigidity can make it difficult to change your extent the system without breaking existing board.
+
+1:45:28
+
+Clear to ever?
+
+1:45:58
+
+Okay, so it's clear. I have one question.
+
+1:46:01
+
+So it's clear.
+
+1:46:02
+
+I have one question.
+
+1:46:17
+
+Thank you.
+
+1:46:47
+
+Thank you.
+
+1:47:17
+
+What about others?
+
+1:47:47
+
+Thank you
+
+1:47:49
+
+Thank you
+
+1:47:51
+
+Thank you
+
+1:48:21
+
+Okay
+
+1:48:25
+
+Okay
+
+1:48:28
+
+Yeah,
+
+1:48:29
+
+Yeah,
+
+1:48:30
+
+I'm giving
+
+1:48:32
+
+you to think
+
+1:48:48
+
+you to think
+
+1:48:51
+
+Thank you
+
+1:48:53
+
+.
+
+1:48:55
+
+Thank you
+
+1:48:57
+
+.
+
+1:48:59
+
+Thank
+
+1:49:01
+
+You
+
+1:49:02
+
+Thank you.
+
+1:49:04
+
+Thank you.
+
+1:49:34
+
+Thank you.
+
+1:50:04
+
+Okay, I gave you enough time because the B answer is correct because over a section occurred when an interface include methods that are not relevant to all classes that implementing it.
+
+1:50:29
+
+So that leads to unnecessary complexity and code duplication.
+
+1:50:34
+
+Clear, B is the correct, not the A.
+
+1:50:45
+
+So one more question before you practice.
+
+1:50:48
+
+Maybe this may be our last question.
+
+1:51:04
+
+Which are the main problem with rigid contracts in interface design?
+
+1:51:34
+
+Thank you.
+
+1:52:04
+
+Thank you.
+
+1:52:34
+
+Okay, so I think it's a simple B is the correct answer.
+
+1:52:43
+
+Why rigid context forces classes to implement method that may not be applied to their context.
+
+1:52:50
+
+Okay?
+
+1:52:52
+
+So in in term of real world, I think of an interface as a job description and class as a employee who fulfills.
+
+1:53:03
+
+failures. So job description tells you what task must be done, but now how they should be done.
+
+1:53:11
+
+So different employees can fulfill the same role in different way.
+
+1:53:16
+
+But as long as they need job requirement, everything done.
+
+1:53:19
+
+So in any class that implements interface promises to provide certain behavior.
+
+1:53:25
+
+So this allow other parts of the system to rely on what that promise without knowing it.
+
+1:53:32
+
+Okay.
+
+1:53:33
+
+I think it's clear and then the best practices like give interfaces is small and focused.
+
+1:53:43
+
+Don't mix unrelated responsibilities.
+
+1:53:46
+
+Follow the interface segregation principle like multiple specific interfaces are better than one large one.
+
+1:53:54
+
+Use meaningful names that directly describe the capability like readable, derivable or authenticable.
+
+1:54:01
+
+Avoid adding
+
+1:54:03
+
+implementation detail in the interface, document each interface method clearly to describe its expected behavior.
+
+1:54:11
+
+And always programmed.
+
+1:54:13
+
+So these are the I think I will give and we'll discuss.
+
+1:54:16
+
+So now the last part I have to discuss.
+
+1:54:19
+
+What are the design patterns?
+
+1:54:22
+
+Okay.
+
+1:54:25
+
+So I will take only like a 9 minute break again just for refreshment.
+
+1:54:31
+
+Then I have to finish.
+
+1:54:32
+
+to finish, maybe it will take further 30 minutes. So please, we will meet again at 7.
+
+1:54:38
+
+Then I will discuss what are the design pattern.
+
+1:55:02
+
+Thank you.
+
+1:55:32
+
+Thank you.
+
+1:56:02
+
+Thank you.
+
+1:56:32
+
+Thank you
+
+1:57:02
+
+Thank you
+
+1:57:32
+
+Thank you
+
+1:58:02
+
+Thank you
+
+1:58:32
+
+Thank you
+
+1:59:02
+
+Thank you
+
+1:59:32
+
+Thank you
+
+2:0:02
+
+Thank you
+
+2:0:32
+
+Thank
+
+2:0:34
+
+You
+
+2:1:02
+
+Thank you.
+
+2:1:32
+
+Thank you.
+
+2:2:02
+
+Okay, so now let's see.
+
+2:2:12
+
+Okay, so come back. I'm going to start.
+
+2:2:31
+
+So just in 15 to 20 minute now.
+
+2:2:34
+
+So I have to discuss this last one.
+
+2:2:39
+
+So are you there?
+
+2:2:40
+
+Everyone is there?
+
+2:2:42
+
+So let's start.
+
+2:2:48
+
+Yes, guys, are you there?
+
+2:2:52
+
+Good, you there.
+
+2:2:55
+
+So what are design patterns?
+
+2:3:01
+
+For example, like design pattern means, imagine you are building a big software project, like for e-commerce application or hardware hospital system or even a game.
+
+2:3:13
+
+So we start coding as you do the coating.
+
+2:3:16
+
+As soon you realize, what are you solving?
+
+2:3:20
+
+Same kind of problems again again, like how to create objects safely and efficiently.
+
+2:3:26
+
+How to connect different part of the system without them depending, too tightly.
+
+2:3:31
+
+on each other. How to handle events or changes in data automatically? Okay. Or another
+
+2:3:39
+
+one time. In software design, design patterns are two way reusable solutions to common problems
+
+2:3:51
+
+that arise in software design. So they represent best practices that have been tried and trusted
+
+2:4:00
+
+over time. Okay. Maybe you can say, uh, if you want to design a pattern as a
+
+2:4:08
+
+blueprint, that can help you tackle recurring design problems in a more efficient, mental level,
+
+2:4:16
+
+scale, so this sort of like shared vacuably among developers and help streamline communication
+
+2:4:24
+
+when discussing how to solve certain problem. Okay. So means in the software,
+
+2:4:30
+
+in the design patterns, when you are building complex software system, such as e-commerce application, hospital management, so you may face these kind of problems.
+
+2:4:44
+
+Okay.
+
+2:4:49
+
+So since these problems are recurring design problems, things that appear in almost every last volume.
+
+2:4:58
+
+Okay.
+
+2:5:00
+
+So software patterns helps you, okay, especially in the software development part.
+
+2:5:15
+
+So for example, like creating object efficiently, loose coupling, event handling, scalability and mentality.
+
+2:5:24
+
+So what we say, okay, sir, you are saying, these are the common problem.
+
+2:5:29
+
+problem. So what do you mean by this? Like how to create objects safely and efficiently,
+
+2:5:35
+
+how to connect parts of the system without it, depending too tightly on each other, how to handle
+
+2:5:41
+
+events or changes. So these are just few of the degree software problems. That's a engineer
+
+2:5:47
+
+software phase. So design patterns are meant to have answered these questions and provide a structured
+
+2:5:56
+
+approach to solve these issues in a way that is scalable and maintainable.
+
+2:6:06
+
+So maybe you can say, okay, what are the categories? So maybe creation patterns like these patterns
+
+2:6:18
+
+deals with object creation, mechanism trying to create objects in manner should ever to
+
+2:6:25
+
+situation. For example, factory method, builders or prototype. There may be
+
+2:6:33
+
+structured patterns, behavioral patterns. So for example, when we say, sir, how design
+
+2:6:45
+
+patterns can help the real world projects. For example, e-commerce platform, because I told you if you want to
+
+2:6:52
+
+design, e-commerce, how can you design?
+
+2:6:57
+
+So in the e-commerce, creating patterns like to handle product, creation, payment processing and
+
+2:7:03
+
+card management. Another is like a structured pattern, like to simplify interaction between the
+
+2:7:10
+
+shopping card, inventory management and payment gateway. Behavioral pattern means to manage
+
+2:7:17
+
+discount or promotional strategies based on user actions.
+
+2:7:22
+
+or to modify them. For another, we may take like another example, like hospital
+
+2:7:28
+
+management. So in the hospital, like what is the creation pattern? Like, to create patients
+
+2:7:33
+
+called manage different treatment types or handle complex object creation. Structure patterns
+
+2:7:41
+
+link to represent different parts of the hospital system like such as a unified patient care system.
+
+2:7:48
+
+Okay. The last one is like behavioral pattern like
+
+2:7:52
+
+common command or you can say chain of responsibility. So these are the some kind of
+
+2:7:58
+
+examples and I showed you here. Now why we need, okay, you are saying these are the advantages.
+
+2:8:07
+
+Like what are the actual need for the design patterns?
+
+2:8:13
+
+So when we design software without patterns, our solution might work but they often
+
+2:8:20
+
+become messy, repetitive and hard to maintain. So it probably like re-useable
+
+2:8:25
+
+solution like you don't have to reinvent the whole wheel. Common vocabulary, like when developers
+
+2:8:33
+
+say use a singleton, everyone knows what is means. Improved communication like easier teamwork
+
+2:8:42
+
+since the patterns are well-known and documented. Then flexibility and flexibility and scalability, then flexibility
+
+2:8:49
+
+and scalability like patterns encourages loose coupling and clean separation of concerns.
+
+2:8:57
+
+And faster problem solving means patterns act as a shortcuts and try. So these are, this was the
+
+2:9:03
+
+some needs. So the next is how design patterns connect to design and interface. This is a
+
+2:9:19
+
+most important thing. You have to be, I just give me 5 to 10 minutes. So now question,
+
+2:9:25
+
+okay, sir, I know how to create the classes, what are the characteristics of the classes. I know
+
+2:9:31
+
+interfaces, why we need the interfaces. Then how design pattern connect to the class and interface
+
+2:9:39
+
+design? Listen, classes are fundamental building blocks. This class represents are real
+
+2:9:47
+
+what entity concept or you can say encapsulating its attributes and method.
+
+2:9:56
+
+So classes represent the entities that perform a specific task or hold specific data. However,
+
+2:10:05
+
+design patterns often define how multiple classes should interact with one another to solve a
+
+2:10:13
+
+common pattern, a common problem.
+
+2:10:17
+
+So next, the role of the interfaces.
+
+2:10:24
+
+So interfaces define the contract or behavior that a class must implement.
+
+2:10:30
+
+So they specify what a class should do without dictating how it should do it.
+
+2:10:38
+
+So means they allow flexibility and decoubling and they enable polymorphism.
+
+2:10:44
+
+Okay. So if we connect all three, so when you apply design patterns, okay.
+
+2:10:53
+
+Maybe you are typically organizing your classes and interface into a structure to solve a recurring problem.
+
+2:11:01
+
+So I just discuss with you what are the recurring problem.
+
+2:11:05
+
+So this is classes represent the entire and their behavior.
+
+2:11:09
+
+Interface defines the expected behavior of contract for these entities.
+
+2:11:14
+
+And design patterns organize these classes and interface into effective structure.
+
+2:11:21
+
+Okay. Clear?
+
+2:11:44
+
+this just to check whether they are clear to you or not.
+
+2:12:14
+
+Thank you.
+
+2:12:44
+
+Thank you.
+
+2:13:14
+
+Hello.
+
+2:13:21
+
+Hello.
+
+2:13:22
+
+Yes, what about others?
+
+2:13:44
+
+Thank you.
+
+2:14:14
+
+Okay.
+
+2:14:31
+
+So I think the correct option is the correct option is B because the correct option is B.
+
+2:14:37
+
+Design patterns provides reasonable solution for organizing and connecting classes and interface.
+
+2:14:43
+
+face. Okay, so. So I think now this part is completed. So, okay, well, today discussion was very good. And I'm happy like most of students has interacted with a very fruitful way.
+
+2:15:03
+
+So okay, so that's all I am done for today.

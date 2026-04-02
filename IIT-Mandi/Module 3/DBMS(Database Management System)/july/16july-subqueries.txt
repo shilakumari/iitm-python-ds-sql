@@ -1,0 +1,208 @@
+Why are Subqueries important?
+	Efficient way to write query with subquery.
+What's the problem without Subqueries?
+
+1. Subqueries or Nested Queries
+	Without subquery:
+		1. SELECT name FROM employees WHERE salary>50000;
+		2. SELECT e.name FROM employees e
+			JOIN (SELECT AVG(salary) AS avg_salary FROM employees) avg_table
+			ON e.salary > avg_table.avg_salary;
+	With subquery:
+		SELECT name FROM employees 
+		WHERE salary > (SELECT AVG(salary) FROM employees);
+
+2. Scalar Subquery
+	It returns only single value.
+
+	employees
+	emp_id	name		salary
+	1	Alice		60000
+	2	Bob		50000
+	3	Charlie		40000
+	e.g:
+		SELECT name FROM employees
+		WHERE salary > (SELECT AVG(salary) FROM employees);
+
+		In this in WHERE, first 'subquery' execute then comparision (salary > subquery).
+
+3. Row Subquery
+	It return one full row with multiple values.
+
+	employees
+	emp_id	name	  	department_id	salary
+	1	Alice		10		60000
+	2	Bob		10		50000
+	3	Charlie		20		40000	
+	e.g:
+		SELECT name FROM employees
+		WHERE (department_id, salary) = (SELECT department_id, MAX(salary) FROM employees);
+
+		Output:
+			name
+			Alice
+
+4. Column Subquery
+	It return one column with multiple values.
+
+	departments
+	department_id	location
+	10		Delhi
+	20		Mumbai
+	
+	employees
+	emp_id	name		department_id
+	1	Alice		10
+	2	Bob		20
+	3	Charlie		30
+	e.g:
+		SELECT name FROM employees
+		WHERE department_id IN (SELECT department_id FROM departments WHERE location = 'Delhi');
+		
+		Output:
+			name
+			Alice
+
+5. Correlated Subquery
+	A subquery that depends on outer row and run one for each row.
+
+	employees
+	emp_id	name		department_id	salary
+	1	Alice		10		60000
+	2	Bob		10		50000
+	3	Charlie		20		40000	
+	e.g:
+		SELECT name FROM employees e
+		WHERE salary > (SELECT AVG(salary) FROM employees WHERE department_id = e.department_id);
+
+		Output:
+			name
+			Alice
+
+6. EXISTS Subquery
+	It returns TRUE if subquery return atleast one row.
+
+	departments
+	department_id	location
+	10		Delhi
+	20		Mumbai
+	
+	employees
+	emp_id	name		department_id
+	1	Alice		10
+	2	Bob		20
+	3	Charlie		30
+	e.g:
+		SELECT name FROM employees e
+		WHERE EXISTS (SELECT 1 FROM departments d WHERE e.department_id = d.department_id AND location = 'Mumbai');
+
+		Output:
+			name
+			Alice
+	
+		Explaination:
+			If condition satisfy then subquery returns 1. In EXISTS(), if one or more row returns then 'name' selects.
+
+  
+7. Questions
+	1. Question
+		employees
+		emp_id	name		department_id	salary
+		1	Alice		10		60000
+		2	Bob		10		40000
+		3	Charlie		20		50000	
+		4	David		20		30000
+		5	Eva		30		90000
+	
+		What will be the output of the following query?
+		SELECT name, salary, department_id FROM employees e
+		WHERE salary > (SELECT AVG(salary) FROM employees WHERE department_id = e.department_id);
+			Output:
+				name	salary	deaprtment_id
+				Alice	60000	10
+				Charlie	50000	20
+	
+		Explaination:
+			For subquery: (SELECT AVG(salary) FROM employees WHERE department_id = e.department_id)
+				department_id	Employees	Average salary
+				10		Alice, Bob	(60000+4000)/2 = 50000
+				20		Charlie, David	(50000+30000)/2 = 40000
+				30		Eva		90000
+
+	2. Question
+		students
+		student_id	name	gender	marks
+		1		Alice	F	85
+		2		Bob	M	78	
+		3		Charlie	M	90
+		4		Daisy	F	65
+		5		Eva	F	55
+		6		Frank	M	88
+
+		What will be the output of the following query?
+		SELECT s1,name, s1.gender, s1.marks FROM students s1
+		WHERE s1.marks > (SELECT AVG(s2.marks) FROM students s2 WHERE s2.gender = s1.gender);
+			Output:
+				name	gender	marks
+				Alice	F	85
+				Charlie M	90
+				Frank	M	88	
+
+	3. Quetion
+		name	grade	narks
+		Alice	A	85
+		Bob	B	78
+		Charlie	A	90
+		Daisy	C	65
+		Eva	D	55
+		Frank	A	88
+		
+		What will be the output of the following query?
+		SELECT name, marks FROM students
+		WHERE marks > ALL (SELECT marks FROM students WHERE grade = 'B');
+			Output:
+				name	marks
+				Alice	85
+				Charlie	90
+				Frank	88
+
+	4. Question
+		name	grade	narks
+		Alice	A	85
+		Bob	B	78
+		Charlie	A	90
+		Daisy	C	65
+		Eva	D	55
+		Frank	A	88
+		
+		What will be the output of the following query?
+		SELECT name, grade, marks FROM students s
+		WHERE marks = (SELECT MIN(marks) FROM students WHERE grade = s.grade);
+			Output:
+				name	grade	marks
+				Alice	A	85
+				Bob	B	78
+				Daisy	C	65
+				Eva	D	55
+
+		What will be the output of the following query?
+		SELECT name, marks FROM students
+		WHERE marks IN(SELECT marks FROM students ORDER BY marks DESC LIMIT 3);
+			Output:
+				name	marks
+				Alice	85
+				Charlie	90
+				Frank	88
+
+	5. Question
+	What is the error in the following query?
+		SELECT name marks FROM students WHERE marks > 70;
+			-> SELECT name, marks FROM students WHERE marks > 70;
+		SELECT * FORM students WHERE grade = 'B';
+			-> SELECT * FROM students WHERE grade = 'B';
+		SELECT name WHERE grade = 'B' FROM students;
+			-> SELECT name FROM students WHERE grade = 'B';
+		SELECT name, AVG(marks) FROM students;
+			-> Error because using aggregate-function AVG() with a non-aggregated column(name) without a "GROUP BY" clause.
+		SELECT name FROM students WHERE marks => 80;
+			-> SELECT name FROM students WHERE marks >= 80;

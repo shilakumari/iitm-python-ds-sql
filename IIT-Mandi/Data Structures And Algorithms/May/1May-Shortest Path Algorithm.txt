@@ -1,0 +1,244 @@
+1. Given a weighted directed graph, we need to find out the shortest path between a pair of vertices.
+	Assumption:
+	All edge weights are non-negative.
+
+2. Dijkastra's Algorithm
+	It apply on "directed positive weighted graph".
+	Given a weighted directed graph, we need to find out the shortest path between a pair of vertices.
+	Ex:			
+			 o......4........o
+		        ...		   .
+		      3. . .		     .1
+		      .	 .  .1		       .
+		     .   .   .                   .
+		  s o   2.    o.......2...........o t
+		     .   .  3.	             .	  .
+		     2.  .  .         6.          .
+		       . . .      .               .2
+			... .			  .
+			 o............5...........o
+		s=start node 
+		t=terminating node
+		Initially we set all vertices to infinity.
+		Take v = visited, nv = unvisited node.
+		   (inf)ao.....4.......od(inf)
+			...		   .
+		      3. . .		     .1
+		      .	 .  .1		       .
+		     .   .   .                   .
+		  s o   2.   co(inf)....2....(inf)o t
+		     .   .  3.	             .	  .
+		     2.  .  .         6.          .
+		       . . .      .               .2
+			... .			  .
+		   (inf)bo............5...........oe(inf)
+		v=[]
+		nv=[s,a,b,c,d,e,t]
+
+		Goto s neighbor:
+			s to a -> 3
+				3 < inf, so that update inf to 3.
+				a = 3
+			s to b -> 2
+				2 < inf, so that update inf to 2.
+				a = 2
+		      (3)ao.....4.......od(inf)
+			...		   .
+		      3. . .		     .1
+		      .	 .  .1		       .
+		     .   .   .                   .
+		s(0)o   2.   co(inf)....2....(inf)o t
+		     .   .  3.	             .	  .
+		     2.  .  .         6.          .
+		       . . .      .               .2
+			... .			  .
+		     (2)bo............5...........oe(inf)
+		v=[s]
+		nv=[a,b,c,d,e,t]
+
+		In neighbors a and b: a>b, so we take b:
+		Goto b neighbor: c, e, t
+			b to c:
+				b + edge(bc) -> 2 + 3 = 5
+				5 < inf, update inf to 5.
+				c = 5
+			b to e:
+				b + edge(be) -> 2 + 5 = 7
+				7 < inf, update inf to 7.
+				e = 7
+			b to t:
+				b + edge(bt) -> 2 + 6 = 8
+				8 < inf, update inf to 8.
+				t = 8
+		      (3)ao.....4.......od(inf)
+			...		   .
+		      3. . .		     .1
+		      .	 .  .1		       .
+		     .   .   .                   .
+		s(0)o   2.   co(5)....2........(8)o t
+		     .   .  3.	             .	  .
+		     2.  .  .         6.          .
+		       . . .      .               .2
+			... .			  .
+		     (2)bo............5...........oe(7)
+		v=[s,b]
+		nv=[a,c,d,e,t]
+
+		In neighbor of b: c<t, c<e so we choose c
+		Goto c neighbor: b, a, t
+			b is already visited, so we don't go for it.
+			c to a:
+				c + edge(ca) -> 5 + 1 = 6
+				6 > a, no need to update.
+			c to t:
+				c + edge(ct) -> 5 + 2 = 7
+				7 < t, update t to 7.
+				t = 7
+		      (3)ao.....4.......od(inf)
+			...		   .
+		      3. . .		     .1
+		      .	 .  .1		       .
+		     .   .   .                   .
+		s(0)o   2.   co(5)....2........(7)o t
+		     .   .  3.	             .	  .
+		     2.  .  .         6.          .
+		       . . .      .               .2
+			... .			  .
+		     (2)bo............5...........oe(7)
+		v=[s,b,c]
+		nv=[a,d,e,t]
+	
+		In neighbor of c: a<t so we choose a
+		Goto a neighbor: s, c, d
+			s is visited, so we don't go for it.
+			c is visited, so we don't go for it.
+			a to d:
+				a + edge(ad) -> 3 + 4 = 7
+				7 < inf, update inf to 7.
+				d = 7
+		      (3)ao.....4.......od(7)
+			...		   .
+		      3. . .		     .1
+		      .	 .  .1		       .
+		     .   .   .                   .
+		s(0)o   2.   co(5)....2........(7)o t
+		     .   .  3.	             .	  .
+		     2.  .  .         6.          .
+		       . . .      .               .2
+			... .			  .
+		     (2)bo............5...........oe(7)
+		v=[s,b,c,a]
+		nv=[d,e,t]
+
+		In neighbor of a: 
+			unvisited and smallest weight is d
+			so we choose d
+		Goto d neighbor: a, t
+			a is visited, so we don't go for it.
+			d to t:
+				d + edge(dt) -> 7 + 1 = 8
+				8 > t, no need to update.
+		      (3)ao.....4.......od(7)
+			...		   .
+		      3. . .		     .1
+		      .	 .  .1		       .
+		     .   .   .                   .
+		s(0)o   2.   co(5)....2........(7)o t
+		     .   .  3.	             .	  .
+		     2.  .  .         6.          .
+		       . . .      .               .2
+			... .			  .
+		     (2)bo............5...........oe(7)
+		v=[s,b,c,a,d]
+		nv=[e,t]
+
+		In neighbor of d: 
+			unvisited and smallest weight is t
+			so we choose t
+		Goto t neighbor: c, b, e
+			c is visited, so we don't go for it.
+			b is visited, so we don't go for it.
+			t to e:
+				t + edge(te) -> 7 + 7 = 14
+				14 > e, no need to update.
+		      (3)ao.....4.......od(7)
+			...		   .
+		      3. . .		     .1
+		      .	 .  .1		       .
+		     .   .   .                   .
+		s(0)o   2.   co(5)....2........(7)o t
+		     .   .  3.	             .	  .
+		     2.  .  .         6.          .
+		       . . .      .               .2
+			... .			  .
+		     (2)bo............5...........oe(7)
+		v=[s,b,c,a,d,t]
+		nv=[e]
+	
+		In neighbor of t: 
+			unvisited and smallest weight is e
+			so we choose e
+		Goto e neighbor: b, t
+			b is visited, so we don't go for it.
+			t is visited, so we don't go for it.
+		      (3)ao.....4.......od(7)
+			...		   .
+		      3. . .		     .1
+		      .	 .  .1		       .
+		     .   .   .                   .
+		s(0)o   2.   co(5)....2........(7)o t
+		     .   .  3.	             .	  .
+		     2.  .  .         6.          .
+		       . . .      .               .2
+			... .			  .
+		     (2)bo............5...........oe(7)
+		v=[s,b,c,a,d,t,e]
+		nv=[]
+		now nv is empty, so "Dijkstra's ALgorithm" ended.
+
+		Output:
+		Shortest path between s to t = 7
+			s->b->c->t = 7
+
+
+3. Implementation Visualization (Dijkstra's Algo)
+	     .			  .
+	    . .		         . .
+	s  .   .	    v-s . o .
+	   . o .		. o .
+	   .   .		. o .
+	   .   . 		. o .
+	    . .			 . .
+	     .			  .
+	s: Represents set of vertices for which algorithm have found shortest path from s(visited node).
+	d|v|: Represents the distance from s to v.
+	find the vertex in (v-s) for which d|v| is minimum.
+	Move to s with proper updation.
+	     .			  .
+	    . .		         . .
+	s  .   .	    v-s .   .
+	   . o-.--1--->o---2--->. o .------d|v|=4
+	   .   .     \		. o .
+	   .   .      \----3--->. o .------d|v|=2
+	    . .			 . .
+	     .			  .
+	Update top vertex, d|v|=3
+	Bottom vertex, no change.
+	Similarly we'll do for all other edges.
+
+4. Analysis
+	Algorithm for G=(V,E), H is the priorty queue using MIN-HEAP.
+	SET d[v] = infinity
+	H.insert(v, d[v])
+	H.dec_priorty(s,0)
+	while(!H.empty())
+		w = h.extract_min()
+		for all v s.t (w,v) is an edge and v in h do
+			x=min(d[v], d[w]+l(w,v))
+			H.dec_priorty(v,x)
+	return d
+
+	Time Complexity:			    
+		O(V) + O(V) + O(logV) + O(VlogV) + sum up to(d(w).logV
+		= O(ElogV)	
+						

@@ -1,0 +1,3109 @@
+In the last class, I had discussed the low-level design.
+
+14:53
+
+In the low-level design, I had discussed with you what are designing
+
+15:01
+
+classes, how to design the classes, then how to design the interface, what is the problem,
+
+15:09
+
+why we need the design interfaces. Then we have also seen the design patterns, why they are needed,
+
+15:20
+
+what is the problem in design classes and interfaces, that's why we need the patterns. So today
+
+15:27
+
+I am going to discuss the another
+
+15:31
+
+topic that is a high level design. So in the high level design, basically today I will discuss
+
+15:40
+
+how to design the architecture, component design, data flow, okay, by taking some huge cases
+
+15:49
+
+and examples. So I will discuss with you step by step.
+
+16:01
+
+So the first one is architectural design.
+
+16:06
+
+So basically, architectural design refers to the high level structure of a system.
+
+16:16
+
+It means it details how its component will interact with one another.
+
+16:25
+
+Okay? Or you say, you can say architectural design is the process.
+
+16:30
+
+is the process of defining the system's overall structure showing how its components
+
+16:38
+
+interact and how data flows through the system.
+
+16:45
+
+It adds as a blueprint for how the system will operate, focuses on the overall structure,
+
+16:55
+
+data flow, data flow and relationships between the system.
+
+16:59
+
+between different parts of the system.
+
+17:03
+
+Also like it increases the gap between a requirement and detailed design.
+
+17:11
+
+So requirement means what the system should do and the detailed design provides how it will do it.
+
+17:29
+
+government, stackholders define what the system
+
+17:59
+
+Thank you.
+
+18:29
+
+Thank you.
+
+18:59
+
+Okay.
+
+19:29
+
+network connectivity is that's why my connection got disconnected.
+
+19:35
+
+Okay, so I was just discussing.
+
+19:38
+
+What is the what is the requirements?
+
+19:42
+
+So you can say, like, what is the bridge between, like, if I'm saying,
+
+19:48
+
+it bridges the gap between requirement and the detail design.
+
+19:53
+
+So we must understand what is requirement?
+
+19:56
+
+So requirements means
+
+19:58
+
+at the outset of any system development, stackholders define what the system must do and how it should perform.
+
+20:11
+
+So suppose you have the requirement, now the next step is like the detailed design, like after architectural design,
+
+20:20
+
+a more granular approach is taken to define how each component of the system will work.
+
+20:27
+
+So this includes database, schemas, code structure, API is a more.
+
+20:34
+
+So one may say, okay, sir, you are saying like architectural design, basically this is useful to define the high level structure of a system where we get the detail of how its component with it interact,
+
+20:56
+
+with one another. So basically it acts as blueprint for how the system will operate,
+
+21:03
+
+focusing on overall structure, data flow and relation.
+
+21:07
+
+So now, what are the key objectives of architectural design?
+
+21:14
+
+So ensures the system meets functional and non-functional requirement.
+
+21:22
+
+So what are functional and non-functional requirement?
+
+21:25
+
+non-functional requirement? So functional requirement, you can say, what system must do?
+
+21:35
+
+For example, like the architecture must ensure that the system can perform its intended task at need specific criteria, such as speed, scalability and reliability.
+
+21:54
+
+For example, like, if the system is expected to handle 1,000 requests per second, the architecture must support that.
+
+22:05
+
+So that's why, like, the key objective is like, ensures the system meets functional and non-functional required.
+
+22:13
+
+The next one is provides a blueprint for developers to implement modules.
+
+22:19
+
+Means the architectural design.
+
+22:23
+
+architectural design serves as a reference for developers.
+
+22:28
+
+It outlines how different components such as databases, web servers, APIs and user interfaces should interact.
+
+22:41
+
+So these are very helpful for the developers to know how to break down the work, what technologies to use and how to implement the models.
+
+22:52
+
+the models. The next one is it helps in decision making regarding technologies,
+
+23:00
+
+framework and pattern. Means architectural design is crucial in selecting the appropriate
+
+23:06
+
+technologies, framework and design pattern for the system. For instance, a system might need
+
+23:13
+
+a microservices architecture or a monolithic design, depending on its requirement for
+
+23:22
+
+scalability and flexibility.
+
+23:24
+
+The last one is facilitates scalability, maintainability and reliability.
+
+23:32
+
+So you know what do you mean by scalability?
+
+23:34
+
+So scalability means the system should be on a single server or scaling out.
+
+23:49
+
+Maintability means the system must allow for easy update, bug fix and integration of new features without breaking the existing system.
+
+24:06
+
+Reliability means the architecture must ensure that the system remain operational even in the face of failure with mechanisms like failure and backup system.
+
+24:18
+
+and backup system.
+
+24:19
+
+So basically you can say that architectural design is foundational to the success of a system.
+
+24:30
+
+Because it says the direction for the development and ensures that all parts of the system work cohesively.
+
+24:41
+
+It also ensures that system is scalable, reliable, reliable and mentally.
+
+24:48
+
+while maintaining both functional and non-functional required.
+
+24:52
+
+So this is like what is the architectural design?
+
+24:55
+
+What are the key objective of architectural design?
+
+24:58
+
+Clear to everyone?
+
+25:00
+
+So if not, please let me know at any point if you miss this, so please let me know.
+
+25:07
+
+So please let me know.
+
+25:11
+
+Clear to everyone?
+
+25:16
+
+Yes, clear?
+
+25:19
+
+Okay, Amit.
+
+25:35
+
+So now, what are the core?
+
+25:46
+
+So, components like first is modules and components.
+
+26:00
+
+So a module and components, so a module and components, okay, scalability means, we have three,
+
+26:13
+
+like scalable, maintainable and reliable.
+
+26:16
+
+Scalability means the system should be able to handle increasing loads
+
+26:24
+
+by either scaling up or scaling out.
+
+26:29
+
+Okay?
+
+26:30
+
+Clear?
+
+26:34
+
+So system must have some must have some kind of mechanism
+
+26:41
+
+mechanism if you are increasing the load he should be able to perform like he will
+
+26:48
+
+increase the load so it will not effect his performance.
+
+26:52
+
+I will also discuss don't sorry how to scale these things.
+
+26:56
+
+Okay?
+
+26:57
+
+So I will see the layered approach.
+
+26:59
+
+So by scaling you have to remember two things when are you designing your like system
+
+27:06
+
+then you have to design in a way so that if you will design in a way so that if you will
+
+27:11
+
+increase the load or you can say if you will increase like anything you want to add,
+
+27:18
+
+at that time it should be, there should be easy way to add them.
+
+27:23
+
+So if you are increasing or you can say scaling out, means adding more servers,
+
+27:31
+
+at that time it will not affect the performance.
+
+27:35
+
+Okay, so I will just tell you.
+
+27:39
+
+So the first is four companies.
+
+27:40
+
+Four components of architecture and that is a modules and components.
+
+27:45
+
+So module and components mean a module and components refers to a self-contained unit of the system
+
+27:54
+
+that performs a specific function or set of functions.
+
+28:02
+
+So it is the basic building blocks, block in the system architecture.
+
+28:07
+
+For example, in an each building blocks,
+
+28:09
+
+In an e-commerce system, a module could be user management and or payments processing.
+
+28:17
+
+So if you will ask like how we can scale the user management and payment processing.
+
+28:22
+
+So payment processing means suppose in the e-commerce at a time only 50% can do the transaction.
+
+28:29
+
+So a scale-ing says suppose at a time there are 80% or a hundred.
+
+28:35
+
+So suppose now the load is increased.
+
+28:38
+
+So you have capacity for 50. So there should be any kind of flexibility.
+
+28:44
+
+If there are 100 instead of 50, in that case, your system will perform better.
+
+28:51
+
+There will not be any like failure of transaction and so payment processing will always be available
+
+28:57
+
+and will not affect your e-commerce website.
+
+29:02
+
+Next one is interfaces like interfaces define how different components
+
+29:08
+
+of the system interact with each other.
+
+29:11
+
+Okay?
+
+29:13
+
+So interfaces define how different components of the system interacts with each other.
+
+29:20
+
+So this tablis a contract for communication that ensures which component can be exchanged.
+
+29:28
+
+That ensures component can exchange the data or trigger action correctly.
+
+29:35
+
+It is the actual means.
+
+29:38
+
+So these are the critical for, basically, modularity and scalability.
+
+29:42
+
+Why? Because they allow components to evolve independently as long as the interface contract is maintained.
+
+29:51
+
+Then the third one is data flow and control flow.
+
+29:54
+
+So they are two different things.
+
+29:57
+
+So basically data flow is that described how data is transferred between the modules and the components.
+
+30:04
+
+and the component.
+
+30:05
+
+Basically it shows the path data takes from input to the processing to output.
+
+30:14
+
+The control flow, it refers to the sequence in which processes or tasks are executed.
+
+30:23
+
+It ensures that operations occur in the correct order and manages logic within the system.
+
+30:31
+
+The last one is development view.
+
+30:33
+
+view.
+
+30:35
+
+So development views like basically it provides the high level diagram.
+
+30:41
+
+Or you can say the high level diagram of description of how the system component are deployed
+
+30:48
+
+across hardware and network infrastructure.
+
+30:52
+
+So basically it maps the software architecture to the physical components.
+
+30:58
+
+So physical components like servers, cloud instances, etc.
+
+31:02
+
+So this is like a very essential for scaleability for tolerance and performance.
+
+31:10
+
+Now the next is like architect, what are the architectural pattern?
+
+31:16
+
+So there are some predefined you can say templates and approach used to structure the system that are
+
+31:24
+
+and you can say each pattern provided a solution to common set of problems.
+
+31:29
+
+For example, layered architecture.
+
+31:31
+
+So separation of concern like presentation, business logic and data layers.
+
+31:37
+
+So basically, this pattern organizes the system into different layer that have a specific responsibility.
+
+31:47
+
+Okay? So in the layer architecture, we have a common example for presentation layer, business logic layer and data layer and data layer.
+
+31:59
+
+So basically presentation layer, business logic layer and data layer.
+
+32:00
+
+So basically presentation layer.
+
+32:01
+
+layer deals with the user interfaces and user interaction.
+
+32:06
+
+Business logic layer handles the core logic of the applications and data layer manages data access and storage.
+
+32:16
+
+Then one may say, sir, what is the benefits for this layer architecture?
+
+32:21
+
+So basically it promotes separation of concern, making it easier to maintain and scale each part of the system independently.
+
+32:30
+
+The next is like a client server architecture.
+
+32:35
+
+So a client server architecture, you can say a centralized server,
+
+32:42
+
+a centralized server responds to requests from multiple clients, such as a browser or maybe mobile apps.
+
+32:51
+
+So the client sends requests to the server which processes them and returns the result.
+
+32:58
+
+So basically it gives some kind of the server.
+
+32:59
+
+It gives some kind of advantages for the centralized data management and logic that improves control, security and update.
+
+33:08
+
+But the server can become bottom line.
+
+33:11
+
+Micro services architecture.
+
+33:15
+
+So the system is broken down into small independent services that run in isolation and communicate with each other via APIs.
+
+33:28
+
+Then what is the like you can say benefit like micro services are highly scalable and can be developed using different technologies based on each other needs.
+
+33:40
+
+Event driving is in this pattern the system reacts to event.
+
+33:48
+
+Okay?
+
+33:49
+
+Or component listen for event and take appropriate actions.
+
+33:53
+
+Service-oriented is like basically
+
+33:57
+
+Basically, it is an architecture pattern where system are built using re-useable self-contained services that interact via verified APIs.
+
+34:11
+
+So it allows like flexibility, scalability where individual services can be updated replaced or released.
+
+34:20
+
+Okay?
+
+34:21
+
+So you can say these are like some core component clear.
+
+34:26
+
+Clear?
+
+34:28
+
+Yeah?
+
+34:38
+
+Yeah?
+
+34:55
+
+No.
+
+34:56
+
+I am having some questions to discuss with you regarding this architectural design and this.
+
+35:05
+
+So which of the following components defines how different modules in a system interact with each other?
+
+35:14
+
+Data flow interfaces, modules and deployment with.
+
+35:26
+
+Thank you.
+
+35:28
+
+Thank you.
+
+35:58
+
+Okay, so we can take your time correct,
+
+36:08
+
+correct, Arsi is correct, Dini is correct.
+
+36:26
+
+Just leave the question carefully. It's very, very simple.
+
+36:56
+
+Okay, so just last one minute, what about others, what about others?
+
+37:26
+
+Deepya your answer is correct.
+
+37:29
+
+Basically, it is an interface.
+
+37:32
+
+So interfaces are used by the different modules in the system to interact with each other.
+
+37:41
+
+Okay, so the correct answer is interfaces.
+
+37:49
+
+So, clear in it in it out.
+
+37:55
+
+So be the correct answer for that.
+
+38:00
+
+Clear, Himansu, Sevier.
+
+38:25
+
+Okay.
+
+38:32
+
+Okay.
+
+38:55
+
+Then, okay, as you guys just wait, I will discuss the question and I will answer the question.
+
+39:07
+
+Which architectural pattern organizes a system into different layers such as presentation,
+
+39:18
+
+okay, presentation, business, business logic.
+
+39:24
+
+So which?
+
+39:25
+
+Thank you.
+
+39:55
+
+Thank you.
+
+40:25
+
+Thank you.
+
+40:55
+
+Thank you
+
+41:25
+
+I think C part is the correct is the correct
+
+41:39
+
+clear to everyone, any doubt.
+
+41:41
+
+Any doubt?
+
+41:55
+
+Okay.
+
+42:05
+
+Which of the following is the key benefit of micro services architecture?
+
+42:14
+
+Please read the question carefully.
+
+42:17
+
+We will definitely get an answer.
+
+42:25
+
+Thank you.
+
+42:29
+
+Thank you.
+
+42:55
+
+Thank you.
+
+43:25
+
+Thank you.
+
+43:55
+
+Thank you.
+
+44:25
+
+Yes,
+
+44:35
+
+Yes, correct option is the correct option is see.
+
+44:54
+
+Please don't use the, what I can say, don't use the chat GPT because I think
+
+45:03
+
+I think if I'm looking at time of your answers very hard without thinking any anything like
+
+45:12
+
+in which architecture.
+
+45:13
+
+So in which architectural pattern that the system reacts to event such as user action of
+
+45:19
+
+system updates.
+
+45:24
+
+Yes, what is your answer?
+
+45:37
+
+Both are companies are service-oriented architecture they use.
+
+45:53
+
+Thank you.
+
+46:23
+
+Okay, what about others?
+
+46:53
+
+Okay, Sila, Sivan good, Sivan good.
+
+47:00
+
+Prid, Pridhidh, Pridhidh.
+
+47:03
+
+Pridib, good.
+
+47:05
+
+See, we are good.
+
+47:08
+
+Correct answer is C.
+
+47:09
+
+It's like straightforward like even driving architecture.
+
+47:13
+
+See part is the correct answer, not the client server.
+
+47:16
+
+work.
+
+47:23
+
+Clear read it out?
+
+47:28
+
+Yes, what do you mean I don't know?
+
+47:46
+
+Okay, then the last question, which architectural pattern is best suited for handling multiple clients making requests to a central?
+
+47:56
+
+Good, today at least most of you are trying to answer the questions.
+
+47:59
+
+Very good.
+
+48:00
+
+So please try to answer this question.
+
+48:04
+
+If at any point, if you are having questions, please let me know I can clear those over.
+
+48:16
+
+Thank you.
+
+48:18
+
+Thank you.
+
+48:48
+
+Thank you.
+
+49:18
+
+Thank you
+
+49:48
+
+Thank you
+
+50:18
+
+Okay
+
+50:25
+
+Okay.
+
+50:28
+
+Okay.
+
+50:29
+
+Okay, so.
+
+50:33
+
+Correct option is D, D, it's a very straightforward.
+
+50:49
+
+It's a very straightforward client server architecture.
+
+50:54
+
+Okay.
+
+50:55
+
+Any doubt in any doubt in any question, like I give you 5 question, any doubt.
+
+50:58
+
+any doubt?
+
+51:12
+
+So I will take one example and then I will show how they work, especially on the layered approach, how they work, especially on the layered approach, how they work, especially not
+
+51:28
+
+architecture design.
+
+51:29
+
+So basically, for example, online e-commerce platform, like, design the high-level
+
+51:35
+
+architecture for an online shopping platform.
+
+51:39
+
+So let's see how to design architecture.
+
+51:44
+
+Okay.
+
+51:47
+
+So we want to design a layered like architecture design for online shopping.
+
+51:56
+
+So then you can say,
+
+51:58
+
+like we have chosen the architecture, layered architecture, that is very efficient, as I have already discussed with you.
+
+52:12
+
+So basically, layered architecture is one of the most widely use software design patterns for organizing system in a modular and manageable way.
+
+52:28
+
+Okay.
+
+52:30
+
+In this approach, each layer has specific responsibility, which allows for separation of concern, easier maintenance and scalability.
+
+52:44
+
+So we have three layers, like presentation layer, business layer and data existence.
+
+52:54
+
+So basically, the presentation layer.
+
+52:57
+
+The presentation layer, like this is the user facing layer of the system, where interaction between user and the application takes place.
+
+53:11
+
+Basically, it includes web pages, mobile app screens, and any other form of user interfaces where customers interact with the online software.
+
+53:26
+
+online shopping platform.
+
+53:31
+
+Okay.
+
+53:32
+
+So then you can say, okay, sir, now I got to know what this presentation layer.
+
+53:37
+
+What are the functions?
+
+53:39
+
+So basically, the presentation layer has three functions.
+
+53:44
+
+User interface, user input, and display results.
+
+53:49
+
+So user interface means it handles the design.
+
+53:55
+
+and display of information such as product catalogs of pink cards and checkout form.
+
+54:04
+
+User input means captures user action like clicking button, entering search queries, adding item to a card,
+
+54:13
+
+and passes them to the business logic layer for processing.
+
+54:17
+
+Display results are once the business logic layer processes the process the input, the presentation
+
+54:24
+
+the presentation layer is responsible for presenting the result back to the user.
+
+54:30
+
+So one may ask sir what technology we use in the presentation layer.
+
+54:35
+
+So basically HTML, CSS, JavaScript, there are various like you can use.
+
+54:41
+
+The next one is business logic layer with domain layer you can say.
+
+54:48
+
+So basically it is the heart of the application.
+
+54:53
+
+where the core functionalities and businesses' roles are implemented.
+
+54:58
+
+So it adds as an intermediary between the presentation and data layer.
+
+55:05
+
+That processes the data and determines the logic of the application based on the user inputs.
+
+55:13
+
+And how we provide them from the presentation layer.
+
+55:18
+
+Then one may ask, sir, what are the functions for?
+
+55:23
+
+the business layer. So functions are like processing user request, business rules
+
+55:34
+
+implementation, one may be order management or you can say data validation. So the first
+
+55:40
+
+is processing user request. It takes the input from the presentation layer and
+
+55:47
+
+determines how to handle it. Okay. The next one is a processing user request.
+
+55:53
+
+Business rule implementation means it implements like the promotions, tax calculation, inventory checks and customer application.
+
+56:02
+
+Then order management like handles critical e-commerce function such as placing and order, processing payments, updating stock levels and sending notification.
+
+56:15
+
+And the data validation is obvious.
+
+56:18
+
+Ensures that the data passed,
+
+56:22
+
+when the layered is correct.
+
+56:25
+
+And the similar technology, like backend technology, Java, Python, Ruby, node just are used.
+
+56:31
+
+The third one is data access layer.
+
+56:35
+
+That is not data access layer, you can say.
+
+56:41
+
+It's the lowest layer of the architecture.
+
+56:45
+
+Responsible for interacting directly with the storage system,
+
+56:49
+
+whether it is in database file system or accesses.
+
+56:51
+
+system or external services.
+
+56:53
+
+So basically it abstract the actual data storage from the rest of the system.
+
+57:00
+
+So that others layer don't need to worry about how data is stored at retrieve.
+
+57:06
+
+Then what are the functions you may say?
+
+57:10
+
+So database interacts and obvious like communicate with databases to store, retrieve data
+
+57:18
+
+catching, you can say and card.
+
+57:20
+
+and current operations like create, update and read.
+
+57:24
+
+What technology we use for the data access layer?
+
+57:27
+
+Like database system like MySQL, PostgreSQL, MongoDB or Cloudbase.
+
+57:33
+
+So then the next question is, sir, how these layers interact the 3,000?
+
+57:41
+
+Okay.
+
+57:43
+
+So basically, okay, just I want to, okay, just I tell you how these layers are interaction.
+
+57:49
+
+are interacts with each other so just I will tell you nothings.
+
+57:53
+
+Just wait for one minute, I am connecting.
+
+57:56
+
+Okay.
+
+58:11
+
+So how this layer,
+
+58:15
+
+like we have three, I just told you what the function, how they work,
+
+58:18
+
+function how they work, how these layers in triad.
+
+58:31
+
+So the first is like user requests.
+
+58:39
+
+User Request means that is a user request.
+
+58:44
+
+So it's a function of presentation layer.
+
+58:48
+
+So user request means a user might add an item to their shopping card or make a purchase on the platform.
+
+59:04
+
+So this action is like initiated in the presentation later.
+
+59:09
+
+Maybe you can just click on the event.
+
+59:13
+
+Then you can say business processing logic.
+
+59:18
+
+So business will make the request system to the business logic layer
+
+59:35
+
+where the system checks product availability, calculate prices, applies discounts and processes system.
+
+59:47
+
+Then it comes to the data access.
+
+59:54
+
+So it's like a business layer.
+
+1:0:00
+
+And this is like data layer.
+
+1:0:04
+
+So data layer is like if necessary the business logic layer communicates with the data layer
+
+1:0:16
+
+feature update information in the database such as retrieving product or updating inventory.
+
+1:0:23
+
+Then at last, final output, final output means presentation day.
+
+1:0:39
+
+Presentation means once the business logic has completed, the results are returned to the presentation
+
+1:0:46
+
+where the user sees there, updated card or order confirmation.
+
+1:0:53
+
+Clear to everyone how this layer functions with each other?
+
+1:0:58
+
+Clear?
+
+1:1:02
+
+Clear?
+
+1:1:03
+
+Any question?
+
+1:1:07
+
+Any doubt in this layers and
+
+1:1:12
+
+Thank you.
+
+1:1:42
+
+Okay, you know?
+
+1:1:46
+
+Okay, you know?
+
+1:1:49
+
+Okay,
+
+1:2:00
+
+So yeah.
+
+1:2:02
+
+So.
+
+1:2:19
+
+Just one portion, I think, one of two portion to you.
+
+1:2:28
+
+With layer?
+
+1:2:31
+
+Okay.
+
+1:2:32
+
+So.
+
+1:2:49
+
+Which layer in layered architecture interacts directly with the database to perform operations such
+
+1:2:55
+
+such as creating, reading and updating, updating, which layer?
+
+1:3:01
+
+they're in there, it's kind, right?
+
+1:3:03
+
+It's all heaters.
+
+1:3:05
+
+Okay.
+
+1:3:07
+
+And also like, Ashervaad and Sium, just let me know the region. Why?
+
+1:3:16
+
+Why?
+
+1:3:17
+
+I'll just let me know the region.
+
+1:3:20
+
+Just, just let me know the reason.
+
+1:3:37
+
+Just let me know the region.
+
+1:3:49
+
+So I just like draw the like user interaction in the red part.
+
+1:4:19
+
+Correct option is D. A.
+
+1:4:34
+
+It's a clear like in the data access layer, like when the business layer needs some information, then it goes to the data access layer.
+
+1:4:42
+
+Then it goes to the data access layer.
+
+1:4:48
+
+A, not the business layer.
+
+1:4:55
+
+Basically in the business layer, the request is sent to the business logic where the system checks
+
+1:5:02
+
+product availability, calculate, price and applies discount and process payment.
+
+1:5:07
+
+In the data access layer is like if necessary, the business logic layer communicates with the data
+
+1:5:13
+
+access layer to fetch or update information in the database.
+
+1:5:17
+
+Clear to everyone, then this is the next question. Please read the question carefully.
+
+1:5:47
+
+Thank you.
+
+1:6:17
+
+Thank you.
+
+1:6:47
+
+Thank you.
+
+1:7:17
+
+Thank you.
+
+1:7:47
+
+I'm just receiving multiple
+
+1:7:57
+
+I'm just receiving multiple questions.
+
+1:8:02
+
+Some of answers are not correct.
+
+1:8:05
+
+Okay.
+
+1:8:08
+
+Correct option.
+
+1:8:17
+
+Why be it's clear to everyone?
+
+1:8:24
+
+Any doubt?
+
+1:8:29
+
+Any doubt?
+
+1:8:34
+
+Okay, then next question.
+
+1:8:37
+
+It is a little bit complex, I can say.
+
+1:8:46
+
+It's not going to be able to be there.
+
+1:8:59
+
+It's not going to be okay.
+
+1:9:01
+
+I'm sorry, I'm not due to hear.
+
+1:9:16
+
+Thank you.
+
+1:9:46
+
+Thank you.
+
+1:10:16
+
+Thank you.
+
+1:10:46
+
+Okay, so.
+
+1:10:59
+
+Okay, so, so, correct option is C, not the B or A.
+
+1:11:16
+
+Clear to everyone?
+
+1:11:29
+
+The correct option is why the correct option?
+
+1:11:33
+
+This is the Hibbernet is the like you can say object
+
+1:11:37
+
+object relational framework that allows Java application to interact with
+
+1:11:43
+
+interact with relational database and especially in data access layer, Hiddenberg is the widely used technology for mapping these interactions.
+
+1:11:55
+
+Okay? Object relational mapping is a frame that, it's kind of framework. So that allows Java
+
+1:12:06
+
+application to interact with relational database management. So basically it helps in mapping Java
+
+1:12:13
+
+object to the database table and vice versa.
+
+1:12:20
+
+But when Java application interact with the relational database, with DBMS, database management system, then it is used.
+
+1:12:43
+
+Clear to everyone? Any doubt?
+
+1:12:47
+
+Yes, so many.
+
+1:13:17
+
+Clear to everyone? Any doubt?
+
+1:13:47
+
+Maybe last question to you.
+
+1:13:54
+
+Which of the, which is one of the function of the, which is one of the function of the
+
+1:14:02
+
+layer in the layered architecture of an online software.
+
+1:14:17
+
+You know,
+
+1:14:19
+
+Thank you.
+
+1:14:49
+
+Thank you.
+
+1:15:19
+
+Thank you
+
+1:15:49
+
+Yes, so
+
+1:15:53
+
+Yes.
+
+1:16:00
+
+Yes.
+
+1:16:01
+
+So, some of the wrong.
+
+1:16:23
+
+You please read the question carefully.
+
+1:16:53
+
+Thank you.
+
+1:17:23
+
+Okay.
+
+1:17:30
+
+So the correct.
+
+1:17:34
+
+Correct.
+
+1:17:51
+
+Correct option is C.
+
+1:17:52
+
+Which is the following best describe the role of presentation layer in the layered architecture.
+
+1:18:03
+
+What was the question?
+
+1:18:08
+
+Yes, which of the following functions?
+
+1:18:11
+
+The functions of the data is everything?
+
+1:18:15
+
+Which one of the function of the data access layer in the layered architecture of
+
+1:18:29
+
+architecture of around platform?
+
+1:18:32
+
+So I think C part is correct.
+
+1:18:35
+
+It abstract the interaction with data.
+
+1:18:38
+
+Yes, it's obvious.
+
+1:18:39
+
+Hit manager, you know, B is also false.
+
+1:18:44
+
+So C is the.
+
+1:18:45
+
+the correct option.
+
+1:18:46
+
+Clear to everyone?
+
+1:18:48
+
+Clear to everyone?
+
+1:19:13
+
+everyone, any doubt?
+
+1:19:43
+
+Yes, Diviya, who manages inventory?
+
+1:19:59
+
+So inventory is managed by this business logic layer.
+
+1:20:03
+
+And also you can say also data access layer, but with the support of presentation layer.
+
+1:20:12
+
+Okay.
+
+1:20:13
+
+So I will take a 15 minute break.
+
+1:20:16
+
+So we will meet again at 6.30.
+
+1:20:19
+
+So 6.30, it's just refreshment break.
+
+1:20:23
+
+Then we will meet it.
+
+1:20:43
+
+Thank you.
+
+1:21:13
+
+Thank you.
+
+1:21:43
+
+Thank you.
+
+1:22:13
+
+Thank you
+
+1:22:43
+
+Thank you
+
+1:23:13
+
+Thank you
+
+1:23:43
+
+Thank you
+
+1:24:13
+
+Thank you
+
+1:24:43
+
+Thank you
+
+1:25:13
+
+I'm
+
+1:25:15
+
+Thank you.
+
+1:25:45
+
+Thank you.
+
+1:26:15
+
+Thank you.
+
+1:26:45
+
+Thank you.
+
+1:27:15
+
+Thank you.
+
+1:27:45
+
+Thank you.
+
+1:28:15
+
+Thank you.
+
+1:28:45
+
+Thank you.
+
+1:29:15
+
+Thank you
+
+1:29:45
+
+Thank you
+
+1:30:15
+
+Thank you
+
+1:30:17
+
+Thank you
+
+1:30:19
+
+Thank you
+
+1:30:21
+
+Thank you
+
+1:30:23
+
+Thank you
+
+1:30:25
+
+Thank you
+
+1:30:27
+
+Thank you
+
+1:30:29
+
+Thank you
+
+1:30:31
+
+Thank you
+
+1:30:33
+
+Thank you.
+
+1:31:03
+
+Thank you.
+
+1:31:33
+
+Thank you.
+
+1:32:03
+
+Thank you.
+
+1:32:33
+
+Thank you.
+
+1:33:03
+
+Thank you.
+
+1:33:33
+
+Thank you.
+
+1:34:03
+
+Thank you.
+
+1:34:33
+
+Thank you
+
+1:35:03
+
+Okay.
+
+1:35:33
+
+Now I think I gave you like good 10 minute break.
+
+1:35:40
+
+So now I will discuss because today I found like your very good responses and it's very good for me also to discuss these things.
+
+1:35:55
+
+So then what is the like need or importance for the like the need or importance for the
+
+1:36:03
+
+architecture design.
+
+1:36:06
+
+So like basically what is the main reason?
+
+1:36:10
+
+You can say to create high level design.
+
+1:36:21
+
+So
+
+1:36:23
+
+creating a high level design or architecture
+
+1:36:29
+
+for a system
+
+1:36:32
+
+with a crucial step in software development life cycle.
+
+1:36:37
+
+So it provides a blueprint of the system architecture or components and interaction which ensures that developers,
+
+1:36:50
+
+stackholders and all team members understand the system architecture before implementation begin.
+
+1:37:00
+
+So now the next is
+
+1:37:02
+
+The reason to create the blueprint like a clear blueprint for implementation means the developer knows how models interact and one needs to be deployed.
+
+1:37:15
+
+A clear architecture design provides a detailed plan for how each part of the system will interact with others.
+
+1:37:24
+
+So developers and engineer know what component to build and how they will integrate and what.
+
+1:37:31
+
+integrate and what technologies or framework will be used.
+
+1:37:36
+
+So one may ask like how it helps to the SLD as high level design.
+
+1:37:43
+
+So this you can say this blueprint guides development and prevents unnecessary confusion during coding.
+
+1:37:52
+
+So it ensures everyone understand the project structure and their individual role.
+
+1:37:59
+
+That makes the implementation.
+
+1:38:00
+
+presentation is smoother and faster.
+
+1:38:03
+
+Then the next one is facilitated communication means stackholders, developers and
+
+1:38:11
+
+quality assurance teams can visualize the system.
+
+1:38:19
+
+So you can say like suppose if you have a well-designed architecture that provides a common understanding of a system.
+
+1:38:28
+
+So that allows stakeholders, developers and QA and even non-technical team members to visualize the structure and interaction.
+
+1:38:37
+
+So because communication across team is simplified by using this kind of facilitating communication.
+
+1:38:48
+
+Then early risk identification.
+
+1:38:52
+
+So it's used for detect,
+
+1:38:55
+
+performance scalability and readability issue before coding.
+
+1:39:02
+
+So means detecting potential performance bottleneck, scalability problems or reliability concern in the early stages
+
+1:39:12
+
+can save significant time, cost and effort.
+
+1:39:16
+
+Why, with a clear architecture in place, it is possible to anticipate areas that could cause
+
+1:39:25
+
+later in the project.
+
+1:39:28
+
+Support scalability.
+
+1:39:30
+
+So,
+
+1:39:55
+
+grows, the system must scale to handle increased traffic, more users or longer data set.
+
+1:40:05
+
+Okay. So since architectural design help you plan for future growth, that ensure, which ensure that
+
+1:40:15
+
+components are flexible and scalable.
+
+1:40:19
+
+Okay.
+
+1:40:21
+
+Then component reusability you can.
+
+1:40:24
+
+Reusability, you can say.
+
+1:40:26
+
+Standardized modules can be reused across multiple projects.
+
+1:40:33
+
+So, reusing as standardized components saves times and also ensures consistency.
+
+1:40:44
+
+So instead of building similar component repeatedly for different project, reusable module can be used across multiple systems.
+
+1:40:53
+
+multiple systems.
+
+1:40:54
+
+So how it helps?
+
+1:40:55
+
+So the modular nature of an architectural design increases the creation of reusable components.
+
+1:41:05
+
+Like it reduces development cost and increases consistency across the system.
+
+1:41:11
+
+Like by taking, for example, like a payment gateway module developed in one system that can be reused in another project with millimer chain.
+
+1:41:22
+
+with minimal changes.
+
+1:41:24
+
+Okay.
+
+1:41:26
+
+Then improved maintenance and upgrades.
+
+1:41:30
+
+So why it is important?
+
+1:41:32
+
+So as system evolves over time, it is necessary that they remain easy to modify, upgrade or fix without disturbing the entire application.
+
+1:41:46
+
+Okay.
+
+1:41:50
+
+What are the challenges?
+
+1:41:51
+
+or you can say limitations for this.
+
+1:41:58
+
+The first one is time consuming.
+
+1:42:03
+
+Okay.
+
+1:42:05
+
+So the time consuming means suppose you are creating an architectural design,
+
+1:42:12
+
+especially for a high level design.
+
+1:42:14
+
+So it may consume time. Why?
+
+1:42:16
+
+It requires a significant amount for planning, brainstorming,
+
+1:42:20
+
+brainstorming.
+
+1:42:21
+
+and review to ensure the system is properly structured and well suited for future growth.
+
+1:42:29
+
+Then what are the challenges you can say?
+
+1:42:31
+
+So maybe delays in development means that time is spent on creating and refining the architecture
+
+1:42:39
+
+can delay the actual development phase which may be concerned for tight, timeless.
+
+1:42:45
+
+Over-engineing you can say like there is also risk for overthinking the architecture.
+
+1:42:50
+
+that's lead to the overlay complex.
+
+1:42:54
+
+Then cannot capture dynamic behavior fully.
+
+1:43:00
+
+It means high level design typically focuses on static structure of the system.
+
+1:43:08
+
+Things like modules, components, data flow and interface.
+
+1:43:13
+
+However, dynamic behavior such as how components interact in real time or handle
+
+1:43:19
+
+until variable loads is often not fully captured.
+
+1:43:23
+
+Okay?
+
+1:43:25
+
+Vigit design issue is like limited flexibility and increased cost.
+
+1:43:32
+
+Means if there is a need to buy out the system to support different requirement or integrate with new technologies,
+
+1:43:40
+
+the rigidity of architecture might prevent this without a substantial redesign.
+
+1:43:49
+
+Then dependency on requirement accuracy means the quality and accuracy of high level design are heavily depend on the accuracy and clarity of the requirement provided at the beginning of the project.
+
+1:44:03
+
+So maybe it can misaligned design of frequent changes.
+
+1:44:07
+
+It means misaligned design is poor and evolving requirements can lead to an architecture that doesn't align with the actual design.
+
+1:44:18
+
+with the actual need of the system.
+
+1:44:20
+
+Frequent changes like if the requirement changes after the architecturally defined,
+
+1:44:26
+
+this can lead to increased network analysis.
+
+1:44:29
+
+Then the second last is high level only means lack of detail for developers.
+
+1:44:36
+
+So developer may find it difficult to translate high level concept into actual code.
+
+1:44:42
+
+Asherty often lacks the low level detail needed for implementation.
+
+1:44:47
+
+So maybe you can say because of this high level extraction, some important technical decision may be left unaddressed.
+
+1:44:59
+
+Then the last one is you can say complex in large system means hard to manage or coordination problem.
+
+1:45:10
+
+Like in last system, maintaining a clear and coherent architectural design can be difficult.
+
+1:45:17
+
+So they can too many moving parts to be pretty clearly.
+
+1:45:21
+
+The architecture may need to be broken down into smaller sub architecture.
+
+1:45:27
+
+Clear to everyone?
+
+1:45:29
+
+So this may be one of the like presentation layer, business layer,
+
+1:45:34
+
+may be order, payment, data access layer and database layer.
+
+1:45:38
+
+Either particular one.
+
+1:45:40
+
+So any doubt?
+
+1:45:42
+
+Clear to everyone?
+
+1:45:46
+
+There?
+
+1:46:01
+
+Any question?
+
+1:46:03
+
+Just let me know, I will discuss two of three questions, then I will
+
+1:46:16
+
+discuss two or three questions, then I will move to another part.
+
+1:46:32
+
+Okay, so we try to solve this question.
+
+1:46:35
+
+Which are the following is a major limitation of high level design in term of system medium.
+
+1:47:02
+
+What is the answer for this?
+
+1:47:30
+
+What is the correct option?
+
+1:48:00
+
+Yes, what is the following?
+
+1:48:30
+
+design in terms of some of you are asking correct if you have answered the wrong option
+
+1:48:36
+
+please read the question carefully
+
+1:49:00
+
+Thank you.
+
+1:49:30
+
+So last minute I'm giving to you.
+
+1:49:39
+
+So okay, basically the correct option is B because
+
+1:49:44
+
+high level design like major limit, it cannot fully capture on capture the dynamic behavior of the system.
+
+1:49:51
+
+That's like major limitation.
+
+1:49:52
+
+That's like major limitation you can see.
+
+1:49:55
+
+That's why I was saying.
+
+1:49:58
+
+Maybe you may be right, but please.
+
+1:50:00
+
+read the question carefully. Then you get to know, okay, which one is correct?
+
+1:50:30
+
+Clear, read out?
+
+1:50:37
+
+The next question, yeah, I'm very happy like most of you are like answering the question.
+
+1:50:47
+
+Which challenge of the high level design arise when requirements are unclear or unchanged frequently.
+
+1:51:00
+
+Thank you.
+
+1:51:30
+
+Thank you.
+
+1:52:00
+
+Okay, see one. No, please read the question carefully.
+
+1:52:12
+
+Yes, minus correct.
+
+1:52:15
+
+If you have answered the correct option, just read the question carefully.
+
+1:52:30
+
+Thank you.
+
+1:53:00
+
+Yes, perhaps 90% have answered correct.
+
+1:53:13
+
+Just last one minute, then I will tell you the answer.
+
+1:53:19
+
+But in today's lecture, I found one thing, but in today's lecture, I found one thing that is very interesting.
+
+1:53:24
+
+Like you people are participating, I am receiving options from almost from every student.
+
+1:53:29
+
+every student.
+
+1:53:59
+
+Okay, so B is the correct answer.
+
+1:54:03
+
+Like dependency and requirement accuracy is the correct answer.
+
+1:54:07
+
+Is the correct answer.
+
+1:54:10
+
+Okay, I had also discussed this, dependency and requirement accuracy.
+
+1:54:15
+
+You can see in the slides also like I discussed this.
+
+1:54:18
+
+I discussed this thing.
+
+1:54:22
+
+Very good.
+
+1:54:27
+
+Now the, please read the question carefully.
+
+1:54:32
+
+If any point, like suppose I am saying this option is correct.
+
+1:54:36
+
+I have explained something I am asking you the questions just for our practicing, just for our practice.
+
+1:54:42
+
+So if at any point, if you feel like you are not getting, please ask me if the option is not clear, then let me know.
+
+1:54:50
+
+Okay.
+
+1:54:57
+
+Which of the following is a challenge of high level design in the context of a rigid system?
+
+1:55:04
+
+So which of the following is a challenge of high design in the context of rigid system?
+
+1:55:27
+
+Thank you.
+
+1:55:57
+
+Yes, most of you have given the correct, one or two students gave the wrong answer.
+
+1:56:05
+
+Please read the question carefully.
+
+1:56:27
+
+Thank you.
+
+1:56:57
+
+Thank you.
+
+1:57:27
+
+Thank you.
+
+1:57:57
+
+Thank you.
+
+1:58:27
+
+Okay.
+
+1:58:57
+
+Very good.
+
+1:59:00
+
+B is the correct option.
+
+1:59:02
+
+Okay.
+
+1:59:03
+
+I think I have received almost everyone.
+
+1:59:07
+
+Everyone is very good.
+
+1:59:10
+
+Today it's very good like everyone is answering the question.
+
+1:59:15
+
+And with proper explanation.
+
+1:59:18
+
+So that shows like you are not using the chat.
+
+1:59:21
+
+Some of you may be using the chat GPT but you can see most of you are not using the chart GPD but you can see most of you are not using.
+
+1:59:26
+
+So I was reading your explanations, but only half of the people are giving the proper explanation.
+
+1:59:35
+
+Okay, I think this is a similar question.
+
+1:59:45
+
+Which is the following is the challenge of high level design in the context of rigid system.
+
+1:59:52
+
+I think in the last question answer session, I gave you a question.
+
+1:59:55
+
+session, I gave you something similar.
+
+2:0:25
+
+Don't worry.
+
+2:0:26
+
+I think I am going to give you a very simple.
+
+2:0:32
+
+Let's see.
+
+2:0:33
+
+Your accuracy matters for me.
+
+2:0:36
+
+Very simple question.
+
+2:0:38
+
+What is a global challenge of high design, high level design in the early stage of development?
+
+2:0:54
+
+It is a very simple question.
+
+2:1:24
+
+Thank you.
+
+2:1:54
+
+Thank you.
+
+2:2:24
+
+Thank you.
+
+2:2:54
+
+Okay, so in this code, I thought this is a very simple question but I am receiving like
+
+2:3:01
+
+I am receiving like
+
+2:3:04
+
+this last minute
+
+2:3:19
+
+this last minute I can give you
+
+2:3:23
+
+You, because most of you have answered the wrong, not most, maybe 30 to 40% types.
+
+2:3:53
+
+Ask one minute, try to answer the question.
+
+2:4:23
+
+Okay, so I'm going to tell you,
+
+2:4:53
+
+the A part. That is wrong. The correct answer is C.
+
+2:5:23
+
+This is very interesting. Why is high level design consider high level? Why? What is the reason?
+
+2:5:30
+
+Why? What is the reason? Why is high level design?
+
+2:5:42
+
+Consider high viewing.
+
+2:6:12
+
+Yes.
+
+2:6:30
+
+Maybe one or two persons give the incorrect answer.
+
+2:6:37
+
+Just the question.
+
+2:6:42
+
+Okay.
+
+2:7:12
+
+The correct option is B not the T.
+
+2:7:16
+
+Okay, correct option is B. Any question, any doubt in the question?
+
+2:7:21
+
+So then I am going to start a new thing?
+
+2:7:28
+
+What is component design?
+
+2:7:32
+
+Basically component design, you can say is the process, you can say is the process of the process of creating self-contained
+
+2:7:41
+
+modular units of software that perform specific functions within a large system.
+
+2:7:49
+
+Okay, and basically these components interact with each another.
+
+2:7:55
+
+So, well-defined interfaces that allow, that allows the modularity, reusability and maintenance.
+
+2:8:02
+
+So I think I had already discussed what is modular and reusability.
+
+2:8:06
+
+So basically, the main idea behind component design is to
+
+2:8:11
+
+to break down a system into smaller, magnable piece each with its own well defined functionality.
+
+2:8:20
+
+And these components can then be deployed, tested and maintained independently,
+
+2:8:28
+
+while still contributing to the largest system when they are integrating.
+
+2:8:34
+
+So then what are the key principle like cohesion?
+
+2:8:40
+
+like cohesion, like cohesion refers to how closely related the function or responsibilities of a single component are.
+
+2:8:48
+
+A highly cohesive component performs one specific task or functions.
+
+2:8:55
+
+For example, like a user authentication component should only handle tasks related to logging in, logging out, and authentication user.
+
+2:9:08
+
+than fixing unrelated tasks like data processing unit and other things.
+
+2:9:14
+
+Then the loose coupling is like the degree to which the component is dependent on another component.
+
+2:9:23
+
+Or you can say in the context of complex design like loose coupling means the component interacts with each other through well defined interfaces
+
+2:9:32
+
+and then minimize dependencies on the end-working interval.
+
+2:9:38
+
+Like encapsulation refers to the idea of hiding the internal details of a component and exposing only what a necessary through our defined infrastructure.
+
+2:9:49
+
+Then the next is why component design is critical. What is the reason behind this?
+
+2:10:05
+
+So it has several challenges.
+
+2:10:07
+
+challenges.
+
+2:10:09
+
+Why, like component design, you can say, is a crucial part in the software development.
+
+2:10:16
+
+Because it helps manage complexity, promotes scalability and enhances maintainability.
+
+2:10:25
+
+By breaking down system into self-contained modular units, the software becomes easier to understand, modify and you can extend it.
+
+2:10:35
+
+So just let's see.
+
+2:10:36
+
+Just let's see, what are the managing complexities?
+
+2:10:43
+
+So at the system grows in size and functionality, they become increasingly complex.
+
+2:10:50
+
+So without clear modelization, it becomes difficult to track interaction between different part of the system.
+
+2:10:59
+
+That leads to high design complexity in development and maintenance ability.
+
+2:11:04
+
+enable reusability like reusing codes and module is the best practice in software development.
+
+2:11:13
+
+However, without a clear design component can be tightly coupled, making reuse difficult and expensive.
+
+2:11:21
+
+Okay.
+
+2:11:22
+
+Then isolation issues like in large complex system, tracking down bugs and issues can become incredibly difficult.
+
+2:11:33
+
+is difficult.
+
+2:11:35
+
+Maybe parallel development is like last system often require multiple development teams
+
+2:11:41
+
+working on different part of the system at the same time.
+
+2:11:45
+
+Scalability and flexibility means as application grows,
+
+2:11:49
+
+they need to scale to handle increased traffic, data and functionality.
+
+2:11:53
+
+Without a scalable content component, the system could experience performance
+
+2:11:58
+
+is so become difficult.
+
+2:12:01
+
+So I think you can have a, like,
+
+2:12:03
+
+like on the look for the advantages like maintainability, testability,
+
+2:12:08
+
+inter probability and independence.
+
+2:12:11
+
+Then what is the main difference between the component and the architectural design?
+
+2:12:19
+
+This is like you can say the main important thing.
+
+2:12:33
+
+So both component and architectural design are crucial in building software system.
+
+2:12:43
+
+But they serve different purposes and operate a different level of abstraction.
+
+2:12:49
+
+Why?
+
+2:12:51
+
+So component design is concerned with creating modular, self-contained units of functionality within a system.
+
+2:13:01
+
+So each component is designed to perform a specific function
+
+2:13:05
+
+and can be developed, tested and maintained independently.
+
+2:13:09
+
+However, just like take an example for this.
+
+2:13:14
+
+In suppose in e-commerce platform,
+
+2:13:17
+
+the payment processing component would have well everything related
+
+2:13:21
+
+to the payments like calculating totals interacting with payments,
+
+2:13:25
+
+gateways and confirming.
+
+2:13:27
+
+Architectural design is like architecture design is a high level
+
+2:13:31
+
+for the entire system. It defines how the system as a whole is structured
+
+2:13:38
+
+and how its various components will interact with each other.
+
+2:13:42
+
+Okay.
+
+2:13:44
+
+So maybe one may ask, there may be a different point.
+
+2:13:49
+
+So, but in a thought you can say, component design is creating
+
+2:13:56
+
+for creating modular reusable part for the system that can function
+
+2:14:01
+
+independently. So I think I have discussed this thing.
+
+2:14:05
+
+So difference is clear to you?
+
+2:14:09
+
+Maybe just one question from my side.
+
+2:14:31
+
+What is the key difference between component design and architecture design?
+
+2:15:01
+
+Yes.
+
+2:15:04
+
+I don't have correct, but still two or three questions has gave the wrong answer.
+
+2:15:31
+
+But still some of you have answered the wrong.
+
+2:15:47
+
+Please take your time. It's very important.
+
+2:16:01
+
+You know,
+
+2:16:31
+
+You know,
+
+2:17:01
+
+Okay, so correct option is B, but some of you having any
+
+2:17:14
+
+what is the component design?
+
+2:17:17
+
+So just wait.
+
+2:17:18
+
+Component design, you can say, is critical for creating modular
+
+2:17:23
+
+reusable part of the system that can
+
+2:17:26
+
+function
+
+2:17:28
+
+independently and interact through well defined
+
+2:17:31
+
+interfaces. So basically, it focuses on, you can say, cohesion,
+
+2:17:39
+
+low scuffle for ease of maintenance.
+
+2:17:43
+
+And components, you can say,
+
+2:17:45
+
+basically to create efficient,
+
+2:17:48
+
+GUG, and modular unit of functionality.
+
+2:17:51
+
+Okay?
+
+2:17:54
+
+Here to everyone.
+
+2:18:01
+
+Okay, so Oankar, I think, but today I was very impressed, like, at least I received, I was receiving, like,
+
+2:18:14
+
+responses from everyone, it's rarely in the class.
+
+2:18:18
+
+So very good.
+
+2:18:19
+
+So, okay, thanks for everyone and I'm going to,
+
+2:18:25
+
+I'm done for today.
+
+2:18:29
+
+Okay.
+
+2:18:31
+
+Okay, so thank you, sir.
+
+2:18:51
+
+So now, guys, I'm releasing the feedback form.
+
+2:18:55
+
+So please fill the form and then you may leave the class.
+
+2:19:01
+
+Thank you.
+
+2:19:31
+
+Thank you.

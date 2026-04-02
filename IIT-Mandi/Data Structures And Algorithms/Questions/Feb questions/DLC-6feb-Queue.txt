@@ -1,0 +1,40 @@
+1. What is the time complexity of the enqueue operation in a queue implemented using an array?
+-> O(1)
+
+2. Which of the following is NOT an application of queues?
+a)CPU scheduling
+b)String reversal
+c)Printer task scheduling
+d)Super market checkout system
+-> b)
+
+3. What happens when trying to dequeue an empty queue?
+-> Throws an **UNDERFLOW** error
+
+4. How do circular queue solve the problem of wasted space in array-based queues?
+-> By reusing space using modular arithmetic
+
+5. What condition indicates that a queue implemented using an array is full, assuming 1-based indexing?
+a)front==rear
+b)rear==MAX-SIZE
+c)front==0
+d)rear==(rear%N)+1
+-> b)
+
+6. What is the key advantage of implementing a queue using a linked list instead of an array?
+-> Can grow dynamically without size limitations
+
+7. Predict the output of the following Python code?
+from collections import deque
+q = deque()
+q.append(10)
+q.append(20)
+q.append(30)
+print(q.popleft())
+-> 10
+
+8. Which of the following is true for a circular queue?
+-> The last position is connected to the first position
+
+9. Which queue operation removes an element from the front?
+-> Dequeue

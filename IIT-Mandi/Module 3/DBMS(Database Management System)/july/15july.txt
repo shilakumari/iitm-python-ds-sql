@@ -1,0 +1,271 @@
+1. Need of Joins
+	Data Normalization:
+		To avoid storing the same data in multiple places.
+		Ex: Instead of storing a 'course-name' for every student, we store a 'CourseID' and look up the name in a seperate 'Courses' table.
+	Data Integrity:
+		It ensures that changes only need to be made in one place, preventing inconsistencies.
+	Answering Complex Questions:
+		They allow us to answer business questions that require data from multiple tables, such as 'Which customers in California bought a specific product?'. 
+
+2. Role of Keys in Joins
+	Primary Key:
+		A column that uniquely identifies each row in a table. (Ex: CourseID in the Courses table).
+	Foreign Key:
+		A column in one table that refers to the Primary Key in another table. It's the link that connects the tables.
+		(Ex: CourseID in the Studen table).
+
+3. Using Table Aliases in Joins
+	When queries become complex, especially with long table names or self-joins, 'aliases' are essential for readability and brevity.
+	Without aliases:
+		SELECT Students.Name , Courses.CourseName FROM Students INNER JOIN Courses ON Students.StudentID = Courses.StudentID;
+	With aliases:
+		SELECT s.Name , c.CourseName FROM Students AS s INNER JOIN Courses AS c ON s.StudentID = c.StudentID;
+
+4. Table Example
+	Students
+		StudentId 	Name
+		1		Amit
+		2		Riya
+		3		Rahul
+		4		Neha
+	Enrollments
+		EnrollmentID	StudentID	CourseID
+		1		1		101
+		2		1		102
+		3		2		102
+		4		3		101
+	Courses
+		CourseID	CourseName
+		101		Math
+		102		Science
+		103		History
+
+5. INNER JOIN
+	1. Get a list of students and their courses. 
+		SELECT s.Name, c.CourseName FROM Students AS s 
+		INNER JOIN Enrollments AS e ON s.StudentID = e.StudentID INNER JOIN Courses AS c ON e.CourseID = c.CourseID;
+			Name		CourseName
+			Amit		Math
+			Amit		Science
+			Riya		Science
+			Rahul		Math
+
+	2. get list of courses and number of students those have taken particular course.
+		SELECT c.CourseName, COUNT(s.Name) AS NumberOfStudents FROM Courses AS c 
+		JOIN Enrollments AS e ON c.CourseID = e.CourseID
+		JOIN Students AS s ON e.StudentID = s.StudentID GROUP BY c.CourseName;
+			CourseName	NumberOfStudents
+			Math		2
+			Science		2
+
+6. LEFT JOIN
+	Returns all records from the left table, and the matched records from the right table.
+	The result is NULL from the right side if there is no match.
+	1. List all students and their enrolled courses, if any.
+		SELECT s.Name, c.CourseName FROM Students AS s
+		LEFT JOIN Enrollments AS e ON s.StudentID = e.StudentID
+		LEFT JOIN Courses AS c ON e.CourseID = c.CourseID;
+			Name		CourseName
+			Amit		Math
+			Amit		Science
+			Riya		Science
+			Rahul		Math
+			Neha		NULL
+	2. Find all students who are not enrolled in any course.
+		SELECT s.Name FROM Students AS s
+		LEFT JOIN Enrollement AS e ON s.StudentID = e.StudentID
+		LEFT JOIN Courses AS c ON e.CourseID = c.CourseID WHERE c.CourseName IS NULL;
+			Name
+			Neha
+
+7. RIGHT JOIN
+	Return all records from right table, and matched records from the left table.
+	The result is NULL from the left-side if there is no match.
+	1. Return all courses with their respective student if any, otherwise null.
+		SELECT s.Name, c.CourseName FROM Students AS s
+		JOIN Enrollment AS e ON s.StudentID = e.StudentID
+		RIGHT JOIN Courses AS c ON e.CourseID = c.CourseID;
+			Name		CourseName
+			Amit		Math
+			Rahul		Math
+			Amit		Science
+			Riya		Science
+			NULL		History
+
+8. FULL OUTER JOIN
+	Return all records when thre is a match in either the left or right table.
+	It essentially combines the results of both LEFT JOIn and RIGHT JOIN.
+	If there is no match for a given row, the columns from the other table will be NULL.
+	1. List all students and all courses, matching them where possible.
+		SELECT s.Name, c.CourseName FROM Students AS s
+		FULL OUTER JOIN	Enrollement AS e ON s.StudentID = e.StudentID
+		FULL OUTER JOIN Courses AS c ON e.CourseID = c.CourseID;
+			Name		CourseName
+			Amit		Math
+			Amit		Science
+			Riya		Science
+			Rahul		Math
+			Neha		NULL
+			NULL		History
+		
+		(Explaination: 
+			All matched student-course-pairs(from INNER JOIN)
+			All students with no courses(like Neha, from LEFT JOIN)
+			All courses with no students(like History, from RIGHT JOIN))
+	2. Find all students who are not enrolled in any course.
+		SELECT s.Name FROM Students AS s
+		LEFT JOIN Enrollement AS e ON s.StudentID = e.StudentID
+		LEFT JOIN Courses AS c ON e.CourseID = c.CourseID WHERE c.anycolumn IS NULL;
+			Name
+			Neha
+
+
+9. SELF JOIN
+	It is a regular join, but the table is joined with itself.
+	Use 'JOIN' keyword, you just list the same table twice with different aliases.
+	Ex: Employees
+	EmployeeID	Name		ManagerID
+	1		Arun		NULL
+	2		Bala		1
+	3		Charan		1
+	4		Divya		2
+
+	1. Find the manager for each employee (we must join the Employees table to itself).
+		SELECT e1.Name AS EmployeeName, e2.Name AS ManagerName FROM Employees AS e1
+		JOIN Employees AS e2 ON e1.ManagerID = e2.EmployeeID;
+			EmployeeName	ManagerName
+			Bala		Arun
+			Charan		Bala
+			Divya		Charan
+
+
+Challenge
+1. The flight company is trying to find out what their most popular seats are. Try to find out which seat has been chosen most frequently.
+	Make sure all seats are included even if they have never been booked.
+	Are there seats that have never been booked?
+	Ex: Seats
+	seat_no		count
+	1A		53557
+	4A		53181
+	2A		53143
+	
+2. The company wants to run a phone call campaing on all customers in Texas (= district).
+What are the customers(first_name, last_name, phone number and their district) from Texas?
+Are there any (old) addresses that are not related to any customer?
+	Customers
+	first_name	last_name	phone		district 	address_id
+	Jehnifer	Davis		9878676789	Texas		1
+	Kim		Criz		8967452310	Texas		3
+	Richard		Mccary		6745230918	Texas		2
+	Bryan		Hardison	9854173826	Texas		4
+	Ian		Still		9867345612	Texas		4
+	
+	Addresses
+	address_id	address
+	1		47 MySakila Drive
+	2		28 MySQL Boulevard
+	3		23 Workhaven Lane
+	4		1411 Lillydale Drive
+
+3. What will be output of the following query?
+	TableA
+	first_name		last_name	city		sales
+	Sandra			Jones		Frankfurt	500
+	Sandra			Williams	Munich		300
+	Peter			Davis 		Hamburg		200
+	Manuel			White		Hamburg		400
+	Michael			Anderson	Munich		100
+	Frank			Wilson		Frankfurt	100
+
+	TableB
+	first_name	last_name	bonus
+	Sandra		Jones		YES
+	Sandra		Williams	YES
+	Peter		Davis		NO
+	Manuel		White		YES
+	Simon		Tylor		NO
+
+	SELECT * FROM TableA a
+	INNER JOIN TableB b
+	ON a.first_name = b.first_name
+	AND a.last_name = 'Jones';
+		first_name	last_name	city		sales
+		Sandra		Jones		Frankfurt	500
+		Sandra		Jones		Frankfurt	500
+		Sandra		Williams	Munich		300
+		Peter		Davis 		Hamburg		200
+
+4. Joining multiple tables
+	sales table
+	employee	city_id		sales
+	Sandra		1		500
+	Sabine		2		300
+	Peter		3		200
+	Manuel		3		400
+	Michael		3		100
+	Frank		1		100
+
+	city table
+	city_id		city		country_id
+	1		Frankfurt	1
+	2		Munich		1		
+	3		New York	2
+
+	country table
+	country_id	country
+	1		Germany
+	2		USA
+
+
+	To get the following output what will be the query?
+		employee	county
+		Sandra		Germany
+		Sabine		Germany
+		Peter		USA
+		Manuel		USA
+		Michael		USA
+		Frank		Germany
+	Answer:
+		SELECT sales.employee, country.country FROM sales
+		INNER JOIN city ON sales.city_id = city.city_id
+		INNER JOIN country ON city.country_id = country.country_id;
+
+5. Joining multiple tables2
+	sales table
+	employee	city_id		sales
+	Sandra		1		500
+	Sabine		2		300
+	Peter		3		200
+	Manuel		3		400
+	Michael		3		100
+	Frank		4		100
+
+	city table
+	city_id		city		country_id
+	1		Frankfurt	1
+	2		Munich		1		
+	3		New York	2
+
+	country table
+	country_id	country
+	1		Germany
+	2		USA
+
+
+	To get the following output what will be the query?
+		employee	county
+		Sandra		Germany
+		Sabine		Germany
+		Peter		USA
+		Manuel		USA
+		Michael		USA
+		Frank		Null
+	Answer:
+		SELECT sales.employee, country.country FROM sales
+		LEFT JOIN city ON sales.city_id = city.city_id
+		LEFT JOIN country ON city.country_id = country.country_id;
+
+    
+
+    
+

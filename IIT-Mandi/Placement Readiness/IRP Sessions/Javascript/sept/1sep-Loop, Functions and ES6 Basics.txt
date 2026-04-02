@@ -1,0 +1,192 @@
+1. if-else
+	if(condition){
+		//code block
+	}else if(condition){
+		//code block
+	}else{
+		//code block
+	}
+
+
+2. Switch case
+	Ex:
+	let day = "Tuesday";
+	switch(day){
+		case "Monday":
+			console.log("Today is Moday");
+			break;
+		case "Tuesday":
+			console.log("Today is Tuesday");
+		default:
+			console.log("None of the above");
+	}
+	Output:
+	Today is Tuesday
+	None of the above
+
+3. for loop
+	for(initialization; condition; increament/decrement){
+	}
+	Ex:
+	for(let i=0; i<5; i+1){
+		console.log(i);
+	}
+	Output:
+	0
+	1
+	2
+	3
+	4
+
+	
+4. while loop
+	let i=0;
+	while(i < 5){
+		console.log(i);
+		i++;
+	}
+	Output:
+	0
+	1
+	2
+	3
+	4
+
+
+5. do-while loop
+	do{
+		//code block
+	}while(condition);
+	Ex:
+		// Do-While: At least one plate is eaten
+		let plates = 0;
+		do {
+  			console.log("At least one plate eaten 😋");
+  			plates++;
+		} while (plates < 1);
+
+
+6. When to use?
+	for → fixed number of iterations.
+	while → uncertain count, keep going until condition false.
+	do-while → guarantee at least one run.
+
+
+7. break, continue
+	break; // exits loop immediately
+	continue; // skips current iteration
+	Ex:
+	// Break & Continue
+	for (let i = 1; i <= 5; i++) {
+	  if (i === 3) {
+	    console.log("Skipping plate 3");
+	    continue;
+	  }
+	  if (i === 5) {
+	    console.log("Too much! Stop eating");
+	    break;
+	  }
+	  console.log(`Eating plate ${i}`);
+	}
+
+
+8. Functions & Arrow Functions
+	Function Declaration:
+		function functionName(parameters) {
+		  // code block
+		  return value;
+		}
+
+	Arrow Function:
+		const functionName = (parameters) => { return value; };
+
+	Normal function:
+		function sum(a, b) {
+		  return a + b;
+		}
+		console.log(sum(5, 7)); // 12
+
+	Arrow function:
+		const sumArrow = (a, b) => a + b;
+		console.log(sumArrow(10, 20)); //30
+
+		// Even-Odd Checker
+		const isEven = (num) => (num % 2 === 0 ? "Even" : "Odd");
+		console.log(isEven(7));
+
+		// Multiples of 3
+		const multiplesOf3 = (limit) => {
+		  for (let i = 1; i <= limit; i++) {
+		    if (i % 3 === 0) console.log(i);
+		  }
+		};
+		multiplesOf3(15);
+
+
+9. Phases of Execution
+	Two Phases of Execution
+		1. Memory Allocation Phase
+		2. Execution Phase
+	Example:
+		console.log(x)//undefined
+		var x=20
+		console.log(x)//20
+		
+		let a=10
+		const b=5
+
+		console.log(add(2,3))//5
+
+		console.log(a)//10
+
+		function add(a, b=0){
+			console.log(a,b)
+			let sum=a+b
+			return sum
+		}
+
+	1. Memory Allocation Phase
+		//memory x=undefined, a, b, add: function(a,b){...}
+	2. Execution Phase
+		//memory x=20, a=10, b=5, add: 5 	
+
+	Output:
+		Undefined
+		20
+		2 3
+		5
+		10
+
+
+10. ES6 Features & Best Practices
+	let variableName = value;   // reassignable
+	const constantName = value; // fixed value
+
+	let -> block-scoped, can be reassigned.
+	const -> block-scoped, cannot be reassigned.
+
+	// Template Literals
+	'Text with ${expression}'
+		Use backticks " instead of quotes.
+		${} allows variable substitution.
+	Ex:
+	let age = 25;
+	const name = "Bicky";
+	let city = "Kolkata";
+	console.log('Hello, my name is ${name}, I am ${age} years old, from ${city}.');
+
+	Best Practices:
+		Prefer const unless value needs to change.
+		Use template literals instead of string concatenation.	
+
+	
+
+Questions:
+1. Write an if-else program that checks a student’s grade based on marks:
+	>=90 → A
+	>=75 → B
+	else → Needs Improvement
+Use a for loop to print all even numbers between 1 and 50.
+Write a function that returns the factorial of a number.
+Rewrite the factorial function using arrow function.
+Use a template literal to print: "My name is X, I love Y, and my favorite number is Z."

@@ -1,0 +1,5525 @@
+Today, I'm going to discuss a very interesting topic, I believe.
+
+5:06
+
+And now in the last lecture, like I discussed the basics of security, what are the basic concepts of the security.
+
+5:15
+
+And at that time I told you that, don't worry, I will discuss something important.
+
+5:21
+
+And now we will see, like in the last class, just had seen the basic concept, what are the basic security concept,
+
+5:30
+
+but how are they applied?
+
+5:32
+
+Now we are going, I'm going to discuss some of the
+
+5:37
+
+security things, like how the message are encrypted, how the message are decrypted.
+
+5:43
+
+Okay, so today I think this class is going to be very interesting
+
+5:58
+
+because you will see very interesting in how the messages are transferred on the channel, how they are encrypted, what are the different type of encryption.
+
+6:11
+
+Okay. So don't worry, I will discuss everything. If anything is needed, like any basic is required.
+
+6:22
+
+So I will discuss, don't worry for that.
+
+6:25
+
+Okay.
+
+6:26
+
+Okay. So the cryptology is divided into two part. Okay. The first part is cryptography and the second part is cryptanalysis. So cryptography is the art of secret writing. Okay. Remember this word. Maybe you have heard the cryptography, stegnography and the cryptanalysis. They are very common word. They are used in the security.
+
+6:56
+
+So most of the people knows what are what is the cryptography, but they don't know what is the cryptanalysis.
+
+7:02
+
+So I will discuss in detail. Don't worry.
+
+7:05
+
+So cryptology is divided into two parts. Cryptography and crypto analysis.
+
+7:09
+
+Cryptology is art of secret writing. Okay, remember. Cryptology is the art of secret writing.
+
+7:19
+
+On the other side, Cryptanalysis. So Cryptalysis is the art of breaking their
+
+7:26
+
+secret writing. Okay. So in the cryptanalysis basically we try, suppose we have designed any
+
+7:34
+
+crypto system, okay, using some cryptography mechanism. Okay. Now we want to break that
+
+7:40
+
+crypto system. So we can break the crypto system by using the techniques of
+
+7:45
+
+cryptanalysis. So remember these two words, cryptography and cryptanalysis. I am repeating it again.
+
+7:53
+
+Cryptography means part of secret writing.
+
+7:57
+
+Okay? So just give me one minute.
+
+8:23
+
+Thank you.
+
+8:53
+
+Thank you.
+
+9:23
+
+Okay, so I was just I was just I was, okay, so I was, okay, so come back.
+
+9:53
+
+Okay, so cryptography. So just okay. So, so cryptography is okay. So maybe
+
+10:11
+
+cryptography is the, okay. So maybe cryptography is the secret writing. Okay. And then what is the
+
+10:20
+
+Cryptanalysis. So Cryptanalysis is the art of breaking the secret writing. Okay. So these are the very important term. Crypto
+
+10:43
+
+Cryptoanalysis and Cryptography. So cryptography is the art of secret writing. Cryptonesis is the art of
+
+10:48
+
+breaking that secret right means suppose we have a we have like suppose
+
+10:53
+
+Ellis wants to send any message to the Bob okay so Bob will use the
+
+10:59
+
+cryptography okay cryptography methods okay to secure the communication however
+
+11:09
+
+suppose if there is a Eve so what Eve will do Eve will use the cryptanalysis
+
+11:18
+
+So always remember when two persons are communicating with each other, if they want to secure the communication, so they will use the
+
+11:25
+
+cryptography in a very simple means. In another term, if there is an attacker or any third person or if he wants to, if he wants to, if he wants to
+
+11:48
+
+Something is not going to respond.
+
+12:00
+
+Yes, yes, yes, yes, I think my...
+
+12:18
+
+If two person like A and B, we believe that they are genuine.
+
+12:21
+
+If they want to communicate with each, they will use the cryptography.
+
+12:25
+
+If that is a third person attacker, if he tries to break the communication, then he will use the cryptanalysis.
+
+12:32
+
+Okay. So cryptography is divided to three parts, like symmetric cipher, asymmetric cipher, then
+
+12:40
+
+protocols. Okay. And also, what are the block cipher? So I will discuss these things in the upcoming slides.
+
+12:47
+
+Okay.
+
+12:48
+
+Okay. So that's the what is cryptography?
+
+13:04
+
+Cryptography is the practice of protecting the information and turning something is important.
+
+13:18
+
+Thank you.
+
+13:48
+
+Okay, so just continue, I think something is, there is a problem with this part. So what is cryptography?
+
+14:13
+
+Cryptography is the practice of protecting information by turning it into a secret code.
+
+14:18
+
+So that only the intendant receiver can deal.
+
+14:21
+
+Just simple, cryptography is the art of secret writing.
+
+14:24
+
+Or you can say through the cryptography, if two persons are communicating with each other,
+
+14:29
+
+then by using the cryptographic techniques, they can use the data.
+
+14:34
+
+Now the next question is, okay, so perfectly to ensure confidentiality, integrity, and security.
+
+14:41
+
+So I think in the last lecture, I had discussed, okay, what is the cryptocurrency?
+
+14:48
+
+So if Alice and Bob two persons are communicating with each other, if they transfer any message, that should be confidential from the attacker.
+
+14:56
+
+What is integrity? Integrity means if Alice wants to communicate with Bob, then if he sends any message to the Bob, then if in between Alice and Hawk, then he will not able to modify this message.
+
+15:12
+
+And security, if it provides the integrity and the availability, then message is secure.
+
+15:17
+
+And also there is another third one was availability, okay?
+
+15:22
+
+So availability says, what is the means of availability?
+
+15:26
+
+Availability means the message should be available to the end user, maybe next side user.
+
+15:36
+
+Okay, so now we will see, okay, if I am saying that cryptography is the art of secret writing.
+
+15:47
+
+So how, what is the, what is the procedure?
+
+15:50
+
+Like, suppose if Alice wants to send any message to the Bob, how Alice?
+
+15:54
+
+So just in a simple word, maybe I can.
+
+15:57
+
+So suppose this is the Alice, okay, and this is the Bob.
+
+16:05
+
+If Alice wants to, Alice wants to send any message, suppose Alice wants to send, hire, the message is hire.
+
+16:14
+
+So Alice will not directly send this message higher to the message higher to the message.
+
+16:17
+
+because this channel is insecure, okay?
+
+16:21
+
+This channel is totally insecure.
+
+16:23
+
+If Alice directly send the hire to the box, then there will be if.
+
+16:29
+
+So what if can do?
+
+16:31
+
+Eve can capture this message, maybe Eve can modify this.
+
+16:35
+
+So if can perform two things.
+
+16:37
+
+If can capture this message or another thing, he may modify this message.
+
+16:44
+
+Okay.
+
+16:44
+
+If we, if Alice forward.
+
+16:47
+
+the high in the plain text.
+
+16:49
+
+So you can say if Alice captured this message, that is a confidentiality.
+
+16:55
+
+Okay.
+
+16:55
+
+If Alice modifies this message, means integrity.
+
+17:00
+
+So you can say these, both the two entities like confidentiality and integrity can be breached by the attacker
+
+17:07
+
+if they communicate in, if Alice sends a plain text in the original message.
+
+17:13
+
+Also, he can do one thing.
+
+17:15
+
+Maybe he can disturb the communication.
+
+17:17
+
+and this message will not go to the board.
+
+17:20
+
+So these things may be arise during the normal communication.
+
+17:25
+
+So that's why like we need a schedule.
+
+17:27
+
+So now next case, now what is the, what is the case?
+
+17:32
+
+Like when Alice is there and Alice wants to send anything to the box.
+
+17:36
+
+So what Alice will do?
+
+17:38
+
+Alice will not send a directly high.
+
+17:40
+
+Okay.
+
+17:41
+
+Instead of Alice will convert this message into secret message.
+
+17:47
+
+So.
+
+17:47
+
+Suppose this is the secret message.
+
+17:52
+
+Okay.
+
+17:53
+
+And then this secret message is transferred to the bog.
+
+17:57
+
+When Bob received this secret message, so he, what he does?
+
+18:01
+
+He recover.
+
+18:03
+
+Okay.
+
+18:07
+
+He recover.
+
+18:10
+
+He recover hire from secret message.
+
+18:14
+
+Okay.
+
+18:15
+
+So this is the basically.
+
+18:16
+
+Suppose now one may say, okay, sir, what would happen if attacker is, suppose Eve is in between.
+
+18:24
+
+So you may do one thing.
+
+18:25
+
+Eve may capture this message.
+
+18:27
+
+First thing, what can Eve can do?
+
+18:30
+
+Eve can capture this message.
+
+18:31
+
+Second, what if can do?
+
+18:33
+
+If can notify this message.
+
+18:36
+
+Okay.
+
+18:36
+
+But the thing is this, this message is encrypted form or in another file.
+
+18:43
+
+So if Eve, if he captured this message, he can't.
+
+18:46
+
+can't do anything because he don't know what is it is in another form it doesn't
+
+18:52
+
+contain some meaningful thing so and i will tell you in the upcoming slides i will tell you how this
+
+19:00
+
+high is converted into into the secret writing okay what are the methods for that why you
+
+19:07
+
+cannot see the original message why he is he cannot recover why only pop can recover the message
+
+19:16
+
+okay so this like suppose alice has the high then he converts into secret message that is a
+
+19:24
+
+encryption that is a encryption that is a encryption
+
+19:29
+
+encryption is the you can say art of converting original message to the secret
+
+19:37
+
+and recovery phase you can say the decryption okay means recovery is like recover is like
+
+19:44
+
+recover the original message from the secret message.
+
+19:49
+
+So we use the two terms that is an encryption and decryption.
+
+19:54
+
+So the person who sets the message applies the encryption techniques on the message,
+
+20:00
+
+then sets on the channel that is a cipher text similar to the secret message.
+
+20:04
+
+They are safe.
+
+20:06
+
+This cipher text is same.
+
+20:07
+
+So see, hello, the original message was hello.
+
+20:11
+
+And during the encryption and decryption they use some kind of.
+
+20:14
+
+I will discuss in detail, don't worry.
+
+20:16
+
+So just think the way.
+
+20:18
+
+So in the cryptography, like we have original message hire, then we apply the encryption.
+
+20:23
+
+So encryption is converting the original message to the secret message.
+
+20:28
+
+Secret message is a cipher text.
+
+20:30
+
+And then that ciphertext is transferred on the channel.
+
+20:34
+
+On the other side, when the Bob received the message, so he recovered the original message while using that encryption.
+
+20:42
+
+Okay.
+
+20:42
+
+So this is the basic message.
+
+20:44
+
+Original message to secret writing, that is an encryption.
+
+20:48
+
+Secret writing to original method, that is a decryption.
+
+20:51
+
+Now the next portion is how we perform the encryption and decryption.
+
+20:55
+
+What are the algorithms?
+
+20:58
+
+So for encryption or decryption, we need like two things.
+
+21:01
+
+The first thing is like, the first thing is like cryptographic algorithm.
+
+21:07
+
+Okay.
+
+21:09
+
+Cryptographic Algo.
+
+21:11
+
+What Algo you are adopting?
+
+21:13
+
+And the second.
+
+21:14
+
+thing is key. Okay. So these two things are needed for encryption and decryption.
+
+21:22
+
+Okay. Okay. So this is like cryptography. So in the cryptography, we have two types of algorithm.
+
+21:36
+
+Symmetric key cryptography, asymmetric key cryptographic algorithm. In the asymmetric key cryptographic
+
+21:44
+
+Okay. In the cryptography, we have symmetric cryptography algorithm, asymmetric
+
+21:53
+
+cryptographic algorithm. In the symmetric cryptography, we have two types, classical and modern,
+
+22:00
+
+modern cryptographic algorithm. So in the classical, like transposition cipher or substitution cipher,
+
+22:08
+
+in the modern block cipher is a, it trim cipher, no, block cipher. So I will, I will give you just a
+
+22:14
+
+quick recap. So this cryptography is used from the ancient time, 2000 BC. The rumors,
+
+22:22
+
+they use the cryptography. At that time, when they set the message, like using some, like spies or some,
+
+22:30
+
+some, you know, secret person. So they use some kind of cryptography mechanism. Okay. So what they,
+
+22:37
+
+what they do at that time, in the substitution is like you can see the later replacement.
+
+22:44
+
+Later replacement. Suppose my name is Amar, A, M, A, M, A, N. So I will add plus 3 everywhere.
+
+22:54
+
+Plus three everywhere means Amar is A, B, C, D, M, M, N, O, D, D, P, P, and U. So that is a secret message. That is a substitution. Substitution. We are not doing anything. We are just replacing the later.
+
+23:14
+
+Okay. So replace each letter in the plaintiffs with another letter or symbol.
+
+23:19
+
+Example, seizure cipher, transposition cipher. Just a rearrangement. Okay. However, the modern ciphers are totally different.
+
+23:29
+
+So in the classical, we don't have any kind of algorithms. We have only methods, okay. Maybe we could add plus three, we could do these things. We just replacement, you can say, substitution.
+
+23:41
+
+However, the modern cryptography, because my lecture is.
+
+23:44
+
+is more focused on the modern cryptographic algorithms. Okay. So in the modern
+
+23:50
+
+cryptographic algorithm, we have two types of things. The first thing is stream cipher.
+
+24:02
+
+What we do in the stream cipher, in the stream cipher, in the stream cipher, we encrypt the
+
+24:08
+
+message bit by bit. Suppose our message,
+
+24:14
+
+is 64 bit. So we will apply 1111.1.64. Then we will apply encryption on every bit.
+
+24:24
+
+In the block cipher, that is a totally different, we will take a block like we will apply
+
+24:29
+
+encryption on whole 64 bit at a type. Okay. So in the stream cipher, we apply the encryption
+
+24:37
+
+bit by bit. In the block cipher, we apply the encryption block cipher, means in a block. So
+
+24:44
+
+I am saying encryption. Again, encryption or decryption mean, just like you have rated high.
+
+24:50
+
+So first thing, computer converts into 0,0,1, some zero language, then computer performs some kind
+
+24:57
+
+of photographic algorithm. Algo plus key. Okay? And then convert. So in the stream cipher,
+
+25:07
+
+this algo plus key is applied to every bit, like this, this, this, this. How a block cipher? We will take
+
+25:14
+
+464 bit and then we'll apply on the home. So that's why more modern cryptographic
+
+25:20
+
+algorithm are basically focused on blocks, like DES, data encryption in standard, AES, most used
+
+25:31
+
+algorithm. So data encryption algorithm, this was designed in 1977 till 2000. Okay, it has
+
+25:39
+
+version 2DES and 3DES.
+
+25:44
+
+S. Okay. So now 3DS is still secure, but we don't use the AES because we don't use the
+
+25:54
+
+AES because we don't use the 3 years because we have an AES. Okay. So this is most widely used
+
+25:58
+
+algorithm. Like we have used approximately 30 year, every digital message. In the last
+
+26:05
+
+1995, we saw this algorithm as some kind of weaknesses. Then they designed the advanced encryption
+
+26:12
+
+encryption that is secure and in your all communication in your all banking system
+
+26:18
+
+mostly user wortham is a AES so PGS is a data encryption standard and AES is a advanced
+
+26:31
+
+encryption is standard and AES is a advanced encryption standard and also I discuss you the quantum computers
+
+26:38
+
+okay so this AES is also
+
+26:42
+
+secure in the quantum computers. You can imagine like how secure this algorithm is.
+
+26:49
+
+And I will discuss like how to work on this algorithm.
+
+26:53
+
+So just simply cryptography is based on the two symmetric and asymmetric.
+
+26:58
+
+Okay.
+
+26:59
+
+The symmetric means I will discuss in detail what is symmetric.
+
+27:03
+
+Just remember, symmetric has further classified classical transposition and substitution, then model.
+
+27:09
+
+Most of the cryptographic algorithm on the model.
+
+27:11
+
+modern cipher.
+
+27:13
+
+Okay.
+
+27:15
+
+So now the next question is what is the importance of just
+
+27:22
+
+The next question is okay.
+
+27:26
+
+What is the importance of the cryptography in today's digital world?
+
+27:31
+
+Okay.
+
+27:32
+
+So in point in terms of importance is like protect sensitive information,
+
+27:36
+
+ensures privacy, prevent cyber attacks,
+
+27:39
+
+maintains data integrity.
+
+27:40
+
+is data integrity.
+
+27:42
+
+Okay.
+
+27:44
+
+So now what is encryption?
+
+27:47
+
+So key concept is like I told you just in a like a surprise way.
+
+27:51
+
+So encryption is turning data into a secret code.
+
+27:55
+
+So suppose we have a plain text that is this is a plain text message.
+
+28:00
+
+Then we applied the encryption operation.
+
+28:03
+
+So always remember, encryption operation contains two things,
+
+28:06
+
+cryptographic algorithm plus cryptographic key.
+
+28:09
+
+Then we get the encryption.
+
+28:10
+
+encrypted message that is a cipher text or you can see the secret message.
+
+28:15
+
+So encryption is the way to convert the plain text to the cipher text or you can say secret message.
+
+28:24
+
+Okay, then what is decryption?
+
+28:27
+
+So decryption is converting secret data back into its original form.
+
+28:33
+
+So that is a decryption.
+
+28:35
+
+So in this figure you can say we have encrypted, in this figure we have encrypted.
+
+28:39
+
+have encrypted.
+
+28:40
+
+So one party encrypt, you suppose if you want to send a message, you will encrypt the message,
+
+28:45
+
+then it sends on the channel, your friend will receive, and he will decrypt and will get
+
+28:50
+
+the audit.
+
+28:51
+
+So encryption and decryption takes a very less time.
+
+28:54
+
+0.03 milliseconds and these are performed by the devices itself.
+
+28:58
+
+You don't need to perform these kind of operations.
+
+29:02
+
+They are internal mechanics, they are involved in the devices.
+
+29:07
+
+Okay.
+
+29:08
+
+So in cryptography, keys are secret values used to encrypt data in sharing.
+
+29:15
+
+So we have two kinds of type of key that is a symmetric key and another one is an asymmetric key.
+
+29:23
+
+Okay?
+
+29:24
+
+So symmetric itself is a symmetric key means same key is used for both encryption and decryption.
+
+29:32
+
+Okay?
+
+29:33
+
+So both parties need to share the same key.
+
+29:36
+
+For example, advanced encryption.
+
+29:37
+
+advance encryption standard.
+
+29:39
+
+While asymmetric keys, like two keys, public and private keys.
+
+29:45
+
+Public key can be shared openly, private key stays secret, like RSA.
+
+29:51
+
+Okay.
+
+29:52
+
+So I will tell you, symmetric key.
+
+29:55
+
+So just imagine, like if you are communicating with your friend,
+
+30:00
+
+so you, the key that you will use and your friend will use that will be same.
+
+30:06
+
+same for example in your room's locker so locker is same okay you have two keys for that
+
+30:15
+
+so locker is same you have one key and the duplicate key for another is duplicate key
+
+30:21
+
+so same key is shared between these two entities that is a symmetric key
+
+30:26
+
+asymmetric key is like totally different in which there's a concept of public and private key
+
+30:34
+
+Public key is used for encryption and private is used for encryption.
+
+30:39
+
+Okay.
+
+30:40
+
+Now the thing is like you and your friend, so you have your own public and private key.
+
+30:45
+
+Your friend has his own private and public key.
+
+30:49
+
+So if you will send a message, so you will encrypt a message using his public key
+
+30:53
+
+and he will recover.
+
+30:55
+
+Just like an email ID.
+
+30:57
+
+So you have your email ID and your password.
+
+30:59
+
+So that is an email ID is a public key, your password is a private key.
+
+31:03
+
+And suppose if you want to send an email to your friend, so what you will do?
+
+31:08
+
+You will use your friend's email.
+
+31:10
+
+So your friend's email, that is a public key.
+
+31:14
+
+And you will encrypt the message, send to your friend, then your friend will receive and
+
+31:18
+
+he will equip the message using on private key.
+
+31:26
+
+Another case, just maybe I can elaborate this thing in more detail.
+
+31:32
+
+Okay.
+
+31:34
+
+So.
+
+31:35
+
+So just symmetric key, just like A and D wants to communicate with each other.
+
+31:43
+
+So they have the same key K1 and K2.
+
+31:47
+
+Sorry, K1 and K1.
+
+31:49
+
+So this key is same.
+
+31:51
+
+Now the question, okay, how?
+
+31:52
+
+So in the symmetric encryption, before starting the communication,
+
+31:57
+
+they exchange this key.
+
+32:00
+
+Okay.
+
+32:01
+
+They exchange this key.
+
+32:02
+
+In future, so this exchange happens only once.
+
+32:07
+
+Okay.
+
+32:09
+
+And in future, when they will communicate every time they will use A1 will, A will use the K1 and B
+
+32:16
+
+will use the K1.
+
+32:17
+
+That is a symmetric key cryptography.
+
+32:20
+
+Same key is used on the most side.
+
+32:23
+
+Now, in the asymmetric, it's like if A wants to communicate with the P,
+
+32:29
+
+so A has private key of A.
+
+32:31
+
+key of A, public key of A on the other side, private key of P or public key of B.
+
+32:41
+
+So suppose if A wants to send any message, what he will do?
+
+32:45
+
+He will encrypt the message using the public key of P.
+
+32:49
+
+Okay?
+
+32:50
+
+That public key means it is available publicly.
+
+32:53
+
+And this private key, that is, sorry, this is a public key.
+
+32:57
+
+So public key is publicly available just like an email.
+
+33:00
+
+like an email. Now he will send this message to the Bob. Bob can decrypt using
+
+33:07
+
+this private key. So always remember these keys like I am saying private key and public key.
+
+33:16
+
+So they are generated. There is a mechanism. If you have encrypted using this message,
+
+33:22
+
+sorry, encrypted using this message, then only you can decryptupt using this message.
+
+33:27
+
+So there is a key generation, public.
+
+33:30
+
+key generation. So they are generated in the pair. There is a mechanism. You can't randomly
+
+33:34
+
+select, okay, this is my public key and this is my private key. No. Just like an email. So
+
+33:40
+
+support if you want to send an email, so just like you will type email and internal mechanism,
+
+33:44
+
+it will decrypted and go to. So this is the basic mechanism. So you just remember in the
+
+33:49
+
+semantics, same keys used by communicating entities. In the asymmetric, different keys used
+
+33:56
+
+by the communicating entities.
+
+34:00
+
+Okay.
+
+34:04
+
+So till now, these things are clear to everyone.
+
+34:08
+
+Clear?
+
+34:12
+
+Clear?
+
+34:16
+
+Okay, if any point, you have any doubt, I am just don't worry, it's a to, to, I will discuss everything, but by, like, like, in a sequence on.
+
+34:30
+
+Okay, so another case is like session key.
+
+34:33
+
+So session key is a temporary key used for encryption data during a session key, discarded after the session in.
+
+34:40
+
+So, you know, when we perform the authentic case, and at that time I told you that
+
+34:45
+
+Alice sends a message to the Bob, Bob decryed the message, then Bob verifies that Bob sends the respond,
+
+34:52
+
+then Alice checks the arrestiness here of the message.
+
+34:56
+
+When they both agree, okay, that.
+
+35:00
+
+Alice's authentic bobbin, then they generate a session key.
+
+35:03
+
+So that session key is used for the encryption and decryption of the data.
+
+35:08
+
+Authentication is just for the verification of identities and aim of the authentication is to get this
+
+35:15
+
+session keys because this session key is unique for April.
+
+35:18
+
+For example, whenever you log in on the Facebook, so every time you enter your ID and password,
+
+35:25
+
+okay, and internally they verify you and they generate a,
+
+35:30
+
+session key and then whenever you like for one hour or maybe for 30 minute you use your
+
+35:35
+
+website you use the Facebook so that session key will be here once you log out and next time
+
+35:42
+
+when you will come and enter your ID and password then there will be another like different
+
+35:48
+
+session key okay now hasing so has keys are used to create a fingerprint
+
+35:54
+
+to check the data integrity I will I will also discuss this thing
+
+35:58
+
+key management involved like what is the key management so key management
+
+36:03
+
+involved generating sharing story and exchanging keys securely in short keys are
+
+36:09
+
+poor cryptogical so keys are very important in the cryptography okay so
+
+36:17
+
+just let us discuss the thing so what is hasing so hasing is you can say you can say
+
+36:26
+
+hashing is creating a unique fingerprint of data or you can say turning data into
+
+36:34
+
+fixed-size string which is unique to the data has example hasing a password
+
+36:40
+
+insure no one can see the actual password you have to remember one thing hasing is used
+
+36:47
+
+for the integrity protection or identifies that if they are there means
+
+36:56
+
+it is used to identify that is there any changes in the data so how it is used okay
+
+37:04
+
+so always remember the encryption and decryption algorithm and hashing they both are different
+
+37:11
+
+thing okay so encryption and decryption you can do various things like key experience okay you can say
+
+37:21
+
+integrity you can say authentication you can say authentication
+
+37:26
+
+have different things but using the hashing you can only do the integrity protection
+
+37:34
+
+how it happens like suppose alice and pop they shared key keyword and the password pw okay so what is
+
+37:48
+
+means alice what is that alice applies has so hashing is a creating a fingerband means it takes
+
+37:54
+
+variable length of input and provides the fifth size output okay that is a message
+
+38:00
+
+directed so if you will apply it will create something random and this m1 is set on the channel
+
+38:06
+
+where when bob received this endb one then what he does he also has the same password okay
+
+38:14
+
+so he will apply the has password and then we'll compute m astray and after computing he matches
+
+38:24
+
+m1 is matching with m shtick or not if they are matching then he believes that this message is sent by the only you can say that they are not doing they are just receiving the message okay and just they are verified so it is used to verify the integrity nothing else okay so hasing a creating a unique fingerprint what is asking is a creating a unique fingerprint what is a
+
+38:53
+
+of data another thing turning data into fixed size is still okay so this
+
+39:06
+
+is the main difference here we are not we are not we are not we don't need to perform that decryption
+
+39:11
+
+also by the encryption decryption like when we are using the because when we apply the suppose we are applying
+
+39:17
+
+the same key is used like alice and myself okay so alice may be right any
+
+39:23
+
+message a new thing and then he will encrypt using k1 this message hose and then it
+
+39:30
+
+comes to the support side and maybe bob side and bob decryps and get all this maybe suppose
+
+39:37
+
+any session for example maybe a less than j e1 p1 okay so he when he will decrypt so he will
+
+39:45
+
+get jd p1 and p1 but this is not possible with the hasin hasc is just for very fine things
+
+39:53
+
+okay it says password is for both the entities okay so one entity will apply the hash
+
+40:01
+
+on the password maybe m1 they will send and another entity has the same thing they will also apply
+
+40:07
+
+hash on the password then they will compare the receipt so this is basically used because
+
+40:13
+
+in in for example facebook or google so like user and server so server always saves the password in the
+
+40:22
+
+has form okay maybe i told you i think identity password so password in the has
+
+40:28
+
+form that's why user always sends the past or maybe sometimes they use some kind of salting and
+
+40:33
+
+papers and there are different kind of techniques for that okay so these are the thing
+
+40:52
+
+plane text then we apply the encryption we have encrypted text then we apply on the
+
+40:57
+
+decryption on the encrypted then we have the plain text however in the has seen uh we have plain text
+
+41:04
+
+we apply the hash function and then has text is forwarded on another side server also or like
+
+41:12
+
+another entity to the same thing he also have the plain text he applied the hash function then he
+
+41:16
+
+compares the computed as function with the received hash function
+
+41:22
+
+okay so for symmetric encryption you can see uh as i already discussed with you
+
+41:32
+
+like symmetric and type of symmetric cryptography same is used to lock and unlock okay so plain text
+
+41:39
+
+encryption algorithm so basically d s and aes they are not in use levels because they are if i will
+
+41:46
+
+teach you it will take like 10 10 hours for one so i'm not going to discuss just i'm just i'm
+
+41:52
+
+touching these things only so plain text then we have a secret key we apply then
+
+41:58
+
+we get the cypher text and the decryption i think i already discussed with you so this is a
+
+42:03
+
+symmetric key like encryption equation is like we have a message x that is encrypted now we have
+
+42:10
+
+a cypher text y during that encryption we have performed the encryption on why we get the encryption you can
+
+42:18
+
+say in the encryption original message is converted into secret message
+
+42:22
+
+message in the decryption secret facility can reconverted into original message.
+
+42:28
+
+encryption and decryption are inverse operation if the same key is used okay but if i am telling you okay
+
+42:36
+
+they use the same key so if they use the same key means if they will start communication
+
+42:44
+
+they need to exchange that secret key so important the key must be transmitted via secure channel between Alice and
+
+42:52
+
+of the secure channel can be realized with secure channels is either these keys are
+
+42:57
+
+manually installed uh installed on your device or they are trans they are transported to you okay
+
+43:06
+
+remember security is not only to protecting the communication system okay so that's a very
+
+43:13
+
+important thing so problem of secure communication is reduced to secure transmission and storage of key
+
+43:19
+
+maybe you have secured your communication your key and everything but your friend knows your
+
+43:24
+
+password from the mobile and he can get the case so that is a social engineering type of attack
+
+43:28
+
+so remember this so this is the first symmetric encryption
+
+43:34
+
+asymmetric encryption two keys public keys and private key always remember public keys for
+
+43:39
+
+the encryption like email id and private key your password so rs that is a very famous algorithm
+
+43:46
+
+but now in quantum computer scenario this r s is
+
+43:49
+
+is no more secure so people are not maybe in next after two or three still like most
+
+43:56
+
+of the crypto system uses the AES they don't use the RSA okay then uh it is like a working
+
+44:07
+
+like Sender it has a plane desk and then it encrypts the using public key then it gets the cipher
+
+44:13
+
+data then uses private key to equip the plate data in order to get the plain data in order to get
+
+44:19
+
+the system okay so there are two problems like okay one may ask sir what is the need like
+
+44:27
+
+why we are we have two types of algorithm okay so you should ask this question okay sir if
+
+44:36
+
+one type of algorithm provides the better security what is the need why we are using the second
+
+44:44
+
+type what is the can animal ten what is the problem why we need the second
+
+44:48
+
+the second type of algorithm.
+
+45:18
+
+Okay, anyone who can tell me? Okay. So, just I will tell me, so just I will tell you the things.
+
+45:48
+
+maybe you can have a look on this okay so symmetric encryption i told you that the first thing is
+
+45:56
+
+suppose if you are using the uh maybe symmetric encryption like a and b are communicating so what
+
+46:04
+
+is the first requirement for them secure channel how they will exchange the key so they need a secure channel
+
+46:11
+
+okay if there is no secure i'm talking about the symmetric key okay remember
+
+46:18
+
+We have like from NCN 2000 BC, okay, till 1977, okay? We have only symmetric encryption. We don't have, we didn't have the asymmetry. We, the Diffie, Hellman and Merkel, they gave the concept of public key in 1970. So before 19707, we don't, we didn't have the
+
+46:48
+
+asymmetric encryption. So there was a problem. Problem wise like secure channel, like if you want to communicate with any person that is setting on USA.
+
+46:58
+
+Nowadays you can communicate, communicate, maybe you can find some of your friend by calling and the other thing.
+
+47:04
+
+Earlier, they don't have any kind of option like secure. The another thing, key, number of keys are next. Why number of keys? Suppose there are three entities.
+
+47:18
+
+So a need to store the key that is shared with B and another that is shared with key.
+
+47:27
+
+So key will be different.
+
+47:29
+
+Suppose A is communicating with B, then key will be K1, A is communicating with C, key is same.
+
+47:35
+
+Maybe there is another one person like D, so that is a K3.
+
+47:39
+
+So you can say if A wants to communicate with C, he will communicate with K2.
+
+47:43
+
+A wants to communicate with D, he will communicate with D.
+
+47:47
+
+D and if K3 and if A wants to communicate with the B that is given.
+
+47:53
+
+So you can say if there are an user, so then they need an n minus 1 keys.
+
+48:02
+
+So they need to store how many keys and you can say there are 4 user.
+
+48:08
+
+So how many keys is 4 3 and n by 2.
+
+48:17
+
+Okay.
+
+48:25
+
+So how many two?
+
+48:27
+
+There are two things.
+
+48:28
+
+How many number of keys?
+
+48:29
+
+So A will store three keys.
+
+48:31
+
+P will also store.
+
+48:33
+
+If P is communicating, K1, K2, K3.
+
+48:38
+
+T will also communicating K1, max number of key.
+
+48:42
+
+Suppose they are.
+
+48:43
+
+So in that case they need to store and
+
+48:46
+
+n minus 1 keys and then n minus 1 by two key.
+
+48:53
+
+Always remember, maybe I will ask this question to you in your exam.
+
+48:57
+
+Be careful.
+
+48:59
+
+So just you can make a graph.
+
+49:01
+
+Like suppose how many keys are needed in the symmetric encryption and n minus 1.
+
+49:08
+
+Total number of keys.
+
+49:09
+
+Like suppose 4, support 10 people are communicating.
+
+49:13
+
+So max number of keys, 90.
+
+49:15
+
+90. Max number of key pair is 95. How to conclude the key pair and n minus 1 by 2.
+
+49:26
+
+So there was two kinds of problems. The first problem was this secure channel assumptions.
+
+49:35
+
+And the second problem was number of keys were there. However, in the asymmetric, in the asymmetric, suppose if in the
+
+49:45
+
+asymmetric if two persons are communicating with each other.
+
+49:50
+
+Okay.
+
+49:51
+
+So in the case of asymmetric, if A, B and C.
+
+49:54
+
+So what A will store?
+
+49:57
+
+Private key of A, public key of A, private key of B,
+
+50:03
+
+public key of A, sorry, private key of C, public key.
+
+50:09
+
+You can say, suppose there is a D, so what he will store?
+
+50:14
+
+Private key of B.
+
+50:15
+
+D and public key of it.
+
+50:17
+
+However, if D wants to communicate, so D will use the public key of it.
+
+50:23
+
+If D wants to communicate, D will use the private,
+
+50:26
+
+public key, and if you want to communicate, so you will use.
+
+50:29
+
+So you can say in the asymmetric, user only stored two keys.
+
+50:34
+
+Okay, so if there are any users,
+
+50:39
+
+so total number of keys, two here.
+
+50:43
+
+However, in the semantics,
+
+50:44
+
+in the symmetric one and n minus one.
+
+50:48
+
+So you can say in the asymmetric key encryption,
+
+50:51
+
+we need very less key.
+
+50:53
+
+Suppose, for example, if there are 10 users,
+
+50:57
+
+so for the symmetric, they need 19.
+
+51:02
+
+Or for the asymmetric, they need only 20.
+
+51:07
+
+Okay?
+
+51:10
+
+For the asymmetric.
+
+51:12
+
+So that's why this asymmetric,
+
+51:13
+
+This asymmetric key cryptos system was designed in 1977.
+
+51:18
+
+Then in 1988, Driver, Samir and Adiv,
+
+51:21
+
+the first concept was given by the Diff,
+
+51:24
+
+Diffie, Helmand and Merkel.
+
+51:26
+
+In 1980, 1970, this RSA was designed
+
+51:30
+
+that is a public key encryption and decretion approach.
+
+51:35
+
+I hope it is clear to everyone.
+
+51:37
+
+If not, just let me know.
+
+51:40
+
+Then I will move further.
+
+51:43
+
+If you are having any doubt, please let you know till now.
+
+52:13
+
+So, wait, I will tell you how to compute.
+
+52:17
+
+In the asymmetric key, so in the asymmetric key, suppose if A, A, B and C, so A will, what A will
+
+52:27
+
+store?
+
+52:28
+
+A will store public key of A and private key.
+
+52:32
+
+For example, if you want to communicate with me, if you want to communicate with me, then you need to
+
+52:40
+
+get my email ID, but you will not store my email ID.
+
+52:42
+
+But you will not store my email.
+
+52:43
+
+email ID into your database. You will just visit the IAT Monday website, any authentic sword.
+
+52:49
+
+Okay.
+
+52:52
+
+And then you will take my email ID and then you will send a message to me.
+
+52:58
+
+Okay.
+
+52:59
+
+You are not...
+
+53:01
+
+It means storing my...
+
+53:03
+
+But in the symmetric encryption, suppose I am communicating.
+
+53:05
+
+So we will have a secure channel.
+
+53:07
+
+Then we will exchange a key.
+
+53:09
+
+So suppose I say, okay, you have to use this K1.
+
+53:12
+
+Now.
+
+53:13
+
+your friend another friend wants to communicate with you will communicate so you will like you will say okay the keys k2 so you will store two keys k1 k2
+
+53:21
+
+similarly there are friends to you will store n minus one keys in your database
+
+53:27
+
+but in the asymmetric you don't need to store anything just your public and private because
+
+53:33
+
+when anyone sends you message you can decry the message in your private key
+
+53:38
+
+the first thing is clear who is this how to compute the symmetry
+
+53:43
+
+key uh narrase ready narrase is it's very simple uh so just just this figure p you can say in the
+
+53:54
+
+figure p u you are saying uh that user one only need public key of one secret key of one user four
+
+54:01
+
+rate okay so suppose user two wants to communicate with user one so what he will do he will take the
+
+54:06
+
+public key of care so he will store only two so there are four user one user one user store the
+
+54:13
+
+so 4 multiplies 2 means and 2 n means 2 n means to 1 user if there are an user 2 end keys
+
+54:23
+
+okay so it's clear then i will move further okay then the next question is can you uh
+
+54:31
+
+explain difference between symmetric and i think i have explained in the symmetric this figure a
+
+54:38
+
+you can see in the symmetric uh you you can see in the symmetric like if user 2 wants to
+
+54:43
+
+2 wants to communicate with user 1 so he will use the k1 2 that is shared between user 1 and user 2
+
+54:50
+
+okay means same keys used for encryption and decryption however in this if user in figure b
+
+54:56
+
+if user want to communicate with user 2 and user 1 in that case user 2 will encrypt the message
+
+55:02
+
+using public key of user 1 when user 1 receive he will use his secret key to decryp the message
+
+55:10
+
+so for encryption decryption decryption
+
+55:13
+
+that is symmetric for encryption and decryption different keys you that is asymmetric
+
+55:18
+
+you that is asymmetric go see it's clear uh sir uh what is the sir we have encrypted data but
+
+55:31
+
+could not encrypt what happened what is this sheker we have encrypted data but could not decrypt
+
+55:40
+
+So if you are not able to decrypt, means to say you don't, you are not an estimate user, you don't have the original key for that.
+
+55:47
+
+If you have a key, you can easily decrypt that message.
+
+55:52
+
+No, in the asymmetric, we have used the different key.
+
+55:57
+
+In the symmetric one, I'm just, maybe you are, you are, I think you are not active during what I was discussing the things.
+
+56:05
+
+So if that, this is for symmetric, if two persons are communicators,
+
+56:10
+
+they will use the same key for encryption and decry.
+
+56:14
+
+In the asymmetry, if two persons are communicating, so they have the private key of A, public key of A,
+
+56:22
+
+and the B have the private key of B and then public key of B.
+
+56:26
+
+Suppose A sends any message, A will decrypt using public key of B, when we receive, he will decrypt.
+
+56:34
+
+Okay, this is the matter.
+
+56:34
+
+For example, this is your email ID, email of A and then password.
+
+56:40
+
+and email of B, then password.
+
+56:43
+
+So password is a private key.
+
+56:46
+
+See what? It's clear?
+
+56:50
+
+Good.
+
+56:54
+
+Okay, so I'm going next.
+
+57:01
+
+Okay.
+
+57:04
+
+So now, what is distra signature?
+
+57:07
+
+You all are aware with this.
+
+57:08
+
+I think you know,
+
+57:10
+
+digital signature. These terms are very popular. So digital signature is like a handwritten
+
+57:15
+
+signature, but in the digital form, okay? It's a handwritten signature, but in the ensure that the
+
+57:22
+
+message has not been altered and that the sender who is they claim to give. Okay. So how
+
+57:28
+
+it works? Signed with a private key, verified with public case. So digital signature like
+
+57:33
+
+is your original signature. Okay, you sign any person was to
+
+57:39
+
+verified. So suppose if emissar is there, so okay, what he will do? He has hello.
+
+57:46
+
+So he will use private key for sign. Okay. And he will sign this message.
+
+58:02
+
+And this signed message will transfer whenever receiver receive. So receiver will verify. So receiver will verify.
+
+58:09
+
+He has the public key. So he will verify using the public key. So remember, in the encryption and decryption, okay, this public key used for encryption.
+
+58:26
+
+And private key is used for decryption. However, in signature,
+
+58:39
+
+Private key is used for sign sign and public key is used for verification.
+
+58:49
+
+Okay, sign means he will sign the tips and another side will go by using the public key, he can verify this.
+
+59:01
+
+Okay. So now the next question is, okay, what are the cryptographic applications where these algorithms are used?
+
+59:09
+
+Okay. So basically these algorithms are used in secure communication like email,
+
+59:15
+
+messaging apps, online banking and e-commerce, digital signature, and VPN virtual private networks.
+
+59:24
+
+So these algorithms are used in this scenarios.
+
+59:28
+
+Okay, so you may say where we will like email communication, online banking and e-commerce, digital signature and the virtual private VPN.
+
+59:39
+
+The next question is there are another like blockchain and cryptocurrencies,
+
+59:46
+
+password protection and authentication, file and disk encryption, secure software and code signing, secure cloud.
+
+59:54
+
+So these are some applications where these algorithms like cryptography is used.
+
+59:58
+
+Okay, so I think I have covered some of the cryptography, what is how to do encryption, how to do the decryption, what is symmetric encryption, what is symmetric encryption, what is asymmetric encryption, what is has seen, what is distance signature.
+
+1:0:08
+
+digital signature.
+
+1:0:09
+
+Now we will see what are the cryptanalysis or you can say cryptanalysis is what is?
+
+1:0:15
+
+Breaking the secret writing.
+
+1:0:19
+
+Okay.
+
+1:0:20
+
+So suppose if I say, okay, if I am saying that Alice and Bob both are communicated.
+
+1:0:38
+
+Alice and Bob
+
+1:0:41
+
+Alice and Bob are communicating.
+
+1:0:45
+
+They are sending any message to each other.
+
+1:0:49
+
+But in between Eve is there.
+
+1:0:52
+
+Eve is an attacker.
+
+1:0:55
+
+Okay?
+
+1:0:56
+
+So Eve is in between Alice and Bob.
+
+1:0:59
+
+So what he will do?
+
+1:1:00
+
+He will capture the message.
+
+1:1:03
+
+But he cannot see the message.
+
+1:1:05
+
+Why?
+
+1:1:06
+
+Message is in secret.
+
+1:1:07
+
+code.
+
+1:1:09
+
+So if you want to decrypt, he should have the key.
+
+1:1:13
+
+And it is not possible because this key is shared between the Edison Bob only.
+
+1:1:18
+
+So he will try to break this secret code using these three, classical implementation and social theory.
+
+1:1:28
+
+Classical means mathematical analysis.
+
+1:1:31
+
+So he will try to get the secret key because if he knows the key, he can easily decrypt.
+
+1:1:36
+
+or a brute force approach.
+
+1:1:39
+
+Another one is like implementation and then social engineering.
+
+1:1:44
+
+Okay.
+
+1:1:45
+
+So these are the three things.
+
+1:1:47
+
+How classical means mathematical, he may try to break the math.
+
+1:1:52
+
+Brood force attack, I will tell you what is brute force attack.
+
+1:1:55
+
+Then implementation and social engineering.
+
+1:1:59
+
+Okay.
+
+1:2:00
+
+So.
+
+1:2:01
+
+So.
+
+1:2:05
+
+So why do we need the scriptances?
+
+1:2:15
+
+There is no mathematical proof of security for any practical cipher.
+
+1:2:20
+
+The only way to secure assurance that a cipher is secure.
+
+1:2:25
+
+There is a Kirkok principle which says,
+
+1:2:29
+
+design a crypto system in such a way if attacker knows the cryptographic algorithm.
+
+1:2:34
+
+rhythm and he didn't know or he doesn't know the cryptographic key.
+
+1:2:41
+
+In that case, he will not be able to be able to be able to be.
+
+1:2:43
+
+It means publicize the cryptographic algorithm.
+
+1:2:46
+
+Security depends on the secret key.
+
+1:2:58
+
+Classical, classical mean mathematical analysis, mathematical analysis is a kind of thing.
+
+1:3:02
+
+Maybe he tries to break the...
+
+1:3:04
+
+mathematical functions. So mathematical, like if you are using the key, so he used some kind
+
+1:3:11
+
+of CRT, Chinese, the theorem and other things to get this. However, the brute force attacks
+
+1:3:16
+
+suppose if A and B are communicating with each other, they are using the K1, K1. So the size
+
+1:3:23
+
+of the K1 is 56 between me.
+
+1:3:26
+
+So the attacker need 2K power 56. So he will generate the 2K power 56. So he will generate the 2K power
+
+1:3:33
+
+56 combination of keys and then he will try one by one like he will what he will do he
+
+1:3:40
+
+will capture suppose this message m1 and m1 is decrypted by encrypted or decrypted by
+
+1:3:46
+
+k1 okay so in that case he will generate two key power 56 I think there are lots of
+
+1:3:55
+
+things nowadays we have a like machines they they may do within like five days earlier like
+
+1:4:03
+
+we don't have the like high processing machines so it takes like lots of time maybe not five
+
+1:4:08
+
+day maybe one month okay then he will try one by one he will try one by one he will try one by one
+
+1:4:16
+
+one by one okay so that's why fruit force like he tries every possible key combination
+
+1:4:26
+
+implementation try to extract key through reverse engineering or power measurement for banking
+
+1:4:30
+
+suppose if you are entering your ATM card pin okay so attacker will not see your
+
+1:4:39
+
+ATM card pin attacker will see the light of the room or you can say power consumption
+
+1:4:48
+
+and using the power consumption analysis attacker can recover your ATM pin so it is not possible by
+
+1:4:59
+
+normal hackers only the trained or you can see are in an excellent hackers can do only
+
+1:5:06
+
+social engineering is like like your friends know your password or you have opened your social media
+
+1:5:13
+
+account in your uh friends laptop and you forget to log out and he knows and he knows that you
+
+1:5:20
+
+haven't log out and then he can he can see your password he can do everything so that is a social
+
+1:5:29
+
+I think these things are covered maybe I will ask a few questions like the first part.
+
+1:5:40
+
+Digital signature, yes you are right.
+
+1:5:46
+
+Digital signature used in the Adharka.
+
+1:5:48
+
+Now I'm going to ask you few questions.
+
+1:5:53
+
+If you have any doubt, let me know.
+
+1:5:58
+
+Otherwise, I will.
+
+1:5:59
+
+ask some question and then we will move forward how to design what we have learned now how to
+
+1:6:04
+
+design the protocols like how to send the messages like any how can any send some masses and how to
+
+1:6:11
+
+design what are the things we need to be very like we need to take up precautions for that so we will
+
+1:6:18
+
+see some question to you so if you are having any doubt till now please ask me
+
+1:6:29
+
+You know,
+
+1:6:59
+
+Thank you.
+
+1:7:01
+
+Thank you.
+
+1:7:31
+
+Okay, so you don't have any doubts, then let me know.
+
+1:7:50
+
+If Alice encrypts a message with Bob's public key, what security property is achieved?
+
+1:8:01
+
+Who can answer? Just let me know if you are, you can answer or not.
+
+1:8:31
+
+Any other person?
+
+1:8:38
+
+So why?
+
+1:8:41
+
+So, Y, A, what is the reason?
+
+1:9:00
+
+What is the reason?
+
+1:9:01
+
+Yeah.
+
+1:9:18
+
+So which of the property it ensures?
+
+1:9:31
+
+I ask if Alice encrypts a message with Bob, what security property is achieved?
+
+1:9:40
+
+Confidentiality, authentication, integrity and non-repidation.
+
+1:9:48
+
+Just read the question.
+
+1:9:54
+
+I'm not asking, I'm just asking, Alice encrypt the message.
+
+1:10:00
+
+encrypt the message. So if encrypted message goes on the channel, what security properties are insured?
+
+1:10:07
+
+Confidentiality? Why confidentiality? Because if Alice sends a message, because if Alice has sent a message, not
+
+1:10:30
+
+Now if if is in between, if cannot do this.
+
+1:10:34
+
+The answer is A and B both.
+
+1:10:40
+
+If cannot see the actual message because it is decrypted also.
+
+1:10:44
+
+If cannot modify that message.
+
+1:10:49
+
+Am I correct or not?
+
+1:10:56
+
+Just ask the question.
+
+1:10:58
+
+So that discussion will be more clear.
+
+1:11:00
+
+we can discuss the things. The thing is, correct answer is confidentiality, not the
+
+1:11:09
+
+if Alice encrypt, just read the, if Alice encrypt the message, then means confidential. Now you
+
+1:11:15
+
+will also. Maybe if can modify. How you can modify? If doesn't know the message,
+
+1:11:21
+
+if can create a forged message. Okay. So you can create a force message. That's why integrity is not.
+
+1:11:30
+
+correct answer.
+
+1:11:31
+
+Because you know my public is.
+
+1:11:35
+
+Suppose, Onkar is there, Ankar sent an email to me.
+
+1:11:38
+
+You cannot see the email.
+
+1:11:40
+
+But you, maybe you can do one thing, you can create same kind of email.
+
+1:11:45
+
+Maybe you can change, oh, is a small N is a capital, some similar email idea and can send to me.
+
+1:11:51
+
+But the message will be different.
+
+1:11:53
+
+So integrity means that assures that this message is coming from the Alice.
+
+1:11:59
+
+But in this message is coming from the N is.
+
+1:12:00
+
+encryption, the public encryption, because just he sends a message, Bob will decrypt this message, so he will get the thing.
+
+1:12:07
+
+But it doesn't ensure that this message is coming from Alice.
+
+1:12:11
+
+So that's why I am just what asked, read the question.
+
+1:12:18
+
+I'm not asking, Alice sends any message to the Bob, then Bob what sent.
+
+1:12:22
+
+I'm just asking, just simple thing.
+
+1:12:25
+
+So maybe just.
+
+1:12:30
+
+So suppose this is the Alice, okay, and this is the Bob.
+
+1:12:34
+
+This is the public.
+
+1:12:36
+
+You can see my screen.
+
+1:12:39
+
+Okay.
+
+1:12:40
+
+So public key of A and then private key of A.
+
+1:12:45
+
+Public key of B and then private key of.
+
+1:12:48
+
+So suppose Alice wants to send T1, M1, and P.
+
+1:12:53
+
+And he will encrypt using the public key of P.
+
+1:12:56
+
+And he will send.
+
+1:12:58
+
+Now if you receive this, maybe not.
+
+1:12:59
+
+this, maybe now it is, you can say maybe Z1, some message.
+
+1:13:03
+
+If you receive this Z1, he will not able to get this.
+
+1:13:06
+
+That is a confidential.
+
+1:13:08
+
+But if you can do one thing, because if they generate some forged
+
+1:13:12
+
+D1 , and can send you the book.
+
+1:13:18
+
+Because this public is available, my email is available everywhere.
+
+1:13:22
+
+You can send me, your friend can send me and you can send me
+
+1:13:25
+
+until and unless,
+
+1:13:27
+
+okay, until and unless,
+
+1:13:28
+
+until and unless you use the any kind of hashy or any kind of digital signature.
+
+1:13:35
+
+Suppose this T1 is shared between Alice and Bob.
+
+1:13:41
+
+Okay.
+
+1:13:42
+
+And now Alice compute has of T1 equal to Mule, means T2 and then it sends the T2.
+
+1:13:50
+
+This message goes to the Bob.
+
+1:13:52
+
+Bob decrypt this message, all thing, and then Bob has T1 and then Bob applies the T1 like T2.
+
+1:13:58
+
+then matches.
+
+1:14:00
+
+Then it ensures that confidentiality and integrity.
+
+1:14:04
+
+B is not a correct answer.
+
+1:14:07
+
+My answer is only a confidentiality.
+
+1:14:10
+
+Just read the message.
+
+1:14:12
+
+I am saying just he encrypt the message.
+
+1:14:14
+
+I didn't say anything.
+
+1:14:16
+
+Like he encrypt the message, he includes the message,
+
+1:14:18
+
+he include these things in the message.
+
+1:14:20
+
+If I say he encrypts the message and also he sends a hast credential,
+
+1:14:27
+
+credential, then you can see it.
+
+1:14:31
+
+Yes, only A is the correct answer.
+
+1:14:33
+
+I think, just listen carefully.
+
+1:14:36
+
+Only A is the correct answer for it.
+
+1:14:39
+
+Authentication, I'm not talking about anything.
+
+1:14:42
+
+Integrity, we are not sure.
+
+1:14:44
+
+Because I didn't, just I ask you, okay, simply, simple things.
+
+1:14:49
+
+Clear to everyone.
+
+1:14:57
+
+Okay, so now the next question, let me check.
+
+1:15:02
+
+What happens if the attacker gets the asymmetric key,
+
+1:15:09
+
+private key in asymmetric system.
+
+1:15:18
+
+I think it's very simple.
+
+1:15:27
+
+That's what I'm
+
+1:15:57
+
+You know,
+
+1:16:27
+
+You know,
+
+1:16:57
+
+Yes,
+
+1:17:04
+
+Yes,
+
+1:17:06
+
+I will leave
+
+1:17:10
+
+I think I was muted.
+
+1:17:25
+
+I was muted.
+
+1:17:26
+
+I was muted.
+
+1:17:27
+
+that if you have my email ID's password, so you can open all my email
+
+1:17:32
+
+IDs.
+
+1:17:33
+
+That's what I ask.
+
+1:17:35
+
+Okay?
+
+1:17:36
+
+The thing is that for encrypted, they have used the public key for encryption.
+
+1:17:41
+
+For encryption, they have used the public key, but you can decrypt, attacker can decrypt
+
+1:17:46
+
+all the message if she has or he or she has the private key.
+
+1:17:50
+
+Okay, so I think now it's clear to everyone.
+
+1:17:52
+
+So I will move on the protocol section something new thing.
+
+1:17:56
+
+He, related to them, but something new.
+
+1:17:59
+
+So maybe I will take a 10 to 12 minute break, then we will meet again for next one hour.
+
+1:18:26
+
+You know,
+
+1:18:28
+
+You know,
+
+1:18:58
+
+You know,
+
+1:19:28
+
+I'm
+
+1:19:58
+
+I'm
+
+1:20:28
+
+I'm
+
+1:20:58
+
+I'm
+
+1:21:28
+
+You
+
+1:21:58
+
+You
+
+1:22:00
+
+I'm
+
+1:22:02
+
+I'm
+
+1:22:04
+
+I'm
+
+1:22:06
+
+I'm
+
+1:22:08
+
+I'm
+
+1:22:10
+
+Thank you.
+
+1:22:12
+
+Thank you.
+
+1:22:42
+
+Thank you.
+
+1:23:12
+
+Thank you.
+
+1:23:42
+
+Thank you.
+
+1:24:12
+
+Thank you.
+
+1:24:42
+
+Thank you.
+
+1:25:12
+
+Thank you.
+
+1:25:42
+
+Thank you
+
+1:26:12
+
+Thank you
+
+1:26:42
+
+Thank you
+
+1:26:44
+
+Thank you
+
+1:26:46
+
+Thank you
+
+1:26:48
+
+Thank you
+
+1:26:50
+
+Thank you
+
+1:26:52
+
+Thank you
+
+1:26:54
+
+Thank you
+
+1:26:56
+
+Thank you
+
+1:26:58
+
+Thank you
+
+1:27:00
+
+Thank you
+
+1:27:02
+
+Thank you.
+
+1:27:04
+
+Thank you.
+
+1:27:34
+
+Thank you.
+
+1:28:04
+
+Thank you.
+
+1:28:34
+
+Thank you.
+
+1:29:04
+
+Thank you.
+
+1:29:34
+
+Thank you.
+
+1:30:04
+
+Thank you.
+
+1:30:34
+
+Thank you
+
+1:31:04
+
+Thank you
+
+1:31:34
+
+Thank you
+
+1:31:36
+
+Thank you
+
+1:31:38
+
+Thank you
+
+1:31:40
+
+Thank you
+
+1:31:42
+
+Thank you
+
+1:31:44
+
+Thank you
+
+1:31:46
+
+Thank you
+
+1:31:48
+
+Thank you
+
+1:31:50
+
+Thank you
+
+1:31:52
+
+Thank you
+
+1:31:54
+
+Thank you.
+
+1:31:56
+
+Thank you.
+
+1:32:26
+
+Okay. So now I will discuss how to design the protocol. So before discussing the things, I will discuss, I will discuss.
+
+1:32:56
+
+Like something I think I had already discussed these things with you.
+
+1:33:01
+
+Just a quick recap to you.
+
+1:33:04
+
+So before we come to the fifth generation, there have been several generation past.
+
+1:33:13
+
+The different technologies can be best compared with the different steps we have all undergone in our life.
+
+1:33:19
+
+We started to crawl in 1G, to do our first steps in 2G, to walk around,
+
+1:33:26
+
+in 3G and to split in 4G.
+
+1:33:29
+
+Besides that, we have the 5G in which we drive and 6G in which we are flying.
+
+1:33:36
+
+Okay.
+
+1:33:37
+
+So in 1980, we had 1G, we can only do the analog-wise, means call.
+
+1:33:44
+
+In 1990, we had 2G, that is digital voice plus you can send the data messages.
+
+1:33:51
+
+In mobile 3G, we have a mobile broadband.
+
+1:33:55
+
+In 4G, we have a mobile broadband.
+
+1:33:56
+
+faster and better and now in the 5G we have more better and we are working for 6G.
+
+1:34:04
+
+Okay, so. So 1G is limited to the vice call. Okay. So wise call, wise services means analog
+
+1:34:18
+
+communication with respect to security, no explicit security measures because of two reasons,
+
+1:34:26
+
+not too easy to do on analog communication and secondly security was not popular outside military world okay so earlier when we have only like landline falls at that time we were not
+
+1:34:39
+
+mainly concerned about the security and all we only in military things we were concerned also basically if you remember you had like a landline and that was connected through the wire not wireless okay so as a consequence everything was
+
+1:34:56
+
+open. So in the, we can say in the in the one G, like everything was open leading to all type of
+
+1:35:02
+
+possible attacks. If dropping, data privacy breaches, authentication issue, everything you can imagine. Okay. Okay. The good thing is,
+
+1:35:11
+
+like we are lucky that the hackers were not so active at that time. Nowadays, hackers are very active and they can, they can get the
+
+1:35:20
+
+everything that is on wireless chat.
+
+1:35:26
+
+So the 2G system, so in the 90s, 2G was developed.
+
+1:35:32
+
+Now for the first time there was digital communication before that we had only analog communication.
+
+1:35:40
+
+So now it is the first time there was a digital communication that GSM or you can say global
+
+1:35:46
+
+system for mobile communication become the most widespread use standard.
+
+1:35:52
+
+So you remember 2G GSM and CDMA reliance.
+
+1:35:55
+
+I think maybe you born in 90s, so you remember during the 2008, 7, so I use this kind of mobile phones. However, there was still severe issue. Okay. So the thing was like only network operator was able to verify the authentication. In that case also, we started considering the security, but not fully. So also you can say 2G was also not
+
+1:36:25
+
+secure, there was a different kind of attack, weak, encryption, traceability, vulnerability
+
+1:36:30
+
+of TOS, no upgrade for security possible. Okay? So I will tell you that traceability attack is a very
+
+1:36:39
+
+interesting thing. Okay, there was like a very big issue in 4G. So that's why traceability attack was
+
+1:36:47
+
+possible and it was not detected. You know, one of the Indian, like, I remember, if I'm able to
+
+1:36:55
+
+correctly recall. I think in 2000 somewhere there was some some person, maybe
+
+1:37:04
+
+vice president or prime minister. So Chinese hacker used that approaches. So I will
+
+1:37:13
+
+also discuss. I will tell you like how they use the stressability of user attack. In the
+
+1:37:20
+
+3G, like around 2000, 3G came on the market. If I am
+
+1:37:24
+
+say these are the European records, not the Indian. So, okay. For example, Europeans are using the 3G from 2019, but in India, we just had started in the last year. Okay. So around 3G came on the market with highest data rates, then 2G, and limited video is too. So highest data rate means you can see the video without
+
+1:37:49
+
+buffering, like without betting or without offering. Okay, you can do the video.
+
+1:37:54
+
+calls possible there was a huge improvement in data rate compared to 2G. But
+
+1:38:00
+
+regi point like security point of view, first time they introduced the authentication and key agreement
+
+1:38:10
+
+means the whatever the communication will takes place, they use some security mechanism to insure
+
+1:38:15
+
+the security. Okay. However some issue were still there due to weak encryption encryption
+
+1:38:24
+
+algorithm like MITM traceability attack also TOS remain an issue. Finally, cloning
+
+1:38:32
+
+of SIM card were a big issue at that time. This followed from the fact that the physical security
+
+1:38:38
+
+protection of the data which should be stored in a temper-proof memory. So SIM cloning, you know,
+
+1:38:46
+
+maybe anyone can remove your SIM from your mind. If you remember Nokia and Geraso. And also like
+
+1:38:53
+
+SIM cloning was there. There was some small chip that may be attached to the mobile
+
+1:38:57
+
+and anyone can listen to all communication. Still, it was for possible that session key generated
+
+1:39:04
+
+for one roaming network will valid for another. Okay? In 2010, we have the 4G or LTE long-term
+
+1:39:14
+
+evaluation, advanced network in which video streaming video calls becoming much more feasible
+
+1:39:20
+
+due to huge improvement in data.
+
+1:39:23
+
+4G supports the third generation partnership projects, that is a 3GPP, which is considered
+
+1:39:29
+
+as a consortium of six telecommunication like Japan, India, European, USA, okay?
+
+1:39:37
+
+And 3GPP is a collaboration between telecommunication standard organization that develops,
+
+1:39:46
+
+what to call it, a specification from mobile telecommunication.
+
+1:39:50
+
+remember, if a 5G is developed by the rules and regulations are given by the 3G
+
+1:39:55
+
+PP. 5G for 5G security protocol that is also developed by the 3GPP. This 3G is also
+
+1:40:02
+
+working for the 6G. So please remember this one. That is a third generation partnership project.
+
+1:40:10
+
+Okay. Overall, while 4G networks are not directly based on the 3G technology, they inherit and extend
+
+1:40:19
+
+the access security mechanism defined by 3GP.
+
+1:40:24
+
+One of the one of them is introduction of new like evil packet system like EPS similar to 5G but with some issue.
+
+1:40:33
+
+Actually the thing is that you can say somehow it was secure compared to the 3G but still it has some kind of attack like DOS and DDoS,
+
+1:40:42
+
+you see with ACA protocol terminated at only tower site that is a solving network not at the HF side.
+
+1:40:49
+
+In security history, we don't have any secure protocol for the DOS or D2S.
+
+1:40:58
+
+Remember this.
+
+1:40:59
+
+You can get like several papers, research publication, you can see, okay, we have provided, no.
+
+1:41:07
+
+We don't have a fully protection of the denial of service and denial of distributed denial of service attack.
+
+1:41:16
+
+Okay.
+
+1:41:17
+
+Okay, so archa is authentication key agreement protocol.
+
+1:41:22
+
+So that protocol when, just I told you, nah, that when Alice and Vogue wants to communicate.
+
+1:41:28
+
+So I will also explain this, what is ACA, how it is in 5 years.
+
+1:41:32
+
+So just remember, that is one thing, like it's a protocol that is used.
+
+1:41:37
+
+When Alice sends any message, so in crypt, that goes to the Bob, then Bob received, Bob decrypt,
+
+1:41:42
+
+Bob verifying.
+
+1:41:43
+
+So this is a kind of authentication and key agreement.
+
+1:41:47
+
+So first, they authenticate, then they generate the key.
+
+1:41:50
+
+That is a session key.
+
+1:41:51
+
+So that's why authentication and key agreement protocol.
+
+1:41:58
+
+Unilateral means only when you just send some message to the server, server verifies the authenticity.
+
+1:42:06
+
+Okay, you send the request, server verifies, then give the access.
+
+1:42:10
+
+User did not verify the authenticity.
+
+1:42:14
+
+Okay.
+
+1:42:15
+
+In reality.
+
+1:42:17
+
+Obviously, if authentication occurs, then both, not both.
+
+1:42:21
+
+All the communicating, suppose five persons are communicating with each other.
+
+1:42:24
+
+So first they will communicate with each other.
+
+1:42:27
+
+Okay.
+
+1:42:31
+
+Okay.
+
+1:42:33
+
+So.
+
+1:42:37
+
+Okay.
+
+1:42:37
+
+So I told you that in Chinese, how Chinese, there was Chinese, Chinese hackers.
+
+1:42:45
+
+So how they, like, like, Chinese, Chinese hackers.
+
+1:42:47
+
+there was a problem in this 4G ACA protocol.
+
+1:42:51
+
+So 4G ACA.
+
+1:42:55
+
+Okay.
+
+1:42:56
+
+So like what is the way of communication?
+
+1:42:58
+
+Like if user wants to communicate, that request goes to the serving networks from serving network to the home network, from home network to the respective home network, then serving network, then to the user.
+
+1:43:13
+
+And user has the mobile.
+
+1:43:16
+
+Okay.
+
+1:43:17
+
+Okay.
+
+1:43:18
+
+Okay.
+
+1:43:19
+
+Suppose this is Alice and this is this is wrong.
+
+1:43:30
+
+So when Alice sends any request is going to the serving network, home network,
+
+1:43:36
+
+from a chain, then S and then this.
+
+1:43:39
+
+And then, then it receives and then it replies.
+
+1:43:43
+
+Means if you are communicating with your friends, suppose this
+
+1:43:47
+
+Alice and Bob. They both are in IIT rule key. They both are in ITRoothe. Alice
+
+1:43:52
+
+was said, so it will go to the tower. This serving network is tower of IAT root key. And then home
+
+1:43:58
+
+network. Okay. Okay. So home network sees the home network checks whether this B, A wants
+
+1:44:08
+
+to communicate with the B. So B lies in the area, this serving network. If it is a, it lies on the
+
+1:44:16
+
+So there will be a signal to the B, then B will reply, then this replay go to the HN,
+
+1:44:23
+
+then HN will replay again to the SF, then X.
+
+1:44:26
+
+So this is the basic mechanism.
+
+1:44:28
+
+You know, what happened with this?
+
+1:44:30
+
+Suppose what is traceability attack?
+
+1:44:33
+
+Tressibility attack says that suppose this home network is in Himachalachal and this home network is
+
+1:44:41
+
+And this home network is Andhra Pradesh.
+
+1:44:44
+
+So what attacker does because attacker has all the information where the towers are installed, exact location.
+
+1:44:52
+
+Okay?
+
+1:44:53
+
+So in 40, there was problem like suppose you sets a request.
+
+1:44:59
+
+Okay?
+
+1:45:00
+
+This go to the serving mode network.
+
+1:45:02
+
+And you give any kinds of you can say false IP, that's IP directly goes to the HM and from the SM.
+
+1:45:13
+
+If the user lies in this range, this false IP may be created by you, and it is created based on your previous profiles.
+
+1:45:25
+
+If user lies, then S& says yes.
+
+1:45:28
+
+And he tries to connect, but he will not connect.
+
+1:45:31
+
+If it not, so if he says yes, then they came to know.
+
+1:45:35
+
+For example, in Andhapradesh, this tower is located near in any city.
+
+1:45:39
+
+So they came to know that this person, at least they try to identify this person.
+
+1:45:42
+
+to identify this person is in this area.
+
+1:45:45
+
+So this was a big weakness.
+
+1:45:48
+
+So Chinese hackers use this for many times to know the exact location of army man and this.
+
+1:45:55
+
+And after like some time there was a researcher, I can say, who identified this attack.
+
+1:46:01
+
+Then after we see, okay, the DRD's president or Israel chief, they were also like on radar.
+
+1:46:08
+
+And most of the Indian scientists or the army possible,
+
+1:46:12
+
+was on Rattah, they use this kind of attack, Chinese hackers use this kind of attack
+
+1:46:18
+
+to get the exact location.
+
+1:46:20
+
+They know where they are exactly.
+
+1:46:22
+
+They can't tell you the exact location, but they can identify the town or city based on your location.
+
+1:46:30
+
+So this is like around 2010.
+
+1:46:33
+
+It is a like great big breakthrough of the IoT, which are small constraint devices.
+
+1:46:40
+
+Okay, connected to the internet.
+
+1:46:42
+
+So now we start using the IoT device.
+
+1:46:44
+
+Before that, we were just using the while devices.
+
+1:46:47
+
+There were many advanced developments in different domains going from sensor to applications
+
+1:46:52
+
+and also it resulted to additional change.
+
+1:46:56
+
+So this is the 5G requirement why we need like autonomous driving, variable holograms
+
+1:47:04
+
+or you can say 4K, 8K videos, rooms, you all know.
+
+1:47:08
+
+Now the wars happens like two countries fight the war using the drones and drones play a vital role in like China, in India and Pakistan dispute, or you can say in Iraq and Iran and this Israel,
+
+1:47:25
+
+and Israel is also using the drone for another country, even Ukraine and Russia there.
+
+1:47:31
+
+So drone plays a very important role in defense sector and they are only operated, okay, all.
+
+1:47:37
+
+okay on 5G because 4G is not able to provide the bandwidth as required for these kind of applications.
+
+1:47:44
+
+Okay.
+
+1:47:46
+
+Why we like 5G enabled industry, digitalized and energy, manufacturing, public, healthcare, public transfer everywhere.
+
+1:47:55
+
+Okay, so we have just changed the 4G to 5G, UE, G node, PMM, S, okay.
+
+1:48:02
+
+So these are the I think I have discussed with you already by using the figures.
+
+1:48:06
+
+they are some technological pillars like SDL software, defined network, virtual, multi-access network slicing.
+
+1:48:13
+
+This is like attack.
+
+1:48:15
+
+This is a general like in 1G we had only physical eavesdropping and fraud.
+
+1:48:20
+
+In 2G we had spam, rugby station.
+
+1:48:24
+
+In the 3G we have virus, it's five wears, malicious cells.
+
+1:48:28
+
+In the 4G we have mobileware, APT, D2S.
+
+1:48:31
+
+In the 5G we are expecting cyberware.
+
+1:48:34
+
+So critical infrastructure.
+
+1:48:35
+
+critical infrastructure threats.
+
+1:48:37
+
+Okay.
+
+1:48:38
+
+So we can see still this 5G is like still vulnerable for mobile warfare attack, physical layer attack.
+
+1:48:49
+
+Maybe I can discuss this mobile wayfares like denial of service,
+
+1:48:53
+
+Portnake and advanced persistent threat can still pose a serious threat.
+
+1:48:58
+
+This attack aims to disturb services, compromise, network resource gain.
+
+1:49:04
+
+resource gain.
+
+1:49:05
+
+Physical layer attacks such as signal jamming, interference, eavesdropping, and running the middle attack
+
+1:49:11
+
+remain concerns.
+
+1:49:12
+
+Securing the physical layer is crucial to prevent unauthorized access.
+
+1:49:16
+
+Roaming frauds and IP hijack attacks, like while 5G is a security mechanism for roaming
+
+1:49:22
+
+and IP based communication, there is always a risk of fraudulent activities and IPA.
+
+1:49:28
+
+Just like I told you how the rough base station like involve the deployment of
+
+1:49:34
+
+So I think I have discussed this botnet multiple times during the computer network.
+
+1:49:41
+
+So board net, I will discuss, I will explain that D2S attack, then I will discuss the board net.
+
+1:49:46
+
+Okay, IMSI catcher, like this IMSI catcher, attack involves intercepting mobile phone traffic and tracking location.
+
+1:49:56
+
+Attacks via non-3GPP network, like the non-3GPP if you are connected using the Wi-Fi, Wi-Max and wireless mobile.
+
+1:50:04
+
+collegial network.
+
+1:50:05
+
+Okay, I think I have discussed these things in very detail to you today.
+
+1:50:12
+
+Data confidentiality, you know, entity authentication, you know.
+
+1:50:16
+
+I think you know these things.
+
+1:50:18
+
+Passive attack, where attacker, same is to only listen, the conversation, active attacks, attacker
+
+1:50:23
+
+modifies this communication.
+
+1:50:25
+
+Okay.
+
+1:50:26
+
+So this is the thing.
+
+1:50:29
+
+What is DDoS attack?
+
+1:50:32
+
+So DDoS attack.
+
+1:50:33
+
+So DDoS attack is
+
+1:50:34
+
+kind of attacker sets of multiple requests.
+
+1:50:37
+
+You can say attacker sends.
+
+1:50:41
+
+So in the D2S attack, this is the DDoS tag.
+
+1:50:44
+
+You can see attacker send multiple requests.
+
+1:50:48
+
+Okay?
+
+1:50:49
+
+By creating a pods.
+
+1:50:51
+
+Why?
+
+1:50:52
+
+Earlier what attacker does?
+
+1:50:53
+
+Like, suppose attacker, this is the server.
+
+1:50:55
+
+Attacker said different requests.
+
+1:50:57
+
+At a time, server will not able to respond to all requests.
+
+1:51:01
+
+There is a jamming situation.
+
+1:51:03
+
+So at like the searcher, what that, they identified one solution.
+
+1:51:08
+
+Suppose multiple requests are coming from same IP addresses, then they block those IP addresses.
+
+1:51:14
+
+Okay.
+
+1:51:15
+
+So for this, what attacker do?
+
+1:51:17
+
+Attacker creates different kinds of quadnet, virtual botnet, may be B1, B2, B3, B4,
+
+1:51:25
+
+and then they send multiple requests.
+
+1:51:27
+
+So whenever identified the server will block for one.
+
+1:51:31
+
+But at that time, the server will block for one.
+
+1:51:32
+
+time the P2 and B3 they will hit the server and server will not even restore.
+
+1:51:38
+
+Okay.
+
+1:51:39
+
+Importionation attack is like attackers impersonate or gives a loser to the other user that is
+
+1:51:47
+
+communicating with a genuine user.
+
+1:51:50
+
+The man in the middle attack you can say, if Alice and this is the Alice and this is the Bob
+
+1:51:56
+
+and this is the Alice, if they are communicating, any third person is setting in between and
+
+1:52:02
+
+he is modifying the messages.
+
+1:52:05
+
+Okay.
+
+1:52:06
+
+Replay attacks is if Ellis sends any message to the bar,
+
+1:52:10
+
+attacker captures and after that he sends,
+
+1:52:14
+
+later he sent, he sent replied this message.
+
+1:52:17
+
+So chosen Siphertext attack,
+
+1:52:19
+
+attackers aim is to capture the message and to get the original message.
+
+1:52:25
+
+Chosen Plaint-Tex attack is
+
+1:52:28
+
+attacker has various form slyphor text and then some other form of the message.
+
+1:52:31
+
+some other combination of plain text, he won't try to get the plain text of the exchange message.
+
+1:52:38
+
+Okay, so these are some type protection.
+
+1:52:40
+
+I have, I think I had already discussed these things in detail.
+
+1:52:50
+
+So now we will see a very important thing.
+
+1:52:53
+
+I believe that protocol design.
+
+1:52:57
+
+So why protocol design is important?
+
+1:53:00
+
+I think you all know.
+
+1:53:01
+
+That's WhatsApp says, Intuitive encryption.
+
+1:53:05
+
+Intuitive encryption means only if you are communicating with your friend,
+
+1:53:11
+
+so only you and your friend can see the information and can descend the information, not others.
+
+1:53:17
+
+So in order to offer the, or you know, to ensure the Intryption, what are the ways?
+
+1:53:24
+
+So these, there is a protocol.
+
+1:53:26
+
+This protocol are used to ensure the Intuit, secure,
+
+1:53:31
+
+doing encryption.
+
+1:53:32
+
+Okay.
+
+1:53:33
+
+So for example, basic steps in protocol design, like define assumptions, like if you want to design
+
+1:53:39
+
+the protocol, then these are the following steps.
+
+1:53:42
+
+So protocol are the set of rules that are performed to, that are performed for a specific task.
+
+1:53:53
+
+Okay.
+
+1:53:54
+
+So for that, we need to first define assumptions on attacker model, like which kind of cryptographic
+
+1:53:59
+
+algorithm we will use.
+
+1:54:00
+
+what are the possibilities, like what are the attacker capabilities we need to take them.
+
+1:54:06
+
+For example, you are building a home and during that you said, okay, you will keep the window here and we will use this kind of window.
+
+1:54:13
+
+There will be a door.
+
+1:54:15
+
+So everything, like a locker, there should be a locker.
+
+1:54:18
+
+So you define everything by taking the security measurement.
+
+1:54:22
+
+Then the next thing is like defined upfront required security features.
+
+1:54:26
+
+Then develop the protocol, then the evaluation.
+
+1:54:29
+
+the evaluate security extent and the evaluate performance.
+
+1:54:33
+
+Okay.
+
+1:54:39
+
+So how this protocol I've designed?
+
+1:54:42
+
+What is the problem with this?
+
+1:54:44
+
+So be careful.
+
+1:54:45
+
+Just give me next 15 minutes.
+
+1:54:47
+
+So these things will be more clear to you.
+
+1:54:50
+
+Okay.
+
+1:54:51
+
+So I will like I will tell to everyone, just give me 15 minutes.
+
+1:54:55
+
+I will explain these things.
+
+1:54:57
+
+And from now, I'm sure you will get to know.
+
+1:54:58
+
+you will get to know how to design a protocol, what is the means of security.
+
+1:55:02
+
+So suppose, okay, so suppose this is Alice and says Bob, he is Bob.
+
+1:55:12
+
+Now, suppose now the case, suppose Alice sends Hello I and Alice.
+
+1:55:17
+
+Alice says Bob, hello and Alice, it goes to the Bob.
+
+1:55:22
+
+Bob says, okay, prove your Alice, Alice sends a password.
+
+1:55:28
+
+Okay, then can anyone tell me what is the problem in this message?
+
+1:55:33
+
+Who can tell me?
+
+1:55:36
+
+What is the problem in this message?
+
+1:55:42
+
+Yes, anyone?
+
+1:55:56
+
+If anyone, suppose Alice send this message to the Bob.
+
+1:56:00
+
+Just hello I am Alice.
+
+1:56:02
+
+Bob says, okay, prove you are Alice.
+
+1:56:04
+
+Then Alice sends the password.
+
+1:56:06
+
+What is the problem?
+
+1:56:08
+
+Anyone?
+
+1:56:10
+
+Yes, anyone?
+
+1:56:12
+
+Yeah, just let me.
+
+1:56:19
+
+Password is in the plain text.
+
+1:56:22
+
+You are seeing?
+
+1:56:24
+
+Suppose when you are you,
+
+1:56:25
+
+When they both are communicating?
+
+1:56:28
+
+Okay?
+
+1:56:29
+
+So when they both are communicating with each other, Eve is in between.
+
+1:56:33
+
+All the communication which is taking place, it is in plain text.
+
+1:56:37
+
+It is in plain text.
+
+1:56:40
+
+Okay.
+
+1:56:41
+
+So Eve can get the secret.
+
+1:56:43
+
+Now, what Eve can do?
+
+1:56:46
+
+Eve can take this secret and then send to the Bob, and Bob will give access to the Eve.
+
+1:56:54
+
+Directly, yes.
+
+1:56:55
+
+Good.
+
+1:56:57
+
+Why only few people are answering this question?
+
+1:57:00
+
+This is a very genuine thing.
+
+1:57:01
+
+I think I have discussed multiple times.
+
+1:57:03
+
+Only few people have answered for this.
+
+1:57:07
+
+Okay?
+
+1:57:09
+
+It's not, if you're not getting, just let me know.
+
+1:57:13
+
+Just give me two minutes.
+
+1:57:25
+
+So now.
+
+1:57:53
+
+So now.
+
+1:57:55
+
+So which kind of attack is possible?
+
+1:57:58
+
+Replay attack and Bob replay.
+
+1:58:01
+
+Because attacker can get the secret, he may in future can replay.
+
+1:58:06
+
+So replay attack is possible.
+
+1:58:08
+
+Bob knows all password of Alice.
+
+1:58:10
+
+So it's clear to everyone.
+
+1:58:12
+
+Just let me know it's clear or not.
+
+1:58:16
+
+Okay.
+
+1:58:21
+
+So here, here you know,
+
+1:58:24
+
+Here you see there is an attack.
+
+1:58:27
+
+So then we, I am just discussing the things from very basic
+
+1:58:31
+
+so that you can get to know these things.
+
+1:58:33
+
+Okay.
+
+1:58:34
+
+Let's say, now what is doing?
+
+1:58:37
+
+Alice is sending.
+
+1:58:39
+
+You can say,
+
+1:58:42
+
+Alice is sending, I am I, Alice.
+
+1:58:46
+
+Then Bob says prove it.
+
+1:58:48
+
+So now Alice is not directly sending the secret.
+
+1:58:51
+
+What is doing?
+
+1:58:52
+
+He is applying the hash on something.
+
+1:58:53
+
+the hash on secret.
+
+1:58:55
+
+So suppose if there is an attacker, he captures the secret so he will not able to get them.
+
+1:59:03
+
+So do you think now it is secure or is there, do you think that there is also a problem?
+
+1:59:21
+
+So the problem is somehow it prevents the replay attack, you can see.
+
+1:59:31
+
+But the thing is that there is no freshness guarantee.
+
+1:59:37
+
+Why is not freshness guarantee?
+
+1:59:39
+
+Just just just be careful.
+
+1:59:41
+
+Okay.
+
+1:59:42
+
+You can say suppose if Alice sends has password, this is M1.
+
+1:59:48
+
+Next time then Alice will communicate.
+
+1:59:50
+
+Then he will communicate.
+
+1:59:51
+
+will again send this emblem.
+
+1:59:53
+
+So you can say this emblem and this emblem they are saying.
+
+1:59:58
+
+Alice is not using anything with this.
+
+2:0:02
+
+So if attacker Eve is in between this, he will capture this.
+
+2:0:06
+
+Maybe he can also replay.
+
+2:0:07
+
+So replay attack is also possible because we are not using anything
+
+2:0:12
+
+that says, okay, where Alice communicates.
+
+2:0:15
+
+Like maybe if they ask that time,
+
+2:0:17
+
+this was sent on 2nd January 430.
+
+2:0:20
+
+430, this message was sent on 6th August.
+
+2:0:24
+
+So if they have used any kind of time stamp, any kind of things, then it goes to the server,
+
+2:0:30
+
+then the server will keep to know, okay, I got okay, this is,
+
+2:0:34
+
+and he sent this message at that time, Bobbh sent this.
+
+2:0:38
+
+If they have not used anything, if they had a chance to perform the replay attack.
+
+2:0:50
+
+Okay, so these are the things that I was like saying to you.
+
+2:0:55
+
+Guaranteed freshness.
+
+2:1:00
+
+Guaranteed freshness and unique challenge should be for everywhere.
+
+2:1:07
+
+Okay.
+
+2:1:08
+
+Now says hello, I am Alice, prove it using NOS.
+
+2:1:13
+
+So suppose it sends some NOS because in the last they have the same problem.
+
+2:1:18
+
+What was the problem?
+
+2:1:19
+
+the problem was there. They were just applying the hash. They were not applying any kind of random number, any kind of time.
+
+2:1:27
+
+So nonsense are like fun time. They are kind of random number. They are used only once.
+
+2:1:33
+
+And they are, they assured that attacker cannot replay the message. But there is still a problem.
+
+2:1:40
+
+Problem is like, problem is like this nonsense is sent on the public channel.
+
+2:1:48
+
+public channel.
+
+2:1:49
+
+Okay.
+
+2:1:50
+
+So maybe attacker can modify this.
+
+2:1:53
+
+Now one may say, hello I am Alice, prove it using Nons, then he sends a P encrypted form.
+
+2:2:06
+
+So how can Alice also know that Bob is authentic?
+
+2:2:09
+
+So because this key.
+
+2:2:12
+
+Okay, so the another way is like Hello I am Alice with Nons N.
+
+2:2:16
+
+Thus, Alice sends, Bob sent this in encrypted form and then same message is sent by the this way.
+
+2:2:24
+
+This is okay.
+
+2:2:25
+
+So for me, this is not okay.
+
+2:2:27
+
+There is like a different kind of attack because there is only one-way protection.
+
+2:2:31
+
+For mutual authentication, Alice sends because this K is stored between both entities.
+
+2:2:36
+
+So it sends Hello, I am Alice with norms N.A.
+
+2:2:39
+
+Then he, in the second message Bob sends a new random number, this NB and this and this
+
+2:2:46
+
+and encrypts an answer to the Alice, then Alice sends the third message.
+
+2:2:52
+
+Still there is a problem because in this message, in the third message, they have not any kind of new thing.
+
+2:2:57
+
+So it says in every message, communicating entities should use something new thing.
+
+2:3:03
+
+Okay.
+
+2:3:06
+
+So why there is a problem if I am saying that there was no launch in the protocol?
+
+2:3:12
+
+So suppose I am attacker.
+
+2:3:15
+
+So what I will do?
+
+2:3:16
+
+Hello I am Alice with Nose N.A. He will send the encrypted message. I will use Hello I am Alice with Nones LB. This third, fourth.
+
+2:3:24
+
+Just we will do some kind of quiz thing and attacker can able to get the most of the thing.
+
+2:3:34
+
+Then mutual authentication is like one message. We will also send the identity because here if Nons are sending the Nons are already in public channel.
+
+2:3:45
+
+So we will set the name like Bob and Alice.
+
+2:3:49
+
+So somehow you can say a small check but as compared to the previous, now it is secure.
+
+2:3:57
+
+Now I told you that suppose Alice sends I am Alice with N.A.
+
+2:4:02
+
+It sends N.A.
+
+2:4:04
+
+Then Alice, then Bob encrypts Bob and N.A with NB.
+
+2:4:09
+
+Then it sends to the Alice and now Alice sends E.K. Alice and N.B.
+
+2:4:13
+
+And after mutual authentic.
+
+2:4:14
+
+Mutual authentication, they generate the SK, that is a combination of NA, NB and K.
+
+2:4:20
+
+Although N A and NV are available, K is not available on the channel.
+
+2:4:24
+
+And we believe that it is hard for the attacker to get this K.
+
+2:4:32
+
+Okay.
+
+2:4:33
+
+So this is the basic type of thing.
+
+2:4:35
+
+Now I will tell you something more interesting about the 5G.
+
+2:4:38
+
+This is the basic architecture of the 5G.
+
+2:4:41
+
+You know, I will tell you someone has asked what do you know.
+
+2:4:43
+
+has asked what do you mean by ARCA?
+
+2:4:46
+
+So in the 5G we have three entities, user equipment, serving network, home network, user equipment is just like your tower,
+
+2:4:52
+
+right our home network is database.
+
+2:4:54
+
+When you connect, then it goes to the home network, then the service network, from the serving network,
+
+2:5:00
+
+this goes to the home network, and then to the server network, then the home network.
+
+2:5:04
+
+Suppose if you want to use the internet, this whole process is you can say,
+
+2:5:10
+
+they computed every time.
+
+2:5:15
+
+Okay.
+
+2:5:16
+
+So you can see besides security monitoring and incident response, isolated specific attention has been going to the ACA protocol, which is the core in the authentication process.
+
+2:5:27
+
+Okay.
+
+2:5:28
+
+Now, what does the protocols look like?
+
+2:5:31
+
+So these are the some description, okay, how the entities will work together, how these entities will work together, how these entities will.
+
+2:5:38
+
+So these are the something.
+
+2:5:39
+
+This is the basic architecture that is designed by the 3GPP and this is my own design.
+
+2:5:44
+
+I have taken from them.
+
+2:5:46
+
+This is the protocol for the 5G ACA that is designed by the 3GPP.
+
+2:5:53
+
+So I am not going in detail.
+
+2:5:55
+
+So it has some kind of attack.
+
+2:5:58
+
+So after that, my foreign collaborator, Professor Anne Brecker,
+
+2:6:03
+
+so she gave this kind of protocol in 2019, in 2021, I think.
+
+2:6:08
+
+I think I have not included that thing in the paper.
+
+2:6:12
+
+Okay, just just, just read, wait for me.
+
+2:6:19
+
+Someone has disconnected?
+
+2:6:38
+
+Wait, just wait, wait, wait.
+
+2:6:45
+
+Okay, so something has to see here.
+
+2:7:02
+
+Okay, so something has occurred.
+
+2:7:05
+
+We are discussing the protocol.
+
+2:7:07
+
+So this is the 5G archa protocol.
+
+2:7:10
+
+5G authentication is agreement protocol.
+
+2:7:13
+
+So you can see whenever user wants to be the user has the key identity sequence number and public key of HR.
+
+2:7:26
+
+Whenever he wants to communicate, he encrypts one message, he includes his identity
+
+2:7:31
+
+random number and encrypts using the public key of home network.
+
+2:7:36
+
+This message goes to this survey network, tower, tower forwards.
+
+2:7:42
+
+Then this is applied by the home network.
+
+2:7:46
+
+He encrypt the message.
+
+2:7:48
+
+He gets your SUBI.
+
+2:7:50
+
+In the 5G, it is called a subscription permanent identifier.
+
+2:7:54
+
+However, in the 4G it was your IMSI number that police used to trace like criminals.
+
+2:8:02
+
+Okay, then he compute some kind of responses.
+
+2:8:05
+
+Then it sends.
+
+2:8:06
+
+Then this is the 5G occur.
+
+2:8:08
+
+So this process, like whenever you use the 5G, you connect with your friend, this whole process is applied.
+
+2:8:16
+
+The thing is that there is some attack on this protocol.
+
+2:8:20
+
+So, attack is there is a different kind of problems in this protocol.
+
+2:8:28
+
+So, Professor Ian Bracken from VUB and I, with me, next,
+
+2:8:36
+
+we have published one of the paper so this is like another protocol type of thing that is secure and we have also written this through the 3GPP that your protocol has attacked our
+
+2:8:48
+
+this paper is already published to you if you are interested this kind of work you can meet me and you can email me so we can do
+
+2:8:58
+
+so maybe for this I'm done maybe I will ask few questions related to do
+
+2:9:04
+
+If you are having any questions, please ask, otherwise I will ask you some questions to you.
+
+2:9:34
+
+S.U.P.I.I.I.
+
+2:10:04
+
+permanent identifier and SUCI is an encrypted form of SUPI.
+
+2:10:10
+
+Okay.
+
+2:10:11
+
+Zero click attack, I don't know, I know only zero day attack.
+
+2:10:15
+
+So zero day attack is like attacker, attacker knows the weakness of the system before the administrator.
+
+2:10:25
+
+So that's the zero day attack.
+
+2:10:27
+
+I'm not sure about the zero click attack.
+
+2:10:30
+
+Okay, so this is in key management, a system with 2,000, 2,000.
+
+2:10:33
+
+with 200 users, how many keys are required in semetric and asymmetry. This one is correct.
+
+2:11:03
+
+Thank you.
+
+2:11:33
+
+I am saying.
+
+2:11:45
+
+So you should ask to the this masai people, why are you writing this in the message box?
+
+2:11:51
+
+If you're not getting notes, you should contact with the.
+
+2:11:54
+
+I already told you how many keys are needed.
+
+2:12:00
+
+Okay.
+
+2:12:01
+
+So why?
+
+2:12:02
+
+Why?
+
+2:12:03
+
+What is the reason behind this Amit, Shekha, Ashok, what about others?
+
+2:12:10
+
+No, Sheila is not correct. Please recall that.
+
+2:12:18
+
+If, suppose there are three users, so A need to store two keys.
+
+2:12:23
+
+Suppose in communication there are 10 users. So one user need to store 9 keys for symmetric.
+
+2:12:29
+
+However, for asymmetric, a symmetric, they need to store only two keys.
+
+2:12:32
+
+store only two cases. I give you the clue. So Sheila just tell me know what is the correct answer. A is the correct. I know. Amit has gave the Aditi is also correct.
+
+2:12:46
+
+So if not clear, if you think this is not clear, please let me know.
+
+2:13:02
+
+If anyone has any doubt regarding this, because this is a most asked question.
+
+2:13:07
+
+Okay. So I told you, just see the screen.
+
+2:13:11
+
+Okay.
+
+2:13:14
+
+So if Alice and Bob, so if they communicate with each other, so they need to store same key.
+
+2:13:21
+
+So suppose for symmetric encryption I am talking, Alice, Bob, A, B, C, this something.
+
+2:13:26
+
+So if A is communicating with any other, so for symmetric, he need to store three keys.
+
+2:13:31
+
+Okay.
+
+2:13:32
+
+If 4%, suppose he is communicating with 100.
+
+2:13:36
+
+So for this K1, K2, K3, so he need to store 99 keys.
+
+2:13:42
+
+However, in the asymmetric, like A is communicating with a need to store only public and private key, two keys.
+
+2:13:49
+
+So the in symmetric, n and n minus 1, and for the asymmetric there are two keys on related.
+
+2:13:56
+
+See, that's clear now.
+
+2:14:02
+
+Good.
+
+2:14:09
+
+Okay.
+
+2:14:10
+
+So if next one is Alice wants to send a secret to the Bob using asymmetrical algorithm, which key should she
+
+2:14:17
+
+use?
+
+2:14:19
+
+And also if I am asking to everyone, please ask the question.
+
+2:14:31
+
+Good, Khoshi.
+
+2:14:43
+
+No, no, no, no, no, Nares, I think you are confused.
+
+2:14:47
+
+Alice wants to send a secret message to the Bob.
+
+2:14:50
+
+So Alice is sending a secret message to the Bob.
+
+2:14:52
+
+It means Alice will use the Pop's public key.
+
+2:14:58
+
+Okay.
+
+2:14:59
+
+Suppose if you want to send a message to the Bob,
+
+2:15:01
+
+me so you will use my public key.
+
+2:15:05
+
+Okay.
+
+2:15:06
+
+What, Pradeep?
+
+2:15:07
+
+What about you?
+
+2:15:09
+
+So suppose you want to, you are Alice Ambaugh.
+
+2:15:14
+
+So if you want to send an email to me, so you will use my email.
+
+2:15:17
+
+So you will use my email.
+
+2:15:21
+
+Not C is not correct.
+
+2:15:26
+
+Yes, C is correct, I think.
+
+2:15:28
+
+B is not correct.
+
+2:15:30
+
+Yeah.
+
+2:15:31
+
+So I think B, who was saying B is correct?
+
+2:15:35
+
+Why B is not the correct answer?
+
+2:16:01
+
+No, Celia, Alice use elites private plus Bob's public? What do you mean?
+
+2:16:14
+
+If Alice wants to send a message to the Bob, so Alice will use the public key for encryption.
+
+2:16:21
+
+Okay, when Bob received, Bob will encrypt using private key.
+
+2:16:26
+
+Correct.
+
+2:16:31
+
+Yes, correct, correct, Suchet Mahjan, Bob, okay?
+
+2:16:36
+
+Good, good, good.
+
+2:16:37
+
+Cila, it's clear to you.
+
+2:16:43
+
+Okay, so next question is who can answer?
+
+2:16:45
+
+What is the main problem with the symmetric encryption in big network?
+
+2:16:53
+
+Seala in asymmetric, public and private key, a user users.
+
+2:16:57
+
+Like for you, you have your email ID and password.
+
+2:17:00
+
+Okay?
+
+2:17:01
+
+Suppose any friends want to send you, so how he will send?
+
+2:17:04
+
+He will use your email ID to send your message.
+
+2:17:08
+
+So your email ID is public.
+
+2:17:14
+
+Good, Hosei.
+
+2:17:15
+
+See, it's clear?
+
+2:17:17
+
+A is not the correct answer?
+
+2:17:31
+
+Who is saying A? It's clear? Why not A?
+
+2:17:46
+
+No.
+
+2:17:51
+
+Just read the Pradip, read the answer question carefully.
+
+2:18:01
+
+So next one, what is the main advantage of asymmetric encryption?
+
+2:18:08
+
+Please take your time, read the question carefully, then answer.
+
+2:18:31
+
+Thank you.
+
+2:19:01
+
+Yes, B is the correct answer.
+
+2:19:31
+
+Smith, this is not the correct answer.
+
+2:19:33
+
+B is the correct answer.
+
+2:19:35
+
+Okay, so.
+
+2:20:01
+
+question.
+
+2:20:08
+
+This is a little bit.
+
+2:20:13
+
+If Alice signs a message with his private key, what does Bob get after verifying the
+
+2:20:18
+
+and it's public key.
+
+2:20:25
+
+Just read the question carefully.
+
+2:20:55
+
+Yes.
+
+2:21:25
+
+that correct answer, please let me know if anyone having any doubt.
+
+2:21:29
+
+Okay, these questions.
+
+2:21:33
+
+Okay, these questions are just to recall.
+
+2:21:39
+
+These questions are just to recall the thing.
+
+2:21:43
+
+No, it cannot be.
+
+2:21:48
+
+Okay.
+
+2:21:49
+
+Which all that true for symmetric key encryption.
+
+2:21:53
+
+I am just giving a thing.
+
+2:21:54
+
+I'm just giving you the answer questions just because to, just I give you the quick recap,
+
+2:22:01
+
+to just discuss the things in details.
+
+2:22:08
+
+Which is the proper symmetric encryption? Why see you?
+
+2:22:24
+
+You see Y.A?
+
+2:22:26
+
+You see Y, A?
+
+2:22:31
+
+The person who is saying B, it's incorrect.
+
+2:22:39
+
+The correct answer is A.
+
+2:22:45
+
+The reason is if Alice and Bob, they both communicate with symmetric key, the key is same K1.
+
+2:22:51
+
+So they need only one key.
+
+2:22:53
+
+Okay, so while both keys must say what do you mean by both keys?
+
+2:22:58
+
+Alice and Bob, when they communicate, they use the same key.
+
+2:23:01
+
+So one key is used.
+
+2:23:03
+
+Like in your room, like you have, like your room partners, so you have two keys, but they are same.
+
+2:23:09
+
+They are not different two keys.
+
+2:23:23
+
+And so.
+
+2:23:53
+
+It's very simple.
+
+2:23:58
+
+What is the biggest problem?
+
+2:24:00
+
+Synerchit encryption for large network?
+
+2:24:23
+
+You know,
+
+2:24:25
+
+Thank you.
+
+2:24:55
+
+B is not the correct.
+
+2:25:05
+
+The thing is too many keys to minus.
+
+2:25:08
+
+Okay.
+
+2:25:09
+
+If there are any users, then N and minus 1 keys need total number of keys.
+
+2:25:14
+
+Incryption speed is less.
+
+2:25:17
+
+So A is not correct.
+
+2:25:18
+
+B is the correct.
+
+2:25:19
+
+It cannot encrypt video.
+
+2:25:20
+
+It is also wrong.
+
+2:25:22
+
+It always fails with last and it also.
+
+2:25:24
+
+The correct answer is A.
+
+2:25:25
+
+Okay, so I think Darsan I have done for today.
+
+2:25:32
+
+Yes, sir. Then just release the feedback fold.
+
+2:25:40
+
+Students please fill the feedback fold before leaving the session.
+
+2:25:55
+
+Thank you.

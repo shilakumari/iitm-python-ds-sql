@@ -1,0 +1,327 @@
+1. Brute Force
+	Brute Force is a straightforward problem-solving technique that involves trying all possible solutions to find the correct one.
+	It is the simplest approach to solve any problem but often not the most efficient one. 
+	In coding interviews, it is a good practice to first present the brute force solution before optimizing it.
+	
+	Key Characteristics of Brute Force:
+		Easy to understand and implement
+		Correct and reliable
+		Often slow and inefficient
+		Uses more resources (time and/or memory)
+
+	Advantages:
+		Provides a clear foundational solution
+		Helps in understanding the problem better
+		Acts as a starting point for optimizing solutions
+
+	Example: To find duplicate elements in an array, brute force checks every element against every other element.
+
+	Example Code:
+		function containsDuplicate(nums) {
+		  for (let i = 0; i < nums.length; i++) {
+		    for (let j = i + 1; j < nums.length; j++) {
+		      if (nums[i] === nums[j]) {
+		        return true;
+		      }
+		    }
+		  }
+		  return false;
+		}
+	This approach has time complexity of O(n^2) and space complexity of O(1).
+
+
+2. JavaScript Arrays: Basics and Common Methods
+	Arrays in JavaScript are ordered collections of elements which can dynamically change size. They are zero-indexed.
+
+	Key Properties:
+		Ordered collection
+		Dynamic size
+		Zero-based indexing
+	
+	Common Array Methods:
+		push(element): Adds an element at the end of the array
+		pop(): Removes an element from the end
+		unshift(element): Adds an element at the beginning
+		shift(): Removes an element from the beginning
+		reverse(): Reverses the array in place
+
+	Example:
+		let arr = [1, 2, 3, 4];
+		arr.push(5); // arr: [1, 2, 3, 4, 5]
+		arr.unshift(0); // arr: [0, 1, 2, 3, 4, 5]
+		arr.pop(); // arr: [0, 1, 2, 3, 4]
+		arr.shift(); // arr: [1, 2, 3, 4]
+		arr.reverse(); // arr: [4, 3, 2, 1]
+	JavaScript arrays come with many built-in methods accessible via array.method().
+
+
+3. Finding Duplicates in Array using Brute Force and Optimized Approach
+	The task is to determine if any value appears at least twice in an integer array.
+
+	Brute Force Solution:
+		Use two nested loops to compare each pair of elements.
+		If any two elements are equal, return true.
+		Otherwise, return false.
+
+	Brute Force Code:
+	function containsDuplicate(nums) {
+	  for(let i = 0; i < nums.length; i++) {
+	    for(let j = i + 1; j < nums.length; j++) {
+	      if(nums[i] === nums[j]) {
+	        return true;
+	      }
+	    }
+	  }
+	  return false;
+	}
+	Time Complexity: O(n^2)
+	Space Complexity: O(1)
+
+	Optimized Solution using Set:
+		Use a Set to store numbers as we iterate.
+		If current number is already in the Set, return true.
+		After iterating, if no duplicates found, return false.
+
+	Optimized Code:
+	function containsDuplicate(nums) {
+	  const seen = new Set();
+	  for (const num of nums) {
+	    if (seen.has(num)) {
+	      return true;
+	    }
+	    seen.add(num);
+	  }
+	  return false;
+	}
+	Time Complexity: O(n)
+	Space Complexity: O(n)
+
+4. Two Sum Problem: Brute Force and Optimized Solutions
+	Given an array of integers and a target sum, the task is to find indices of two numbers in the array that add up to the target.
+
+	Brute Force Approach:
+		Use two nested loops to check every pair.
+		If the sum is the target, return the indices.
+
+	Brute Force Code:
+		function twoSum(nums, target) {
+		  for(let i = 0; i < nums.length; i++) {
+		    for(let j = i + 1; j < nums.length; j++) {
+		      if(nums[i] + nums[j] === target) {
+		        return [i, j];
+		      }
+		    }
+		  }
+		  return [];
+		}
+		Time Complexity: O(n^2)
+		Space Complexity: O(1)
+
+	Optimized Approach Using Hash Map:
+		Iterate once through the array.
+		For each element, calculate complement = target - current element.
+		If complement is already in the map, return indices.
+		Otherwise, store the current element and its index in the map.
+
+	Optimized Code:
+		function twoSum(nums, target) {
+		  const map = new Map();
+		  for(let i = 0; i < nums.length; i++) {
+		    let complement = target - nums[i];
+		    if(map.has(complement)) {
+		      return [map.get(complement), i];
+		    }
+		    map.set(nums[i], i);
+		  }
+		  return [];
+		}
+		Time Complexity: O(n)
+		Space Complexity: O(n)
+
+
+5. JavaScript Strings: Properties and Common Methods
+	Strings in JavaScript are immutable sequences of characters and are primitive types.
+	
+	Important Points:
+		Strings cannot be changed directly; any modification creates a new string
+		Zero-based indexing for accessing characters
+
+	Common String Methods:
+		concat(): concatenate two strings
+		includes(): checks if substring exists
+		split(): splits string into array by a delimiter
+		join(): joins array into a string
+		
+	Example:
+		let str = "Hello";
+		console.log(str.includes('e')); // true
+		console.log(str.concat(' World')); // Hello World
+		console.log(str.split('')); // ['H', 'e', 'l', 'l', 'o']
+
+	Immutability example:
+		let str = "Hello";
+		str[0] = "J";
+		console.log(str); // Hello (no change)
+	
+		let newStr = 'J' + str.substring(1);
+		console.log(newStr); // Jello
+
+
+6. Checking Anagrams Using Sorting and Frequency Maps
+	Two strings are anagrams if they are composed of the same characters in the same frequency, but possibly in different orders.
+
+	Approach 1: Sorting **- Sort both strings and compare if equal.
+		Example Code:
+		function isAnagram(str1, str2) {
+		  if(str1.length !== str2.length) return false;
+		  return str1.split("").sort().join("") === str2.split("").sort().join("");
+		}
+		Time Complexity: O(n log n) due to sorting
+		Space Complexity: O(n) due to split and sorting
+
+	Approach 2: Frequency Map (Optimized to O(n))
+		Use a frequency map (object) to count characters in first string.
+		For second string, decrease counts.
+		If any count goes below zero or missing character, not an anagram.
+	Example Code:
+		function isAnagram(str1, str2) {
+		  if(str1.length !== str2.length) return false;
+	
+		  const count = {};
+		  for(let char of str1) {
+		    count[char] = (count[char] || 0) + 1;
+		  }
+
+		  for(let char of str2) {
+		    if(!count[char]) return false;
+		    count[char]--;
+		  }
+		  return true;
+		}
+		Time Complexity: O(n)
+		Space Complexity: O(n)
+
+
+7. Pattern Printing Basics and Triangle Pattern
+	Pattern printing is a fundamental programming exercise to understand loops and control structures.
+	Patterns typically involve rows and columns, and printing characters ('*', numbers, etc.) in a particular shape.
+
+	Basic Triangle Pattern:
+		Number of rows = n
+		Number of stars in each row = row number
+	Code to Print a Triangle:
+		function printTriangle(rows) {
+		  for(let i = 1; i <= rows; i++) {
+		    let rowStr = '';
+		    for(let j = 1; j <= i; j++) {
+		      rowStr += '*';
+		    }
+		    console.log(rowStr);
+		  }
+		}
+		printTriangle(4);
+		Output:
+		*
+		**
+		***
+		****
+	Understanding that outer loop controls rows and inner loop controls columns (number of stars).
+	By altering loop bounds, different shapes can be printed.
+
+
+8. Pattern Printing: Square and Number Triangle Patterns
+	Square Pattern:
+		Print a matrix of stars with equal number of rows and columns
+	Code:
+	function printSquare(size) {
+	  for(let i = 1; i <= size; i++) {
+	    let rowStr = '';
+	    for(let j = 1; j <= size; j++) {
+	      rowStr += '*';
+	    }
+	    console.log(rowStr);
+	  }
+	}
+	printSquare(4);
+	Output:
+		****
+		****
+		****
+		****
+
+	Number Triangle Pattern:
+		Print numbers increasing in each row
+	Code:
+		function numberTriangle(rows) {
+		  for(let i = 1; i <= rows; i++) {
+		    let rowStr = '';
+		    for(let j = 1; j <= i; j++) {
+		      rowStr += j + ' ';
+		    }
+		    console.log(rowStr);
+		  }
+		}
+		numberTriangle(4);
+	Output:
+		1 
+		1 2 
+		1 2 3 
+		1 2 3 4 
+	Modifying the inner loop controls the number of characters printed per row.
+
+
+9. Inverted Triangle Pattern
+	An inverted triangle prints stars in decreasing count per row.
+	Logic:
+		Number of stars in first row = total rows
+		Number of stars decreases by one in each subsequent row
+	Code:
+		function invertedTriangle(rows) {
+		  for(let i = rows; i >= 1; i--) {
+		    let rowStr = '';
+		    for(let j = 1; j <= i; j++) {
+		      rowStr += '*';
+		    }
+		    console.log(rowStr);
+		  }
+		}
+	invertedTriangle(4);
+	Output:
+		****
+		***
+		**
+		*
+	This uses a decreasing outer loop from rows to 1 and prints stars accordingly.
+
+
+10. Pyramid Pattern Printing
+	Pyramid Pattern:
+		A pyramid pattern centers stars with spaces on the left.
+	Observations:
+		Total rows = n
+		Number of stars in i-th row = 2*i - 1
+		Number of spaces before stars = total_rows - i
+	Example for n=4:
+	   *
+	  ***
+	 *****
+	*******
+	Code:
+		function printPyramid(rows) {
+		  for(let i = 1; i <= rows; i++) {
+		    let rowStr = '';
+		    // Print spaces
+		    for(let j = 1; j <= rows - i; j++) {
+		      rowStr += ' ';
+		    }
+		    // Print stars
+		    for(let k = 1; k <= 2 * i - 1; k++) {
+		      rowStr += '*';
+		    }
+		    console.log(rowStr);
+		  }
+		}
+		printPyramid(4);
+	Time Complexity: O(n^2) due to nested loops.
+
+	By understanding the pattern and the relation between rows, spaces, and stars, we can generate various shapes.

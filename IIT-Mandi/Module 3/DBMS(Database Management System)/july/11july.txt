@@ -1,0 +1,134 @@
+Topics
+1. Aggregations and advanced grouping
+2. Complex WHERE logic
+3. HAVING filters
+4. Window functions for analytics
+
+
+1. Aggregate Functions
+	COUNT() - number of rows
+	SUM(), AVG() - totals and averages
+	MIN(), MAX() - extremes
+
+
+	COUNT() - return the number of rows that match a specified condition.
+	Queries:
+		SELECT AVG(salary) FROM employees;
+			Return the average salary of all employees;
+		SELECT SUM(salary) FROM employees;
+			Return the total salary paid to all employees;
+		SELECT MAX(salary) FROM employees;
+			Return the average salary of all employees;
+	
+
+2. Using GROUP BY with AVG():
+	Query:
+		SELECT department, AVG(salary) FROM employess GROUP BY department;
+		SELECT department, emp_id FROM employees GROUP BY department;
+		SELECT department FROM employees GROUP BY (department, salary);
+		SELECT MIN(salary) AS min_salary, MAX(salary) AS max_salary FROM employees;
+		SELECT department AS job_title, COUNT(*) AS total FROM employees GROUP BY department;
+
+	Explaination:
+		The "AVG()" function calculates the average salary of the employee.
+		"GROUP BY department" groups employee by their department.
+		For each department, the query calculates the average salary of all its employee.
+
+3. HAVING
+	The SQL HAVING clause is used to filter the results of a GROUP BY query based on the result of the aggregate function.
+	Query:
+		SELECT department, COUNT(*) AS total FROM employees
+			GROUP BY department HAVING COUNT(*) > 2;
+	Execution:
+		First FROM will execute, then GROUP BY will execute (It creates a bundle of unique department), then HAVING applied on each "GROUP BY bundle".
+		After HAVING, SELECT will execute.
+	
+
+4. Complex Conditions In Where
+	The WHERE clause enables efficient data retrieval by specifying conditions that records must meet, 
+		thus minimizing unnecessary data processing.
+	Query:
+		SELECT  * FROM employees WHERE (salary>50000 AND emp_id = 3) OR (emp_name LIKE 'A%');
+
+
+5. WINDOW FUNCTIONS
+	Window function in SQL calculate value based on a group of rows related to the current row, without collapsing rows into a single result.
+	They are used for tasks like ranking, calculating running totals, or finding moving averages.
+	Query:
+		SELECT emp_name, department, salary,
+		RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS dept_rank FROM employees;
+
+
+6. CASE Statement
+	Conditional logic in SQL.
+	Query:
+		SELECT emp_name, salary,
+		CASE
+			WHEN salary >= 10000 THEN 'High'
+	        	WHEN salary >= 5000 THEN 'Medium'
+	        	ELSE 'low'
+		END AS salary_band
+		FROM employees;
+
+7. WHERE vs HAVING
+	WHERE filters rows before any grouping or aggregation occurs.
+	HAVING filters groups after aggregation (i.e., after GROUP BY).
+	Ex:
+	SELECT department, AVG(salary) FROM employees WHERE salary > 1000 GROUP BY department;
+	SELECT department, AVG(salary) FROM employees GROUP BY department HAVING AVG(salary)>60000;
+
+
+8. Window Function
+	It perform calculation accross a set ("window") of rows related to the current row without collapsing rows.
+	"Aggregate Function" collapse multiple rows into a single result per group.
+	Query:
+		SELECT emp_name, department, salary,
+		RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS dept_rank FROM employees;
+
+
+9. CTEs (Common Table Expressions) in SQL
+	(WITH...AS)
+	define temporary result set that can be referenced multiple times.
+	Benifits:
+		Improve readability, modularize complex logic, enable recursion.
+	Ex:
+		WITH dept_avg AS(
+			SELECT dept_id, AVG(salary) AS avg_sal FROM employees GROUP BY department
+		)
+
+		SELECT * FROM dept_avg WHERE avg_sal > 70000;
+
+
+10. How does the GROUP BY clause work, and why is it useful?
+	GROUP BY partitions rows into group based on column values.
+	Useful for computing aggregates (SUM, AVG, COUNT) per distinct group.
+	Ex:
+		Calculate average salary per department.
+
+
+11. What is the purpose of using RANK() with PARTITION BY in window function?
+	PARTITION BY divides the result set into partitions/groups.
+	RANK() assigns ranking within each partition.
+	Usecase:
+		Find top earners per department.
+
+12. Describe the use of subqueries. Where in a query can they appear?
+	Subsequences can appear in - 
+		SELECT clause (scalar subsequeries) - FROM clause (derived tables) - WHERE clause(comparision In/CHECKs)  - HAVING clause
+
+	Ex:
+		SELECT * FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);
+
+
+13. JOIN
+	INNER JOIN: Matching row only
+	LEFT JOIN: All left rows + matching right rows
+	RIGHT JOIN: All right rows + matching left rows
+	FULL OUTER JOIN: All rows from both tables
+	SELF JOIN: Join table to itself
+
+
+14. Recursive CTEs
+
+
+

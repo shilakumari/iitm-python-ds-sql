@@ -1,0 +1,35 @@
+.products {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.product-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    display: flex;
+}
+
+.product-card:hover {
+    border-color: #bbb;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+}
+
+
+/* Link */
+.product-link {
+    margin-top: auto;
+    font-weight: 600;
+    color: #0066ff;
+    text-decoration: none;
+  }

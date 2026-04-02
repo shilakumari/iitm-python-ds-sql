@@ -1,0 +1,240 @@
+1. You're designing a system for a library. which of the following would be considered 'data', as opposed to 'information'?
+--> "The Great Gatsby"
+
+2. Which of the following is the primary advantage of using a DBMS over a traditional file system for managing data?
+--> It provides features like data integrity, security, and reduced redundancy
+
+3. In the relational database model, data is organized into:
+--> Tables, which consists of rows and columns
+
+4. A university database stores student information.
+The StudentID coulmn is used to uniquely identify each student record. This column is an example of a:
+--> Primary Key
+
+5. In the same university database, the courses table has a ProfessorID column that refers to the ProfessorID in the Professors table.
+This ProfessorID in the Courses table is a:
+--> Foreign Key
+
+6. The ability to modify the physical schema(e.g., changing storage devices) without causing application programs to be rewritten is known as:
+--> Physical Data Independence
+
+7. A person responsible for the overall design and structure of the database is call as:
+--> Database Designer
+
+8. The overall logical structure of the entire database, as seen by the DBA, is called the:
+--> Conceptual Schema
+
+9. The term 'metadata' in a database context refers to:
+--> Data about the data, such as table names, column names, and constraints
+
+10. You need to add a 'DateOfBirth' coulmn to an existing Employees table. Which command would you use?
+--> ALTER TABLE Employees ADD COLUMN DateOfBirth DATE;
+
+11. If you want to completely remove a table named DefunctProducts and all its data from the database, which command is appropriate?
+--> DROP TABLE DefunctProducts
+
+12. If you want to delete all rows from the SalesLogs table but keep the table structure for future use.
+Which command is he most efficient for this task?
+--> TRUNCATE TABLE SalesLogs
+
+13. To ensure that a Status column in a tasks table can only accept the values 'Pending', 'In Progress', or 'Completed', you would use which type of constraint?
+--> CHECK
+
+14. What is the primary purpose of the DEFAULT constraint on a column?
+--> To provide a value for the column if one is not specified during an INSERT operation.
+
+15. Which of the following statements correctly defines a primary key on the ProductID column when creating a Products table?
+--> CREATE TABLE Products (ProductID INT, ProductName VARCHAR(100), PRIMARY KEY(ProductID));
+
+16. The main difference between DROP TABLE and TRUNCATE TABLE:
+--> DROP removes the table structure and data, TRUNCATE only removes the data
+
+17. Which DDL command is used to add, delete, or modify columns in an existing table?
+--> ALTER
+
+18. A NOT NULL constraints is used to:
+--> Ensure a column cannot have a NULL value
+
+19. You need to change the last name of the employee with EmployeeID 101 to 'Smith'. Whihc query is correct/
+--> UPDATE Employees SET LastName = 'Smith' WHERE EmployeeID = 101;
+
+20. Which command is used to retrieve data from a database table?
+--> SELECT
+
+21. What is the potential danger of executing an UPDATE statement without a WHERE clause?
+--> It will update all rows in the table
+
+22. To remove a specific customer with CustomeriD 'CUST05' from the Customers table, you would use:
+--> DELETE FROM Customers WHERE CustomerID = 'CUST05';
+
+23. The SELECT DISTINCT statement is used to:
+--> Return only different (unique) values
+
+24. Which of the following is a key difference between DELETE and TRUNCATE?
+--> DELETE can be rolled back, while TRUNCATE often cannot
+
+25. The INSERT INTO statement can be used to insert:
+--> Only a single row at a time.
+	Multiple rows from a SELECT statement
+
+26. To find total number of employees in each department, you would use which combination of clauses?
+--> GROUP BY Department with COUNT(EmployeeID)
+
+27. The HAVING clause was added to SQL because the WHERE cause cannot be used with:
+--> Aggregate functions
+
+28. You want to see a list of departments whose total salary expenditure 500000.
+Which clause would you use to specify the 500000 condition?
+--> HAVING SUM(Salary)>500000
+
+29.Not an aggregate function:
+--> CONCAT()
+
+30. To sort the results of a query in descending order of OrderDate, you would use:
+--> ORDER BY OrderDate DESC
+
+31. The AS keyword in SQL is used for:
+--> Creating a temporary name (alias) for a column or table
+
+32. A query need to return only the top 5 highest-paid employees.
+Which clause would be most suitable (sytax may vary slightly by SQL dialect)? 
+--> TOP 5 or LIMIT 5
+
+33.What is the main purpose of window function like ROWNUMBER()?
+--> To perform calculations across a set of table rows that are somehow related to the current row
+
+34. You want to find the average price of all products, but also list each product and its price.
+Which function is most appropriate to show the average price on every row?
+--> AVG(Price) OVER()
+
+35. Order of execution of the clauses:
+--> FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY
+
+36. Which type of join returns all rows from the left table and the matched rows from the right table, with NULL for the right side if there is no match?
+--> LEFT JOIN
+
+37. You have a customers table and orders table.
+To get a list of only the customers who have placed an order, which join is the most efficient?
+--> INNER JOIN
+
+38. A CROSS JOIN between a table with 5 rows and a table with 4 rows will produce a result set with:
+--> 20 rows
+
+39. To find all employees and the department they work in, but also include employees who are not yet assigned to a department, you would use:
+--> SELECT * FROM Employees LEFT JOIN Departments ON ...
+
+40. What is the result of a FULL OUTER JOIN?
+--> It returns all rows when there is a match in either the left or the right table
+
+41. In a join condition ON A.id=B.id, What does the ON keyword specify?
+--> The relationship or matching criteria between the tables
+
+42. Which join returns all records from the Departments table and the matched records from the Employees table?
+--> Employees RIGHT JOIN Departments ON ...
+
+43. When joining three tables (A,B,C), how many JOIN clauses are typically needed?
+--> 2
+
+44. The USING clause is an alternative to the ON clause for specifying join conditions.
+It can be used when:
+--> The columns to be joined having the same name in both tables.
+
+45. A subquery is a SELECT statement that is:
+--> Embedded inside another SQL statement
+
+46. A subquery that is evaluated once for the entire parent query is called a:
+--> Non-correlated subquery
+
+47. The EXISTS operator will return TRUE if:
+--> The subquery returns at least one row
+
+48. A subquery that returns a single value (one row, one column) is known as:
+--> Scalar subquery
+
+49. Which query would correctly find all products whose price is higher than the average price of all products?
+--> SELECT ProductName FROM Products WHERE Price>(SELECT AVG(Price) FROM Products);
+
+50. Which operator is suitable for comparing a value to a list of values returned by a subquery?
+--> IN
+
+51. A potential performance drawback of correlated subqueries is that they:
+--> can cause the subquery to be executed repeatly; once for each row of the outer query
+
+52. Which set operator combines the result sets of two queries and returns only the unique rows?
+--> UNION
+
+53. You have a table of CurrentEmployees and a table of NewHires. 
+To get a list of people who are in both tables, you would use:
+--> SELECT Name FROM CurrentEmployees INTERSECT SELECT Name FROM NewHires;
+
+54. For a UNION operation to be successful, what must be true about he SELECT statements being combined?
+--> They must have the same number of columns, and the datatype of corresponding columns must be compatible
+
+55. Which set operator is generally the fastest in terms of performance and why?
+--> UNION ALL, because it does not need to check for and remove duplicates.
+
+
+56. If you use an ORDER BY with set operator like UNION, where should it be placed?
+--> At the end of the entire statement
+
+57. The 'A' in the ACID properties of a transaction stands for atomicity. What does it mean?
+--> All operations within the transaction are completed successfully, or none of them are
+
+58. To make the all the changes in the current transaction permanent in the database, you would issue the command:
+--> COMMIT
+
+59. While in the middle of a complex transaction involving multiple UPDATE statements, you realize a mistake has been made.
+Which command would you use to undo all the changes made since the transaction began?
+--> ROLLBACK
+
+60. Referential integrity, typically enforced by a foreign key, ensures that:
+--> A value in the foreign key column of one table must match a primary key value in another table
+
+61. The 'I' in ACID properties stands for Isolation. This property ensures that:
+--> Concurrent transactions donot interfere with each other's execution
+
+62. What is the purpose of a SAVEPOINT within a transaction?
+--> To set a point to which a transaction can be partially rolled back
+
+63. The property that ensures that once the transaction has been committed, it will remain so, even in the event of power loss or system crash, is:
+--> Durability
+
+64. A check constraint is a form of which type of integrity?
+--> Domain integrity
+
+65. A transaction begins. An UPDATE is performed. A COMMIT is issued. A ROLLBACK is then issued.
+What is the state of the data?
+--> The data reflects the UPDATE, because COMMIT made it permanent
+
+66. Entity Integrity is primarily concerned with ensuring:
+--> The PRIMARY KEY of a table cannot contain NULL values
+
+67. What is the primary purpose of creating an index on a database table?
+--> To improve the speed of data retrieval operations
+
+68. A major disadvantage of adding too many indexes to a table is that:
+--> It can slow down data modification (INSERT, UPDATE, DELETE) operations
+
+69. A special type of index that determines the physical order of data in a table is called a:
+--> Clustered Index
+
+70. What is the key difference between clustered and non-clustered index?
+--> A table can have only one clustered index but multiple non-clustered index
+
+71. A 'full table scan' occurs when:
+--> The database reads every row in a table to find the required data
+
+72. The database component that analyzes a SQL query and determines the most efficient way to execute it is called the:
+--> Query Optimizer
+
+73. The EXPLAIN(or EXPLAIN PLAN, SHOWPLAN) command is used to:
+--> Show the execution plan chosen by the query optimizer for a SELECTstatement.
+
+74. An idex on the LastName column of an Employees table would be most beneficial for which of the following queries?
+--> SELECT * FROM Employees WHERE LastNAme = 'Jones';
+
+75. A composite index is an index on:
+--> Two or more column
+
+76. Why doesn't database automatically create an index for every column?
+--> The overhead of maintaining the indexes during data modifications would be too high

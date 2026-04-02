@@ -1,0 +1,188 @@
+1. a and b only
+You are given a string S that contains 3 characters: 'a', 'b', and '?'.
+Your task is to convert it to a string which contains only 2 characters: 'a', 'b'.
+The converted string must follow following conditions:
+1. It should not contains two letters 'a' in a row.
+2. If there are many strings possible, the answer should be one which is the first in alphabetical order.
+str = '?ba??b'
+#Output: ababab
+def solve(s):
+    str = list(s)
+    for i in range(len(str)):
+        if i == len(str) - 1:
+            if str[i] == '?':
+                if str[i - 1] == 'a':
+                    str[i] = 'b'
+                else:
+                    str[i] = 'a'
+        elif i == 0:
+            if str[i] == '?':
+                if str[i + 1] == 'a':
+                    str[i] = 'b'
+                else:
+                    str[i] = 'a'
+        else:
+            if str[i] == '?':
+                if str[i - 1] == 'a' or str[i + 1] == 'a':
+                    str[i] = 'b'
+                else:
+                    str[i] = 'a'
+    print("".join(str))
+
+solve(str)
+
+
+2. Party or Not
+Ashutosh has N friends and he wants to give a party to his C friends on his birthday.
+Ashutosh knows the amount he will have to spend on each of his N friends in party.
+Given the expense amount of each of the N friends, comment if it is possible for ashutosh to give a party to his C friends if he has ust R rupees.
+If it is possible to give party to C friends, print "Party", otherwise "Sad".
+n, c, r = 5, 3, 24
+arr =[6, 4, 21, 20, 13]
+def party_or_not(arr, n, c, r):
+    arr.sort()
+    sm = 0
+    for i in range(n):
+        sm += arr[i]
+        c -= 1
+        if c == 0:
+            if sm <= r:
+                print("Party")
+                break
+            else:
+                print("Sad")
+                break
+
+party_or_not(arr, n, c, r)
+
+
+3. Minimum plateform required
+Given arrival and desparture times of all trains that reach a railway station, the task is to find the minimum number of plateforms required for the railway station so that no train waits.
+n = 6
+arrival_time = [9:00, 9:40, 9:50, 11:00, 15:00, 18:00]
+departure_time = [9:10, 12:00, 11:20, 11:30, 19:00, 20:00]
+#Output = 2
+
+
+4. Angry People
+You have a circular dining table and N angry people.
+You need to place them on the table. Each person has an angry value.
+You can place them in any order on the circular table.
+Once you place them you need to calculate the danger value of your arrangement.
+The danger value of the arrangement is the maximum difference of anger values of all the adjacent seated persons.
+You need to keep this danger value as low as possible.
+n = 4
+arr = [5, 10, 6, 8]
+#Output = 4
+
+
+5. Dance Night
+Masai School will be hosting its Prom Night on 29th feb. There would be M boys and N girls at the prom tonight.
+Each boy wants a girl who is strictly shorter than him.
+A girl can dance with only one boy and vice-cersa.
+Given the heights of all the boys and girls comment whether it is possible for all boys to get a girl.
+Print 'YES' if it is possible for each boy to get a girl else print "NO".
+m = 4, n = 5
+boys = [2, 5, 6, 8]
+girls = [3, 8, 5, 1, 7]
+#Output: YES
+boys.sort()
+girls.sort()
+
+def dance_night_at_masai(boys, girls, m, n):
+    flag = False
+    if m > n:print('NO')
+    else:
+        for i in range(m):
+            if boys[i] > girls[i]:
+                flag = True
+                continue
+            else:
+                flag = False
+                break
+        if flag:print('YES')
+        else:print('NO')
+dance_night_at_masai(boys, girls, m, n)
+
+
+6. Steal as much as you can
+A thief is stealing from a jewellery store and wants to steal the greatest car he brought with him can only fit a value and a weight of C:
+All the gems in the store have a value and a weigth associated with them such that gem i has a value v(i) and a weight w(i).
+Your task is to figure out maximum value v of gems he can steal given the weight limit of the car.
+You can break a given gem into any fraction of itself.
+NOTE: Maximum value v should be rounded to the nearest integer.
+Ex: let Total Weight C = 5, Number of gems = 3, The value of gems: 60 100 120
+The total value of the gems he can carry is = 240
+The fraction of each item taken is: 1 1 0.6666666666
+Total weight is: 1*10 + 1*10 +  0.6666666666*30 = 49.999999999799996
+capacity = 50 
+n = 3
+gem_value = [60, 100, 120] 
+gem_weight = [10, 20, 30]
+#Output: 120
+def max_gem2(cp, gems):
+    gems.sort(key=lambda  x: x[0]/x[1], reverse=True)
+    total_val = 0.0
+    curr_weight = 0
+    for value, weight in gems:
+        if curr_weight+weight <= cp:
+            total_val += value
+            curr_weight += weight
+        else:
+            available_space = cp - curr_weight
+            total_val += value * (available_space/weight)
+            break
+    return round(total_val)
+
+gems = [(gv[i], gw[i]) for i in range(n)]
+result = max_gem2(cp, gems)
+print(result)
+
+
+7. Manage stacks of bricks
+You want all your bricks to be stacked. Currenty you have N stacks of bricks each with height H1, H2, H3, ... HN(asumming all bricks are of 1 unit height).
+You did not like the configuration much and want change the height of each stack.
+To increase the height of the particular stack you can add some bricks to it and to decrease the height you can take out some bricks from the stack.
+You require X unit of effort for putting up an item onto the stack and Y unit of effort for removing it.
+Find the integer which is minimum effort required.
+NOTE: You just need to make stacks od a given height. Not necessarily each stack should be made from its corresponding stack.
+n = 3
+x = 6
+y = 4
+initial_height = [3, 1, 1]
+final_height = [1, 2, 2] 
+#Output: 10
+def minimum_effort(n, x, y, initial_height, final_height):
+    initial_height.sort()
+    final_height.sort()
+
+    cost = 0
+    for i in range(n):
+        if initial_height[i] > final_height[i]:cost += (initial_height[i] - final_height[i]) * x
+        else:cost += (final_height[i] - initial_height[i]) * y
+    return cost
+
+result = minimum_effort(n, x, y, initial_height, final_height)
+print(result)
+
+
+8. Love of Samosa
+Amit went down to the samosa street to have some. But he has K unit of money with him.
+There are N shops on the street and unfortunately, all of them have only one samosa remaining.
+You are also given an array A, where Ai is the cost of a samosa on the ith shop.
+Find the maximum samosaa that Amit can eat.
+n = 4
+k = 10
+arr = [5, 4, 2, 4]
+#Output: 3
+def maximum_samosa_in_k(n, k, arr):
+    arr.sort()
+    samosa = 0
+    for i in range(n):
+        if arr[i] <= k:
+            samosa += 1
+            k -= arr[i]
+        else:
+            break
+    print(samosa)
+maximum_samosa_in_k(n, k, arr)

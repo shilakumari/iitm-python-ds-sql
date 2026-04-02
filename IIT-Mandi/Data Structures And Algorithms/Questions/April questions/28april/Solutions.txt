@@ -1,0 +1,79 @@
+1.
+from collections import deque
+def solve(mtx,n,m):
+  rows, cols = n, m
+  queue = deque()
+  fresh = 0
+  for r in range(rows):
+    for c in range(cols):
+      if mtx[r][c] == 2:
+        queue.append((r, c, 0))
+      elif mtx[r][c] == 1:
+        fresh += 1
+        
+  directions = [(-1,0), (1,0), (0,-1), (0,1)]
+  minutes = 0
+  
+  while queue:
+    r, c, minutes = queue.popleft()
+    for dr, dc in directions:
+      nr, nc = r + dr, c + dc
+      if 0 <= nr < rows and 0 <= nc < cols and mtx[nr][nc] == 1:
+        mtx[nr][nc] = 2
+        fresh -= 1
+        queue.append((nr, nc, minutes + 1))
+  
+  return minutes if fresh == 0 else -1
+
+n, m = map(int, input().split())
+matrx = []
+for _ in range(n):
+  row = list(map(int, input().split()))
+  matrx.append(row)
+#print(n, m, matrx)
+print(solve(matrx,n,m))
+
+
+2. 
+n,m = map(int, input().split())
+a = []
+b = []
+count = 0
+
+for _ in range(m):
+  a1,b1= map(int,input().split())
+  a.append(a1)
+  b.append(b1)
+  if b1>a1:
+    count += 1
+if a[0]<b[-1]:
+  count += 1
+#print(a,b)
+print(count)
+
+
+3. 
+from collections import deque
+
+def updateMatrix(mat):
+  rows, cols = len(mat), len(mat[0])
+  dist = [[-1]*cols for _ in range(rows)]
+  queue = deque()
+  
+  for r in range(rows):
+    for c in range(cols):
+      if mat[r][c] == 0:
+        dist[r][c] = 0
+        queue.append((r, c))
+
+  direc = [(-1,0), (1,0), (0,-1), (0,1)]
+
+  while queue:
+    r, c = queue.popleft()
+    for dr, dc in direc:
+      nr, nc = r + dr, c + dc
+      if 0 <= nr < rows and 0 <= nc < cols and dist[nr][nc] == -1:
+        dist[nr][nc] = dist[r][c] + 1
+        queue.append((nr, nc))
+
+  return dist

@@ -1,0 +1,82 @@
+Q. When to use greedy and backtracking?
+	Whenever problem is given, check the nature of the problem.
+		Does the optimal structure got maintained in the subproblem, then we use "Greedy".
+	  	Otherwise use "Backtracking".
+	Backtracking is for all problems but it take more time complexity.
+
+
+1. Backtracking
+	An algorithmic technique for solving problems by exploring all possible solutions incrementally.
+	It builds solutions step-by-step ans abandons("backtracks") a solution as soon as it is determined to be invalid.
+
+	Backtracking is a modified 'depth-first-search' of a tree.
+
+	Based on depth-first recursive search
+	Approach:
+		i. Tests whether solution has been found
+		ii. If found solution, return it
+		iii. Else for each choice that can be made
+			1. Make that choice
+			2. Recursive
+			3. If recursion returns a solution, return it
+		iv. If no choice remain, return failure
+	Sometimes called 'Search Tree'.
+
+	Useful for solving:
+		constraint satisfaction problem,
+		combinatorial problems,
+		optimization problems.
+
+	polynomial algorithm:
+		T(n)=O(n^a), where a is constant
+		Merge sort is also 'polynomial' algo because it took nlogn or it does not exit O(n^2).
+
+2. Backtracking Examples
+	The backtracking can be used in this cases:
+	Solving a maze
+	Coloring a map
+	Solving a puzzle
+	N queens problem etc.
+	
+2. Subset problem
+	I/P: A set of integers s={s1,s2,...,sn} and a target integer t.
+	O/P: TRUE if exists such that its elements sum to t.
+
+	Known NP-complete(2^n complexity) problem means no polynomial time algorithm known for this till today.
+	
+	Ex: s={3,7,9,1,10}, t=12
+
+	Pseudocode:
+	def subset_sum(arr, n, target):
+		if target==0 and not in arr:
+			return False
+		else:
+			if target==0:
+				return True
+			if n==0:
+				return False
+			if arr[n-1]>target:
+				return subset_sum(arr, n-1, target)
+			else:
+				return (subset_sum(arr, n-1, target) or subset_sum(arr, n-1, target-arr[n-1]))
+	
+	Complexity Analysis:
+		Worst Case:
+			T(n)=2T((n-1))+c, if n>1
+				c, if n=1
+			T(n)=Ω(2^n)
+		Average Case:
+			There are 2^n posibilities for a subset in a set and each one occurs with equal probability.
+			Thus, average number of comparisons are:
+				(2^n)/n = O(2^(n-1))
+
+	Interesting Fact:
+		If the size of set is just 100, then fastest supercomputer today would need 20,000 years!
+3. Queen Problem
+	The N-ueens Problem is about placing N queens on an NxN chessboard so that no two queens attack each other.
+	A queen can attack horizontally, vertically, diagonally.
+	
+
+
+
+

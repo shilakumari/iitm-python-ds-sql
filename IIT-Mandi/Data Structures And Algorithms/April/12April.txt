@@ -1,0 +1,95 @@
+Dynamic Problem
+1. Rod Cutting Problem
+A rod of length n inches and a table of prices pi for i=1,2,3,..,n.
+Determine the maximum revenue rn obtainable by cutting the rod and selling the pieces.
+
+	Suppose we have a rod of length = 4 inches
+	i = [1,2,3,4,5,6,7,8,9,10] #length 
+	pi = [1,5,8,9,10,17,17,20,24,30] #price
+
+	Explaination:
+	length of 4 inches rod can be divided in:
+		4 inches
+			price = for 4 inches price is 9.
+		1 inche + 3 inches
+			price = 1 + 8 = 9
+		2 inches + 2 inches
+			price = 5 + 5 = 10
+		3 inches + 1 inches
+			price = 8 + 1 = 9
+		1 inche + 1 inche + 2inches
+			price = 1 + 1 + 5 = 7
+		1 inche + 2 inches + 1 inche
+			price = 1 + 5 + 1 = 7
+		2 inches + 1 inche + 1 inche
+			price = 5 + 1 + 1 = 7
+		1 inche + 1 inche + 1 inche + 1 inche
+			price = 1 + 1 + 1 + 1 = 4
+		So that maximum revenue = 10 when cutting the rod into 2 inches + 2 inches.
+
+	Naive Approach:
+		n = 4
+		def cutting_rod(pi, n):
+			if n <= 0:
+				return 0
+			q = -1
+			for i in range(1, n + 1):
+				q = max(q, pi[i] + cutting_rod(pi, n-i))
+			return q
+	DP Approach:
+		n=4
+		def cutrod_memo(pi, n):
+			r = [-1]*(n+1)
+			return cutrod_memo_helper(pi, n, r)
+
+		def cutrod_memo_helper(pi, n, r):
+			if r[n] > -1: #have solution for length n
+				return r[n]
+			q = -1		
+			if n == 0:
+				return 0
+			elif q == -1:
+				for i in range(1, n + 1):
+					q = max(q, pi[i] + cutrod_memo_helper(pi, n - i, r))
+				r[n] = q
+				return q
+
+
+
+2. Minimum Cost to Reach to the End 
+	Given an array cost where cost[i] is the cost of stepping on the ith stair.
+	you can climb 1 or 2 steps at a time.
+	Return the minimum cost to reach the top of the floor, which is just beyond the last step.
+	Example:
+	cost = [1, 10, 100, 100, 1]
+		Optimal is 1->100->1
+		Will greedy approach also given the minimum cost.
+
+	Naive Approach:
+	def min_cost(cost):
+		n = len(cost)
+		return min(helper(cost, n, 0), helper(cost, n, 1))
+	def helper(cost, n, curr_step):
+		if curr_step >= n:
+			return 0
+		return cost[curr_step] + min(helper(cost, n, curr_step + 1), helper(cost, n, curr_step + 2))
+	
+	Recurrence relation = T(n-1) + T(n-2) + c
+		(This recurrence relation is same as Fibonacci Series Problem)
+	Time Complexity = O(2^n)
+
+
+3. Solve LCS (Longest Common Subsequence) Problem
+	#Using Naive Recursive Approach
+	def lcs(x, y, n, m):
+	    if n == 0 or m == 0:
+	        return ""
+	    elif x[n-1] == y[m-1]:
+	        return   lcs(x, y, n - 1, m - 1) + x[n-1]
+	    else:
+	        return max(lcs(x, y, n - 1, m), lcs(x, y, n, m - 1))
+
+4. Matrix Multiplication Problem
+
+
+

@@ -1,0 +1,246 @@
+1. Set operations in SQL?
+	1. Set Operation
+	It allows combining the result of two or more SQL queries in a single result set.
+	Cartitions:
+		Same number of coulmns, same datatype columns in a same order.
+
+2. Need of Set operations
+	Without Set operation, we need to write long, repetitive queries or use temporary tables.
+	Using Set operation it can be easier.
+
+3. Set operations types
+	UNION
+	UNION ALL
+	INTERSECT
+
+4. UNION
+	It combines unique row from two SELECT queries.
+	Syntax:
+		SELECT col1, col2 FROM table1
+		UNION
+		SELECT col1, col2 FROM table2;
+
+	e.g:
+		Emp_US
+		EmpID	Name
+		1	Alice
+		2	Bob
+		3	Charlie
+
+		Emp_UK
+		EmpID	Name
+		2	Bob
+		4	Diana
+		5	Evan
+
+		SELECT Name FROM Emp_US UNION SELECT Name FROM EMP_UK;
+		Output:
+			Name
+			Alice
+			Bob
+			Charlie
+			Diana
+			Evan
+			
+4. UNION ALL - Keep Duplicates
+	UNION ALL is faster than UNION because of 'UNION ALL' doesnot check for the duplicate entry.
+	Syntax:
+		SELECT col1, col2 FROM table1
+		UNION ALL
+		SELECT col1, col2 FROM table2;
+
+	e.g:
+		Emp_US
+		EmpID	Name
+		1	Alice
+		2	Bob
+		3	Charlie
+
+		Emp_UK
+		EmpID	Name
+		2	Bob
+		4	Diana
+		5	Evan
+	
+	query1:
+		SELECT Name FROM Emp_US 
+		UNION ALL
+		SELECT Name FROM EMP_UK;
+		Output:
+			Name
+			Alice
+			Bob
+			Charlie
+			Bob
+			Diana
+			Evan
+	query2:
+		SELECT Name FROM Emp_US 
+		UNION
+		SELECT Name FROM EMP_UK
+		ORDER BY Name;
+		Output:
+			Name
+			Alice
+			Bob
+			Charlie
+			Diana
+			Evan
+			(Explaination: first 'SELECT... UNION SELECT...' will execute, then 'ORDER BY')
+
+	query3:
+		SELECT EmpID, Name FROM Emp_US 
+		UNION
+		SELECT Name FROM EMP_UK;
+		Output:
+			It'll throw an error because of mismatched column numbers.
+			From Emp_US selecting two columns, but from Emp_UK selecting only one column.
+	
+	query4:
+		SELECT EmpID, Name FROM Emp_US 
+		UNION
+		SELECT Name, EmpID FROM EMP_UK;
+		Output:
+			It'll throw an error because of mismatched column order.
+			From Emp_US selecting EmpID, Name, but from Emp_UK selecting Name, EmpID.
+
+	query5: If both table are empty:
+		SELECT Name FROM Emp_US 
+		UNION
+		SELECT Name FROM EMP_UK;
+		Output:
+			No row return. It'll not throw the error.
+
+5. INTERSECT
+	It returns only common value, but remove duplicate.
+	Syntax:
+		SELECT col1, col2 FROM table1
+		INTERSECT
+		SELECT col1, col2 FROM table2;
+	e.g:
+		Emp_US
+		EmpID	Name
+		1	Alice
+		2	Bob
+		3	Charlie
+
+		Emp_UK
+		EmpID	Name
+		2	Bob
+		4	Diana
+		5	Evan
+
+	query1:
+		SELECT Name FROM Emp_US 
+		INTESECT
+		SELECT Name FROM EMP_UK;
+		Output:
+			Name
+			Bob
+
+6. INTERSECT ALL
+	e.g:
+		employees
+		Name	dept
+		Alice	HR
+		Bob	Finance
+		Charlie	IT
+		Diana	IT
+
+		Managers
+		Name	dept
+		Bob	Finance
+		Diana	Sales
+		Eva	HR
+
+	query1:
+		SELECT Name FROM employees 
+		INTESECT ALL
+		SELECT Name FROM Managers;
+		Output:
+			(Most of the DBMS(MySQl, PostagreSQL), they don't support this query.)
+			Name
+			Bob
+			Diana
+			Bob
+			Diana
+
+7. INTERSECT vs INNER JOIN
+	Feature			INTERSECT				INNER JOIN
+	Purpose			Find common rows from 2 queries		Find related rows based on a condition
+	Columns required	Same number and types			Can be different
+	Duplicate rows		Automatically removed			Not removed unless specified
+	Syntax based on		Result set				Join condition (usually PK/FK)
+	Use case		When comparing datasets			When combining related tables
+
+8. EXCEPT
+	It returns all data from first table that are not present in second table.
+	Syntax:
+		SELECT col1, col2 FROM table1
+		EXCEPT
+		SELECT col1, col2 FROM table2;
+	e.g:
+		Emp_US
+		EmpID	Name
+		1	Alice
+		2	Bob
+		3	Charlie
+
+		Emp_UK
+		EmpID	Name
+		2	Bob
+		4	Diana
+		5	Evan
+
+	query1:
+		SELECT EmpID FROM Emp_US 
+		EXCEPT
+		SELECT EmpID FROM Emp_UK;
+		Output:
+			EmpID
+			1
+			3
+	query2:
+		SELECT Name FROM Emp_US
+		WHERE EmpID NOT IN (SELECT EmpID FROM EMP_UK);
+		Output:
+			EmpID
+			1
+			3
+	query3:
+		SELECT e1.* FROM Emp_US as e1
+		LEFT JOIN Emp_UK as e2
+		ON e1.EmpID = e2.EmpID AND e1.Name = e2.Name
+		WHERE e2.EmpID IS NULL;
+
+	query4:
+		SELECT EmpID, Name FROM Emp_US 
+		EXCEPT
+		SELECT Name, EmpID FROM Emp_UK;
+		Output:
+			Error because of column-order mismatched.
+
+	query5:
+		SELECT * FROM Emp_US 
+		EXCEPT
+		SELECT Name FROM Emp_UK;
+		Output:
+			Error because of column number mismatched.
+	query6:
+		How to find the records in Table A but not in Table B or 
+		SELECT * FROM A 
+		EXCEPT
+		SELECT * FROM B
+		EXCEPT
+		SELECT * FROM C;
+
+	query7:
+		(SELECT EmpID FROM Emp_US UNION SELECT EmpID FROM Emp_UK)
+		EXCEPT
+		(SELECT EmpID FROM Emp_US INTERSECT SELECT EmpID FROM Emp_UK);
+		Output:
+			EmpID
+			1
+			3
+			4
+			5

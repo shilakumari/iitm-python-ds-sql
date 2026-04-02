@@ -1,0 +1,43 @@
+1. Which of the following best describes a recurrence relation?
+-> A mathematical equation that defines a sequence of values based on previous terms
+
+2. Consider the recurrence T(n)=T(n-1)+c with T(1)=1.
+Using the substitution method, what is the time complexity?
+-> O(n)
+
+3. In the recursive factorial function below,  what is the base case?
+def fact(n):
+	if n==1:
+		return 1
+	else:
+		return n*fact(n-1)
+-> When n==1
+
+4. Using Master Theorem, determine the complexity of the recurrence T(n)=2T(n/2)+n.
+-> O(nlogn)
+
+5. Which statement about iteration vs recursion is true?
+-> Recursion can lead to a growing call stack, while iteration typically does not.
+
+6. The correctly applies Case 1 of the master Theorem (T(n) = aT(n/b)+f(n)) to conclude T(n) = Theta(n^(log base b of a))?
+-> If f(n) = O(n^c) with c < log base b of a.
+
+7. Consider the naive recursive Fibonacci implementation:
+def fib(n):
+	if n==1 or n==2:
+		return 1
+	else:
+		return fib(n-1) + fib(n-2)
+-> It makes many repeated calls, leading to exponential time complexity
+
+8. If T(n)=3T(n/2)+n and log base 2 of 3 is about 1.585, which Master Theorem case applies?
+->
+	Case 1: f(n)=O(n^c) where c<log base 2 of 3
+	Case 3:f(n)=Omega(n^c) where c>log base 2 of 3
+
+9. Which of the following recurrences resolves to O(n) using the substitution method?
+a)T(n) = T(n/2) + c
+b)T(n) = 2T(n/2) + c
+c)T(n) = T(n-1) + c
+d)T(n) = 2T(n/2) + n^2
+-> c)

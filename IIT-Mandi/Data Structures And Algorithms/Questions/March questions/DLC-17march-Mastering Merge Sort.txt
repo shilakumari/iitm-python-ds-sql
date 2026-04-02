@@ -1,0 +1,42 @@
+1. What is the main idea behind the "divide" step in Merge sort?
+-> Splitting the list into smaller sublists until each sublist has one element.
+
+2. When merging two sorted sublists in Merge sort,
+which of the following best describes the time complexity to combine them into a single sorted list of size n?
+-> O(n)
+
+3. The overall time complexity of the Merge Sort algorithm in thw worst case?
+-> O(n logn)
+
+4. Which of the following is not one of the three main steps in the Merge Sort algorithm?
+a)Divide
+b)Conquer
+c)Combine
+d)Swap
+-> d)
+
+5. In Python, consider the following code snippet for merging two sorted list:
+while i < len(left) and j < len(right):
+	if left[i] < right[j]:
+		merged.append(left[i])
+		i += 1
+	else:
+		merged.append(right[j])
+		j += 1
+What happens when one of the lists still has leftover elements after this loop terminates?
+-> The leftover elements are appended directly to the merged list
+
+6. Which best describes the recurrence relation for the Merge Sort's running time T(n)?
+-> T(n) = 2T(n/2) + O(n)
+
+7. In the context of Merge Sort, what is the purpose of the "Merge" function?
+-> To combine two sorted sublists into a single sorted list.
+
+8. What is the best-case time complexity of the merging operation for two sublists of total length n?
+-> Ω(n)
+
+9. Best-case, average-case and worst-case time complexity of Merge Sort?
+-> In all cases, O(n logn)
+
+10. Why might Merge Sort be preferred over some other sorting algorithms for large datasets, even though it requires extra space for merging?
+-> Because its worst-case performance remains O(n logn), making it reliably efficient.

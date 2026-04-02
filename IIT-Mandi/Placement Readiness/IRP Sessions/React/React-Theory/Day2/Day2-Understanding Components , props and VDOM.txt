@@ -1,0 +1,273 @@
+1. Bable
+	Add bable to translate jsx code into React compatible formate.
+	Google --> bable cdn --> installation (copy the link into  html file).
+	<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+2. Ways to handle children using a Parent
+	let element = (
+            //Way 1 - <div>
+            // <div>
+            //     <h1>Hello, World</h1>
+            //     <p>I am p tag</p>
+            // </div>
+
+            //Way2 - <React.Fragment>
+            // <React.Fragment>
+            //     <h1>Hello, World</h1>
+            //     <p>I am p tag</p>
+            // </React.Fragment>
+
+            //Way3 - <></> (scaleton of fragment)
+            <>
+                <h1>Hello, World</h1>
+                <p>I am p tag</p>
+            </>
+
+        )
+
+
+3. React Component
+	React helps code divided into components that helps to make SPA(Single Page Application).
+	Component makes code reusable by importing anywhere its needed.
+	Naming Convention:
+		Components always starts with upper-alphabet and follows camel-case.
+		Functions starts with lower-alphabet and follows camel-case.
+		Everywhere naming convention is camel-case only.
+
+4. Ways of Calling Component
+	<script type="text/babel">
+		//Component
+    		function Welcome(){
+    		    return <h1>Hello, World</h1>;
+    		}
+    	    
+    		let root = ReactDOM.createRoot(document.getElementById("root"));
+
+    		//Way1 of calling component
+    		root.render(Welcome());
+
+    		//Way2 of calling component
+    		root.render(<Welcome/>);
+
+    		//Way3 of calling component
+    		root.render(<Welcome></Welcome>);
+	</script>
+	
+5. JavaScript with JSX 
+	If we are using JavaScript code inside JSX then use {}.
+	By using {}, we tell the compiler that this is JS code then compiler will treat it in that manner.
+	function Welcome(){
+        	return <h1>Hello, World</h1>;
+	}
+ 	function App(){
+        	return (
+            		<>
+				//Javascript code write inside {} bracket, whenever write inside jsx-code
+                		{Welcome()}
+                		{20+20}
+                		<Welcome/>
+            		</>
+        	)
+    	} 
+
+6. Components vs Functions
+	Aspect		Function				Component
+	Purpose		Perform tasks, calculations		Display UI in React
+	Return Value	A value(number, string, object)		JSX(HTML-like code)
+	Usage		Call in JS Code(add())			Render in React(<Component/>)
+	Props Support	No concept of props			Accepts props to pass data
+	Example		function add(a,b)			function ProductCard(props)
+
+7. Emojis in React File
+	Windows: Press Windows key + . (period) to open the emoji picker.
+	macOS: Press Control + Command + Space to open the emoji picker.
+
+8. Passing Props(Properties)
+	<script type="text/babel">
+		
+    		function Welcome({props}){
+    			return <h1>Hello, ${props.name}</h1>;
+    		}
+    	    
+		function App(){
+			return (
+			 <>
+			  {Welcome({name:"Tommy Pandey"})}
+			  <Welcome name="Ramu Kaka"/>
+			  <Welcome name="Albert Tyde"/>
+			  <Welcome name="Shamu"><Welcome/>
+			 </>
+			)
+		}
+
+    		let root = ReactDOM.createRoot(document.getElementById("root"));
+    		root.render(<App/>);
+	</script>
+	
+	Output in browser:
+		Tommy Pandey
+		Ramu Kaka
+		Albert Tyde
+		Shamu
+
+9. Passing Props as Children (do props.children)
+	<script type="text/babel">
+		
+    		function Welcome({props}){
+    			return <h1>Hello, ${props.children}</h1>;
+    		}
+    	    
+		function App(){
+			return (
+			 <>
+			  <Welcome name="Moti"/>
+			  <Welcome name="Shamu">Ramu Kaka<Welcome/>
+			 </>
+			)
+		}
+
+    		let root = ReactDOM.createRoot(document.getElementById("root"));
+    		root.render(<App/>);
+	</script>
+	
+	Output in browser:
+		Ramu Kaka
+
+10. Passing Props using Destructuring
+	: more readable.
+	Without Destructuring:
+		<script type="text/babel">
+	    		function UserInfo({props}){
+	    			return (<div>
+					<h1>Name: {props.name}</h1>
+					<p>Age: {props.age}</p>
+					<p>City: {props.city}</p>
+				<div/>)
+	    		}
+	    	    
+			function App(){
+				return (<>
+				  <UserInfo name="Ramu Kaka" age={101} city="Pune" />
+				</>)
+			}
+
+	    		let root = ReactDOM.createRoot(document.getElementById("root"));
+	    		root.render(<App/>);
+		</script>
+
+	Using Destructuring:
+		<script type="text/babel">
+	    		function UserInfo({name, age, city}){
+	    			return (<div>
+					<h1>Name: {name}</h1>
+					<p>Age: {age}</p>
+					<p>City: {city}</p>
+				<div/>)
+    			}
+    	    
+			function App(){
+				return (<>
+				  <UserInfo name="Ramu Kaka" age={101} city="Pune" />
+				</>)
+			}
+
+	    		let root = ReactDOM.createRoot(document.getElementById("root"));
+	    		root.render(<App/>);
+		</script>
+
+	Output in browser:
+		Name: Ramu Kaka
+		Age: 101
+		City: Pune
+
+11. Dynamic Button
+	: Same button used for multiple purpose.
+	Ex 1:
+		<script type="text/babel">
+	    		function ButtonComponent({onClick, lablel}){
+	    			return <button onClick={onClick}>{lablel}</button>;
+    			}
+
+			function login(){
+				alert("user login Successful");
+			}
+
+			function logout(){
+				alert("user logged out");
+			}
+    	    
+			function App(){
+				return (<>
+				  <ButtonComponent onClick={login} lablel="Login" />
+				  <ButtonComponent onClick={logout} lablel="Logout" />
+				</>)
+			}
+
+	    		let root = ReactDOM.createRoot(document.getElementById("root"));
+	    		root.render(<App/>);
+		</script>
+
+		Output in Browser:
+			Login Logout (2 buttons created)
+
+
+12. variables in React
+	: In React, variables are not used directly.
+	Ex 1:
+		function count(){
+			let count = 0;
+			count += 1;
+		}
+		count();
+		If we run this, the 'count' variable got increased.
+		But when re-render or refresh the value of 'count' reset to 0.
+
+		Components will be updating data again and again, so that they have to re-render, 
+			during the re-render these variable will not hold their memory, they'll reset, they'll loose their memory.
+
+	So that variable not used in the React.
+
+	Hook:
+		When components re-render, it'll hold the history(the last value).
+		This is like a magic-board that hold the previous value, called Hooks.
+		Types:
+			useState
+			useEffect
+			useRef
+
+13. Hooks
+	Hooks:
+		Hooks are capable of storing the data duning multiple renders.
+	If i use variable, then it'll loose the previous memory during multiple renders.
+	If i use hooks, then it'll capable of storing previous data during multiple renders.
+
+	"useState" is a hook inside React. 
+		Even after reload or refresh, still have previous value, that is maintained by "useState".
+		It'll keep the old memory.
+
+14. useState
+	Ex 1:
+		<script type="text/babel">
+	    		function Counter({onClick, lablel}){
+				const [count, setCount] = useState(0);//initial value 0
+				function handleClick(){
+					setCount(count + 1);//It'll increase the count and re-render the UI.
+				}
+	    			return (<div>
+					<h1>Count: {count}</h1>{" "}
+					<button onClick={handleClick}>Increase Count</button>
+				</div>);
+    			}
+
+			function App(){
+				return (<>
+				  <Counter/>
+				</>)
+			}
+
+	    		let root = ReactDOM.createRoot(document.getElementById("root"));
+	    		root.render(<App/>);
+		</script>
+
+		Output in Browser:
+			Login Logout (2 buttons created)	

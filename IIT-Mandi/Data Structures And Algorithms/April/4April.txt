@@ -1,0 +1,91 @@
+1. Greedy Algorithms
+Greedy algorithms are a class of algorithmic strategies designed to solve optimization problems by making the locally optimal choice at each stage with the hope of finding a global optimum. In simple terms, a greedy algorithm picks the best immediate, or local, solution while it iterates through the problem space, with the aim of finding the global optimum.
+
+Example:
+# Example of a greedy algorithm for coin change problem
+def greedy_coin_change(coins, amount):
+    coins.sort(reverse=True)
+    result = []
+    for coin in coins:
+        while amount >= coin:
+            amount -= coin
+            result.append(coin)
+    return result
+
+# Assuming coins are in descending order
+greedy_coin_change([25, 10, 5, 1], 36)
+# Output: [25, 10, 1]
+
+2. Kruskal's Algorithm
+It's greedy algorithm used to find the minimum spanning tree (MST) of a connected and undirected graph. It works as follows:
+
+Create a set to keep track of the minimum spanning tree (MST).
+Sort all the edges of the graph in non-decreasing (increasing) order of their weights.
+Add the edges to the MST set from the sorted list of edges, ensuring that adding the edge does not form a cycle in the MST set until all vertices are connected.
+Example:
+class UnionFind:
+    def __init__(self, size):
+        self.root = [i for i in range(size)]
+
+    def find(self, x):
+        while x != self.root[x]:
+            x = self.root[x]
+        return x
+
+    def union(self, a, b):
+        rootA = self.find(a)
+        rootB = self.find(b)
+        if rootA != rootB:
+            self.root[rootB] = rootA
+
+def kruskals_algorithm(edges, number_of_vertices):
+    edges.sort(key=lambda x: x[2])  # Sort edges by weight
+    uf = UnionFind(number_of_vertices)
+    MST = []
+    for edge in edges:
+        u, v, weight = edge
+        if uf.find(u) != uf.find(v):  # If no cycle
+            uf.union(u, v)
+            MST.append(edge)
+    return MST
+
+edges = [(0, 1, 10), (0, 2, 6), (0, 3, 5), (1, 3, 15), (2, 3, 4)]  # Example graph edges as (u, v, weight)
+kruskals_algorithm(edges, 4)
+# Expected output: [(2, 3, 4), (0, 3, 5), (0, 1, 10)] reflecting the edges included in the MST
+
+
+3. Prim's Algorithm
+Prim's algorithm is another greedy approach used to find the minimum spanning tree for a weighted undirected graph. Unlike Kruskal's, which focuses on edges, Prim's algorithm grows the MST by adding vertices.
+
+Start with any vertex and choose the edge with the smallest weight connected to this vertex.
+Add the selected vertex and edge to the MST.
+Repeat step 2, but only consider edges that do not form a cycle and connect the MST to other vertices until all vertices are connected.
+Example:
+import heapq
+
+def prims_algorithm(vertices, edges):
+    connected = set([vertices[0]])
+    candidate_edges = edges[vertices[0]]  # Initialize with edges from the starting vertex
+    heapq.heapify(candidate_edges)
+    MST = []
+    while candidate_edges:
+        weight, u, v = heapq.heappop(candidate_edges)
+        if v not in connected:
+            connected.add(v)
+            MST.append((u, v, weight))
+            for next_edge in edges[v]:
+                if next_edge[2] not in connected:
+                    heapq.heappush(candidate_edges, next_edge)
+    return MST
+
+# Assuming a graph represented as a dict of edges where edges[vertex] = [(weight, vertex, connected_vertex), ...]
+vertices = ['A', 'B', 'C', 'D']
+edges = {
+    'A': [(1, 'A', 'B'), (4, 'A', 'C')],
+    'B': [(1, 'B', 'A'), (3, 'B', 'C'), (2, 'B', 'D')],
+    'C': [(4, 'C', 'A'), (3, 'C', 'B')],
+    'D': [(2, 'D', 'B')]
+}
+prims_algorithm(vertices, edges)
+# Output: [('A', 'B', 1), ('B', 'D', 2), ('B', 'C', 3)]
+

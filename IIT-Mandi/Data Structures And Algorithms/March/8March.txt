@@ -1,0 +1,154 @@
+1. Recurrence Relations
+	Mathematical equation that defines a sequence recursively.
+	Ex:
+	T(n) = T(n/2)+c
+	T(1) = 1
+	where T(n)=Time taken to solve a problem on n element.
+		T(n/2)=Time taken to solve on n/2 elements.
+		T(1)=Terminating condition.
+	BACK SUBSTITUTION METHOD
+	Ex1:
+		T(n/2)=T(n/4)+c
+		T(n/4)=T(n/8)+2c
+		k-steps
+		T(n)=T(n/2^(k))+kc
+		apply base condition n/2^k = 1
+			take log on both side- log_2(2^k) = log_2(n), k=logn
+		T(n) = T(1) + clogn
+		T(n)=logn
+		Time Complexity = O(logn)
+	Ex2:
+		T(n)=T(n-1)+c, T(1)=1
+		T(n)=T(n-2)+2c
+		T(n)=T(n-3)+3c
+		After k steps:
+		T(n)=T(n-k)+kc
+		apply base condition n-k=1, k=n-1
+		T(n)=T(1)+(n-1)c
+		T(n)=n
+		Time Complexity = O(n)
+
+	Ex3:
+		T(n)=2T(n/2)+c, T(1)=1
+		T(n)=(2^2)T(n/2^2)+c(1+2)
+		T(n)=(2^3)T(n/2^3)+c(1+2+3)
+		after k steps:
+		T(n)=(2^k)T(n/2^k)+c(2^0+2^1+2^2+2^3+...+2^(k-1))
+		terminating condition n/2^k=1, k=logn
+		T(n) = (n)(1) + c[(2^k - 1)/(2-1)]
+			= n + c[n-1]
+		T(n)=O(n)
+		
+2. Recurrence Tree Method
+	Ex1:
+	T(n) = 2T(n/2)+cn, T(1)=1
+	T(n) - T(n/2) - T(n/2^2) 
+	| ...........cn time take
+	T(n/2)			
+	|............cn time take
+	T(n/2^2)
+
+3. Master Method
+	The Master Theorem provides a solution to recurrence relations the form.
+	T(n)=aT(n/b)+f(n)
+		where a>=1 and b>1 are constants, and f(n) is an asymptotically positive function. 
+		The theorem states that:
+		Case 1: If f(n)=O(n^c) where c<log_b(a), then T(n)=Θ(n^log_b(a))
+		Case 2: If f(n)=Θ(n^(log_b(a))), then T(n)=Θ(n^(log_b(a)logn)
+		Case 3: If f(n)=Ω(n^c) where c> log_b(a) and
+			af(n/b)<=kf(n)(also called regularity condition) 
+			for some k<1 and all sufficiently large n then T(n)=Θ(f(n))
+   
+4. Master Method Case-2 Example
+	T(n)=2T(n/2)+n, T(1)=1
+		a=2, b=2, f(n)=n
+		Calculate log_b(a)=log_2(2)=1
+		Compare f(n)=n with n^log_b(a)=n^1
+		It's falls under Case-2:
+			T(n)=Θ(nlogn)
+
+5. Master Method Case-1 Example
+	T(n)=3T(n/2)+n, T(1)=1
+		a=3, b=2, f(n)=n
+		Calculate log_b(a)=log_2(3)=1.585
+		Compare f(n)=n with n^log_b(a)=n^1.585
+		It's falls under Case-1:
+			T(n)=Θ(n^(log_b(a)))=Θ(n^1.585)
+
+7. Master Method Case-3 Example
+	1.T(n)=2T(n/4)+n^2, T(1)=1 (Regularity Condition)
+		a=2, b=4, f(n)=n^2
+		Calculate log _b(a) = log_4(2) = 0.5
+		Compare f(n)=n^2 with n^(log_b(a))=n^(0.5)
+			Since f(n) = Ω(n^c) where c=2>0.5, and we need to check regularity condition:
+				2f(n/4)<=kf(n).
+					2f(n/4) = 2(n/4)^2 = 2(n^2/16)
+					kf(n) = k(n^2)
+				2(n^2/16)<=k(n^2)
+				n^2/8<=kn^2
+				1/8 <= k for k<1, Case-3 applied
+		T(n)=Θ(n^2)
+		
+	2. T(n)=2T(n/2)+nlogn
+		a=2, b=2, f(n)=nlogn
+		Calculate log_b(a)=1
+		Compare f(n)=nlogn with n^log_b(a)=n
+			n^(log_b(a)) Asymptotically greater
+				n^(log_b(a)) > nlogn
+			nlogn is polynomially higher means compare the power of functions
+				n < nlogn
+		Here n^(log_b(a))= O(f(n))!=Θ(f(n))
+		Case 3 doesn't apply because f(n) is not polynomially higher.
+
+RECURSION
+8.  Why recursion??
+	Ex Recursion:
+	def fact(n):
+		if n==1:
+			return 1
+		return n*fact(n-1)
+	T(n)=T(n-1)+c
+	T.C=O(n)
+
+	Ex Iteration:
+	def fact(n):
+		if n==0:
+			return 1
+		x=1
+		for i in range(1,n+1):
+			x=x*i
+		return x
+	T.C=O(n)
+
+9. Find the nth Fibonacci number.
+	Recursive solution:
+	def fib(n):
+		if n==1:
+			return 1
+		if n==2:
+			return 1
+		else:
+			return fib(n-1)+fib(n-2)
+	T(n)=T(n-1)+T(n-2)+...+c
+	T(n)=O(2^n), Master Method doesn't apply here
+
+	Iterative solution:
+		fib(n):
+			if n==1||n==2:
+				return 1
+			else:
+				last=1
+				second_last=1
+				for i in range(1, n-1):
+					x=last+second_last
+					last=second_last
+					second_last=x
+				return x
+		T.C = O(n)	
+
+10. Recursion vs Iteration
+	Feature 		Recursion		Iteration
+	Code Simplicity		Often simpler		Sometimes complex
+	Performance		Can be slower		Usually slower
+	Memory Usege		Higher(call stack grows) Lower(no extra call stack)
+

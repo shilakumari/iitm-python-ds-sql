@@ -1,0 +1,234 @@
+Quick Recap
+	Merge Sort has T.C Θ(nlogn)
+	It has space complexity O(n)
+	It is outplace sorting algorithm..
+
+	Goal:
+		A Sorting algorithm which takes O(nlogn) time.
+		Space complexity O(n)
+		An inplace sorting algorithm.
+
+1. Quick Sort
+	It's a divide and conquer sorting algorithm.
+		Select last element is the pivot element.
+		Partition the array around the pivot.
+		Recursively sort the left and right subarrays.
+
+	Ex: [8,2,4,7,1,3,9,6,5]
+		choose last element as 'pivot' = 5
+		i=-1, j=-1
+		Algo:
+			if val(j)>pivot, Ignore, then j++
+			val(j)<pivot, i++, then swap(val(i), val(j)),j++
+		
+		i=-1,j=0 [8,2,4,7,1,3,9,6,5], pivot=5
+			val(j)>pivot, IGNORE, j++
+			i=-1,j=1[8,2,4,7,1,3,9,6,5]
+		i=-1,j=1[8,2,4,7,1,3,9,6,5], pivot=5
+			val(j)<pivot, i++, swap(val(i), val(j)),j++
+			i=0,j=2[2,8,4,7,1,3,9,6,5]
+		i=0,j=2[2,8,4,7,1,3,9,6,5], pivot=5
+			val(j)<pivot, i++, swap(val(i), val(j)),j++
+			i=1,j=3[2,4,8,7,1,3,9,6,5]
+		i=1,j=3[2,4,8,7,1,3,9,6,5], pivot=5
+			val(j)>pivot, IGNORE, j++
+			i=1,j=4[2,4,8,7,1,3,9,6,5]
+		i=1,j=4[2,4,8,7,1,3,9,6,5], pivot=5
+			val(j)<pivot, i++, swap(val(i), val(j)),j++
+			i=2,j=5[2,4,1,7,8,3,9,6,5] (swapped 8, 1)
+		i=2,j=5[2,4,1,7,8,3,9,6,5], pivot=5
+			val(j)<pivot, i++, swap(val(i), val(j)),j++
+			i=3,j=6[2,4,1,3,8,7,9,6,5] (swapped 7, 3)
+		i=3,j=6[2,4,1,3,8,7,9,6,5], pivot=5
+			val(j)>pivot, IGNORE, j++
+			i=3,j=7[2,4,1,3,8,7,9,6,5]
+		i=3,j=7[2,4,1,3,8,7,9,6,5], pivot=5
+			val(j)>pivot, IGNORE, j++
+			i=3,j=8[2,4,1,3,8,7,9,6,5]
+		i=3,j=8[2,4,1,3,8,7,9,6,5]
+			if j pointing to pivot, i++, swap(value(i), pivot)
+			i=4,j=8	[2,4,1,3,5,7,9,6,8] (swapped 8,5)
+			Now pivot(5) at correct position
+
+		Got,  [2,4,1,3,5,7,9,6,8]
+		Now divide array 2 subarray -> before pivot, after pivot
+		i=-1,j=0[2,4,1,3],pivot=3			i=-1,j=0[7,9,6,8],pivot=8
+		  val(j)<pivot,i++,swap(val(i),val(j)),j++  	  val(j)<pivot,i++,swap(val(i),val(j)),j++
+		  i=0,j=1[2,4,1,3]				  i=0,j=1[7,9,6,8]
+ 		i=0,j=1[2,4,1,3],pivot=3			i=0,j=1[7,9,6,8],pivot=8
+		  val(j)>pivot, IGNORE, j++			  val(j)>pivot, IGNORE, j++
+		  i=0,j=2[2,4,1,3]				  i=0,j=2[7,9,6,8]
+		i=0,j=2[2,4,1,3],pivot=3			i=0,j=2[7,9,6,8],pivot=8
+		  val(j)<pivot,i++,swap(val(i),val(j)),j++	  val(j)<pivot,i++,swap(val(i),val(j)),j++
+		  i=1,j=3[2,1,4,3]				  i=1,j=3[7,6,9,8]
+		i=1,j=3[2,1,4,3],pivot=3			i=1,j=3[7,6,9,8],pivot=8
+		  if val(j)=pivot,i++,swap(value(i),pivot)	  if val(j)=pivot,i++,swap(value(i),pivot)
+		  i=2,j=3[2,1,3,4] (swapped 4,3)		  i=2,j=3[7,6,8,9] (swapped 9,8)
+		  Now pivot(3) at correct position		  Now pivot(8) at correct position
+
+		Got,[2,1,3,4]					Got,[7,6,8,9]
+		Now subarray->before pivot, after pivot
+		i=-1,j=0[2,1],pivot=1	i=-1,j=0[4],pivot=4	i=-1,j=0[7,6],pivot=6	 i=-1,j=0[9],pivot=9
+		 val(j)>pivot,IGNORE,j++  val(i)=pivot,i++,swap   val(j)>pivot,IGNORE,j++  val(i)=pivot,i++,swap
+		 i=-1,j=1[2,1]		  i=0,j=0[4]		  i=-1,j=1[7,6]		   i=0,j=0[9]
+		i=-1,j=1[2,1],pivot=1	  4 at correct pos 	i=-1,j=1[7,6],pivot=6	   9 at correct pos
+		 val(i)=pivot,i++,swap				  val(i)=pivot,i++,swap
+		 i=1,j=1[1,2]					  i=1,j=1[6,7]
+		 Now, 1 at correct pos				  Now 6 at correct pos
+		
+		Got [1,2]					Got [6,7]
+		Now subarray [2]				Now subarray [7]
+		i=-1,j=0[2],pivot=2				i=-1,j=0[7],pivot=7
+		  val(i)=pivot,i++,swap				  val(i)=pivot,i++,swap
+		  i=0,j=0[2]					  i=0,j=0[7]
+		  now 2 at correct pos				  now 7 at correct pos
+
+		Now result= [1,2,3,4,5,6,7,8,9]
+
+
+2. Steps of Quick Sort
+	Select the last element of an array as a pivot element
+	Initialize pointer j as 1st(base address) index of an array
+	Initialize pointer i which points to the address just before base address of an array.
+	Iterate the pointer j over an array with the following condition:
+		If the value at pointer j>=pivot, IGNORE
+		If value at pointer j<pivot, then i++ and swap(value(i), value(j))
+		Recursively call the Quick Sort function on a left subarray of the pivot element.
+		Recursively call the Quick Sort function on a right subarray of the pivot element.
+
+
+3. Quick Sort Pseudocode
+	QuickSort(A,low, high)
+		if low<high
+			pivotIndex <- Partition(A,low,high)
+			QuickSort(A,low,pivotIndex-1)
+			QuickSort(A,low,pivotIndex+1)
+	
+	Partition Function:
+	Partition(A,low,high)
+		pivot <- A[high]
+		i <- low-1
+		for j <- low to high-1
+			if A[j]<=pivot
+				i <- i+1
+				swap(A[i],A[j])
+		#When j points to pivot,i++,swap(val(i),pivot)
+		Swap(A[i+1],A[high])
+		return i+1
+	Time Complexity of Partition function is O(n).
+
+
+4. Recurrence Relation of Quick Sort
+	Best Case:
+		T(n) = 2T((n-1)/2)+cn
+		T(n)=2T(n/2)+cn, if n>1
+			c,	if n=1
+		T.C=Ω(nlogn)
+	
+	Worst Case:
+		T(n)=T(n-1)+cn, if n>1
+			c,	if n=1
+		T.C=O(n^2)
+
+		Ex: If the array in sorted order [10,9,8,7,6]
+			if choose pivot 'high', then took n-1 time to place pivot at correct position 
+
+	Average Case:
+		T(n)=T(an)+T((1-a)n)+cn, if n>1
+			c, if n=1
+		where 0<a<1 is a constant representing the average split ratio
+		Regardless of the exact value of a solving this recurrence relation still gives:
+			T.C=O(nlogn)
+
+		Recurrence Tree:
+					n
+			n/a				n(1-1/a)
+		n/a^2	  n/a(1-(1/a))	n(1-1/a).(1/a)		n(1-1/a)^2
+	
+		T(n)=T(n/a)+T(n-n/a)+cn, if n>1
+			c, if n=1
+		T.C=O(nlog_a(n))
+		T.C=O(nlogn)
+
+5. War between Merge Sort and Quick Sort
+	Merge Sort:
+		I always take Θ(nlogn) time, no matter what.
+	Quick Sort:
+		I also take Θ(nlogn).
+		I don't use an extra array.
+	Merge Sort:
+		Look for sorted array. There your time complexity blows up to Ω(n^2)
+
+	Fight become intense:
+		Changed the algorithm slightly named RANDOMIZED Quick Sort.
+		Select the pivot randomly not the last.
+		Now time complexity again reduce to O(nlogn).
+		Now the Merge Sort loosing the fight. Tries his best and come to another instance.
+	Merge Sort:
+		Consider an array that contain same element multiple times. In other word, all elements are equal.
+		Merge Sort still runs in O(nlogn) time.
+	Quick Sort:
+		Carefully analysed the instance [1,1,1,1,...,1]
+		Quick Sort runs in Ω(n^2) time on this instance.
+
+
+21 MARCH
+
+1. Quick Sort
+	Average case: O(nlogn)
+	Worst case: O(n^2)
+	
+	int partition(a,left,right,pivotIndex){
+		pivotValue=a[pivotIndex];
+		swap(a[pivotIndex],a[right]);
+
+		//Move all smaller(than pivotValue) to the beginning
+		storeIndex=left;
+		for(i from left to right){
+			if a[i]<pivotValue
+				swap(a[storeIndex],a[i]);
+				storeIndex=storeIndex+1;
+		}
+		swap(a[right], a[storeIndex]);//Move pivot to its final position
+		return storeIndex
+	}
+
+	quicksort(a,left,right){
+		if (right>left){
+			pivotIndex=left;
+			//select a pivot value a[pivotIndex]
+			newPivotIndex=partition(a,left,right,pivotIndex);
+			quicksort(a,left,newPivotIndex-1);
+			quicksort(a,newPivotIndex+1,right);
+		}
+	}
+
+
+2. Quick Sort Analysis
+	Assumptions:
+		A random pivot(no median of three partitioning)
+		No cutoff for small array
+	Running Time
+		pivot selection: constant time i.e. O(1)
+		partitioning: linear time i.e O(n)
+		running time of the two recursive calls
+	T(n)=T(i)+T(n-i-1)+cn where c is a constant
+		i: number of elements in S1
+
+
+3. Stability Property
+	A sorting algorithm is called stable if it preserves the relative ordering of the same elements.
+	Ex:
+		i/p:	[7(1),1(1),4,5(1),1(2),5(2),0,7(2)] (here 1, 2 represent the order of same element)
+		o/p:	[0,1(1),1(2),4,5(1),5(2),7(1),7(2)]
+		[7,1,4,5,1,5,0,7]-> [0,1,1,4,5,5,7,7]
+
+
+	Ex: 
+		Merge Sort is 'stable' Sorting algorithm.
+			because merge does not change the relative order of the same element.
+		Quick Sort is 'not stable'.
+			because relative order is not maintained for the same element.
+Note:
+	Every comparison based algorithm takes atleaset nlogn time.
+

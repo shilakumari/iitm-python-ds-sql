@@ -1,0 +1,125 @@
+Binary Search Tree
+1. Search in BST
+	If BST is balanced then what is the time taken to search an element?
+		O(logn)
+	If the searched-element is less than root then moven to the 'left' of the BST.
+	If the searched-element is greater than root then moven to the 'right' of the BST.
+	
+	Ex: [10, 6, 13, 5, 7, 12, 14, 11], search-element = 11
+					    10
+					/	\
+					6	13
+				      /  \     /  \
+				     5    7   12   14
+					      /
+					     11
+		go to root, 10 < search_element then go to right
+		13 > search_element, then go to left
+		12 > search_element, then go to left
+		11 == search_element, return True.
+
+	Time complexity: Balanced BST height=logn, search at each level=O(1) on an average.
+	Time Complexity = O(logn)
+
+2. Insert Operation in BST
+	Start at root of the tree
+	Compare the value with current node
+		If smaller, move to the left
+		If larger, move to the right
+	Repeat until reaching a 'null' child.
+	Insert the new node in that position.
+	Ex: [10, 6, 13, 5, 7, 12, 14, 11], insert-element = 10.5
+					    10
+					/	\
+					6	13
+				      /  \     /  \
+				     5    7   12   14
+					      /
+					     11
+		go to root, 10 < insert_element then go to right
+		13 > insert_element, then go to left
+		12 > insert_element, then go to left
+		11 > insert_element, then go to left.
+		Now got 'null', then insert at this position.
+					    10
+					/	\
+					6	13
+				      /  \     /  \
+				     5    7   12   14
+					      /
+					     11
+					     /
+					    10.5
+	Time Complexity: search correct position = logn, insert value = O(1)
+	Time Compleixty = O(logn)
+
+
+3. BST Deletion Operation
+	To delete a node in BST, consider three cases:
+	1. No has no children(leaf):
+		Simply remove the node
+	2. Node has one child:
+		Replace the node with its child
+	3. Node has two children:
+		Find the minimum in right subtree
+		Replace node's value with successor's value
+		Delete the successor node
+	Ex:
+	Case: 1.
+		[10, 6, 13, 12], delete_node = 12
+					    10
+					/	\
+					6	13
+				      	       /
+				              12
+		12 has no child, simply remove it.
+					    10
+					/	\
+					6	13
+	Ex:
+	Case: 2.
+		[10, 6, 13, 12], delete_node = 13
+					    10
+					/	\
+					6	13
+				      	       /
+				              12
+		13 has one child, replace the 13 with its child.
+					    10
+					/	\
+					6	12
+	Ex:
+	Case: 3.
+		[10, 6, 13, 12], delete_node = 10
+					    10
+					/	\
+					6	13
+				      	       /
+				              12
+		10 has two children.
+		minimum in right subtree = 12
+		replace 10 with 12
+		delete successor node = 12
+					    12
+					/	\
+					6	13	
+		
+	Time Complexity: Finding = O(logn), deletion = O(1)
+	Time Complexity = O(logn)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

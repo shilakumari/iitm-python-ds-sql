@@ -1,0 +1,107 @@
+1. DISTINCT
+	SELECT DISTINCT column_name FROM table_name
+	SELECT DISTINCT column_name FROM table_name ORDER BY coulmn_name
+2. LIMIT
+	Used to LIMIT the number of rows in the output.
+	Always at the very end of your query.
+	Can help to get a quick idea about a table.
+	Command:
+		SELECT column_name1, column_name2, ... FROM table_name LIMIT n
+
+3. COUNT
+	Used to COUNT the number of rows in a output.
+	Used often in combination with grouping and filtering.
+	Command:
+		SELECT COUNT(*) FROM table_name;
+		SELECT COUNT(coulmn_name) FROM table_name;#null will not be counted in this case!
+		SELECT COUNT(DISTINCT coulmn_name) FROM table_name;#null will not be counted in this case!
+
+4. WHERE
+	Used to FILTER the data in the output.
+	Always after FROM.
+	Command:
+		SELECT column1, column2 FROM table_name WHERE condition
+    
+5. Symbols
+	< - lesss than
+	> - greater than
+	<= - less than or equal
+	>= - greater than or equal
+	!= - not equal to
+	<> - not equal to
+	Queries:
+		SELECT * FROM payment WHERE amount != 10.99;
+		SELECT * FROM payment WHERE amount <> 10.99;
+			(above both query result will be same.)
+
+6. IS
+	SELECT first_name, last_name FROM customer WHERE first_name IS NULL.
+
+
+7. AND, OR
+	Used to connect two conditions.
+	Command:
+	SELECT * FROM table_name WHERE condition1 AND condition2;
+	SELECT * FROM table_name WHERE condition1 OR condition2;
+
+8. BETWEEN... AND...
+	Used to filter a range of values.
+	Command:
+		SELECT column1, column2,.. FROM table_name WHERE column1 NOT BETWEEN value1 AND value2;
+
+9. Query Execution
+	1. SELECT COUNT(*) AS total_user,
+	   COUNT(*) WHERE (is_active = True) AS active_users FROM users;
+		: In this query, First "FROM" will execute, then "SELECT COUNT(*) AS total_user". Then "WHERE (is_active = True) AS active_users", then "COUNT(*)".
+
+	2. SELECT COUNT(*) AS total_user,
+	   COUNT(*) AS tt FROM users
+	   WHERE (is_active = True);
+		: In this query, First "FROM" will execute, Then "WHERE (is_active = True)", then "SELECT COUNT(*) AS total_user", then "COUNT(*) AS tt".
+
+	3. SELECT COUNT(*) AS total_user,
+	   COUNT(*) FILTER (WHERE is_active = False) AS active_users FROM users
+	   WHERE user_id = 1;
+		: In this query, First "FROM" will execute, Then "WHERE user_id = 1", then "SELECT COUNT(*) AS total_user".
+		  Then "FILTER", then "COUNT(*)".
+
+
+2. Challenge
+	1. A marketing team member asks you about the different prices that have been paid.
+	To make it easier from them order the prices from high to low.
+	(Write a SQL query to get the different prices!)
+		SELECT amount FROM table_name ORDER BY coulmn_name DESC;
+
+	2. Create a list of all the distinct districts customers are from.
+		SELECT DISTINCT district FROM customers;
+
+	3. What is the latest rental-date from customers?
+		SELECT rental_date FROM customers ORDER BY rental_date DESC LIMIT 1;
+
+	4. How many films does the company have?
+		SELECT count(*) FROM company;
+
+ 	5. How many distinct last-names of the customers are there?
+		SELECT DISTINCT last_name FROM customer;
+	
+	6. You need to help marketing team to work more easily.
+	The marketing manager asks you to order the customer list by the last-name.
+	The want to start from 'Z' and work towards 'A'.
+	In case of the same last name the order should be based on the first name - also from 'Z' to 'A'.
+		SELECT last_name FROM customer ORDER BY last_name, first_name DESC;
+
+	7. How many pament were made by the customer with customer_id = 100?
+		SELECT pament FROM customer WHERE customer_id = 100;
+
+	8. What is the last name of our customer with first-name = "ERICA".
+		SELECT last_name FROM customer WHERE first_name = 'ERICA'; 
+
+	9. The inventory manager asks you how many rentals have not been returned yet (return_date is null).
+	The sales manager asks you how for a list of all the payment_ids with an amount less than or equal to $2.
+	Include payment_id and the amount(let table-name = 'customers').
+		SELECT payment_id, amount FROM customers WHERE amount <= 2;
+
+	10. The suppcity manager asks you about a list of all the payment of the customer 322, 346 and 354 where the amount is either less than $2 or greater than $10.
+	It should be ordered by the customer first (ascending) and then as second condition order by amount in a descending order.
+		SELECT * FROM customer WHERE customer_id IN(322, 346,354) AND (amount < 2 OR amount > 10) 
+		ORDER BY customer_id ASEC, amount DESC; 		 

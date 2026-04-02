@@ -1,0 +1,211 @@
+1. const key = 'first-name'
+const user = {
+	id:1,
+	[key]:'Om',
+	role:'Admin'
+}
+console.log(user[key], user['role'])//Om Admin
+console.log(user.key, user.role)//undefined Admin
+
+
+!xyz, for, 0123xyz: Invalid Identifier
+Object: collection that stores data as key-value pair
+
+
+2. const animal={
+	type:'animal'
+}
+const dog = Object.create(animal)
+dog.name = 'rex'
+dog.age = undefined
+//checking key existence
+console.log('name' in dog)//true
+console.log('type' in dog)//true
+console.log('age' in dog)//ture
+console.log('height' in dog)//false
+
+console.log(dog.hasOwnProperty('name'))//true
+console.log(dog.hasOwnProperty('type'))//false
+console.log(dog.hasOwnProperty('age'))//true
+console.log(dog.hasOwnProperty('height'))//false
+
+console.log(dog.age===undefined)//true
+	//the key exist
+console.log(dog.color===undefined)//true
+	//the key does not exist
+//Not a good way to compare with 'undefined' to check existing of key
+
+
+3. Array.prototype.extra = 'hello'
+const arr = ['a', 'b']
+  	//    0,   1 
+for(const i in arr){
+	console.log(i)
+}
+Output:
+	0
+	1
+	extra
+
+arr.foreach((value, index)=>{
+	console.log(index, typeof(index), value);
+});
+Output:
+	0 number a
+	1 number b
+
+
+4. Shallow copy
+	const u1 = {id:1, meta:{city:'Pune'}}
+	const u2 = {...u1, role:'admin'} //(... -> spread operator)
+	u2.meta.city = 'Delhi'
+	console.log(u1.meta.city)//Delhi
+
+	//spread -> copies top level only, shallow copy (reference copy, not value)
+	//meta object reference is going to be the same for u1, u2.
+
+   Deep copy
+	const u1 = {id:1, meta:{city:'Pune'}}
+	const u2 = structuredClone(u1)
+	u2.role = 'admin'
+	u2.meta.city = 'Delhi'
+	console.log(u1.meta.city)//Pune
+	console.log(u2.meta.city)//Delhi
+
+
+5. const src = {a: {x:1}, b: 2};
+   const cpy = {...src};
+   cpy.a.x = 9;
+   console.log(src.a.x);//9
+
+
+6. const obj = Object.create(src.a.x); //obj ->inherit x from prototype
+obj.y = 20;
+console.log("x" in obj, obj.hasOwnProperty("x"));//true false
+
+//in -> own property + prototype property
+//hasOwnProperty -> own property
+
+
+7. Array:
+	1. Non-Mutating	
+		: does not update the original array, create new arr.
+		map, filter, reduce, slice, concat, flat, toSorted(), toReversed, toSpliced()
+
+	2. Mutating
+		: update original array
+		push, pop, shift, unshift, splice, sort, reverse, fill, copyWith
+
+	
+8. sort() -> mutating
+const arr1 = [3, 2, 1]
+const arr2 = arr1.sort()
+console.log(arr1, arr2)//[1,2,3], [1,2,3]
+
+const arr1 = [3, 2, 1]
+const arr2 = arr1
+arr1.sort()
+console.log(arr1, arr2)//[1,2,3], [1,2,3]
+
+const arr1 = [3, 2, 1]
+const arr2 = [...arr].sort()
+console.log(arr1, arr2)//[3,1,2], [1,2,3]
+
+
+9. slice() -> Non-mutating
+const a = [3,1,2];
+const b = a.slice();//copy using slice()
+const c = [...a];//copy using spread
+
+b.sort();
+c.reverse();
+
+console.log(a);//[3,1,2]
+console.log(b);//[1,2,3]
+console.log(c);//[2,1,3]
+
+
+10. forEach
+	const a = [ , , 3];
+	console.log(a.length); //3
+	a.forEach(v=>console.log(v));//3
+	console.log(a.map(v=>v));//[<2 empty items>, 3]
+
+
+11. const nums = [1,2,3];
+const copy = [...nums];
+const padded = [...nums, 4, 5];
+console.log(padded)//[1,2,3,4,5]
+
+12. const a = [3,2,1];
+const b = a.sort();
+console.log(a===b, a);//true [1,2,3]
+
+
+13. Destructuring
+const nums = [10,20,30];
+const [a,b] = nums
+console.log(a,b);//10 20
+
+const [first, , third] = [1,2,3];
+console.log(third);//3
+
+const arr = [10, undefined, 30];
+const [a=1, b=2, c=3] = arr;
+console.log(a,b,c);//10 2 30
+	//In destructuring, default value only work with 'undefined'
+
+const {x=1} = {x:null};
+console.log(x);//null
+
+
+14. const order = {
+	id:1,
+	customer:{city:'pune'},
+	items:[{p:'A', q:2}]
+}
+const {customer:{city}} = order
+console.log(city)//pune
+
+
+15. const user = {id:1, name:'om', role:'admin'}
+const {id, ...rest} = user
+console.log(rest);//{name:'om', role:'admin'}
+
+const {c: {x = 1} = {}} = {};
+console.log(x);//1
+
+const obj = { d: new Date(), u: undefined };
+const copy = JSON.parse(JSON.stringify(obj));
+console.log(typeof copy.d); // 'string' (date converted to string)
+console.log(copy.u);         // undefined lost
+
+const obj = { d: new Date(), u: undefined };
+const copy = structuredClone(obj);
+console.log(copy.d instanceof Date, cpy.u); //true undefined
+
+16. concat -> Non-mutating
+const a=[1,2]
+const b = a.concat([3]);
+b[0] = 9
+console.log(a[0]);//1
+
+
+17. structuredClone() -> deep copy
+const obj = {a:{b:1}};
+const cpy = structuredClone(obj);
+cpy.a.b = 9;
+console.log(obj.a.b);//1
+
+
+18. const [x=1, y=x+1] = [, 5];
+console.log(x,y);//1 5
+
+const [x=1, y=x+1] = [5,];
+console.log(x,y);//5 6
+
+
+19. const nums=[1,2,3];
+const ref = nums;
+nums.push(4);
+console.log(ref.length);//4

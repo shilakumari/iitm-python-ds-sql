@@ -1,0 +1,213 @@
+1. Synchronous vs Asynchronous JavaScript
+	JavaScript can execute code in two main ways: synchronous and asynchronous.
+
+	Synchronous means tasks are performed one at a time. The next task cannot start until the current task finishes, causing the program to block and wait.
+	Asynchronous means tasks can start and run independently, and the program can move on to other tasks while waiting for the asynchronous tasks to complete.
+	Example: Imagine you are cooking Maggi noodles:
+
+	Synchronous cooking means you wait for the water to boil before doing anything else.
+	Asynchronous cooking means while the water is boiling, you chop vegetables or do other tasks.
+
+	In JavaScript:
+		console.log('Task 1');
+		setTimeout(() => {
+		  console.log('Task 2, after 2 seconds');
+		}, 2000);
+		console.log('Task 3');
+	It'll print:
+		Task 1
+		Task 3
+		Task 2, after 2 seconds
+
+	Task 3 didn't wait for Task 2 because setTimeout is asynchronous.
+
+
+2. Blocking and Non-blocking Javascript snippets
+	Certain JavaScript operations block the further execution of code until they are finished, while others don't.
+
+	Blocking (Synchronous) code: Stops the execution until the task finishes. For example, a heavy for loop that takes a long time.
+	Non-blocking (Asynchronous) code: Allows the program to continue running while waiting for the task to complete, for example, setTimeout.
+
+	Example:
+		console.log('Start');
+		for(let i = 0; i < 1e9; i++) {
+		  // heavy computation
+		}
+		console.log('End');
+		Here, 'End' will print after the loop completes (Blocking).
+
+		console.log('Start');
+		setTimeout(() => {
+		  console.log('Timeout finished');
+		}, 1000);
+		console.log('End');
+		Here, 'End' will print immediately after 'Start' without waiting for the timeout (Non-blocking).
+
+
+3. JavaScript Event Loop, Call Stack, Callback Queue, Web APIs
+	JavaScript is single-threaded but can handle asynchronous operations due to its event loop mechanism, which involves:
+
+	Call Stack: Where synchronous functions are executed; functions are pushed and popped here.
+	Web APIs: Provided by the browser for asynchronous features like setTimeout, fetch.
+	Callback Queue (Task Queue): Holds asynchronous callbacks waiting to be pushed to the call stack.
+	Event Loop: Continuously checks if the call stack is empty and pushes callbacks from the callback queue to the call stack.
+	Additionally, callback queue is divided into:
+
+		Macro Task Queue(low priority): For tasks such as setTimeout, setInterval callbacks.
+		Micro Task Queue(high priority): For higher priority tasks, such as Promise.then callbacks.
+		Example:
+			console.log(1);
+			setTimeout(() => console.log(2), 0);
+			Promise.resolve().then(() => console.log(3));
+			console.log(4);
+		output:
+			1
+			4
+			3
+			2
+
+		Explanation:
+			1 and 4 are synchronous and log immediately.
+			Promise .then() callback (micro task) executes before setTimeout callback (macro task).
+			2 prints last even with 0 ms timeout because it goes to macro task queue.
+
+
+4. setTimeout and setInterval Functions
+	setTimeout and setInterval are Web API methods used for asynchronous operations in JavaScript.
+
+	setTimeout: Executes a function once after a specified delay (in milliseconds).
+	setInterval: Continuously executes a function repeatedly after every specified delay.
+
+	Both add their callbacks to the macro task queue.
+	Example of setTimeout:
+		console.log('Start');
+		setTimeout(() => {
+		  console.log('Executed after 2 seconds');
+		}, 2000);
+		console.log('End');
+
+		output:
+			Start
+			End
+			Executed after 2 seconds
+
+	Example of setInterval with clearInterval:
+		let count = 0;
+		const intervalId = setInterval(() => {
+		  console.log(count);
+		  count++;
+	  	  if(count > 5) {
+	  	    clearInterval(intervalId);
+	  	    console.log('Interval cleared');
+	  	  }
+	        }, 1000);
+		This logs numbers 0 to 5 every 1 second, then stops.
+
+
+5. Callbacks and Callback Hell
+	A callback is a function passed as an argument to another function to be executed later, often after some asynchronous operation completes.
+
+	Callback hell occurs when multiple nested callbacks are used, leading to hard-to-read and maintain code.
+
+	Example of Callback:
+		function greet(name, callback) {
+		  console.log('Hello ' + name);
+		  callback();
+		}
+		function sayGoodbye() {
+		  console.log('Goodbye!');
+		}
+		greet('Alice', sayGoodbye);
+
+	Example of Callback Hell:
+		doSomething(data1, function(result1) {
+		  doSomethingElse(result1, function(result2) {
+		    doAnotherThing(result2, function(result3) {
+		      console.log('All done');
+		    });
+		  });
+		});
+		This nested structure is hard to maintain and debug.
+
+
+6. Promises in JavaScript
+	Promises are objects representing the eventual completion or failure of an asynchronous operation.
+
+	States of a Promise:
+	Pending: initial state, neither fulfilled nor rejected.
+	Fulfilled: operation completed successfully.
+	Rejected: operation failed.
+
+	Promises make asynchronous code easier to write and read, avoiding callback hell.
+
+	Promises can be chained using .then(), .catch(), and .finally() for success, error, and cleanup handlers respectively.
+
+	Example of Promise:
+		let promise = new Promise((resolve, reject) => {
+		  setTimeout(() => {
+		    resolve('Success!');
+		  }, 2000);
+		});
+		promise
+		  .then(result => {
+		    console.log(result); // 'Success!'
+		  })
+		  .catch(error => {
+		    console.error(error);
+		  })
+		  .finally(() => {
+		    console.log('Promise settled');
+		  });
+	Promises provide a cleaner way to handle asynchronous operations than callbacks.
+
+
+7. Promise Microtask vs setTimeout Macrotask Priority
+	In JavaScript’s event loop, promise callbacks (microtasks) have higher priority than setTimeout callbacks (macrotasks).
+
+	After synchronous code executes, microtasks are processed before macrotasks.
+	Example:
+		console.log(1);
+		setTimeout(() => console.log(2), 0);
+		Promise.resolve().then(() => console.log(3));
+		console.log(4);
+
+		output:
+			1
+			4
+			3
+			2
+	
+		Explanation:
+			1 and 4 are synchronous.
+			Promise callback 3 executes before setTimeout callback 2.
+			This priority explains why promises resolve before the timeout even if delay is zero.
+
+
+8. Async/Await Syntax (Introductory)
+	Async/Await is syntactic sugar over promises, introduced to write asynchronous code in a way that looks synchronous.
+
+	async function returns a promise.
+	await pauses the execution inside an async function until the awaited promise resolves.
+
+	Example:
+	function resolveAfter2Seconds() {
+	  return new Promise(resolve => {
+	    setTimeout(() => {
+	      resolve('resolved');
+	    }, 2000);
+	  });
+	}
+
+	async function asyncCall() {
+	  console.log('Calling');
+	  const result = await resolveAfter2Seconds();
+	  console.log(result);
+	}
+	asyncCall();
+
+	Output:
+		Calling
+		(resolves after 2 seconds)
+		resolved
+
+	Async/Await makes asynchronous code easier to read and maintain than chained .then() calls.

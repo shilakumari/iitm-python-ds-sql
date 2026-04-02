@@ -1,0 +1,44 @@
+1. Primary purpose  of Unified Modeling Language(UML) in software development:
+--> To provide a standardized visual model to design and document software systems
+
+2. Key reason for using UML diagrams:
+--> To visualize the system before writing code
+
+3. UML diagrams are categorized into two main groups. Which group focuses on the static structure of a system?
+--> Structural Diagrams
+
+4. Which UML diagram shows the classes, attributes, methods, and relationships between classes?
+--> Class Diagram
+
+5. In an online shopping system, what are 'Customer' and 'Admin' considered in a UML Use Case Diagram?
+--> Actors
+
+6. Which UML diagram best captures how a system behaves over time through message exchanges between objects?
+--> Sequence Diagram
+
+7. What is key advantage of UML diagrams in software development?
+--> They detect design flaws early before coding
+
+8. What is a limitation of UML diagrams for very large systems?
+--> They can be time-consuming to create and maintain
+
+9. In a flowchart, which shape is used to represent a decision or condition check?
+--> Diamond
+
+10. How does a flowchart differ from a UML diagram?
+--> Flowcharts show the sequence of steps in a single process or algorithm
+
+11. A technical advantage of flowcharts in software development:
+--> They are useful for debugging algorithms and processes
+
+12. In a Data Flow Diagram(DFD), which symbol represents a process that transforms data?
+--> Circle or Oval
+
+13. What does a level 0 DFD(Context Diagram) primarily show?
+--> The system as a single process with interactions to external entities
+
+14. Difference between DFD(Data Flow Diagram) from a Flowchart:
+--> DFDs focus on data movement and transformation
+
+15. Which type of prototype is built quickly for requirement clarification and then discarded?
+--> Throwaway Prototype

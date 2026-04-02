@@ -1,0 +1,49 @@
+1. State Management Globaly
+	We can manage state globaly using "Context API".
+
+2. Passing Props through multiple components(Prop drilling)
+	When passing 'props' through multiple components, if some chain got lost then whole API will crash.
+	Solution:
+		Keep 'props' globaly.
+		(Using Context APPI)
+
+3. Context API
+	CPC
+	Create --> Create Context --> To create a global context React.createContext()
+	Provider --> Provide the data to components
+	Consume --> Components read data useContext()
+
+4. Context API Demo
+	import React, { createContext, useContext, useState } from "react";
+
+	const UserContext = createContext();//step 1: create context
+
+	function ContextApiDemo(){
+	    const [user, setUser] = useState("Tommy");
+	
+	    return (
+	        //step 2: provide context
+	        <UserContext.Provider value={user}>
+	            <Parent/>
+	        </UserContext.Provider>
+	    );
+	}
+
+	function Parent(){
+	    return <Child/>;
+	}
+
+	function Child(){
+	    return <GrandChild/>;
+	}
+
+	function GrandChild(){
+	    //step 3: consume context
+	    const user = useContext(UserContext);
+	    return <h1>Hello, {user}</h1>;
+	}
+	
+	export default ContextApiDemo;
+	
+	Output on Browser:
+		Hello, Tommy

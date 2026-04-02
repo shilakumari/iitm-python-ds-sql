@@ -1,0 +1,177 @@
+1. Synchronous vs Asynchronous code 
+	Synchronous code executes line by line and blocks the execution until the current operation finishes. 
+	It is straightforward but can cause delays if a task takes a long time, leading to poor performance.
+
+	Asynchronous code executes without blocking the further execution of code. 
+	It allows other operations to proceed while waiting for the asynchronous task to complete, improving performance and responsiveness.
+	Examples:
+		Synchronous: for loops, console.log
+		Asynchronous: setTimeout, API calls, events, promises
+
+	Example of asynchronous behavior with setTimeout:
+		console.log('A');
+		setTimeout(() => console.log('B'), 1000);
+		console.log('C');
+		// Output: A C B
+	Here, 'B' is logged after 1 second, demonstrating non-blocking asynchronous execution.
+
+
+2. Callback Functions and Callback Hell
+	A callback function is a function passed as an argument to another function, which is executed after some operation completes. 
+	Callbacks were traditionally used for asynchronous operations.
+	However, multiple nested callbacks can lead to 'callback hell', making the code hard to read and maintain.
+
+	Example of callback function:
+		function fetchData(callback) {
+		  setTimeout(() => {
+		    callback('Data loaded');
+		  }, 1000);
+		}
+
+		fetchData(function(result) {
+		  console.log(result); // Data loaded
+		});
+
+	Example of callback hell:
+		login(user, pass, function(token) {
+		  getProfile(token, function(profile) {
+		    fetchPhotos(profile.id, function(photos) {
+		      console.log(photos);
+		    });
+		  });
+		});
+	The nesting increases with each asynchronous call, complicating error handling and readability.
+
+
+3. Promises: Concept and States
+	Promises provide a better way to handle asynchronous operations by representing 
+	the eventual completion (or failure) of an async operation and its resulting value.
+
+	A promise can be in one of three states:
+		Pending: Initial state, operation not completed yet.
+		Resolved (Fulfilled): Operation completed successfully.
+		Rejected: Operation failed.
+	Example of a basic Promise:
+		const p = new Promise((resolve, reject) => {
+		  setTimeout(() => {
+		    resolve('success');
+		  }, 1000);
+		});
+		p.then(result => console.log(result)); // success (after 1 second)
+		Promises allow chaining .then to handle success and .catch to handle failure.
+
+
+4. Promise Chaining and .then Method
+	Promises can be chained to process results sequentially, where each .then receives the resolved value from the previous promise.
+
+	The .then method always returns a new promise.
+
+	Example of promise chaining:
+		new Promise(resolve => resolve(10))
+		  .then(x => x + 1)       // 11
+		  .then(x => x * 2)       // 22
+		  .then(x => console.log(x)); // 22
+
+	Arrow functions in .then: If the callback uses braces {}, it must explicitly return a value; otherwise, it returns undefined. 
+	Without braces, the expression is returned implicitly.
+
+	Example showing return behavior:
+		new Promise(resolve => resolve(1))
+		  .then(x => { return x + 1; })
+		  .then(x => console.log(x)); // 2
+
+		new Promise(resolve => resolve(1))
+		  .then(x => { x + 1; })
+		  .then(x => console.log(x)); // undefined
+
+
+5. Handling Rejections with .catch and finally
+	Promises handle errors and rejections with .catch and .finally.
+	.catch handles rejection errors.
+	.finally runs after promise settles regardless of fulfilled or rejected.
+	Example:
+		new Promise((resolve, reject) => {
+		  reject('fail');
+		})
+		.then(() => console.log('success'))
+		.catch(error => console.log(error))  // fail
+		.finally(() => console.log('cleanup')); // cleanup
+	finally does not change the resolved value passed down the chain.
+
+
+6. Promise Immutability and One-Shot Guarantee
+	Once a promise settles (resolved or rejected), it becomes immutable; its state cannot be changed. 
+	This is called the one-shot guarantee, meaning only the first call to resolve or reject has an effect.
+	Example:
+		const p = new Promise((resolve, reject) => {
+		  resolve(1);
+		  resolve(2); // ignored
+		  reject('Error'); // ignored
+		});
+		p.then(console.log); // 1
+	Only the first resolve(1) is effective, others are ignored.
+
+
+7. Promise Utility Methods: all, race, allSettled, any
+	JavaScript provides utility methods to work with multiple promises:
+
+	Promise.all: Resolves when all promises resolve, rejects if any promise rejects.
+		Promise.all([Promise.resolve(1), Promise.resolve(2)])
+		  .then(results => console.log(results)); // [1,2]
+
+		Promise.all([Promise.resolve(1), Promise.reject('error')])
+		  .catch(error => console.log(error)); // error
+
+	Promise.race: Resolves or rejects as soon as one promise resolves or rejects.
+		Promise.race([
+		  new Promise(resolve => setTimeout(() => resolve('A'), 300)),
+		  new Promise(resolve => setTimeout(() => resolve('B'), 100))
+		]).then(result => console.log(result)); // B
+
+	Promise.allSettled: Waits for all promises to settle (resolve or reject), returns an array describing the outcome of each promise.
+		Promise.allSettled([
+		  Promise.resolve(10),
+		  Promise.reject('Fail')
+		]).then(results => console.log(results));
+		/* Output:
+		[
+		  { status: 'fulfilled', value: 10 },
+		  { status: 'rejected', reason: 'Fail' }
+		]
+		*/
+
+	Promise.any: Resolves with the first resolved promise’s value, rejects if all promises reject.
+		Promise.any([
+		  Promise.reject('Fail1'),
+		  Promise.resolve('Success')
+		]).then(result => console.log(result)); // Success
+
+		Promise.any([
+		  Promise.reject('Fail1'),
+		  Promise.reject('Fail2')
+		]).catch(error => console.log(error)); // AggregateError
+
+
+8. Microtask Queue vs Macro Task Queue
+	JavaScript execution involves two types of task queues:
+	
+	Microtask Queue: Includes things like Promise callbacks .then(), .catch(), .finally(). These tasks run before the next macro task.
+
+	Macro Task Queue: Includes tasks like setTimeout and setInterval callbacks.
+
+	Execution order: After a macro task completes, the event loop processes all microtasks before processing the next macro task.
+
+	Example:
+		console.log('A');
+		setTimeout(() => console.log('B'), 0);
+		Promise.resolve().then(() => console.log('C'));
+		console.log('D');
+		// Output: A D C B
+
+	Explanation:
+		'A' logged immediately.
+		setTimeout schedules 'B' in macro task queue.
+		Promise .then callback 'C' goes into microtask queue.
+		'D' logged immediately.
+		After the current synchronous code ends, microtasks run ('C').
+		Then macro task runs ('B').

@@ -1,0 +1,238 @@
+1. Array
+	An array in programming is a collection of items stored at contiguous memory locations. 
+	In many languages, arrays typically hold elements of the same data type.
+	In JavaScript, arrays are more flexible and can hold elements of different data types altogether, such as numbers, strings, booleans, etc.
+	JavaScript arrays are zero-based indexed, meaning the first element is accessed with index 0.
+	Example:
+		let list = ["A", "B", "C", "D"];
+		console.log(list[2]); // Output: "C"
+
+	Arrays can be declared in two ways:
+		Constructor syntax:
+			let arr = new Array();
+			let arrFive = new Array(5); // creates an empty array of length 5
+		Literal syntax (most common and recommended):
+			let list = [1, 2, 3, 4];
+
+2.Accessing and Updating Elements in Arrays
+	To update an element, assign a new value at a particular index.
+	Example:
+		let fruits = ["apple", "banana", "orange"];
+		console.log(fruits[0]); // apple
+
+		// Update banana to kiwi
+		fruits[1] = "kiwi";
+		console.log(fruits); // ["apple", "kiwi", "orange"]
+
+
+3. Array Methods (push, pop, shift, unshift)
+	push():
+		adds one or more elements to the end of an array and returns the new length of the array.
+	pop():
+		removes the last element from an array and returns that element.
+	shift():
+		removes the first element from an array and returns it.
+	unshift():
+		adds one or more elements to the beginning of an array and returns the new length of the array.
+	Example:
+	let list = ["A", "B", "C"];
+	list.push("D");
+	console.log(list); // ["A", "B", "C", "D"]
+
+	let popped = list.pop();
+	console.log(popped); // "D"
+	console.log(list); // ["A", "B", "C"]
+
+	list.shift();
+	console.log(list); // ["B", "C"]
+
+	list.unshift("A");
+	console.log(list); // ["A", "B", "C"]
+
+
+4. Array Method: splice
+	The splice method changes the array by removing or replacing existing elements and/or adding new ones in place.
+	Syntax:
+		array.splice(startIndex, deleteCount, ...itemsToAdd)
+
+		startIndex - the index at which to start changing the array
+		deleteCount - number of elements to remove from the array
+		itemsToAdd - items to add starting at startIndex
+	It returns an array containing the deleted elements.
+	Example:
+		let fruits = ["apple", "banana", "orange", "grapes", "pineapple"];
+
+		// Remove two elements starting from index 1 (banana and orange)
+		let removed = fruits.splice(1, 2);
+		console.log(fruits); // ["apple", "grapes", "pineapple"]
+		console.log(removed); // ["banana", "orange"]
+
+		// Remove everything from index 2
+		fruits.splice(2);
+		console.log(fruits); // ["apple", "grapes"]
+
+5. Array Method: includes
+	The includes method checks if an array contains a specified element and returns a boolean value.
+	Example:
+		let fruits = ["apple", "banana", "orange"];
+		console.log(fruits.includes("banana")); // true
+		console.log(fruits.includes("kiwi"));   // false
+
+
+6. Traversing Arrays
+	One can traverse an array using a for loop to access or update every element in the array.
+	Example:
+		let fruits = ["apple", "banana", "orange"];
+		for (let i = 0; i < fruits.length; i++) {
+		  console.log(fruits[i]);
+		}
+
+		// Updating values example
+		let numbers = [10, 20, 30];
+		for (let i = 0; i < numbers.length; i++) {
+		  numbers[i] = numbers[i] * 2;
+		}
+		console.log(numbers); // [20, 40, 60]
+
+
+7. Arrays as Stacks and Queues
+	JavaScript doesn't have built-in stack and queue data structures, arrays can be used to implement them.
+	Stack (LIFO): Use push to add elements and pop to remove elements from the end.
+	Queue (FIFO): Use push to add elements at the end and shift to remove elements from the beginning.
+	Example of stack: 
+		let stack = [];
+		stack.push(1);
+		stack.push(2);
+		console.log(stack.pop()); // 2
+		console.log(stack.pop()); // 1
+	Example of queue:
+		let queue = [];
+		queue.push(1);
+		queue.push(2);
+		console.log(queue.shift()); // 1
+		console.log(queue.shift()); // 2
+
+
+8. Strings in JavaScript Behaving Like Arrays
+	Strings in JavaScript can be treated like arrays of characters, allowing you to access individual characters via index.
+	Example:
+		let str = "hello";
+		console.log(str[0]); // "h"
+		console.log(str.charAt(1)); // "e"
+	Note: Strings are immutable, you cannot change individual characters like arrays.
+
+
+9. Objects in JavaScript
+	Objects in JavaScript are collections of key-value pairs, similar to dictionaries in Python. 
+	The keys are strings (or symbols), and the values can be of any data type.
+	Example:
+		let student = {
+		  name: "Bicky",
+		  rollNumber: 100,
+		  isPresent: true
+		};
+
+	Keys in objects are always strings internally:
+	Accessing values:
+		Using bracket: object["key"]
+			console.log(student["name"]); // "Bicky"
+		Using dot: object.key
+			console.log(student.name);    // "Bicky"
+	
+	Bracket notation is necessary if key is dynamic or stored in a variable.
+	Example:
+		let key = "rollNumber";
+		console.log(student[key]); // 100
+	Dot notation cannot use variable keys:
+		console.log(student.key); // undefined, looks for a key literally named 'key'
+
+
+10. Updating Object Properties
+	Object properties can be updated simply by assignment.
+	Example:
+		let person = {
+		  firstName: "Bicky",
+		  lastName: "Dutta",
+		  age: 29
+		};
+
+		// Update age
+		person.age = 20;
+
+		// Increment age
+		person.age++;
+		console.log(person.age); // 21
+	If an object property does not exist, it returns undefined when accessed.
+	Example:
+		console.log(person.city); // undefined
+
+
+11. Arrays of Objects
+	In JavaScript, it is common to have an array containing multiple objects, especially when dealing with collections of data.
+	Example:
+		let employees = [
+		  { employeeId: 1, name: "Bicky", salary: 1000, city: "Kolkata" },
+		  { employeeId: 2, name: "Alice", salary: 1500, city: "Delhi" },
+		  { employeeId: 3, name: "Bob", salary: 1200, city: "Mumbai" }
+		];
+	
+		// Access first employee object
+		console.log(employees[0]);
+
+		// Access name of first employee
+		console.log(employees[0].name); // "Bicky"
+
+	You can iterate over this array and access object properties.
+	Example:
+		for(let i = 0; i < employees.length; i++) {
+		  console.log(employees[i].name);
+		}
+
+12. String Methods: toLowerCase() and toUpperCase()
+	To change the case of strings in JavaScript, you can use the following methods:
+	toLowerCase() converts the entire string to lowercase
+	toUpperCase() converts the entire string to uppercase
+	Example:
+	let name = "BICKY";
+	console.log(name.toLowerCase()); // "bicky"
+
+	let lower = "bicky";
+	console.log(lower.toUpperCase()); // "BICKY"
+
+
+13. JSON (JavaScript Object Notation)
+	JSON stands for JavaScript Object Notation. It is a string format representing JavaScript objects.
+
+	It is widely used for data exchange between servers and clients.
+	JSON data format resembles plain JavaScript objects but is always in string format.
+	Example of JSON:
+		{
+	 	 "name": "Bicky",
+		  "rollNumber": 100,
+		  "isPresent": true
+		}
+	Usually, JSON strings are parsed into JavaScript objects to work with them.
+	Arrays of Objects are very common in JSON data, where multiple entities are represented as objects inside an array.
+
+
+14. 
+
+
+Questions
+1. let students= ["Aarav", "Bicky", "Thomas", "Aditya", "Ejas", "Irfaan", "Sandhya", "James"]
+	//Create two list, one should contains the name start with vowel and another contains name start with consonants.
+	let vowel = []
+	let consonants = []
+	let vowelArr = ["A", "E", "I", "O", "U", "a", "e", "i", "o", "u"]
+	let n = students.length
+	
+	for(let i=0; i<n, i++){
+		let s = students[i]
+		if(vowelArr.includes(s[0])){
+			vowel.push(s)
+		}else{
+			consonants.push(s)
+		}
+	}
+	console.log(vowel)
+	console.log(consonants)

@@ -1,0 +1,66 @@
+1 Advanced Filtering Keywords
+	Apart from standard comparison and logical operators, SQL provides filtering keywords that make condition expressions more concise and expressive.
+	These include:
+	1. In:
+		for checking members in a list.
+	2. BETWEEN:
+		for specifying ranges.
+	3. IS NULL:
+		for checking the presence of missing values.
+	3. IS NOT NULL:
+		for checking the absence of values.
+
+2. IN
+	SELECT * FROM students WHERE course = 'Math' OR course = 'Physics' OR course = 'Biology';
+	or,
+	SELECT * FROM students WHERE course IN('Math', 'Physics', 'Biology');
+
+3. BETWEEN operator - Range Checking
+	SELECT column1, column2, ... FROM table_name WHERE column_name BETWEEN value1 AND value2;
+	Query:
+		SELECT student_id FROM students WHERE age BETWEEN 19 AND 25;
+
+5. IS NULL - Checking missing Date
+	SELECT * FROM students WHERE email = NULL;
+	or,
+	SELECT * FROM students WHERE email IS NULL;
+
+6. IS NOT NULL - Filtering valid entries
+	SELECT * FROM students WHERE email IS NOT NULL;
+ 	Query:
+		SELECT id, name, age, course FROM student
+		WHERE age>=18 AND course IN('Math', 'Science') AND email IS NOT NULL LIMIT 10; 
+
+7. Arithmetic Expressions
+	SELECT column1, column2, (column1+column2) AS total FROM table_name;
+	Query:
+		SELECT first_name, last_name, (first_name+" "+last_name) as full_name FROM employees;
+
+8. Real-World Use Cases of SELECT
+	Generating user reports with SELECT.
+	Search functionality in e-commerce using LIKE.
+	Analytics dashboards using GROUP BY, ORDER BY, LIMIT.
+	Exporting filtered datasets to Excel or CSV.
+	
+	Every modern application uses SELECT queries extensively, whether directly or behind an interface.	
+
+9. Optimizing SELECT Queries
+	Use WHERE to minimize rows returned.
+	Index commonly queried columns
+	Avoid SELECT* in production
+	Optimization is critical for performance, especially on large-scale production databases.
+
+10. Common DML/DQL mistakes to Avoid
+	1. Forgetting WHERE Clause in UPDATE/DELETE
+		Always double-check the WHERE condition.
+			UPDATE employees SET salary = 0;#will update all rows
+	2. Mismatch in columns and values in INSERT
+		Match the count and order.
+			INSERT INTO employees (id, name) VALUES(101);#error if number of column != values
+
+11. Summary - DML and DQL
+	DML: INSERT, UPDATE, DELETE - for managing data
+	DQL: SELECT - for reading and analyzing data
+	Both are used freqently in web apps, scripts, admin tools.
+	Mastery is essential for database programming and reporting.
+		

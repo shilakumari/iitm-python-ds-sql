@@ -1,0 +1,177 @@
+1. HOF
+	In modern JavaScript, Higher-Order Functions (HOFs) make array manipulation concise, readable, and interview-friendly. 
+	Instead of writing long loops, we use forEach, map, filter, and reduce to transform, filter, and aggregate data.
+
+
+2. Higher-Order Functions (HOFs) & Callbacks
+	HOF is a function that takes another function as an argument or returns a function.
+	Callback Function: 
+		A function passed into another function to be executed later.
+	Example:
+		function fun(boo) {
+		  return boo(10); // calling callback with a value
+		}
+
+		function boo(x) {
+		  return x * 2;
+		}
+
+		console.log(fun(boo)); // 20
+	Many array methods (forEach, map, filter, reduce) are HOFs because they accept callbacks.
+
+
+3.  forEach
+	Executes a callback for each element in an array.
+	Does not return anything → always undefined.
+	Useful for side effects (printing, logging, pushing values externally).
+	Cannot use break or continue.
+	Example:
+		let arr = [1, 2, 3];
+		arr.forEach(num => console.log(num * 2)); // Prints 2, 4, 6
+	To collect values:
+		let doubled = [];
+		arr.forEach(num => doubled.push(num * 2));
+		console.log(doubled); // [2, 4, 6]
+
+4. map
+	Returns a new array where each element is transformed by the callback.
+	Keeps array length the same.
+	Example:
+		let arr = [1, 2, 3];
+		let squares = arr.map(x => x * x);
+		console.log(squares); // [1, 4, 9]
+	Shorter and cleaner than forEach when building new array.
+
+5. filter
+	Returns a new array with only elements that pass the condition.
+	Callback must return a boolean.
+	Example:
+		let salaries = [90, 120, 80, 200];
+		let high = salaries.filter(sal => sal > 100);
+		console.log(high); // [120, 200]
+
+	Can be combined with map:
+		let employees = [
+		  {id: 1, salary: 180, adr:"A"},
+		  {id: 2, salary: 70, adr:"B"},
+		  {id: 3, salary: 100, adr:"C"},
+		  {id: 4, salary: 100, adr:"D"}
+		];
+
+		first give the 40% hike to the salary for all employees who have a even id.
+		then filter out all employees with salary less than 100.
+
+		let updated = employees
+		  .map(emp => emp.id % 2 === 0 ? {...emp, salary: emp.salary * 1.4} : emp)
+		  .filter(emp1 => emp1.salary >= 100);
+		console.log(updated);
+
+		let updated2 = employees.map((el)=>{
+			if(el.id%2==0){
+				return {id:el.id, salary:el.salary*1.4}
+			}else{
+				return {id:el.id, salary:el.salary}
+			}
+		}).filter((el)=> el.salary >= 100);
+		console.log(updated2);
+
+
+6. reduce
+	The most powerful HOF.
+	Reduces array to a single value or structure.
+	Signature: 
+		arr.reduce((accumulator, current, index, array) => {}, initialValue)
+	Example: Sum of array
+		let arr = [10, 20, 30];
+		let sum = arr.reduce((acc, curr) => acc + curr, 0);
+		console.log(sum); // 60
+
+	Build an object (ID → Salary map):
+		let employees = [
+		  {id: 1, salary: 100},
+		  {id: 2, salary: 150}
+		];
+
+	let salaryMap = employees.reduce((acc, emp) => {
+	  acc[emp.id] = emp.salary;
+	  return acc;
+	 }, {});
+	console.log(salaryMap); // {1: 100, 2: 150}
+
+
+7. Frequency Mapping Problem
+	Problem: Count how many times each fruit appears in an array.
+
+	Solution 1 – Loop
+		let fruits = ["apple", "mango", "apple"];
+		let freq = {};
+	
+		for (let f of fruits) {
+		  if (freq[f]) freq[f]++;
+		  else freq[f] = 1;
+		}
+		or,
+		for (let f of fruits) {
+		  freq[f] = (freq[f] || 0) + 1
+		}
+
+		console.log(freq); // {apple: 2, mango: 1}
+
+	Solution 2 – Logical OR Shortcut
+		fruits.forEach(f => freq[f] = (freq[f] || 0) + 1);
+
+	Solution 3 – reduce
+		let freqMap = fruits.reduce((acc, f) => {
+		  acc[f] = (acc[f] || 0) + 1;
+		  return acc;
+		}, {});
+		console.log(freqMap); // {apple: 2, mango: 1}
+
+
+8. When to Use What
+	forEach → For side effects (printing, pushing, logging).
+	map → When transforming to a new array.
+	filter → When selecting a subset.
+	reduce → When aggregating into a value/object/array.
+
+
+9. Additional Notes
+	All HOFs internally use loops → time complexity ≈ O(n).
+	Benefit: cleaner, shorter, readable code.
+	Arrow functions (() => {}) make callbacks concise.
+	Mastery of these functions is expected in interviews and real projects.
+
+
+10. Practice Suggestions
+	Use map to square numbers in an array.
+	Use filter to get names longer than 5 letters.
+	Use reduce to find the maximum number in an array.
+	Implement frequency count for words in a sentence.
+	Chain map + filter to transform and clean data.
+	Key Takeaway: 
+		HOFs (forEach, map, filter, reduce) = cleaner problem-solving with arrays & objects → must-know for interviews and modern JS development.
+
+Question
+1. let employees = [
+    {userId:1, salary:100},
+    {userId:2, salary:140},
+    {userId:3, salary:80},
+    {userId:4, salary:90},
+    ]
+
+//first give the 40% hike to the salary for all users who have even id,
+//then filter out all employees with salary less than 100
+	let newArr = employees.map((e1) => {
+	    if(e1.userId % 2 == 0){
+	        return {userId:e1.userId, salary:e1.salary*1.4}
+	    }else{
+	        return e1
+	    }
+	}).filter((e1) => e1.salary >= 100);
+	
+	console.log(newArr);
+
+//sum of all employees salary
+	//let newArr = employees.reduce((acc, e1) =>{return acc + e1.salary}, 0)
+	let newArr = employees.reduce((acc, e1) =>acc + e1.salary, 0)
+	console.log(newArr);

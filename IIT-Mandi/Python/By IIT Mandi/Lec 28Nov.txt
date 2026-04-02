@@ -1,0 +1,210 @@
+1. Coding Example
+	1.Find balanced brackets
+	Algo:
+		Input: "(2+[3+5])"
+		Output: balanced
+		Read equation from left to right, store opening bracket in a list e.g. ([
+		As soon as incounter your closing bracket e.g. ] compare this with last open bracket in the list.
+		If bracket matches then remove opening bracket from the list, and repeat previous 2 steps.
+		else print "not balanced" and exit.
+ 	
+	Ex:
+	equ="{(([])}"
+	l=[]
+	open_br=["{","[","("]
+	close_br=["}","]",")"]
+	cl=[]
+	for br in equ:
+	    if br in open_br:
+	        l.append(br)
+	    elif br in close_br:
+	        if len(l)==0:
+	            #print("not balanced")
+	            cl.append(br)
+	            break
+	        v=l.pop()
+	        if open_br.index(v)==close_br.index(br):
+	            continue
+	        else:
+	            #print("not balanced")
+	            break
+	#print(l)
+	if len(l)==0 and len(cl)==0:
+	    print("balanced")
+	else:
+	    print("not balanced")
+
+ 
+	2. Guess the output
+		default_value=input("Enter default value")
+		#Assume the user inputs: Initial Default
+		def display(value=default_value):
+		    print("value",value)
+		default_value="changed default"
+		display()#value  Initial Default
+		display("New Input")#value New Input
+
+2. Dictionary
+	A collection of key-value pairs where each key is unique.
+	key characteristics:
+		Unordered collection(insertion order preserved in Python3.7+)
+		Mutable and changeable.
+		Key must be immutable types(e.g. strings, numbers, tuples)
+	Ex:
+	student{
+		"name":"Alice",
+		"age":28,
+		"courses":["Math","Physics"]
+	}
+		
+	Creating Dictionary
+		Using curly braces {} with key-value pairs.
+		Using the dict() constructor.
+	Ex:
+	Using {}:student{
+		"name":"Alice",
+		"age":28
+		}
+	Using dict():
+		student=dict(name="Alice",age=28)
+
+3. Accessing dictionary
+	Using square brackets
+		print(student[name])
+	Using get() method
+		print(student.get(name))
+	"[]" raises a KeyError if the key doesn't exist.
+
+4. Defining matrix
+	Using one line of code can define big matrix.
+	d={"1,1":1}
+	d11=d.get("1,1",0)#default value is 0
+	print(d11)
+	d12=d.get("1,2",0)
+	print(d12)
+	print(d.get("1,3",0))
+	print(d.get("2,3",0))
+	print(d.get("100,3",0))
+ 
+5. Removing items from a dictionary
+	pop(key):
+		Remove the item with the specified key.
+	del dictionary[key]:
+		Deletes the item with the specified key.
+	popitem():
+		Removes the last inserted item (Python 3.7+).
+	clear():
+		Remove all the items from the dictionary.
+	l={1:4,2:7}
+	v=l.pop(2)
+	print(v)
+
+	l={1:4,2:7}
+	del l[2]
+	print(l)
+
+	l={1:4,2:7}
+	l.popitem()
+	print(l)
+
+	l.clear()
+	print(l)
+
+ 
+6. Looping through dictionary
+	Loop through keys:
+		for key in dictionary dictionary.keys().
+	Loop through values:
+		for value in dictionary.values().
+	Loop through key-value pairs:
+		for key-value in dictionary.items().
+
+7. Method
+	keys(): Returns a view of all keys.
+	values(): Returns a view of all values.
+	items(): Returns a view of all key-value pairs.
+	update(): Update the dictionary with another dictionary or iterable of key-value pairs.
+	copy(): Returns a shallow copy of the dictionary.
+	l={1:4}
+	l.update({2:4,4:5})
+	print(l)#{1: 4, 2: 4, 4: 5}
+ 
+8. Advantages of Dictionary
+	1. Key-value mapping	
+	2. Faster lookup time:O(1)
+		Dictionary uses "Hash Table", so that CRUD operation took O(1) time complexity.
+	3. Flexible for data representation
+	4. Readability
+	5. Mutable
+	6. Storing complex data structure
+		(Web Development)JSON parsing: when working with http or https there need Json Parsing and there main data structure is Dictionary.
+			"Python Flask framework" used for backend development.
+		Panda data structure:In machine learning, need to convert bg data in "Panda DS". Panda Data frame/formate also in "Dictionary" format.
+
+9. Nested Dictionary
+	Dictionary can contain other dictionary as values.
+	Usecase:
+		Representing complex data structure with hierarchical relationships.
+	Accessing Nested Items:
+		Chain keys together.
+	Ex:
+	strudents={
+    		"student1":{
+        		"name":"Shyam",
+        		"age":25
+    		},
+    		"student2": {
+    			"name": "Bob",
+            		"age":26
+    		}
+	}
+	print(strudents["student1"]["name"])
+	s1=students["student1"]
+	print(s1)
+
+	sorted() function:
+		for key in sorted(s1):
+    			print(f"{key}: {s1[key]}")
+		output:
+		age: 25
+		name: Shyam
+
+10. Using tuples as keys:
+	locations={(19.0760,72.8777):"Mumbai",(28.7041,77.1025):"Delhi"}
+	print(locations[(19.0760,72.8777)])#Mumbai
+
+11. Dictionary Comprehension
+	numbers=[1,2,3,4,5]
+	squares={num:num**2 for num in numbers}#Dictionary of squares
+	print(squares)#{1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
+	even_squares={num:num**2 for num in numbers if num%2==0}#Dictionary of even squares
+	print(even_squares)#{2: 4, 4: 16}
+
+12. Merge dictionary
+	sales_q1={"product_a":500,"product_b":300}
+	sales_q2={"product_b":200,"product_c":400}
+	print({**sales_q1,**sales_q2})#{'product_a': 500, 'product_b': 200, 'product_c': 400}
+
+13. Summing values for common keys using Counter
+	from collections import Counter
+	combined_sales=dict(Counter(sales_q1)+Counter(sales_q2))
+	print(combined_sales)#{'product_a': 500, 'product_b': 500, 'product_c': 400}
+
+14. Counting words frequencies
+	
+10. Dictionary vs List
+	Dictionary				List
+	Insertion order preserved(3.7+)		Ordered
+	Access by Key				Access by index
+	Mutable					Mutable
+	Key-unique, Value-can be duplicate	Elements can be duplicates
+	Usecase-Mapping,Counting		Usecase-Ordered collections of items
+
+11. Common usecase of Dictionary
+	Counting the frequency of items
+	Storing configuration settings
+	Representing object with attributes
+	Implementing caches for computations.
+
+
+

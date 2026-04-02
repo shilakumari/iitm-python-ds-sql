@@ -1,0 +1,166 @@
+1. Unified Modeling Language (UML) 
+	UML is a standardized visual modeling language used to design and document software systems through diagrams. 
+	UML provides a way to visualize the structure and behavior of a system before coding starts. 
+	It serves as a blueprint for software development.
+
+	Why UML?
+	Visualization: 
+		Helps visualize how a system will work and look before development.
+	Communication:
+		Acts as a common language for developers, designers, and stakeholders.
+	Design & Planning:
+		Facilitates analyzing problems and designing solutions early.
+	Documentation:
+		Serves as documentation useful for future maintenance or onboarding.
+	Quality:
+		Helps detect design flaws early and maintain structure consistency.
+	
+	Types of UML Diagrams
+	UML diagrams are classified into two main categories:
+
+	1. Structural Diagrams
+	Focus on the static structure of the system (component relationships and organization).
+
+	Class Diagram: 
+		Shows classes, their attributes, methods, and relationships.
+		Example: Library System
+			Classes: Book, Member, Librarian
+			Book Attributes: title, author
+			Member Attributes: membershipID
+			Member Methods: borrowBook()
+
+	Component Diagram: 
+		Illustrates organization and dependencies among software components.
+		Example: Software divided into UI, Business Logic, Database components showing dependencies.
+
+	Deployment Diagram: 
+		Shows physical deployment of software components on hardware nodes (servers, devices).
+
+
+	2. Behavioral Diagrams
+		Describe dynamic behavior and interactions during execution.
+
+		Use Case Diagram:
+			Shows actors (users/external systems) and their interactions with functionalities.
+		Example: Online Shopping
+			Actors: Customer, Admin
+		Use Cases: Login, Place Order, Track Order
+
+		Sequence Diagram: 
+			Models object interaction over time in a sequence.
+			Example: Login process showing message flow between user, login page, authentication service.
+
+		Activity Diagram:
+			Represents workflows or business processes.
+			Example: Registration process showing steps: enter details, submit form, confirm registration.
+
+
+2. Advantages and Limitations of UML Diagrams
+	Advantages
+		Standardization:
+			Uses standardized symbols making communication across teams easy.
+		Simplifies Complex Systems:
+			Breaks down systems into understandable components.
+		Useful through SDLC:
+			Helpful in design and documentation phases.
+		Early Detection:
+			Detects design inconsistencies early preventing costly fixes later.
+
+	Limitations
+		Can be Time Consuming:
+			For large, complex systems creating detailed UMLs can be cumbersome.
+		Requires Familiarity:
+			UML conventions must be learned.
+		May be Abstract for Non-Technical Stakeholders:
+			Some diagrams may confuse users without technical background.
+
+
+3. Flowchart
+	Flowcharts are graphical representations of algorithmic workflows or processes using standard symbols:
+
+	Oval: Start/End
+	Rectangle: Process
+	Diamond: Decision
+	Parallelogram: Input/Output
+
+	Purpose
+		Flowcharts visualize the step-by-step logic flow, useful for debugging and understanding algorithms or processes.
+
+	Example: ATM Cash Withdrawal Flowchart Steps
+		Start (Oval)
+		Insert card (Rectangle/Input)
+		Validate PIN (Decision Diamond)
+		Select account type (Rectangle)
+		Enter amount (Rectangle)
+		Dispense cash (Rectangle)
+		End (Oval)
+
+	Advantages
+		Easy to understand for non-programmers.
+		Useful to illustrate logical flow clearly.
+		Helps debugging algorithms by visualization.
+	
+	Limitations
+		Becomes complex and unreadable for large systems.
+		Modifications may require redrawing large parts.
+		Does not show data structure or relationships.
+	
+	Difference between UML and Flowchart
+		UML models the structure and behavior of the entire software system.
+		Flowcharts focus on the sequence of steps in a single process or algorithm.
+		Example: UML as a blueprint; Flowchart as a recipe with sequential steps.
+
+
+4. Data Flow Diagrams (DFDs)
+	Data Flow Diagrams (DFDs) visually represent how data flows in a system, how it is processed, stored, and output.
+
+	Key Elements
+	Process (Circle or Oval): Function that transforms data.
+	Data Store (Open Rectangle): Where data is stored.
+	
+	External Entity (Square): 
+		Source or destination external to the system.
+	
+	Data Flow (Arrow): Movement of data between elements.
+	
+	Levels of DFDs
+		Level 0 (Context Diagram): High-level view showing the system as a single process and its interaction with external entities.
+		Level 1: Decomposes Level 0 into sub-processes showing detailed interaction.
+		Level 2: Provides further granularity showing finer details inside sub-processes.
+		Example: Online Exam System
+	
+	External Entities: 
+		Student, Admin
+	Processes (Level 1): Login, Attempt Exam, Submit Answer
+	Data Stores: Questions Database, Results Database
+
+	Advantages
+		Provides a clear understanding of data flow and transformation.
+		Helps identify redundancies and inefficiencies in data handling.
+
+	Limitations
+		Does not specify control flow clearly.
+		Does not define timing or sequence explicitly.
+		Best used with other diagrams for full system modeling.
+
+
+5. Prototyping in Software Development
+	Prototyping is an iterative approach involving building a working model (prototype) of a system or part before full development.
+
+	Types of Prototypes
+		Throwaway Prototype: Quickly built to clarify requirements then discarded.
+		Evolutionary Prototype: Incrementally developed into the final system.
+		High Fidelity Prototype: Closely resembles the final product.
+		Low Fidelity Prototype: Rough sketches or wireframes.
+
+	Example
+		For a mobile banking app, creating a clickable UI mockup using tools like Figma to demonstrate login or fund transfer screens.
+
+	Advantages
+		Clarifies requirements early.
+		Allows early user feedback.
+		Reduces misunderstandings and rework.
+
+	Limitations
+		Can add overhead if not managed well.
+		Change requests can affect scope.

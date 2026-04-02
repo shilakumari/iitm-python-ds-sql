@@ -1,0 +1,58 @@
+1. Who is originally developed SQL at IBM?
+--> Donald D. Chamberlin and Raymond F.Boyce
+
+2. Which of the following is a DDL command?
+--> CREATE
+
+3. What happens when you execute TRUNCATE TABLE students;?
+--> Deletes all rows; structure remains
+
+4. What type of data is best suited for the column is_enrolled?
+--> BOOLEAN
+Which of the following statements is TRUE about DDL commands?
+--> THey define or modify database structure
+
+5. What does DECIML(10, 2) mean in a data type?
+--> 10 decimal in total, 2 after decimal
+
+6. Why might DROP TABLE be restricted to DBAs?
+--> It deletes data irreversibly
+
+7. Which scenario best calls for using DROP TABLE?
+--> You want delete the table permanently
+
+8. Which of the following is a constraint you can apply during CREATE TABLE?
+--> 'NOT NULL'
+
+9. What command is best used to rename a table?
+--> 'ALTER TABLE ... RENAME TO'
+
+10. Which of the following is a DDl command?
+--> CREATE
+
+11. What does the ALETR TABLE command allow you to do?
+--> Add or modify a column
+
+12. What will be the result of executing DROP TABLE students;?
+--> Delete the table structure, data, and constraints
+
+13. Which of the following commands is irreversible in most DBMSs?
+--> DROP TABLE
+
+14. Why is VARCHAR prefered over CHAR in name fields?
+--> Names vary in length and 'VARCHAR' uses only needed space
+
+15. In SQL, which data type is best for storing an email address?
+--> VARCHAR(100)
+
+16. Which of the following is NOT a valid usecase for ALTER TABLE?
+--> Deleting specific rows
+
+17. What is the primary use of DDL in SQL?
+--> Defining and modifying database structures
+
+18. What would be the best command to delete only students under age 18?
+--> DELETE
+
+19. Which of the following types best fits the admission_date field?
+--> 'Date'

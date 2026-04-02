@@ -1,0 +1,168 @@
+1. const obj = {a:1}
+obj.a = 2
+console.log(obj.a)//2
+
+2. function test(){
+	console.log(x)
+	var x = 10
+	console.log(x)
+}
+test()
+Output:
+	undefined
+	10
+
+3. if(a = 5){ //if(5): 5 is non-zero means truthy value
+	console.log('Yes')
+}else{
+	console.log('no')
+}
+Output:
+	Yes
+
+
+4. Data types: define type of value stored in variables.
+	Primitive:
+		dt that stores actual values(number, string, boolean, null, undefined, symbol)
+		STACK
+	Non Primitive:
+		dt that stores memory address(abject, array, function, map, set)
+		HEAP
+
+
+5. console.log(typeof null)//object -> legacy bug in JS(left for backword compatibility)
+console.log(typeof NaN)//number -> Not a number but still number type
+console.log(typeof 10n)//bigint
+console.log(typeof [])//array -> arrays are objects internally
+console.log(typeof function(){})//functions are special case inside object type
+
+console.log(typeof typeof 10) //string
+	//typeof 10 -> number, typeof 'number' -> string
+
+console.log(null==undefined)//true
+	//==: allows coercion (loose equality)
+
+console.log(null===undefined)//false
+	//===: checks type
+
+console.log([]==0)//true
+	//[] -> '' -> 0|0 == 0 
+
+console.log([]==[])//false
+	//2 different addresses
+
+console.log([1,2]=='1,2')//true
+	//comapre the values: [1,2]-> '1,2'=='1,2'
+
+console.log(NaN == NaN)//false
+	//NaN is the only value not equal to itself
+
+
+6. Operators:
+	Arithmetic
+	Assignment
+	Comparision
+	Logical
+	Unary
+	Ternary
+	Nullish coalescing
+	optional chaining
+
+
+7. &&:
+	&& return last truthly value
+	&& stops at falsy value
+
+	console.log(10 && 20)//20
+	console.log(0 && 20) //0
+  ||:
+	|| return first truthy value
+	console.log(10 || 20)//10
+	console.log(0 || 20)//20
+
+	console.log(undefined || 'hello') //hello
+	console.log("test" && 123) //123
+	console.log("" && 5) //""
+
+  unary (+):
+	console.log(+true) //1
+		//unary + => true to number
+
+	console.log(+'123') //123
+		// str -> number
+
+	console.log(+false) //0
+		//false => 0
+
+	console.log(+'abc') //NaN
+		//number(abc) => NaN
+
+  ??(nullish coalescion):
+	Used for null and undefined only.
+
+	console.log(null ?? 'default') //default
+	console.log(0 ?? 100) //0
+	console.log(undefined ?? 5) //5
+
+  Optional chaining(?):
+	prevents error when accessing properties on null or undefined.
+	
+	const user = {profile: {name: 'joy'}}
+	console.log(user.profile.city) //undefined
+
+	console.log(user.profile.name) //joy
+	console.log(user.address.city) //error
+
+	console.log(user.profile?.name) //joy
+	console.log(user.address?.city) //undefined
+
+	console.log(null==0); //false
+		//== has a special rule: null only equals undefined
+
+	console.log(null>=0); //true
+		// null -> 0 : 0>=0
+
+
+8. let fruit = "apple";
+switch(fruit){
+	case "banana": console.log("B"); break;
+	case "apple": console.log("A"); break;
+	default: console.log("None");
+}
+Output:
+	A
+
+9. if([] == false) console.log("Yes"); //[] -> '' -> 0 -> false
+else console.log("No");
+Output:
+	Yes
+
+10. if("0") console.log("Hi"); //'0' => string -> true
+else console.log("Bye");
+Output:
+	Hi
+
+11. while(0){
+	console.log("Run")
+}
+console.log("Done");
+Output:
+	Done
+
+12. console.log(typeof [] === typeof {}); //true
+	//Both are objects
+
+13. console.log(true+true); //2
+	//1+1 = 2
+console.log(true+false); //1
+	//1+0 = 1
+console.log(false+false); //0
+	//0+0 = 0
+
+14. function isTruthy(val){
+	return !!val;
+}
+console.log(isTruthy([])); //true
+console.log(isTruthy("")); //false
+console.log(isTruthy(0)); //false
+console.log(isTruthy("hello")); //true

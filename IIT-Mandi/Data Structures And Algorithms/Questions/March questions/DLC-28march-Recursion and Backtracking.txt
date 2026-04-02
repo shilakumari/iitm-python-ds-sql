@@ -1,0 +1,43 @@
+1. What best describe the idea behind backtracking in algorithm design?
+Ans: It tries to build a solution incrementlly and abandons a path as soon as it determines the path cannot lead to a valid solution.
+
+2. Consider the subset sum problem where we want to find a subset of numbers that sum to target value.
+Why is backtracking often used to solve this problem?
+Ans: Because Subset Sum is NP-Complete problem, and no known polynomial-time algorithm exists, so backtracking is a general method to try all subsets.
+
+3. In n-queens problem on n*n chessboard, how does a queen threaten other pieces?
+Ans: A queen attacks squares in the same row, same column and both diagonals
+
+4. In backtracking solution of n-queens, consider the function isSafe(board, row, col) in Python.
+Which of the following best describes its checks?
+Ans: It checks the current column in all previous rows, and the upper-left and the upper-right diagonals for any placed queens
+
+5. What is the worst-case time complexity of a standard backtracking approach for the n-queens problem?
+Ans: Exponential, on the order of n^n (or often described as n!)
+
+6. Why do we still use backtracking if these algorithms can take exponential time?
+Ans: Because sometimes we only have small input sizes or no known polynomial-time algorithm for certain problems.
+
+7. In the vertex coloring problem(with m colors), How do we determine if a color assigned is valid for a given vertex?
+Ans: We check if no adjacent(neighbor) vertex has the same color
+
+8. Which of the following best explains how a graph is often represented for the vertex coloring backtracing approach?
+Ans: We use an adjacency matrix or adjacency list to quickly check if two vertices are connected.
+
+9. Below is a simplified Python-like snipped for placing queens row by row in the n-queens problem.
+Which line best represents the "backtracking" step?
+def placeQueens(board, row):
+	if row == n:
+		return True
+	for col in range(n):
+		if isSafe(board, row, col):
+			board[row][col] = 1
+			if placeQueens(board, row + 1):
+				return True
+			board[row][col] = 0
+	return False
+Ans: board[row][col] = 0
+
+
+10. When backtracking discovers that the current partial solution can not lead to a valid complete solution, What does the algorithm do?
+Ans: It "backtracks" by undoing the last valid step and tries the next option

@@ -1,0 +1,52 @@
+1. which device connects two different networks and forwards packets?
+--> Router
+
+2. What metric does OSPF use tochoose a route?
+--> Bandwidth-based cost
+
+3. Which BGP technique is commonly used to influence inbound traffic to prefer one provider over another?
+--> AS-path prepending toward the less preferred ISP
+
+4. What is the purpose of the EXISTS operator in SQL?
+--> To check for the existence of rows in a subquery
+
+5. Which protocol is used for reliable delivery with error recovery?
+--> TCP
+
+6. What is the purpose of the ORDER BY clause in SQL?
+--> To sort the result set
+
+7. Which routing protocol uses hop count as its metric and is limited to 15 hops?
+--> RIP
+
+8. Which generation of cellular technology introduced ultra-low latency (<1 ms)?
+--> 5G
+
+9. Which device works only with MAC addresses?
+--> Switch
+
+10. Which OSI layer is responsible for logical addressing and routing?
+--> Network
+
+11. Which protocol does the DNS server operate at in the OSI model?
+--> Application
+
+12. Which oSI layer handles error detection using CRC?
+--> Data Link
+
+13. Which type of network is typically limited to a fewmeters (e.g., Bluetooth)?
+--> PAN
+
+14. Which of these is an Interior Gateway Protocol?
+--> OSPF
+
+15. Which feature is unique to CTEs compared to standard subqueries?
+--> They can be referenced multiple times within the same query
+	They can be used to write recursive queries
+	The improve query readability by breaking down logic
+
+16. Which function would you use to find the salary of the employee in the row immediately preceding the current row, within the same department?
+--> LAG(Salary, 1)
+
+17. If two employees have the same salary, What is a key difference between RANK() and DENSERANK()?
+--> RANK() will assign them the same rank and skip the next rank(s), DENSERANK() will not skip any ranks.

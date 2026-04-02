@@ -1,0 +1,61 @@
+1Q. Find next greater element.
+Given an array of integers, the task is to find the "next greater element" for each element of the array in order of their appearance in the array.
+	Example:
+		arr = [1,3,2,4]
+		output: [3,4,4-1]
+		arr = [8,6,12,0,1,3]
+		output: [12,12,-1,1,3,-1]
+		arr = [15,9,6,12,3]
+		output: [-1,12,12,-1,-1]
+
+		
+	1. Pseudo Code Using Brute Force:
+		result=[]
+		for (i = 0 to n-1){
+			max_ele = arr[i]
+			for (j = i+1 to n-1){
+				if arr[j] > max_ele{
+					result.append(arr[j])
+				}else{
+					result.append(-1)}
+
+	Algorithm Using Stack:
+		Stack will keep indices in decreasing order.
+		Initially assign -1 to all the elements of an output array.
+		If the top of the stack is less than the current element in the array,
+			then pop "top" of the stack and assign to that index the current element 
+			which will be next greater element for the current element.
+		if top of the stack is greater than the current element or stack is empty then
+			push the element index onto the stack.
+
+	2. Pseudo Code Using stack:
+		s=[] //stack
+		for(i= 0 to n-1){
+			while (arr[i] > s[-1]) and s is not empty{
+				set arr[i] for next bigger for s[top]
+				pop(s)}
+			push(arr[i])
+			if i==n-1{
+				while(s is not empty){
+					set -1 as next bigger element for s[top]
+				pop(s)}}
+	
+	Time Complexity:
+		Brute Force: O(n^2)
+		Using Stack: O(n)
+			space Complexity: O(n)
+	Solution:
+	def next_greater_element(arr):
+		n=len(arr)
+		result=[-1]*n #Initialize all element with -1
+		stack=[] #stack to store indices
+		for i in range(n):
+			while stack and (arr[i] > arr[stack[-1]]):
+				index=stack.pop()
+				result[index]=arr[i] #Assign next greater element
+			stack.append(i) #Push current index onto the stack
+		return result
+	arr=[8,6,12,0,1,3]		 
+	print("Next greater elements:", next_greater_element(arr))
+		
+	 

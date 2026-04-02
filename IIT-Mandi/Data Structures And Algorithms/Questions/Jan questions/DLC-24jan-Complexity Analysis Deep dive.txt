@@ -1,0 +1,82 @@
+1. Whatis the time complexity of the following function?
+void constantTime(int n){
+	printf("Constant time function\n");
+	int x = 5;
+	printf("x = %d\n, x")
+a)O(n)
+b)O(1)
+c)O(n^2)
+d)O(logn)
+ANs -> a)
+
+2. Which of the following statement is true about the nested loop?
+a)They always have O(n) time complexity
+b)The time complexity depends on the number of iterations in each loop.
+c)Nested loops always result in exponential time complexity.
+d)The time complexity of nested loops is always O(logn)
+Ans -> b)
+
+3) What is the base case of the following recursive function?
+int factorial(int n){
+	if (n==0 || n==1){
+		return 1;
+	return n * factorial(n-1);
+}
+a)n==0
+b)n==1
+c)n==0 || n==1
+d)n>1
+Ans -> c)
+
+4. Which of the following equations represent the Master Method's recurrence relation?
+Ans -> T(n) = aT(n/b) + f(n)
+
+5. For T(n) = 4T(n/2) + n, using master method, what is the time complexity?
+a)O(nlogn)
+b)O(n^2)
+c)O(n^3)
+d)O(n)
+
+Ans -> b)
+a=4, b=2, f(n)=n
+compare n^(log_b(a)) with f(n):
+	n^(log_2(4)) = n^2
+	f(n) < n^(log_b(a))
+	if f(n) = Θ(n^(log_b(a)-E)) for some constant E>0 then satisfy Master Method case-1:
+		let E=1
+		f(n) = Θ(n^2-1)) = Θ(n)
+		f(n) = Θ(n)
+	So that, T(n) = Θ(n^(log_b(a))) = Θ(n^2)
+		T(n) = O(n^2)
+		
+6. In the Master Method, what does case-2 imply about f(n)?
+a)f(n)=O(n^(log_b a - epsilon))
+b)f(n)=Theta(n^(log_b a))
+c)f(n)=Omega(n^(log_b a + epsilon))
+d)f(n) satisfies no condition
+Ans -> b)
+	Explaination:
+		a)f(n)=O(n^(log_b a - epsilon)) - case-1 imply about f(n)
+		b)f(n)=Theta(n^(log_b a)) - case-2 imply about f(n)
+		c)f(n)=Omega(n^(log_b a + epsilon)) - case-3 imply about f(n)
+
+7. Which of the following conditions must hold true for the Master Method's Case 3?
+a)f(n) = Theta(n^(log_b a))
+b)a f(n/b) = c f(n) for some c<1
+c)f(n) = Omega(n^(log_b a + epsilon)) and satisfies the regularity condition
+d)Both b and c
+Ans -> d)
+
+8. What does the following recurrence solve to, using the Master Method?
+T(n) = 2T(n/2) + n
+a)O(n log n)
+b)O(log n)
+c)O(n^2)
+d)O(n)
+Ans -> a)
+	Explaination: a=2, b=2, f(n)=n
+	compare n^(log_b a) to f(n)
+	n^(log_2 2) = n
+	here, f(n) = n^(log_b a), it satisfy case-2, so that:
+		T(n) = O(n^(log_b a) log n)
+		T(n) = O(n log n)

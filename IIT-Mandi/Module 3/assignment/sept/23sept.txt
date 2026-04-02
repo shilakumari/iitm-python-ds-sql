@@ -1,0 +1,53 @@
+1. The pumping lemma for regular languages is used to:
+--> Prove a language is not regular
+
+2. In a DFA, what happens if the transition is incomplete?
+-->It rejects all strings
+
+3. context-free but not regular:
+--> L={anbn|n>=0}
+
+4. True for context-sensitive languages:
+--> Can be recognized by a linear bounded automaton
+
+5. Primary limitation of symmetric key cryptography in large organization:
+--> Key distribution and management becomes difficult
+
+6. Digital signature provides:
+--> Integrity, autrhentication and non-repudiation
+
+7. Which is NOT part of CIA triad?
+--> Authentication
+
+8. What is passive attack?
+--> Eavesdropping
+
+9. Which routing protocol uses Dijkstra's Shortest Path First algorithm?
+--> OSPF
+
+10. In the OSI model, which layer handles encryption and compression?
+--> Presentation
+
+11. Which device forwards packets based on IP addresses?
+--> Router
+
+12. Which protocol is connection-oriented and ensures reliable delivery?
+--> TCP
+
+13. Which NoSQL database is document-oriented?
+--> MongoDB
+
+14. Which neural network is best for image recognigation?
+--> CNN
+
+15. In GAN training, the discriminator's rule is to:
+--> Distinguish real from fake data
+
+16. Whihc model is more stable in training and avoid mode collapse?
+--> Diffusion Model
+
+17. A major concern with LLMs like GPT?
+--> Hallucinations and biases
+
+18. CycleGAN is mainly used for:
+--> Image-to-Image translation without paired data

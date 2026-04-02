@@ -1,0 +1,21 @@
+1. Usecase of sorting
+	E-commerce -> sort product by price, rating.
+	Operating System -> Schedule process
+	Search engine -> Rank search result
+	Data analysis -> orgenize and analyse data
+
+2. Sentinel Linear Search
+	Steps:
+	1. Save last element of an array
+	2. Put key at last position
+	3. Linear Scanning
+	4. Restore the last element
+	5. Check if we really find the key or was it the last element.
+
+3. When to use linear search
+	Unsorted array
+	Linked list
+	Small dataset
+	Finding all occurrences
+	Single Search Operations
+	Note: Do not use if requires frequent search.

@@ -1,0 +1,90 @@
+1. Firewall
+	It's a security system that monitors and controls incoming and outgoing network traffic based on predetermined security rules.
+	Firewall help protect system from unauthorized access, cyberattacks, and other security features.
+
+	devices -- Firewall --internet
+
+	firewall can be hardware, software and combination of hardware and software.
+
+ 
+2. Types of firewall
+	Hardware Firewall
+	Software Firewall
+	Packet-filtering Firewall
+	Stateful inspection Firewall
+	Proxy firewall(Application-level Gateway)
+	Next-generation Firewall(NGFW)
+
+
+3. Hardware Firewall
+	Hardware firewall is dedicated physical device.
+	Mostly used in offices, companies, big organization. 
+	It sits between your network and internet.
+
+	router -- Physical Firewall -- (computer1, computer 2, ..., computer n)Your Network
+
+	Drawback:
+		More expensive, harder to configure.
+		Ex: Cisco pix, Netscreen, Watchfuard etc.
+
+
+4. Software Firewall
+	It's a program that installed on a computer, laptop or server.
+	It controlls the data going in and out that specific device.
+
+	Usually less expensive, easier to configure.
+	Ex: Norton Internet security, Macfee etc.
+
+
+5. Packet-filtering Firewall
+	Inspects the packets of data sent between computers on a network.
+	It checks the packet-header of the source, destination IP-address, and port-number.
+	pros:
+		Simple, fast and effective for basic filtering.
+	cons:
+		It doesnot examine packet content.
+
+
+6. Stateful inspection Firewall 	
+	Tracks the state of active connections and make decision based on the sate of the connection, not just individual packets.
+	Pros:
+		More secure than packet filtering: Can track the content of network traffic.
+	Cons:
+		More resource-intensive than packet-filtering firewalls.
+		
+
+7. Proxy firewall(Application-level Gateway)
+	Act as intermediary between the internal network and the external world by filtering requests at application level(e.g HTTP, FTP).
+	Pros:
+		Provide deep inspection of data; can block malicious content at application level.
+	Cons:
+		Can slow down traffic; request moew resources.
+ 
+
+8. Next-generation Firewall(NGFW)
+	Cobination of traditional firewallfunction with advanced features(deep packet inspection, IPS, application awareness).
+	Pros:
+		High-level of security; Integrates multiple security features
+	Cons:
+		Expensive and complex to manage
+
+
+
+9. IDS(Intrusion Detection System)
+	It monitors traffic for suspicious activity.
+	IDS can alert you if an attack is happening, even if hasn't been blocked by firewall.
+	IDS is like security-camera.
+
+	trusted network	-- IDS --  Firewall -- Router 	<---->	Internet
+
+	Types:
+		Host-based IDS(HIDS)
+		Application-based IDS(APIDS)
+		Network-based IDS(NIDS)
+
+10. VPN(Virtual Private Network)
+	It ensures secure and private communication over public and untrusted networks.
+	It creates encrypted tunnel between a user-device and a remote server, it masks ip-address, 
+		prevent data interception and allow user to browse the internet anonymously.
+
+	User  -- VPN Client -- (Internet Service Provider) -- VPN Server -- Internet

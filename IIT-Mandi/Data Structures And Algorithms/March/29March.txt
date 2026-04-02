@@ -1,0 +1,140 @@
+1. Greedy Technique
+	A method that makes the locally optimal choice at each step.
+	Works if problem exhibits the 'greedy choice property' are 'optimal solution'.
+	Commonly used for optimization problems.
+
+	Greedy Properties:
+	i. Greedy Choice Property:
+		A globally optimal solution can be found by making a sequence of local choices.
+	ii. Optimal Structure:
+		An optimal solution to the problem contains optimal solutions to subproblems.
+
+	Ex:
+	Minimum Coin Problem
+	Given con denominations {1,2,5,10}, x=18
+	find the minimum number of coins required to make a given amount x.
+		Explaination:
+		Suppose, bucket of 1 rupee coins, 2rs coins, 5rs coins, 10rs coins.
+		Now look all possible ways to split the amount into coins.
+		coin_count = 0
+		Conclude 10rs coin-> coin_count+1 (1)
+			5rs coin-> coin_count+1 (2)
+			2rs coin-> coin_count+1 (3)
+			1rs coin-> coin_count+1 (4)
+		Answer: Minimum 4 coins to get x amount.
+	Algo:
+	1. Choose the largest coin that doesnot exceed the remaining amount.
+	2. Subtract this coin value from the amount.
+	3. Repeat until amount becomes zero.
+
+2. Application of Greedy Algorithms
+	i. Kruskal's and prim's ALgorithm(Minimum Spanning Tree)
+	ii. Huffman Coding (Data Compression)
+	iii. Dijkstra's Algorithm (Shortest Path)
+	iv. Fractional Knapsack Problem
+
+
+3. Simple Graph
+	G=(V,E) where V represents set of vertices and E represents set of edges 
+		with no self loop and parallel edges.
+	Weighted graph: Edge with weight in agraph
+	Directed graph: Edges with direction
+	Undirected graph: Edges with no direction
+
+4. Tree
+	Connected graph with no cycle present in it.
+	Definition:
+		Fundamental data structure in computer science and special type of graph.
+		It consists of nodes connected by edges in a hierarchical structure.
+
+	Properties:
+	Acyclic - A tree has no cycle.
+	Connected - Every node is connected in a single structure.
+	N nodes, N-1 edges -
+		A tree with N nodes always has N-1 edges.
+	Parent-Child Relationship - 
+		Every node(except the root) has exactly one parent.
+
+5. Spanning Tree of Graph
+	Tree is a subset of graph and tree contains all vertices of graph.
+
+6. Minimum Spanning Tree
+	"Spanning Tree" of a graph with minimum summation of edge weights.
+	let vertices: v1, v2, v3
+	edges: (v1, v2)=1, (v2, v3)=3, (v1, v3)=2
+		now spanning tree:
+		(v1,v2), (v2, v3) (total weight = 1+3, = 4)
+		(v1, v3), (v2, v3) (total weight = 2+3, = 5)
+		(v1, v2),(v1,v3) (total weight = 1+2, = 3)
+		got minimum weighted graph is 3
+		So that, Minimum Spanning Tree is ((v1, v2),(v1,v3))
+
+7. Kruskak Algorithm
+	Greedy approach:
+		Make the best possible move at present step.
+		Let G = (V, E) be a graph.
+	Sort the edges with respect to their weights in ascending order and call the set -
+		e1 = {e1, e2, e3, ..., en}
+
+	Kruskal algorithm may generate disconnected graph in the middle steps, but after completion
+		It'll generate a MST.
+
+
+Q.1. Is MST(Minimum Spanning Tree) is unique?
+	Yes, if edge weight are distinct.
+	The uniqueness of MST is depend on the edge weight of a graph.
+	If more than one edge have same weight then their might be more than 1 MST is possible.
+	Ex:
+	Edges: (v1, v2)=1, (v2, v3)=1, (v1, v3)=1
+	MST:
+		mst = (v1,v2),(v2,v3)
+		mst = (v1,v3),(v2,v3)
+		mst = (v1, v2),(v1,v3)
+
+	
+8. Complexity Analysis of Kruskal algo
+	Cyclic Detection	
+		Let G=(V,E) with |V|=n and |E|=m
+		Initially, there are n components, {v1},{v2},...,{v3}(no edges).
+		Component:
+			Number of connected subgraphs.
+			Ex1: v1, v2, v3 these all is component.
+				no. of component = 3
+			Ex2: (v1,v2), v3
+				no.of component = 2
+		Check whether endvertices of an edge lies in same component or not.
+		Ex:
+			Graph: (v1, v2)=1, (v2, v3)=2, (v1, v3)=3
+			components = {v1}, {v2}, {v3}
+			Now checking endvertices of edge (v1, v2) lies on different component, so that conclude that edge.
+				{v1 U v2} {v3}
+				={v1,v2} {v3}
+			Now checking endvertices of edge (v2, v3) lies on different component, so that conclude that edge.
+				{v1,v2} U {v3}
+				={v1,v2,v3}
+
+	x={v1}, {v2}, {v3}
+	T=phi, find(v) returns the set(member) containing v in x.
+	Sort the edges with respect to their weights where ei=(vi,ui)
+		e1<=e2<=e3...em
+	for (i= 1 to n)
+		if (find(ui) != find(vi))
+			T = T U ei
+			Union(find(ui), find(vi))
+	No. of unions = n-1
+	No. of finds = 2m
+	Time complexity:
+		O(mlog(m)) + Un + Fn = O(mlog(n))
+			O(mlog(m)) took in sorting
+			Un took in union
+			Fn = took in finding
+
+		Provided Time Complexity of "UNION and FIND" <= O(logn)
+			Using "UNION and FIND" data structure:
+				m <= n(n-1)/2
+				m <= (n^2)/2
+				logm <= 2log(n) - log2
+				logm = Θ(logn)
+		UNION in O(1) and FIND in O(logn)(Known Data Structure)
+					
+

@@ -1,0 +1,144 @@
+1. Have you ever watched your phone guess the next word you'll type?
+	Yes, Using Genrative AI known as LLMs(Large Language Models).
+
+
+2. AI and Machine Learning(ML)
+	AI: It refers to the human intelligence in machine that are programmed to think and act like human.
+	ML: It's a subset of AI that enable machine to learn from data and improve over time without explicit programming.
+	Need of ML:
+		Two aspect of a givem problem may call for the use of program that learn and improve on the basis of their "experience":
+		the problem's complexity and the need for the adaptivity.
+
+
+3. Machine Learning Model
+	A model is the computational system that maps input data and predicts output.
+	Two primary stages:
+		Training: The model learns from data
+		Inference: The model makes prediction based on what it learned.
+
+
+4. Training vs Inference
+	Training:
+		Input: labeled dataset
+		Goal: adjust internal parameters to minimize error
+	Inference:
+		Input: new, unseen data
+		Output: prediction or decision based on learned patterns.
+
+
+5. Learning Types
+	Supervised Learning
+		Data has input/output pairs (labeled data).
+		Goal: Learn a mapping from input to output.
+		Example: Classification, Regression
+		Applications: Spam email detection, predicting house price
+	Unsupervised Learning
+		No labeled data
+		Goal: Discover pattern and structure
+		Examples: Clustering, dimensionality reduction
+		Appliaction: Customer segmentation, anomaly detection.
+
+
+6. Model Training
+	The process of teaching a 'machine learning algorithm' to make predictions or decisions.
+	Key Components:
+		Data Preparation
+		Model selection
+		Learning from data
+	Goal: Minimize error and generalize well to new data.
+
+7. Collecting and Preparing Data
+	Collect data from various sources
+	Clean and preprocess
+	Split into training, validation and testing datasets.
+
+
+8. Model Selection
+	Choose an algorithm based on the problem type:
+	Classification (e.g., neural network, SVM).
+	Regression (e.g., linear regression)
+	Clustering (e.g., k-means). Consider model complexity and data size.
+	In chatGPT uses "transformer" model.
+
+
+9. Training
+	The model learns patterns in the training data.
+	Key steps:
+		Initialize Model
+			(Initialize with some parameters, lets a line y=ax+b, where a and b are fixed. If change x value, then y value also change.
+			The optimal A,B decided based on the data.)
+		Compute prediction
+			(By changing (a,b) value, we compute the predictions.)
+		Calculate Error (Loss Function)
+			(Then 'compare prediction' with 'actual output', using "Loss Function")
+		Update parameters using optimization algorithms(e.g. gradient descent)
+			(After calculating error, now going to update our parameters using some 'Optimization Algorithm' such that overall error is minimized).
+		The process repeats unless our model converaions or the number of iteration are done.
+
+
+10. Loss Function
+	Quantification the error b/w predicted and actual values.
+	Ex:
+		Mean Squared Error (MSE) for regression
+		Cross-Entropy for classification
+	Goal: Minimize the loss function
+
+
+11. Validation
+	Evaluate the model on the validation dataset.
+	Monitor matrics like accuracy, precision, recall, MSE.
+	Avoid overfitting by tunning hyperparameters.
+
+
+12. Testing
+	Final evaluation on unseen data (testing datasets).
+	Ensure the model generalize well.
+	Use metrics to assess performance.
+
+
+13. Neural Networks
+	One of the earliest learning model.
+	Deep neural networks form the computational backbone of Gen AI moedls.
+	A neural network stacks layer of computational units called neurons.
+
+
+14. Perceptron
+	Building block of the neural network starts with the perceptron.
+	Decision Surface of a Perceptron
+	: A perceptron can classify linearly separable data.
+		(all - at one side, all + at another side)
+
+
+15. Gradient Descent
+	It'a an optimization algorithm, which we can use to minimize the error.
+	Types:
+		Batch Gradient Descent
+		Incremental Gradient Descent
+	The basic update rule for gradient descent:
+		w_i  <-  w_i - n(dE/dw_i)
+		where,
+		w_i = the weight being updated
+		n  = the learning rate
+		E = the error(loss) function
+		dE/dw_i = the partial derivation of the error with respect to the weights
+
+
+16. Batch vs Incremental Gradient Descent
+	Batch GD:
+		We made the prediction on all datasets, then we see the error that got on the complete datasets.
+		Then apply this Gradient Descent, then update the weights.
+	Incremental GD:
+		We look at every example in our training set, we calculate the error and update the weight.
+		Here we don't wait to see the entire datasets.
+
+
+17. Backpropagation in Multi-layer Perceptron
+	It's an optimization algorithm. it uses 'Gradient Descent' to update the weights.
+	Ultimately it'll minimize the loss function by adjusting weights.
+
+	
+Questions
+1. To train smallest 'Machine Learning Model' what is the size of dataset?
+	Nobody knows the answer to that. Because the numbers of example that you need could be different for one example versus the other.
+	So this is a very gray area.
+

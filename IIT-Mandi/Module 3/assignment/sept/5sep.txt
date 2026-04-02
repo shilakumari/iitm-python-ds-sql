@@ -1,0 +1,35 @@
+1. Which routing protocol uses hop count as its metric and is limited to 15 hops?
+--> RIP
+
+2. OSPF chooses the best path based on which algorithm?
+--> Dijkstra SPF
+
+3. Which type of routing is manually configured and doesnot changes automatically?
+--> Static Routing
+
+4. The default route in a router is usually represented as:
+--> 0.0.0.0.0
+
+5. Which wireless technology allows secure payments with very short range(<=10cm)?
+--> NFC
+
+6. Which generation of cellular technology introduced ulta-low latency (<=1ms)?
+--> 5G
+
+7. Which metric causes video/audio choppiness when highly variable?
+--> Jitter
+
+8. Which routing protocol is primarily used for exchanging routes between ISPs?
+--> BGP
+
+9. Li-Fi transmits data using:
+--> Visible light
+
+10. Throughput is always less than or equal to:
+--> Bandwidth 
+
+11. In the context of security, what does a 'vulnerability' represent?
+--> A weakness in a system that can be exploited.
+
+12. Using HTTPS (the lock icon in your browser) primarily ensures:
+--> The data transmitted between your browser and the server is encrypted.

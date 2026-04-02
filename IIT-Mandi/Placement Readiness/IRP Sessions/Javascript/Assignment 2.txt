@@ -1,0 +1,14 @@
+Assignment: Control Flow + Loops + Functions + ES6
+
+Part A: Function Writing Problems (with Loops inside)
+1. Multiplication Table Generator
+Write a function printTable(num) that prints the multiplication table of a given number up to 10.
+Example Input:
+	printTable(5);
+Output:
+	function printTable(num){
+	    for(let i=1; i<=10; i++){
+	        console.log(num +" X "+ i +" = "+ num*i);
+	    }    
+	}
+	printTable(5)

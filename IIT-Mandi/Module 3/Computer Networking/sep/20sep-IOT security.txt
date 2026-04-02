@@ -1,0 +1,41 @@
+1. VPN(Virtual Private Network)
+	Remote-access VPN
+		: Used by individuals and company's employee to securly access company network from remote location.
+
+	Site-to-site VPN
+		: connect mltiple networks, allowing organization with different office location to securely share data.
+	
+	Mobile VPN
+		:designed for user who frequently switch between networks, ensures seamless connectivity without losing VPN protection.
+
+	Cloud VPN
+		:Adopted by businesses that are rely on cloud-based application.
+
+
+2. Wireshark
+	It's a network packet analyzer.
+	It try to display that packet data as detailed as possible.
+	(But it don't see encrypted message)
+	
+	Feature:
+		Available for UNIX, Windows. 
+		Capture live packet data from a network interface.
+		Open and Save packet data captured.
+
+
+3. Honeypots
+	It's a security mechanism that acts as a decoy system to detect, analyze, and learn about cyber threats.
+	The goal is to study the attack patterns, tools and techniques used by cybercriminals and enhance security measures accordingly.
+
+	Types:
+		Low-Interaction Honeypots
+			Ex: Identify common password used in brute-force attack.
+		Medium-Interaction Honeypots
+			Ex: Analyzing attack vector used by malware, ransomware.
+		High-Interaction Honeypots
+			Ex: Studing sophisticated hackers.
+
+	Advantages:
+		Detect unknown threat (identify zero-day vulnerabilities)
+		Improve threat intelligence (help to understand attacker motives and techniques)
+		Divert attacker

@@ -1,0 +1,53 @@
+1. Check if string is palindrome(alphanumeric only, case-insensitive).
+Ex 1:
+Input: s = "A man, a plan, a canal:Panama"
+Output: true
+Ex 2:
+Input s = "race a car"
+Output: false
+def is_palindrome(s: str) -> bool:
+    left, right = 0, len(s) - 1
+    while left < right:
+        # Move left pointer to next alphanumeric
+        while left < right and not s[left].isalnum():
+            left += 1
+        # Move right pointer to previous alphanumeric
+        while left < right and not s[right].isalnum():
+            right -= 1
+        # Compare characters (case-insensitive)
+        if s[left].lower() != s[right].lower():
+            return False
+        left += 1
+        right -= 1
+    return True
+
+# Test cases
+s1 = "A man, a plan, a canal: Panama"
+s2 = "race a car"
+print(is_palindrome(s1))  # Output: True
+print(is_palindrome(s2))  # Output: False
+
+Approach 2:
+function isPalindrome(s){
+	let l=0;
+	let r = s.length-1
+	while(l<r){
+		while(l<r && !isAlphanumeric(s[l])){
+			l++
+		}
+		while(l<r && !isAlphanumeric(s[r])){
+			r--
+		}
+		if(s[l].toLowerCase() != s[r].toLowerCase()){
+			return false
+		}
+		l++
+		r--
+	}
+	return true
+}
+
+function isAlphanumeric(char){
+	return /[a-z0-9]/i.test(char)
+}
+console.log(isPalindrome('A man, a plan, a canal:Panama'))//true

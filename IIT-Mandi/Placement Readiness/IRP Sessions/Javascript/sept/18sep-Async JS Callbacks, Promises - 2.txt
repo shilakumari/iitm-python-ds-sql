@@ -1,0 +1,324 @@
+1. Introduction to Promises in JavaScript
+	Promises in JavaScript are objects that represent the eventual completion (or failure) of an asynchronous operation and its resulting value. 
+	They allow asynchronous code to be written in a more manageable, readable way, avoiding deeply nested callbacks (callback hell).
+
+	A promise can be in one of three states:
+
+	Pending: Initial state, neither fulfilled nor rejected.
+	Fulfilled: Operation completed successfully.
+	Rejected: Operation failed.
+
+	Promises are created using the new Promise constructor, which takes an executor function with two parameters: resolve and reject.
+	Example:
+	const promise = new Promise((resolve, reject) => {
+	  const success = true; // For demonstration
+	  if (success) {
+	    resolve('Task completed');
+	  } else {
+	    reject('Task failed');
+	  }
+	});
+
+	promise
+		.then(result => {
+	  		console.log(result); // Logs 'Task completed' if resolved
+		})
+		.catch(error => {
+	  		console.error(error); // Logs 'Task failed' if rejected
+		})
+		.finally(()=>{
+			console.log("Always works")
+		});
+
+	In this example:
+		When success is true, resolve is called, transitioning the promise to fulfilled.
+		When success is false, reject is called, transitioning the promise to rejected.
+		The .then() method attaches a callback to handle fulfillment, and .catch() handles rejection.
+
+
+2. Promise States and Execution Flow
+	Promise executor functions take two arguments: resolve and reject (both are predefined by JavaScript).
+	
+	Calling resolve(value) transitions the promise from pending to fulfilled, passing value to the .then() callback.
+	Calling reject(error) transitions the promise to rejected, passing error to the .catch() callback.
+	A single promise cannot be both fulfilled and rejected; it is always one or the other.
+
+	Example With Random Success:
+		const promise = new Promise((resolve, reject) => {
+		  const success = Math.random() >= 0.5; // 50% chance
+		  if (success) {
+		    resolve('Task completed');
+		  } else {
+		    reject('Task failed');
+		  }
+		});
+
+		promise.then(result => console.log(result))
+		       .catch(error => console.error(error));
+	
+		This example randomly resolves or rejects the promise.
+	
+
+3. Handling Promises: .then(), .catch(), and .finally() Methods
+	To handle promises, JavaScript provides three main methods:
+
+		.then(onFulfilled): Called when the promise resolves successfully; receives the fulfilled value.
+		.catch(onRejected): Called when the promise is rejected; receives the error.
+		.finally(onFinally): Called regardless of whether the promise was fulfilled or rejected, typically for cleanup.
+	Example:
+		const promise = new Promise((resolve, reject) => {
+		  const success = true;
+		  if (success) {
+		    resolve('Task completed');
+		  } else {
+		    reject('Task failed');
+		  }
+		});
+
+		promise.then(result => {
+		  console.log(result); // 'Task completed'
+		})
+		.catch(error => {
+		  console.error(error); // 'Task failed'
+		})
+		.finally(() => {
+		  console.log('Always runs');
+		});
+	
+		Here, the .finally() block will run no matter what the outcome is.
+
+
+4. Promice Chaining
+	Promises can be chained to perform sequential asynchronous operations. Each .then() returns a new promise, allowing chaining.
+	
+	It's important to return a value from within a .then() callback to pass it to the next .then().
+
+	Example:
+		Promise.resolve(5)
+		  .then(res => {
+		    return res * 2; // returns 10
+		  })
+		  .then(res => {
+		    return res + 5; // returns 15
+		  })
+		  .then(res => {
+		    console.log(res); // Logs 15
+		  });
+
+		If return is omitted inside the .then(), the next .then() receives undefined.
+		You can also write one-liner arrow functions where the return is implicit:
+
+		Promise.resolve(5)
+		  .then(res => res * 2) // implicit return 10
+		  .then(res => res + 5)
+		  .then(res => console.log(res)); // 15
+	
+
+5. The Fetch API and its Promise-based Nature
+	The Fetch API is used for making HTTP requests in JavaScript. It is a wrapper around promises and returns a promise.
+
+	When you call fetch(), it returns a promise that resolves to a response object, which represents the raw HTTP response.
+		
+	The response body is a readable stream and must be converted (usually to JSON) to be used.
+
+	Handling fetch with promises:
+		fetch('https://jsonplaceholder.typicode.com/posts/1')
+		  .then(response => {
+		    if (!response.ok) {
+		      throw new Error('Network response was not ok');
+		    }
+		    return response.json(); // convert stream to JSON
+		  })
+		  .then(data => {
+		    console.log(data); // response JSON content
+		  })
+		  .catch(error => {
+		    console.error('Fetch error:', error);
+		  });
+
+		The first .then() checks if the response is OK.
+		Then, it converts the readable stream into JSON.
+		The second .then() uses the JSON data.
+		.catch() handles network or other errors.
+
+
+6. Using Async/Await with Fetch
+	Async/Await is syntactic sugar over promises that makes asynchronous code look and behave like synchronous code.
+	
+	An async function returns a promise and allows the use of await inside it to pause execution until the awaited promise resolves.
+
+	Example of fetch with async/await:
+	async function fetchData() {
+	  try {
+	    const response = await fetch('https://jsonplaceholder.typicode.com/users/1');
+	    if (!response.ok) {
+	      throw new Error('Network response was not ok');
+	    }
+	    const data = await response.json();
+	    console.log(data);
+	  } catch (error) {
+	    console.error('Fetch error:', error);
+	  } finally {
+	    console.log('Fetch attempt finished');
+	  }
+	}
+
+	fetchData();
+
+	Here:
+		await fetch() waits for the fetch to finish.
+		Then, await response.json() converts the stream to JSON.
+		Errors can be caught with a try-catch block.
+		Code after await depends on the resolved value, so you don't proceed without the result.
+		This approach is clearer and easier to read than chaining multiple .then() calls.
+
+
+	Example 2:
+		Without async, await:
+			function check(){
+				console.log(1)
+				Promise.resolve().then(()=>{console.log("Hello")})
+				console.log(2)
+			}
+			check()
+			Output:
+				1
+				2
+				Hello
+
+		With async, await:
+			async function check(){
+				console.log(1)
+				await Promise.resolve().then(()=>{console.log("Hello")})
+				console.log(2)
+			}
+			check()
+			Output:
+				1
+				Hello
+				2
+
+		
+7. Parallel Asynchronous Operations with Promise.all
+	When multiple asynchronous operations (promises) need to be executed simultaneously, you can use Promise.all().
+	
+	Promise.all() takes an array of promises and returns a single promise that resolves when all of the input promises resolve, or rejects when any one of the input promises rejects.
+
+	This allows you to execute asynchronous tasks in parallel, reducing total wait time compared to awaiting each one sequentially.
+
+	Example:
+	async function fetchPostsAndUsers() {
+	  try {
+	    const [postsResponse, usersResponse] = await Promise.all([
+	      fetch('https://jsonplaceholder.typicode.com/posts'),
+	      fetch('https://jsonplaceholder.typicode.com/users')
+	    ]);
+
+	    const posts = await postsResponse.json();
+	    const users = await usersResponse.json();
+
+	    console.log('Posts:', posts);
+	    console.log('Users:', users);
+	  } catch (error) {
+	    console.error('Error fetching data:', error);
+	  }
+	}
+
+	fetchPostsAndUsers();
+
+	In this example, both fetch calls are initiated at the same time, and the function waits for both to resolve before proceeding.
+	Note: If any one of the promises rejects, Promise.all() rejects immediately.
+
+
+8. Sequential vs. Parallel Asynchronous Execution
+	When performing multiple asynchronous operations, you have two general approaches:
+
+	Sequential Execution: Await operations one after another, each starting after the previous finishes.
+	Parallel Execution: Start all operations together and await their completion collectively.
+
+	Sequential Example:
+	async function fetchUsersSequential() {
+	  for (let i = 1; i <= 3; i++) {
+	    const response = await fetch(`https://jsonplaceholder.typicode.com/users/${i}`);
+	    const user = await response.json();
+	    console.log(user);
+	  }
+	}
+	fetchUsersSequential();
+
+	Parallel Example:
+	async function fetchUsersParallel() {
+	  const promises = [];
+	  for (let i = 1; i <= 3; i++) {
+	    promises.push(fetch(`https://jsonplaceholder.typicode.com/users/${i}`).then(res => res.json()));
+	  }
+	  const users = await Promise.all(promises);
+	  console.log(users);
+	}
+	fetchUsersParallel();
+
+	All fetches execute concurrently, reducing total wait time.
+	Use sequential when subsequent operations depend on prior results; otherwise, prefer parallel for efficiency.
+
+
+9. Error Handling in Async/Await and Promises
+	Handling errors properly is crucial in asynchronous code:
+
+	In Promise chains use .catch() to handle rejections.
+	In async/await, use try-catch blocks around await expressions.
+	Example with async/await error handling:
+	async function fetchWithError() {
+	  try {
+	    const response = await fetch('https://jsonplaceholder.typicode.com/wrong-url');
+	    if (!response.ok) {
+	      throw new Error('Bad URL or network error');
+	    }
+	    const data = await response.json();
+	    console.log(data);
+	  } catch (error) {
+	    console.error('Error caught:', error.message);
+	  }
+	}
+	fetchWithError();
+
+	Errors in fetch (like network issues or non-OK status codes) should be handled explicitly.
+	In promise chains:
+	fetch('https://jsonplaceholder.typicode.com/wrong-url')
+	  .then(response => {
+	    if (!response.ok) throw new Error('Bad URL or network error');
+	    return response.json();
+	  })
+	  .then(data => console.log(data))
+	  .catch(error => console.error('Error caught:', error.message));
+
+	Always ensure error handling to prevent unhandled promise rejections.
+
+
+10. Other Promise Methods: Promise.any and Promise.race
+	Apart from Promise.all(), JavaScript provides other methods to work with multiple promises:
+
+	Promise.any(): Resolves as soon as any one of the promises is fulfilled. It rejects only if all promises reject.
+	Promise.race(): Resolves or rejects as soon as the first promise resolves or rejects.
+	These methods are useful for different scenarios in concurrent asynchronous programming.
+
+	For example, Promise.any() is useful when you want the first successful result among multiple requests:
+
+	Promise.any([
+	  fetch('https://api1.example.com/data'),
+	  fetch('https://api2.example.com/data')
+	])
+	.then(response => response.json())
+	.then(data => console.log('First successful data:', data))
+	.catch(error => console.error('All failed:', error));
+
+	Promise.race() can be used when you need the fastest response, regardless of success or failure:
+
+	Promise.race([
+	  fetch('https://fast.api.com/data'),
+	  fetch('https://slow.api.com/data')
+	])
+	.then(response => response.json())
+	.then(data => console.log('Fastest response:', data))
+	.catch(error => console.error('Race error:', error));
+
+	Understanding these methods helps in optimizing asynchronous workflows.

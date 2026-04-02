@@ -1,0 +1,44 @@
+1. Which of the following problem is known as NP-complete?
+--> The traveling salesman problem
+
+2. The class of problems that can be solved by a deterministic Turing Machine in polynomial time is known as:
+--> P
+
+3. Which of the following is not a property of regular languages?
+--> Closed under concatenation with context-free languages
+
+4. The halting problem is an example of a problem that is:
+--> Undecidable
+
+5. A property of a context-free language:
+--> Closed under union
+
+6. Which of the following is true about the relationship between P and NP?
+--> P is a subset of NP, but it is not known if they are equal
+
+7. Which of the following is not a decidable problem?
+--> The halting problem for Turing machines
+
+8. The class of problems that can be solved by a non-deterministic Turing machine in polynomial time is known as:
+--> NP
+
+9. Which of the following is an example of a PSPACE-complete problem?
+--> Quantified Boolean Formulas(QBF)
+
+10. Which of the following is true about the class NP?
+--> All problems in NP are decidable
+
+11. Which of the following is true about the class co-NP?
+--> co-NP is the class of problems whose complements are in NP
+
+12. Example of a problem that is NP-hard but not necessarily NP-complete:
+--> The halting problem
+
+13. Which of the following is true about he class PSPACE?
+--> PSPACE contains all problems that can be solved by a Turing machine using polynomial space
+
+14. Which of the following is an example of a problem that is decidable but not in P?
+--> The equality problem for regular languages
+
+15. the class EXPTIME:
+-->EXPTIME is the class of problems that can be solved by a deterministic Turing machine in exponential time 

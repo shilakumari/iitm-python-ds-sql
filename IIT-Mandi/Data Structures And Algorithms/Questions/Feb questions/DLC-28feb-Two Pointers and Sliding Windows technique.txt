@@ -1,0 +1,36 @@
+1. In a circular linkedlist, how is the last node typically connected?
+-> It points back to the first node in the list
+
+2. When traversing a circular linked list, how do you know you have completed a full traversal?
+-> You come back to the head node
+
+3.Which condition correctly checks if a circular linked list(with attribute self.head) is empty in Python?
+-> 'if self.head is None:'
+
+4. Which is a key advantage of a circular doubly linked list over a singly linked list?
+-> It is easier to traverse in both directions.
+
+5. What is one disadvantage of using a doubly linked list compared to a singly linked list?
+-> It requires extra space for the 'prev' pointer
+
+6. In a circular linked list, which additional step is necessary when inserting a node at the beginning(assuming the list is not empty)?
+-> Update the last node's 'next' to point to the new node.
+
+7. What is the time complexity of traversing a circular linked list with n nodes once?
+-> O(n)
+
+8. Which Python class definition correctly represents a node in a doubly linked list?
+->
+class Node:
+	def __init__(self, value):
+		self.key = value
+		self.prev = None
+		self.next = None
+
+9. In doubly linked list, which pointers must be updated when deleting a middle node?
+-> Both the 'prev' pointer of the next node and the 'next' pointer of the previous node.
+
+10. When might you prefer doubly linked list over a singly linked list?
+-> When you often need to traverse backward or delete nodes without a predecessor pointer
+
+ 

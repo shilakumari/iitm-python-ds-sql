@@ -1,0 +1,319 @@
+1. Indexing in DBMS
+	It helps quickly find rows in a table, just like alphabetic order in a phone.
+
+	Creating Indexes:
+		It creates a seperate data structure that helps quickly locate rows based on column values.
+		CREATE INDEX index_name ON table_name(column_name);
+
+	Ex 1:
+		CREATE INDEX dept_index ON Students(department);
+		SELECT * FROM Students WHERE department ='CSE';
+			This means you're frequently searching by department.
+	Ex 2:
+		Composite Index
+		CREATE INDEX dept_age_index ON Students(department);
+		SELECT * FROM Students WHERE department ='CSE' AND age = 20;
+			The index allows DBMS to search both conditions together faster.
+
+
+2. Dropping Indexes
+	DROP INDEX index_name;
+	Ex:
+		If no longer needed, you can drop.
+
+
+3. Query Optimization
+	It's a process by which, the DBMS analyzes different ways to execute sql queries,
+	and chooses most efficient one in terms of time, memory and resources.
+	Ex:
+		Imagine a Products table with 1 million rows:
+		Before optimization:
+			SELECT * FROM Products WHERE price > 1000;
+			(In this scan the full table)
+		After Optimization:
+			CREATE INDEX idx_price ON Products(price);
+			SELECT name, catagory FROM Products WHERE price > 1000;
+			(In this scan only price row)
+
+
+4. Normalization in DBMS
+	Normalization is the process of organizing data in a relational database.
+	It illuminate redundancy and ensure data integrity.
+	Needed:
+		Avoid redundancy.
+		Prevents repeated data in the multiple rows, ensures data consistancy
+		Update one place, reflect everywhere.
+		If send storage, means  save space by breaking large table into a smaller related one.
+		Simplifies queries.
+	Where used:
+		During the database design phase.
+		Used where real time consistancy is crucial.
+		Ex: airline booking, bank etc.
+
+
+5. Unnormalized Table (UNF)
+	Ex:
+		StudentID	Name	Courses		DeptName
+		101		Alice	math, physics	Science
+		102		Bob	math		Science
+		In this column has multiple entries, so that table is unnormalized.
+
+
+Types of Normal Form (NF)
+6. 1NF (First Normal Form):
+	Remove repeating groups or each cell must contain atomic(indivisible) values. No repeating columns.
+	Ex:
+	Unnormalized:
+		StudentID	Name	Courses		DeptName
+		101		Alice	math, physics	Science
+		102		Bob	math		Science
+	1NF:
+		StudentID	Name	Courses		DeptName
+		101		Alice	math		Science
+		101		Alice	physics		Science
+
+7. 2NF (Second Normal Form):
+	Table must be in 1NF and no partial dependency on composite primary keys.
+	Let's assume the composite key is (StudentID, Course).
+	But StudentName and DeptName depend only on StudentID.
+	Ex:
+	Unnormalized:
+		StudentID	Name	Courses		DeptName
+		101		Alice	math, physics	Science
+		102		Bob	math		Science
+	1NF:
+		StudentID	Name	Courses		DeptName
+		101		Alice	math		Science
+		101		Alice	physics		Science
+		Let ABC->D, but also AB->D then this is not 2NF.
+		Here, StudentName and DeptName depend only on StudentID, that is a partial dependency because the composite key is (StudentID, Course).
+		So that this table divide into 2 parts, then it'll be 2NF.
+	2NF:
+		Students
+		StudentID	Name	DeptName
+		101		Alice	Science
+		102		Bob	Science
+		
+		Enrollment
+		StudentID	Courses
+		101		math
+		101		physics
+		102		math
+	
+8. 3NF
+	Table must be in 2NF and no transitive dependency(non key -> non-key)
+	Transitive Dependency:
+		A -> B
+		B -> C
+		means A indirectly determines C through B, creating transitive dependency. 
+	3NF eliminates transitive dependencies to ensure that non-key attributes are directly dependent only on primary key. 
+	Ex:
+	2NF:
+		Students
+		StudentID	Name	DeptName
+		101		Alice	Science
+		102		Bob	Science
+		
+		Enrollment
+		StudentID	Courses
+		101		math
+		101		physics
+		102		math
+
+9. BCNF(Boyce_Codd Normal Form)
+	Every functional dependency A -> B, A must be a super key.
+	Ex:
+		ProfessorAssignment
+		ProfessorName		Course		Room
+		Dr. Smith		Math		R1
+		Dr. Smith		Physics		R1
+		Suppose:
+		A professor can teach multiple courses in one room.
+		But a course can be taught by only one professor.
+
+		now the above table divided into following 2 tables.
+		Course		ProfessorAssignment
+		Math		Dr. Smith
+		Physics		Dr. Smith
+	
+		ProfessorName	Room
+		Dr. Smith	R1
+
+
+10. Denormalization
+	Denormalization combines table to improve speed, especially in complex choice.
+	Uses:
+		Reduce the number of joins in queries, improve query performance for read heavy applications.
+		Useful in Dataware Housing, Reporting System etc.
+	Ex:
+		Customers
+		CustID		Name
+		1		Alice
+		2		Bob
+
+		Orders
+		OrdID		CustID		OrderDate
+		101		1		2025-08-01
+		102		1		2025-08-03
+		103		2		2025-08-02
+	Now we want both table data:
+		1. Use join operation to get bloth table information
+			SELECT o.OrdID, c.Name, o.OrderDate FROM Orders o
+			JOIN Customers c ON o.CustID = c.CustID;
+		2. Create a denormalized table by combining both table
+			Orders_denormalized Table
+			OrdID	CustID	Name	OrderDate
+			101	1	Alice	2025-08-01
+			102	1	Alice	2025-08-03
+			103	2	Bob	2025-08-02
+
+
+11. Entity-Relational(ER) Model
+	It's a conceptual data model that visually describe the data.
+	It's entities and their attributes along with the relationship among them in a system
+	Introduced by Peter, in 1976.
+	It was used in database design to represent real world object.
+	Why ER:
+		It provides a visual representation.
+		Easy to design and communicate with a non-technical stakeholders.
+
+
+12. Entity
+	It's a real-world object that is distinguishable from other objects.
+	Types:
+		Strong Entity: Exists independently (e.g.,Student, Employee).
+		Weak Entity: Depends on another entity (e.g., OrdItem depends on Order).
+
+
+13. Attribute
+	It describe properties of an entity.
+	Types:
+		Simple Attribute: Cannot be divided (name, age).
+		Composite Attribute: Can be divided (name -> firstname, lastname)
+		Derived Attribute: Can be derived from other attributes (e.g., Age from DOM)
+		Multivalued Attribute: Can have multiple values
+
+14. Entity Set
+	A group of similar type of entities.
+	Ex: 
+		All students in a university form an entity set called Student.
+	Relationship:
+		A relationship is an association among two or more entities.
+		Ex: 1. A 'student' enrolls in a 'course'. 2. A 'Doctor' treats a 'Patient'
+
+
+15. Relationship Set
+	Collection of similar relationships.
+	Ex:
+		All 'enroll' relationships b/w students and courses.
+	Degree of Relationship:
+		Unary: Involves one entity
+		Binary: Involve two entities
+		Ternary: Involve three entities
+
+
+16. Cardinality (Mapping Constraints)
+	Specify the number of entity instance in one set that can be associated with entities in another set.
+	Type:
+		One to One (1:1)
+		One to Many (1:N)
+		Many to One (N:1)
+		Many to Many (M:N)
+
+
+
+Questions:
+1. What happens when you drop an index from as table in SQL?
+Ans -> Only the index structure is deleted, table and data remain intact.
+
+2. You created this index:
+CREATE INDEX idx_name ON Employees(name);
+Which of the folowing query benifits most from this index?
+Ans -> SELECT * FROM Employees WHERE name = 'Alice';	
+
+3. Which of the following is not a reason to drop an index?
+a. The index is never used by any queries.
+b. The column is removed from the table
+c. To improve write performance on the table
+d. To make queries run faster on large tables
+Ans -> d
+
+4. Which of the following queries is likely faster, and why?
+a. SELECT * FROM Employees WHERE salary > 50000;
+b. SELECT name, department FROM Employees WHERE salary > 50000;
+Ans -> b. because it selects only required column instead of all.
+
+5. Which of the following will perform faster and why?
+a. SELECT * FROM Orders WHERE MONTH(order_date) = 6;
+b. SELECT * FROM Orders WHERE order_date BETWEEN '2025-06-01' AND '2025-06-30';
+Ans -> b. because here used range condition 'BETWEEN' directly on the column.
+ 
+6. Which of the following is true about 1NF?
+a. It removes partial dependencies
+b. It ensures atomicity of the attributes
+c. It removes transitive dependencies
+d. It eliminates redundancy
+Ans -> b.
+
+7. Which of the following violates 2NF?
+a. Functional dependency on part of a candidate key
+b. Functional dependency on the whole candidate key
+c. Functional dependency on a non-prime attribute
+d. None of the above
+Ans -> a
+
+8. Which normal form does the relation satisfy if it has no partial or transitive dependency but A -> B and A is not a candidate key?
+a. 1NF
+b. 2NF
+c. 3NF
+d. Violates BCNF
+Ans -> c
+
+9. Which of the following is a prime attribute?
+a. An attribute that is not part of any candidate key
+b. An attribute that is part of some candidate key
+c. A derived attribute
+d. A multivalued attribute
+Ans -> b
+
+10. Which of the following statement is TRUE about regarding 3NF?
+a. Every relation in 2NF is also in 3NF
+b. 3NF always implies BCNF
+c. If A->B and B is a prime attribute, the relation is in 3NF
+d. 3NF elilinates all kinds of functional dependencies
+Ans -> c
+
+11. What happens if a database is not normalized
+a. There will be no redundency
+b. Only 1NF is required for good design
+c. Data anomalies like insertion, deletion, and update anomalies can occur
+d. It improve performance
+Ans -> c
+
+12. What is the main goal of normalization?
+a. To improve security
+b. To reduce the size of the database
+c. To eliminate redundancy and avoid anomalies
+d. To make SQL queries faster
+Ans -> c
+
+13. In university database, CourseID determines CourseName, nut CourseID is not a candidate key, What is violated?
+a. 1NF
+b. 2NF
+c. 3NF
+d. BCNF
+Ans -> d
+
+14. Which of the following functional dependencies indicates transitive dependency?
+a. A->B and B->C
+b. A->C
+c. A->B and B->A
+d. A->A
+Ans -> a
+
+15. What is the correct decomposition when a relation violates BCNF?
+a. Break into tables with fewer columns
+b. Decompose using dependency preservation only
+c. Decompose into two tables where each FD(functional dependency) satisfies superkey condition
+d. Remove all non-prime attributes
+Ans -> c

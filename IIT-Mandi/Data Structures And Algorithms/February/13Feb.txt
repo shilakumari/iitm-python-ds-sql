@@ -1,0 +1,183 @@
+1. Queue implementation using Circular Array
+	Pseudo Code:
+		ENQUEUE(Q,x)
+		if (rear%N)+1==front:
+			error "Overflow"
+		else if rear==-1
+			front=rear=0
+		else
+			rear=(rear%N)+1
+		Q[rear]=x
+	Time Complexity: Θ(1)
+
+2. Linked List
+	A linked list is a linear data structure.
+	Each element(node) divided into two memory blocks: 
+		data(key) value and reference to the next element.
+	Store the additional information to find the sequence of the elements in the list.
+	"Address of the first node" or "Head" give access of the complete list.
+
+3. Linked List Representation
+	Linked List: 		   L
+	Address of the first node: head		L.head
+	Value stored in node x:	   key		x.key	
+	Location of next node:	   next		x.next
+	Example:
+		head[100]->[10|101]->[15|102]->[5|103]->[20|NULL]
+ 
+4. Basic Operations on Linked List
+	Traversing the Linked list
+	Searching in the Linked list
+	Inserting a node to the linked list
+	Deleting a node from the Linked list
+
+5. Traversing a Linked List
+	Visiting each node of linked list and printing the key value.
+	LIST-TRAVERSE(L)
+		curr=L.head
+		while curr!=null
+			Print curr.data
+			curr=curr.next
+	Time Complexity:Θ(n)
+ 
+6. Searching in a Linked List
+	To find the first node with key k in Linked List
+		Simple Linear search
+		Return pointer to this node
+		If no object with key k appears in the list, then return NULL.
+	LIST-SEARCH(L, k)
+		curr=L.head
+		while curr!=null and curr.data!=k
+			curr=curr.next
+		return x
+	Time Complexity: best Case=Ω(1), in worst case=O(n)
+	
+7. Inserting into a Linked List
+	Inserting at given position:
+		Given a node x whose key attribute has already been set.
+		Insert a new node after kth node.
+	LIST-INSERT(L,x,k)
+		i=1
+		curr=L.head
+		while i!=k
+			curr=curr.next
+			i=i+1
+		x.next=curr.next
+		curr.next=x
+	Time Complexity: Best case Ω(1), In worst case O(n)
+	
+8. Deletion from a Linked List
+	Remove a node x from a Linked List
+		Return a pointer to x or return the x.key.
+	1. Deletion from the beginning of the list:
+		Delete the first node and save its key value.
+		LIST-DELETE-BEG(L,k)
+			k=L.head.key
+			L.head=L.head.next
+		Time Complexity: Θ(1)
+	2. Deletion from end of the Linked List:
+		Delete last node and save its key value.
+		LIST-DELETE-END(L,k)
+			curr=L.head
+			while curr!=null
+				prev=curr
+				curr=curr.next
+			k=curr.key
+			prev.next=null
+		Time Complexity:Θ(n)
+	3. Delete the jth node and save its key value
+		LIST-DELETE-AT(L,j,k)
+			i=1
+			curr=L.head
+			while j!=i
+				prev=curr
+				curr=curr.next
+				i=i+1
+ 			k=curr.key
+			if j==1
+				L.head=curr.next
+			else			
+				prev.next=curr.next
+		Time Complexity: O(n)
+
+9. Array vs.Linked List
+	Linked List Advantages:
+		Dynamic size-> Better memory utilization.
+		Easy of insertion/deletion
+	Linked List drawbacks over arrays:
+		1. Random access is not allowed in the Linked List.
+			We have to access node sequentially starting from the frist node.
+		2. Extra memory space for a pointer is required with each element of the list.
+	
+10. Circular Linked List
+	All nodes are connected to form a circle.
+	There is no NULL at the end:
+		Last mode points back to the first node.
+
+11. Traversing a Circular Linked List
+	Visiting each node of the Linked List L and printing the key value.
+	LIST-TRAVERSE(L)
+		curr=L.head
+		do
+			print curr.key
+			curr=curr.next
+		while (curr!=L.head)
+	Time Complexity: Θ(n)
+
+
+SELF STUDY
+	Searching in circular linked list
+	Inserting in Circular linked list
+	Deletion in Circular linked list
+
+15 FEBRUARY
+12.Stack Implementation Using Linked List
+	Contiguous block of memory is not required.
+	Insertion and deletion operations at the end of the list costs O(n) time
+	 Perform both push(x) and pop() operations at the beginning of the list O(1).
+	Ex:
+	top[] list is empty
+	push(2)
+		(head)[100]->[2|Null]
+	push(5)
+		(head)[200]->[5|100]->[2|Null] 
+	push(15)
+		(head)[300]->[15|200]->[5|100]->[2|Null]
+	pop()
+		(head)[200]->[5|100]->[2|Null]
+
+
+18 FEBRUARY
+13. Dubly Linked List
+	node of doubly Linked List: [prev|data|next]
+	Example:
+	(head)[300]->[300|15|200]->[300|5|100]->[200|2|Null]
+			
+
+Least Recently Used(LRU) cache using "Doubly Linked List"
+12. LRU
+	LRU is a cache with limited capacity and follows least recently used policy with following operations.
+	1. get(key):
+		Returns the value of the key if it exists in the cache, otherwise return -1.
+	2. put(key, value):
+		Insert new key,value pair into the cache. 
+		If the cache is full, remove the least recently used(LRU) key.
+	Example:
+		put(1,A)
+		put(2,B)
+		put(3,C)
+		get(2)
+		put(4,D)
+		put(5,E)
+		put(6,F)
+		In LRU cache when we put:
+			put(1,A)
+			- (1,A) (It became most recently used)
+			put(2,B)
+			- (1,A) (2,B)
+				(Now (1,A) least recently used, (2,B) most recently used)	
+			put(3,C)
+				(Now (1,A) least recently used, (3,C) most recently used)
+			get(2)
+				(Now (1,A) least recently used, (2,B) most recently used)
+

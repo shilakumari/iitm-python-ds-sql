@@ -1,0 +1,2773 @@
+And okay, so this is the last topic that is a scalable system design.
+
+14:17
+
+So in the last to last, I had discussed the low-level design.
+
+14:22
+
+In the low-level design, I had discussed with you what are the designing classes, what are the
+
+14:27
+
+designing interfaces, what are the design patterns, then we saw some examples and huge cases for that.
+
+14:35
+
+Then in the last class, I had discussed the high-level.
+
+14:38
+
+design that is for architectural design component design data flow design examples and
+
+14:45
+
+in which cases now I'm going to discuss a scalable system design so scalable system design
+
+14:55
+
+you can say I will discuss the principle of scalability then load balancing then catching
+
+15:04
+
+the statuses so I think the discussion
+
+15:08
+
+is very interesting and we will have a like very nice interaction with each other.
+
+15:15
+
+So okay so the first is like what is scalability principle?
+
+15:26
+
+So scalability is a fundamental and systems, particularly in the context of modern systems, particularly
+
+15:35
+
+in the context of modern high-performance applications where the demand for resources
+
+15:44
+
+can fluctuate unpredictably okay and scalable system are designed to handle growth efficiently
+
+15:57
+
+whether that growth is in the form of more traffic data, users or computational requirements.
+
+16:05
+
+So basically in another word you may say that scalability refers to a system's ability to handle increasing workloads by adding resource.
+
+16:24
+
+Again, scalability refers to a system's ability to handle increasing workloads by adding resources.
+
+16:33
+
+such as processing power, memory, additional machines without compromising performance,
+
+16:40
+
+reliability and cost effectiveness.
+
+16:43
+
+So basically in modern computing environment, scalability is essential for maintaining responsiveness and efficiency as demand goes unprotectively.
+
+16:56
+
+So the next thing is essential for maintaining responsiveness and efficiency as demand goes unprotectively.
+
+17:00
+
+So, the next thing as the next thing as the next thing as the next thing as the
+
+17:02
+
+The next thing is, scalability can be achieved through two primary approaches.
+
+17:10
+
+So what are the primary approaches?
+
+17:14
+
+Horizontal scaling and vertical.
+
+17:18
+
+So we will see what is horizontal and what is vertical.
+
+17:24
+
+So the first one is horizontal.
+
+17:30
+
+So horizontal, you can say, is adding, you can say, is adding, you can say scaling out, means adding more machines or resources to your system to distribute the load.
+
+17:50
+
+Or you can say horizontal scaling involves expanding the system by expanding the load.
+
+17:57
+
+by adding more servers or instances to handle more users or request.
+
+18:07
+
+Just just try to understand in another way.
+
+18:10
+
+Horizontal scaling increases capacity by adding more machines or nodes to the system
+
+18:18
+
+instead of relying on single powerful server.
+
+18:24
+
+Okay, the workload is distributed across.
+
+18:27
+
+multiple servers working together for example a web application experiencing high traffic can deploy additional web server behind a load balancer and each server handles a portion of the request means it improves the overall throughput and reliability so then the next is sir
+
+18:56
+
+Sir, what is the advantage?
+
+18:59
+
+You are saying you can scale up, scale out.
+
+19:03
+
+So advantage is like you can say high scalability.
+
+19:07
+
+If you are using the horizontal scaling,
+
+19:11
+
+means high scalability, the system can grow almost infinitely by adding more nodes.
+
+19:19
+
+Fault tolerance means failure of one server does not affect the whole system.
+
+19:26
+
+Maybe others can continue the operations.
+
+19:30
+
+Cost effective, commodity, hardware can be used instead of investing in high-end server.
+
+19:37
+
+And then improved performance means workloads can be distributed, reducing latency and bottleneck.
+
+19:45
+
+Then there might be some problems.
+
+19:47
+
+Why?
+
+19:49
+
+The problems you may face if you are using the horizontal scaling is that complexity.
+
+19:54
+
+So then what do you mean by complexity means requires distributed system architecture.
+
+20:04
+
+Okay.
+
+20:05
+
+So requires distributed system architecture means synchronization.
+
+20:13
+
+The another one is load balancing over.
+
+20:15
+
+So if you are using the horizontal means needs proper load load distribution mechanism.
+
+20:23
+
+Data management is.
+
+20:24
+
+storing and accessing data consistency across multiple nodes can be challenger.
+
+20:32
+
+So where this horizontal scaling is applied.
+
+20:35
+
+So mostly large scale web applications, for example, Amazon, Netflix and Google.
+
+20:42
+
+And also you can say a system requiring high availability and detentency.
+
+20:48
+
+Okay? So horizontal scaling is used.
+
+20:51
+
+The next one is
+
+20:54
+
+The vertical scaling.
+
+20:58
+
+So vertical scaling is like scaling up, horizontal is scaling out.
+
+21:04
+
+So vertical scaling might upgrading a single machine or server by adding more resources to handle increasing load.
+
+21:12
+
+I mean you can say vertical scaling involves increasing the capacity of a single machine.
+
+21:24
+
+or server by upgrading its hardware component, such as adding more CPUs, CPU course, RAM or faster storage to handle the greater work.
+
+21:35
+
+For example, you can say a database server that struggles with increased query can be upgraded from 8GP to 32GV.
+
+21:54
+
+or from a quad core to an octa core processor to process or process more transaction per second.
+
+22:03
+
+So then what are the advantages of vertical scaling?
+
+22:10
+
+For simplicity, it is easier to implement.
+
+22:15
+
+Since it does not require to the system architecture or application logic,
+
+22:22
+
+Compatibility means ideal for applications that are not designed to run on multiple servers.
+
+22:29
+
+Then in horizontal we had a complexity issue.
+
+22:34
+
+Here we can say no need for distributed data management and network coordination.
+
+22:40
+
+So then what are the challenges or you can say what are the limitations?
+
+22:44
+
+The first one is hardware limits.
+
+22:46
+
+It means every physical machine have a maximum capacity. Beyond that,
+
+22:52
+
+scaling up is no longer possible.
+
+22:57
+
+Cost means high performance hardware can be expensive and may diminishing returns.
+
+23:04
+
+Single point of failure means if the upgraded machine fails, the entire system may go down.
+
+23:21
+
+So one may say, sir, I got to know the point.
+
+23:28
+
+But what is the basic difference between these two?
+
+23:34
+
+Okay.
+
+23:35
+
+So in the basic difference, you can say,
+
+23:41
+
+uh, vertical is like limited by maximum hardware capacity.
+
+23:48
+
+Horizontal is like can grow almost without limit.
+
+23:51
+
+by adding more notes.
+
+23:55
+
+And limitation wise, you can say maybe failure, if the server fails, the system goes down in vertical.
+
+24:06
+
+But in the horizontal, if one server fails, others continue working.
+
+24:12
+
+Okay, so this is the main difference.
+
+24:21
+
+I have like one of two questions.
+
+24:23
+
+Maybe if it is not clear to you, then you can discuss with me.
+
+24:27
+
+A very basic question, I think everyone can answer.
+
+24:30
+
+Just I kept this question to you.
+
+24:38
+
+A company upgrades its server from air CPU course to 32 courses and double its ram.
+
+24:47
+
+This type of scaling is this.
+
+24:51
+
+Yes, correct.
+
+25:21
+
+Question carefully.
+
+25:23
+
+Some of you give the correct, but few, I can see a few people have answered wrong.
+
+25:51
+
+Okay, Shiva of Masi is Amit, you are correct?
+
+26:14
+
+I am giving you last minute, because few of you have answered wrong.
+
+26:21
+
+Okay, good Gromal.
+
+26:51
+
+Okay, Santo's good.
+
+26:57
+
+So correct option is P means vertical scaling.
+
+27:02
+
+Why we just I told you in the vertical scaling just I told you in the vertical scaling just I'm going like you might upgrade.
+
+27:11
+
+Just for, in the vertical, instead of adding more server, you increase the power of single server to handle more data and users.
+
+27:20
+
+So maybe you can upgrade the server. So that's why I just gave you.
+
+27:27
+
+Okay, good. Okay, yes, yes, correct. Very good. So next is
+
+27:45
+
+application adds more servers.
+
+27:49
+
+He and a load balancer to handle traffic spikes. What kind of scaling is? Be careful.
+
+28:19
+
+Thank you.
+
+28:49
+
+Yes, correct, but, yeah, Guru Gaurav Amit, Aditya.
+
+28:58
+
+Correct.
+
+29:01
+
+Santosh, correct, Sivam, correct.
+
+29:03
+
+But if we have answered wrong, please, you may try once.
+
+29:08
+
+I can give you one in the last minute to think.
+
+29:13
+
+Ah, yes, Pradeep.
+
+29:19
+
+Thank you.
+
+29:49
+
+Yes, last minute.
+
+30:07
+
+So the correct option is B, that is a horizontal scaling.
+
+30:14
+
+So in the horizontal scaling, you can add more
+
+30:19
+
+servers. Okay. So which scaling approach typically offer better fault orders, like vertical horizontal or both or neither. Which
+
+30:49
+
+Thank you.
+
+31:19
+
+Thank you.
+
+31:49
+
+Okay, so I think I lost my connection.
+
+32:04
+
+Okay, so I think I lost my connection. Okay, that's fine.
+
+32:08
+
+You can take one more minute to think.
+
+32:14
+
+Then I will tell you the answer because I received a mixed answer.
+
+32:18
+
+Right and Ram both.
+
+32:23
+
+But majority have answered correct.
+
+32:48
+
+Thank you.
+
+33:18
+
+Okay, so the correct option is B.
+
+33:25
+
+It means horizontal scaling.
+
+33:28
+
+That is if a failure of one node occurs, it will not affect the another.
+
+33:34
+
+Because it is not in the particle.
+
+33:37
+
+What we do, we will not add any additional servers.
+
+33:42
+
+We have only one server and we do everything in one server.
+
+33:45
+
+So particle is not a fault all right.
+
+33:47
+
+a fault all right. But this horizontal is a very fault all right.
+
+33:54
+
+So correct option is be clear to everyone. And not everything yes, just clear.
+
+34:16
+
+So one last question.
+
+34:23
+
+One last question.
+
+34:25
+
+One last question.
+
+34:28
+
+What is the most cost effective way to scale when running a cloud-based web app with
+
+34:36
+
+unpredictable traffic?
+
+34:46
+
+Thank you.
+
+35:16
+
+Thank you.
+
+35:46
+
+Just the same question, I think some of you are facing some kind of problem.
+
+35:58
+
+Maybe I have just given the same question.
+
+36:02
+
+What's the most first effective way to scale when running a cloud-based web app with unpredictable traffic?
+
+36:09
+
+Okay.
+
+36:16
+
+Thank you.
+
+36:18
+
+Thank you.
+
+36:48
+
+Thank you.
+
+37:18
+
+Okay, so correct option is B.
+
+37:27
+
+So correct option like horizontal
+
+37:30
+
+horizontal, you can say horizontal plus
+
+37:36
+
+auto scaling like efficient and flexible.
+
+37:39
+
+So this is the correct option.
+
+37:41
+
+Thank you.
+
+38:11
+
+Just I found one more interesting question to you.
+
+38:21
+
+Maybe this is the last from this part of this part.
+
+38:28
+
+Which are the following this advantage of vertical scaling?
+
+38:41
+
+Thank you.
+
+39:11
+
+Thank you.
+
+39:41
+
+Thank you.
+
+40:11
+
+Thank you
+
+40:41
+
+Thank you
+
+41:11
+
+Thank you
+
+41:41
+
+Thank you
+
+42:11
+
+Okay, so now I think I have received
+
+42:26
+
+from you all I have received responses from you all guys.
+
+42:29
+
+So I think this is a little bit tricky.
+
+42:31
+
+Not tricky you can say.
+
+42:33
+
+See part is the correct option.
+
+42:40
+
+Complex
+
+42:41
+
+It's for horizontal.
+
+42:43
+
+Yes, Adith, correct.
+
+42:45
+
+So complex is for horizontal and
+
+42:49
+
+requires load balancer.
+
+42:53
+
+It's not a
+
+42:55
+
+hardware upgrade limits.
+
+42:57
+
+Yes.
+
+42:58
+
+Data synchronization is no.
+
+43:00
+
+So correct option is C bar.
+
+43:04
+
+Clear to everyone.
+
+43:11
+
+Okay, good.
+
+43:15
+
+So now let's move to the toward the nest.
+
+43:19
+
+Elasticity.
+
+43:23
+
+So what is elasticity?
+
+43:28
+
+Because it is also, it plays a very important role, especially in, you can say, in scaling.
+
+43:40
+
+Okay.
+
+43:41
+
+So elasticity refers to the ability of system to dynamically adjust its resources based on current demand.
+
+44:09
+
+Okay.
+
+44:10
+
+So elasticity refers to the ability of a system to dynamically adjust its resources based on current demand.
+
+44:22
+
+So it is suggested that a scalable system should be elastic.
+
+44:29
+
+Why?
+
+44:30
+
+They should automatically scale up or down in responses to change in load or traffic without manual interview.
+
+44:39
+
+way.
+
+44:40
+
+Okay.
+
+44:41
+
+And in another word like we can say elasticity is the ability of a system to automatically adjust this resource such as CPU, memory and storage based on the current workload demand.
+
+45:05
+
+So it ensures optimal performance.
+
+45:08
+
+performance under varying loads without over provisioning or under utilization of resource.
+
+45:18
+
+In simpler word you can say when demands increase the system scale up and when the demand decreases the system scales down.
+
+45:33
+
+That's the main definition of the scalability.
+
+45:37
+
+the scaleable.
+
+45:38
+
+It means when demand increases, the system scale up.
+
+45:43
+
+Add resources.
+
+45:44
+
+When demand decreases, the system scales down.
+
+45:47
+
+It means remove resources.
+
+45:51
+
+So the goal is to maintain performance while minimizing costs.
+
+45:59
+
+So one can say, okay, what exactly and how this is,
+
+46:06
+
+this is elasticity plays an important role in scalability.
+
+46:13
+
+So you can say elasticity is a dynamic extension of scalability.
+
+46:21
+
+Okay?
+
+46:23
+
+While scalability is about to expand or shrink capacity.
+
+46:31
+
+On the other side, you can say elasticity performance
+
+46:35
+
+elasticity focuses on how quickly and automatically a system can do it.
+
+46:42
+
+So scalability is a potential to handle growth.
+
+46:46
+
+Elasticity is like real time reaction to changing demand.
+
+46:51
+
+Okay.
+
+46:54
+
+So how elasticity works?
+
+46:58
+
+So the two things I told you.
+
+47:01
+
+Upward scaling and downward scale.
+
+47:04
+
+and downward scaling.
+
+47:06
+
+Upward just during high demand periods, additional resources like servers,
+
+47:12
+
+storage, processing powers are provisioned automatically to ensure system performance is not compromised.
+
+47:20
+
+Downward scaling is like during periods of low demand, resources are scaled back to optimize.
+
+47:32
+
+So the next question.
+
+47:33
+
+Now the next question, okay, sir, you are saying these things, no issue, but what is the exact mechanism?
+
+47:41
+
+So I will tell you the process how elasticity works.
+
+47:46
+
+So the first is elasticity, actually the thing is that elasticity, you can say it's a real time monitoring and automation.
+
+47:56
+
+So if real time goes based on your demand, it can upward scaling or it may also downward scale.
+
+48:02
+
+downward scaling. So it's a real time scaling. So monitoring, the, like, what are the process in the elasticity mechanism?
+
+48:12
+
+So the first one you can say monitoring, the scheme.
+
+48:22
+
+So you can say the first one, the first one, monitoring.
+
+48:32
+
+monitoring.
+
+48:34
+
+The second one, you can say, I will also explain these steps.
+
+48:40
+
+Three sold.
+
+48:42
+
+Threshold, detection.
+
+48:46
+
+The third one is scaling action.
+
+48:53
+
+The fourth one is loading action.
+
+49:02
+
+And the fifth one is feedback load.
+
+49:09
+
+These are the five steps that elasticity uses to upward scaling or downward scaling based on the condition.
+
+49:22
+
+The first is monitoring.
+
+49:25
+
+So the system continuously measures matrix like CPU
+
+49:32
+
+memory uses or network traffic.
+
+49:36
+
+So first is monitor everything.
+
+49:38
+
+If everything is in running situations, it monitors.
+
+49:43
+
+Then threshold detection.
+
+49:45
+
+So if uses exceeds a certain threshold,
+
+49:49
+
+maybe CPU more than 80%,
+
+49:52
+
+and alert trigger scaling actions.
+
+49:55
+
+So maybe one may say then what are the scaling actions?
+
+49:59
+
+So scaling a scale up or scale out or scale
+
+50:02
+
+So scale up or out means add more resource like virtual machines, containers and CPU.
+
+50:10
+
+Scale down means release unused resources when demand drops.
+
+50:16
+
+Then load balance requests are automatically distributed across all available nodes to ensure efficiency.
+
+50:27
+
+And at last we have a feedback loop.
+
+50:31
+
+So the data.
+
+50:32
+
+process repeat continuously to maintain stability and performance.
+
+50:39
+
+Okay. Clear. What is elasticity? Why it is important? What is the actual need?
+
+50:48
+
+Benefits is like cost efficiency like elasticity like elasticity ensures that
+
+50:56
+
+that you only pay for resources you need at any time and
+
+51:01
+
+And resource optimization means it helps avoid over provisioning or underutilization resource.
+
+51:15
+
+In the challenges, so complex configuration, like setting proper, scaling policies and threshold can be tricky.
+
+51:26
+
+Resource spikes like maybe certain traffic surges might be needed to
+
+51:31
+
+temporary strain before scaling up takes effect.
+
+51:35
+
+Latency is also one of the things.
+
+51:39
+
+So you can say for the latency is like a scaling decision can introduce some latency,
+
+51:46
+
+especially when the system has to be provisioning new.
+
+51:49
+
+Then one may ask sir, sir,
+
+52:00
+
+serve types of elasticity.
+
+52:07
+
+So similarly like vertical elasticity for scale up or down, horizontal is like scale up or down.
+
+52:12
+
+Horizontal is like scale out.
+
+52:14
+
+Okay.
+
+52:15
+
+The new thing is we have also high diagonal elasticity means hybrid approach that combines both vertical and horizontal scale.
+
+52:25
+
+Okay.
+
+52:26
+
+So it will just I haven't kept these things like type.
+
+52:30
+
+So I know diagonal and verticals are same.
+
+52:33
+
+But there is a diagonal elasticity, it's a hybrid approach.
+
+52:42
+
+So first is system first increase the size of each stances like vertical.
+
+52:47
+
+And when limits are these, it adds new stances.
+
+52:51
+
+Okay.
+
+52:53
+
+Then what we ask, what are the, like you are saying elasticity, it is used in scalability,
+
+52:59
+
+scalability, where it is used.
+
+53:02
+
+And you can say what are the real words examples?
+
+53:05
+
+So the first one is like well-known e-commerce.
+
+53:13
+
+So in the e-commerce, during a sale, millions of users login simultaneously.
+
+53:22
+
+During a sale, millions of users log in simultaneously.
+
+53:28
+
+The system automatically deploys more server to handle the load.
+
+53:35
+
+Once traffic normalizes extra servers shut down to save cost.
+
+53:41
+
+So it's kind of you can say how this elasticity work.
+
+53:46
+
+Like, for example, emerged during Black Friday.
+
+53:50
+
+We can also like streaming services like for Netflix, if viewers demand fluctuated by time zones.
+
+53:57
+
+by time zone. So Netflix infrastructure automatically adds streaming servers in regions where demand speeds.
+
+54:06
+
+So that are the some example.
+
+54:10
+
+So just let me know elasticity and what are the benefits or challenges why it is used.
+
+54:16
+
+It's clear. What are the examples?
+
+54:27
+
+Clear to everyone?
+
+54:43
+
+Clear to everyone?
+
+54:57
+
+Okay, so then I have like two or three questions to you just for your practice.
+
+55:05
+
+Elasticity in cloud computing primarily focus on you have four like increasing resource permanent to handle long-term growth automatically adjust resource based on current demand,
+
+55:18
+
+installing more physical server in advance or preventing horizontal scaling together.
+
+55:23
+
+Which one is the correct option?
+
+55:27
+
+Why SILA? Why? What is the reason behind this? Could you please explain?
+
+55:57
+
+Thank you.
+
+56:27
+
+Okay, so Amid correct, Sila, your answer is correct.
+
+56:37
+
+Aditya is also, Gora.
+
+56:39
+
+I think everyone asks you, some of you have, forgive the wrong answer also.
+
+56:47
+
+So C is not the correct, correct is B.
+
+56:52
+
+Why B is correct?
+
+56:54
+
+Basically, elasticity is about automatic.
+
+56:57
+
+resource adjustment according to real-time workload changes.
+
+57:02
+
+So that's a B option.
+
+57:04
+
+Now, clear to everyone?
+
+57:14
+
+Now, good.
+
+57:20
+
+Clear to everyone?
+
+57:22
+
+Just last one minute because some of you have answered the wrong.
+
+57:26
+
+have answered the wrong. Maybe, if not, please let me know.
+
+57:56
+
+Okay, so the next question is, it is a way not difficult, but it's a little bit tricky and logical.
+
+58:08
+
+Which is the following is the main difference between scalability and elasticity.
+
+58:13
+
+This is the question, like I found like this is the same question asked by the strove.
+
+58:21
+
+The same question I found like.
+
+58:26
+
+Thank you.
+
+58:56
+
+Thank you.
+
+59:26
+
+Thank you.
+
+59:56
+
+Thank you.
+
+1:0:26
+
+Thank you
+
+1:0:56
+
+Thank you
+
+1:1:26
+
+I think
+
+1:1:56
+
+something has been happening with me like my connection
+
+1:2:00
+
+got disconnected automatically.
+
+1:2:03
+
+I don't know.
+
+1:2:04
+
+So the correct option is
+
+1:2:06
+
+the correct option is
+
+1:2:08
+
+A part by A part.
+
+1:2:10
+
+So elasticity is mutual
+
+1:2:13
+
+mutual
+
+1:2:14
+
+okay
+
+1:2:16
+
+while
+
+1:2:26
+
+Sorry, scalability is manual, elasticity is authentic, automatic.
+
+1:2:33
+
+But elasticity does not require scaling, it's a wrong answer.
+
+1:2:56
+
+Good, but explanation is correct somehow.
+
+1:3:05
+
+Without the following statement is false about elasticity.
+
+1:3:10
+
+Please try to answer fast, then I have to start other thing.
+
+1:3:26
+
+Thank you.
+
+1:3:56
+
+Thank you.
+
+1:4:26
+
+Thank you.
+
+1:4:56
+
+Which of the following statement is false about it.
+
+1:5:03
+
+Okay, I think my connection was disconnected.
+
+1:5:06
+
+Which of the following statement is false about elasticity.
+
+1:5:10
+
+Please, please try to us so fast, then I have to cover other things.
+
+1:5:15
+
+I have to cover other things.
+
+1:5:25
+
+Thank you.
+
+1:5:55
+
+Thank you.
+
+1:6:25
+
+Okay, so the correct option is the correct option is C part, not the B.
+
+1:6:44
+
+In doubt?
+
+1:6:51
+
+Yes, Adi Diagot, you answered the same.
+
+1:7:13
+
+Okay.
+
+1:7:14
+
+Now, decoupling and micro services architecture.
+
+1:7:21
+
+Decapling means, decoupling components of a system means, designing the system in a way that
+
+1:7:30
+
+this component can be scaled, upgrade and maintained independently of others.
+
+1:7:38
+
+So this principle is closely tied to micro services architecture.
+
+1:7:50
+
+That is an architectural style where a system is broken into smaller independent services can perform its performance.
+
+1:8:05
+
+So basically the main idea is like
+
+1:8:07
+
+decoupling means designing a system so that its components are independent of another.
+
+1:8:15
+
+Or you can see each part can function update or fail without bringing down the entire system.
+
+1:8:21
+
+Okay.
+
+1:8:23
+
+So basically in the decoupling we have two things like tightly coupled system and loosely coupled.
+
+1:8:33
+
+So in the tightly coupled like all parts are independent.
+
+1:8:36
+
+are independent.
+
+1:8:39
+
+So means changing one component can affect others.
+
+1:8:44
+
+Loosely coupled system means each component communicates through well-designed interfaces or APIs
+
+1:8:52
+
+that minimizes the dependencies.
+
+1:8:56
+
+So you can say in the tightly coupled system, the front end directly connects to the database.
+
+1:9:04
+
+So a change in the database seems breaks the user interface.
+
+1:9:10
+
+And in the decouple system, the four-front interacts only with the APIs.
+
+1:9:16
+
+The database can change.
+
+1:9:21
+
+So, when we see how this micro-service architecture, you can see how this micro-service architecture you can see.
+
+1:9:33
+
+architecture, you can see how they work.
+
+1:9:35
+
+So instead of having single monolithic applications
+
+1:9:39
+
+where all parts of the system are tightly integrated and skilled together,
+
+1:9:45
+
+you like we decouple functionalities so that they can operate independently.
+
+1:9:53
+
+For instance, in a microservice architecture, components like authentication,
+
+1:9:59
+
+payment processing and user management are separated and
+
+1:10:03
+
+can be scaled independently based on demand.
+
+1:10:10
+
+And also like, one may say, what are the actions?
+
+1:10:21
+
+Like this microservice architecture is a practical implementation of decoupling in a software system.
+
+1:10:30
+
+So it breaks large monolithic.
+
+1:10:33
+
+application into small independent services.
+
+1:10:37
+
+So then what are the key principles of you can say
+
+1:10:43
+
+single responsibility, loose coupling, high cohesion, independent deployment,
+
+1:10:50
+
+decentralized data management and automation.
+
+1:10:54
+
+They can be like key principles of the microservices.
+
+1:10:59
+
+Okay.
+
+1:11:01
+
+It means a single responsibility match each service handles business function.
+
+1:11:10
+
+Loose coupling is like services interact with APIs, not direct code dependencies,
+
+1:11:21
+
+high cohesion like related logic stays within one services, independent deployment means each micro services can be updated.
+
+1:11:30
+
+can be updated or scaled without affecting others.
+
+1:11:34
+
+Decentralized data management like each device manages its own database.
+
+1:11:39
+
+These are the some key principle.
+
+1:11:43
+
+Then what are the benefits of decoupling or you can say the microservices?
+
+1:11:48
+
+So the like independent scaling like each component or service can be scaled independently according to its specific demand.
+
+1:11:56
+
+For example, the system might need to be scaled.
+
+1:11:59
+
+might need to scale up the recommendation engine during high traffic but not scale the authentication services.
+
+1:12:08
+
+And the resiliency like a failure in one service doesn't necessarily impact the rest of the system.
+
+1:12:14
+
+For example, if the payment service fails, user can still browse content and watch movies.
+
+1:12:22
+
+So these are the few benefits.
+
+1:12:26
+
+Then what are the challenges?
+
+1:12:28
+
+So it's obvious.
+
+1:12:33
+
+Complexity, like managing a large number of services that ensures proper communication between them and handling failure becomes complex.
+
+1:12:45
+
+Consistency like maintaining data consistency across distributed service can be tricky.
+
+1:12:52
+
+Eventually consistency might be used but this not be suitable.
+
+1:12:58
+
+The next is redendency and fault tolerance.
+
+1:13:05
+
+Okay, right. So, redentency means you can say redundancy means having extra component, system, system or the source.
+
+1:13:27
+
+or resource that can take over when something fails.
+
+1:13:32
+
+Or you can say redundancy is the practice of duplicating critical component to ensure that if one part of the system failed, other can take over seamlessly.
+
+1:13:44
+
+Or you can say redundancy is the duplication of critical component or function to increase reliability and availability.
+
+1:13:56
+
+availability.
+
+1:13:57
+
+It's like having a pack-up plant built into your system design.
+
+1:14:07
+
+Fault tolerance is a fault.
+
+1:14:11
+
+Fault tolerance refers to the system's ability to continue functioning despite the failure of one or more component.
+
+1:14:26
+
+Okay?
+
+1:14:28
+
+So one may say, sir, what are the types of the redundancy?
+
+1:14:36
+
+So, in the types of the redundancy,
+
+1:14:53
+
+Hardware redundancy.
+
+1:15:01
+
+And next is software redundancy.
+
+1:15:06
+
+Data redundancy.
+
+1:15:09
+
+And the third one is network redundancy.
+
+1:15:14
+
+So what is hardware redundancy?
+
+1:15:22
+
+So hardware redundancy means duplicate physical components.
+
+1:15:29
+
+What you have to duplicate?
+
+1:15:31
+
+You have to duplicate physical components.
+
+1:15:34
+
+For example, backup, power supply, multiple disk or spare services.
+
+1:15:41
+
+Software redundancy means backup software models or micro services.
+
+1:15:51
+
+Data redundancy is like storing copies of data across different system.
+
+1:16:00
+
+Network redundancy like multiple network connections or routes to ensure connectivity if one links fails.
+
+1:16:12
+
+So these are the some types of the data redentancy.
+
+1:16:21
+
+Clear?
+
+1:16:39
+
+Then what are the advantages?
+
+1:16:48
+
+So high availability means,
+
+1:16:50
+
+means redundancy ensures that the system is always available even if one or more components fail.
+
+1:17:02
+
+Reliability says fault tolerance.
+
+1:17:05
+
+It means fault tolerance guaranteed that the system can recover quickly from failure without significance.
+
+1:17:13
+
+Then the cost like redundant system require additional infrastructure.
+
+1:17:19
+
+infrastructure leading to higher operational costs.
+
+1:17:23
+
+And the complexity is like managing failure, automatic recovery process and ensuring data consistency.
+
+1:17:29
+
+You can add quickly consistency.
+
+1:17:33
+
+These are the sum.
+
+1:17:35
+
+You can say challenges.
+
+1:17:42
+
+So now these things are clear like this.
+
+1:17:46
+
+Fault redundancy and fault tolerance.
+
+1:17:48
+
+Decovers.
+
+1:17:49
+
+and micro server.
+
+1:18:19
+
+Okay.
+
+1:18:33
+
+Okay.
+
+1:18:35
+
+So you have one question from my side.
+
+1:18:48
+
+In a micro service architecture, which of the following best describe how redundancy is typically achieved?
+
+1:19:18
+
+Thank you.
+
+1:19:48
+
+Thank you.
+
+1:20:18
+
+Yes, don't need to try two
+
+1:20:30
+
+I can see your answer.
+
+1:20:33
+
+Don't see your answer, don't worry.
+
+1:20:48
+
+Thank you.
+
+1:21:18
+
+Thank you.
+
+1:21:48
+
+Thank you.
+
+1:22:18
+
+Okay, so the correct option is B.
+
+1:22:22
+
+While correct option B in microservices, data redundancies is achieved by heavy dedicated databases
+
+1:22:27
+
+is achieved by heavy dedicated databases per service, often with replication of high availability.
+
+1:22:38
+
+Good, correct.
+
+1:22:41
+
+I think only one person has given the wrong answer.
+
+1:22:44
+
+Others, one or two percent only.
+
+1:22:47
+
+Otherwise, almost.
+
+1:22:48
+
+Everyone gave the correct.
+
+1:22:50
+
+Clear?
+
+1:22:52
+
+What is the primary benefit of introducing fault tolerance in a microservice architecture?
+
+1:23:18
+
+Thank you.
+
+1:23:48
+
+Thank you.
+
+1:24:18
+
+Thank you.
+
+1:24:48
+
+Thank you
+
+1:25:18
+
+Okay, so the last minute, you can be the last minute, you can take one minute, because,
+
+1:25:35
+
+I will assume mixed answers.
+
+1:25:48
+
+for this because a few of you have answered the wrong.
+
+1:25:53
+
+So that's why just read the question carefully then answer.
+
+1:25:56
+
+Okay, so correct option.
+
+1:26:11
+
+Why, fault tolerance, ensure that the system
+
+1:26:15
+
+ensure that the system continue functioning, even if a service or component fails.
+
+1:26:20
+
+So it doesn't illuminate failures, but ensures resilience.
+
+1:26:26
+
+Clear?
+
+1:26:30
+
+Here to everyone.
+
+1:26:45
+
+In a micro-service architecture, what would happen if one service failed, but the system is designed for fault all. I think it's very simple.
+
+1:27:15
+
+Silla good, Amit, good.
+
+1:27:32
+
+Aditya good, God.
+
+1:27:44
+
+Thank you.
+
+1:28:14
+
+Yes, one minute, then I will tell you the answer.
+
+1:28:21
+
+Then we will have one more question and we will move toward the new topic.
+
+1:28:25
+
+Yes, correct, I think almost give the correct answer.
+
+1:28:38
+
+So, any doubt in this question?
+
+1:28:40
+
+Then this is the last question for this, like what is the horizontal?
+
+1:28:43
+
+What is the horizontal redundancy in the context of microservices?
+
+1:28:47
+
+There are the option. Please try to answer.
+
+1:29:13
+
+Thank you.
+
+1:29:43
+
+Thank you.
+
+1:30:13
+
+Thank you.
+
+1:30:43
+
+Yes,
+
+1:31:13
+
+answer, please read the question.
+
+1:31:15
+
+After one minute, I will tell you the answer otherwise.
+
+1:31:18
+
+Just try much.
+
+1:31:45
+
+Thank you
+
+1:32:15
+
+Thank you
+
+1:32:45
+
+Thank you
+
+1:33:15
+
+Thank you
+
+1:33:45
+
+Thank you
+
+1:34:15
+
+Thank you
+
+1:34:45
+
+Thank you
+
+1:35:15
+
+Okay
+
+1:35:22
+
+So the P.
+
+1:35:23
+
+The part is the correct.
+
+1:35:24
+
+the correct option,
+
+1:35:25
+
+not the A and the
+
+1:35:41
+
+and the A and the
+
+1:35:42
+
+and the and the
+
+1:35:44
+
+Now I will take 10 to 12 minute break.
+
+1:35:48
+
+Then we will meet again to discuss the last topic.
+
+1:35:51
+
+You can say what is load balance.
+
+1:35:53
+
+So just for 10 minute.
+
+1:35:55
+
+Okay, then we will
+
+1:36:14
+
+You know,
+
+1:36:44
+
+You know,
+
+1:37:14
+
+I'm
+
+1:37:44
+
+I'm
+
+1:38:14
+
+I'm
+
+1:38:16
+
+I'm
+
+1:38:18
+
+I'm
+
+1:38:20
+
+I'm
+
+1:38:22
+
+I'm
+
+1:38:24
+
+I'm
+
+1:38:26
+
+I
+
+1:38:30
+
+Thank you.
+
+1:39:00
+
+Thank you.
+
+1:39:30
+
+Thank you.
+
+1:40:00
+
+Thank you.
+
+1:40:30
+
+Thank you.
+
+1:41:00
+
+Thank you.
+
+1:41:30
+
+Thank you.
+
+1:42:00
+
+Thank you.
+
+1:42:30
+
+Thank you
+
+1:43:00
+
+Thank you
+
+1:43:30
+
+Thank you
+
+1:43:32
+
+Thank you
+
+1:43:34
+
+Thank you
+
+1:43:36
+
+Thank you
+
+1:43:38
+
+Thank you
+
+1:43:40
+
+Thank you
+
+1:43:42
+
+Thank you
+
+1:43:44
+
+Thank you
+
+1:43:46
+
+Thank you
+
+1:43:48
+
+Thank you
+
+1:43:50
+
+Thank you.
+
+1:44:20
+
+Thank you.
+
+1:44:50
+
+Thank you.
+
+1:45:20
+
+Thank you.
+
+1:45:50
+
+Thank you.
+
+1:46:20
+
+Thank you.
+
+1:46:50
+
+Thank you.
+
+1:47:20
+
+Thank you.
+
+1:47:50
+
+Thank you
+
+1:48:20
+
+Thank you
+
+1:48:50
+
+Thank you
+
+1:48:52
+
+Thank you
+
+1:48:54
+
+Thank you
+
+1:48:56
+
+Thank you
+
+1:48:58
+
+Thank you
+
+1:49:00
+
+Thank you
+
+1:49:02
+
+Thank you
+
+1:49:04
+
+Thank you
+
+1:49:06
+
+Thank you
+
+1:49:08
+
+Thank you
+
+1:49:10
+
+Thank you.
+
+1:49:40
+
+Okay, so now the next, yes, so now the next, yes, I,
+
+1:50:10
+
+Everyone is there.
+
+1:50:11
+
+Maybe I will wait for one more minute.
+
+1:50:17
+
+Okay, just let me know.
+
+1:50:18
+
+I'll like, may I start or wait for one or two minutes?
+
+1:50:25
+
+Amit, Aasiz, Ghorov, Pradeep, Sila, Sivam,
+
+1:50:32
+
+Lach.
+
+1:50:36
+
+Okay, good.
+
+1:50:40
+
+So, load balancing.
+
+1:50:55
+
+So, what is load balancing?
+
+1:50:57
+
+Like I'm talking about the scalability, I'm talking about the elasticity, I am talking about the fault tolerance.
+
+1:51:05
+
+So let me say, okay, sir, all this possible and in all these.
+
+1:51:10
+
+you are using one term that is a load balancing.
+
+1:51:14
+
+So basically, load balancing is the process of distributing incoming traffic,
+
+1:51:24
+
+incoming network traffic across multiple servers or resources to ensure that no single server
+
+1:51:32
+
+or resource become a bottlene.
+
+1:51:35
+
+It is crucial for improving the responsiveness and availability.
+
+1:51:40
+
+of system, particularly for applications that experiences fluctuating levels of traffic.
+
+1:51:48
+
+In another word, like just in a simple word maybe, load balancing in a critical aspect of modern distributed system and cloud architecture. It helps
+
+1:52:05
+
+distribute traffic or workload evenly across multiple resources to ensure no single
+
+1:52:17
+
+resources overall.
+
+1:52:20
+
+Basically, the main goal of load balancing is to optimize resource use, maximize
+
+1:52:30
+
+throughput, minimize response time and avoid overloading any single server which
+
+1:52:38
+
+could lead to failure of slowdowns.
+
+1:52:43
+
+So load balancing is the process of distributing incoming network traffic or workload across
+
+1:52:50
+
+multiple servers or resources to ensure that no single component is overlap.
+
+1:52:57
+
+Then what is the main goal?
+
+1:53:02
+
+So basically the main goal is maximizing resource utilization means ensuring that no server is over or underutilized.
+
+1:53:14
+
+Insuring high availability and fault tolerance means if one server fails, load balancing can route traffic to
+
+1:53:21
+
+healthy servers preventing downtime. Minimiting response time means by distributing
+
+1:53:27
+
+requests to the appropriate server, load balancing can help reduce latency.
+
+1:53:32
+
+Then the next question is, why is load balancing important?
+
+1:53:41
+
+So in scalable systems, traffic is often unpredictable and can fluctuate rapidly.
+
+1:53:50
+
+rapidly. Without load balancing, the system may experience performance degradation,
+
+1:53:58
+
+outage or slow response times.
+
+1:54:01
+
+One may say there are some of the main benefits of load balancing, like improved system performance,
+
+1:54:10
+
+like by distributing workloads, workloads, eventually.
+
+1:54:15
+
+The system can handle more requests and maintain faster response times.
+
+1:54:19
+
+response time.
+
+1:54:21
+
+High availability and false toll is like if one server goes down, the load balancer can reroute traffic to healthy server ensuring continuous operation.
+
+1:54:34
+
+Then scalability is obvious.
+
+1:54:38
+
+Load balancing enables easy scaling by adding new servers or resources by
+
+1:54:46
+
+automatically distributing traffic.
+
+1:54:48
+
+to new instances.
+
+1:54:51
+
+And then resource utilizes like load balancing ensures that resources are not over provisioned or underutilized,
+
+1:54:59
+
+which can help optimize cost and improve efficiency.
+
+1:55:05
+
+Type of load balancing may be load balancing can be classified into several types on the methods of
+
+1:55:16
+
+distributing traffic, the nature of the traffic and the infrastructure being used.
+
+1:55:21
+
+Like layer for load balance, basically for transport layer.
+
+1:55:25
+
+So in the transport layer, you can say it operates from the TCP, UDP level.
+
+1:55:32
+
+Because in-to-end, the transport layer insured the into-end packet routing, like traffic
+
+1:55:42
+
+distribution is based on IP address and port information.
+
+1:55:45
+
+The next is application layer.
+
+1:55:49
+
+So basically application layer is operates at the HTTP and STTPS level.
+
+1:55:59
+
+Then global load balancing.
+
+1:56:04
+
+So you can say in the global load balancing, we have to balance all the like source to destination.
+
+1:56:14
+
+And then hardware.
+
+1:56:15
+
+software like sometimes we use the hardware and software balancing.
+
+1:56:20
+
+I think there is no big deal in this.
+
+1:56:22
+
+They are very basic.
+
+1:56:24
+
+So these are the common load balancing techniques like round robin.
+
+1:56:31
+
+So I'm not going to more detail because we don't have much time to explain this.
+
+1:56:37
+
+I will just give you quick, just a quick recap.
+
+1:56:45
+
+Okay.
+
+1:56:47
+
+Since they are very time consuming and we have a very limited time in the post work.
+
+1:56:53
+
+Today is the last class.
+
+1:56:55
+
+Round topic, the round domain algorithm is the simplest and most widely used load balancing technique.
+
+1:57:04
+
+It distributes request to each server in a circular order without considering the load on the server.
+
+1:57:12
+
+Basically,
+
+1:57:14
+
+Actually, round robin works like when incoming requests are assigned to the server.
+
+1:57:22
+
+One after the other is sequential cycle.
+
+1:57:25
+
+So when the last server is reached, the algorithm starts again from first server.
+
+1:57:31
+
+So this is very easy.
+
+1:57:33
+
+And also you can say what works well when servers have similar capacity and the load is eventually distributed.
+
+1:57:43
+
+Then the lease connections, these connections like this algorithm directs traffic to the server with fewer active connection.
+
+1:57:56
+
+It is effective in environments where the request duration or load is highly variable.
+
+1:58:04
+
+Weighted round robin, like it's extended round robin is a variant of round robin algorithm.
+
+1:58:12
+
+round robin assigns each server aware that reflects its capacity or power.
+
+1:58:19
+
+Least response time, you can say this algorithm sends traffic to the server that is currently responding the fasted.
+
+1:58:33
+
+Basically it evaluates the response time of each server to choose the one with the lowest response time.
+
+1:58:40
+
+IP has the IP has algorithm assigns incoming request based on one of the hash value of the client's input address that ensure, which ensures that system client is consistently routed to the same server.
+
+1:59:00
+
+So sometime it is useful for session persistence.
+
+1:59:03
+
+Okay, there are other also like random dynamic blocks.
+
+1:59:09
+
+So just I have this.
+
+1:59:10
+
+Just I give you the quick recap because I don't have a line to discuss this thing.
+
+1:59:15
+
+Benefit is like if a proper load balancing has been done.
+
+1:59:21
+
+So it is observed that there is a performance of the system, means system performed better.
+
+1:59:31
+
+There's no, you can say, sometimes we observed what we can say.
+
+1:59:39
+
+we can say there's no any kind of you can say disturbance like okay and high availability like
+
+1:59:50
+
+automating routing of traffic in case of severe failure that ensure which services remain online
+
+1:59:59
+
+obviously scalability lies load balancing enable the system to handle more traffic so these are
+
+2:0:06
+
+there are some benefits I think and challenges you all know a single point of value so
+
+2:0:12
+
+we are applying the load balancing then if the load balancer test itself fails the entire system
+
+2:0:19
+
+might become unavailable so this can be mitigated by using redundant load balancers or using
+
+2:0:27
+
+distributed load balancing system complexity in configuration like implementing and configuration
+
+2:0:34
+
+load balancing especially across multiple regions or data centers can be complex.
+
+2:0:39
+
+Sticky says it means implementation and configuration load balancing especially across multiple
+
+2:0:48
+
+regions or data center. Sorry, some applications requires a user to be directed to the
+
+2:0:54
+
+same server for the duration of a station and the latency. So this is from just was if I need to explain
+
+2:1:02
+
+these things, this will take lots of time.
+
+2:1:07
+
+Okay.
+
+2:1:07
+
+So I think from my side, I have covered all the topics and syllabus
+
+2:1:12
+
+because there is a time restrictions for this.
+
+2:1:17
+
+And like, like, I have a very good experience with you, especially like I'm teaching two or three groups.
+
+2:1:25
+
+But for your group, I can say honestly, like you people answer and take parts in the
+
+2:1:31
+
+discussion. That's very good, especially like I remember all, remember the Paditya, Mait,
+
+2:1:37
+
+Sivam, there is a money, Silas. I know like I think almost every name. Sometimes I recall your names
+
+2:1:49
+
+in the other group and this is not that too. Okay. So okay and also like if you are a
+
+2:1:57
+
+tech student or if you are more interested in the research or
+
+2:2:01
+
+if you want to do Ph.D, you can contact me. I used to work on the post-contam cryptography
+
+2:2:05
+
+and AI part. So if you are interested, you can, and if also you visit near IATMund, you can write an email
+
+2:2:13
+
+and can meet me. So I think I am done for today. And it was a great experience with you all. Thank you.
+
+2:2:23
+
+Hope we will meet again in future. So good luck for your future.
+
+2:2:31
+
+Okay, so if you want to take my email, maybe.
+
+2:3:01
+
+I give my email ID on the chat box. You can see them.
+
+2:3:31
+
+Thank you.

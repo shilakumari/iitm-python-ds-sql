@@ -1,0 +1,366 @@
+(We study "Binary Tree" because this used in "Heap Data Structure",
+	We study "Heap DS" because insert, update in O(logn))
+
+1. Binary Tree:
+	Each node has atmost 2 children (Left Child and Right Child).
+	Those node has no child called "Leaf Child".
+
+2. Types of Binary Tree:
+	1. Full(strict) Binary Tree:
+		Every node has either 0 or 2 children (no node with one child).
+	2. Complete Binary Tree
+		All levels are fully filled except possibly the last one, which is filled from left to right.
+		Ex:
+			  0		  0		  0		 0
+			/  \		/  \		/  \		/ \
+			1   2		1   2		1   2		1  2
+			/\  /\		/\  /		/\		/
+			3 4 5 6		3 4 5		3 4		3
+
+3. Linkedlist Represent "Complete Binary Tree"
+	Node:
+		left-reference
+		data
+		right-reference
+		
+4. Array Representing "Complete Binary Tree"
+	array = [16, 14, 10, 8, 7, 9, 3, 2, 4, 1]
+	For each index i, 2i and 2i+1 represents left and right child.
+				     16
+				/	  \
+			       14	   10
+			     /	 \	  /   \
+			    8	  7	  9    3
+			   / \    /
+			   2  4   1
+	For each index i, i/2 represents its parent.
+
+5. Heap
+	Max Heap
+	Min Heap
+
+6. Max Heap
+	Binary Search take 'logn' in 'sorted array'.
+	If the data structure is 'LinkedList' then 'Binary Search' take more than logn.
+	Properties:
+		It must be 'Complete Binary Tree'.
+		Key of a node >= Key of its children
+	Ex:
+				     16
+				/	  \
+			       14	   10
+			     /	 \	  /   \
+			    8	  7	  9    3
+			   / \    /
+			   2  4   1
+
+7. MAX-HEAPIFY:
+	When to use it?
+		When a node violates the max-heap property.
+		It assumes the left and right subtrees are already max-heap.
+		Maintains the heap property at a particular node.
+	Ex: arr=[10,-9, 8, 7, 6, 5, 4, 3, 2]
+					10
+				     /	    \
+				   -9	     8
+				  /  \	    / \
+				 7    6    5   4
+				/ \
+			       3   2
+		Here, '-9' violates the max-heap property. So we need 'Heapify'.
+			Here we check for the -9's left and right node,
+			Swap the '-9' with greater value.
+			-9 swapped by 7
+					10
+				     /	    \
+				    7	     8
+				  /  \	    / \
+				-9    6    5   4
+				/ \
+			       3   2
+ 			Now,	 -9	here also violates the max-heap property.
+				 / \
+		       		3   2
+			Swap the '-9' with greater value.
+			-9 swapped by 3
+					10
+				     /	    \
+				    7	     8
+				  /  \	    / \
+				 3    6    5   4
+				/ \
+			      -9   2	
+			Now got Max-Heap.
+	Time Complexity of 'Heapify':
+		'logn' is the height of the tree of 'n' nodes.
+		T.C = logn.c = O(logn)
+
+	Steps of MAX-HEAPIFY:
+	1. Identify the index i where the max-heap property may be violated.
+	2. Find the indices of the left and right children: left=2i, right=2i+1
+	3. Compare the values at i, left and right.
+	4. Determine the index 'largest' that holds the maximum value.
+	5. If 'largest' is not i, swap the element at i and 'largest'.
+	6. Recursively call 'MAX-HEAPIFY' on the index 'largest'.
+
+8. FIND-MAX
+	Maximum element stored at theroot in the MAX-HEAP.
+	Time Complexity to find max is O(1).
+
+9. INSERTION
+	Insert at last in the HEAP.
+		then apply MAX-HEAPIFY to maintain the MAX-HEAP property. 
+	Time Complexity = O(1) + O(logn) = O(logn)
+ 
+10. EXTRACT MAX - FIND MAX + DELETE MAX
+	1. Remove the root element.
+	2. Replace the root with the last element in the root.
+	3. Reduce the heap size by 1, efficiently removing the last node.
+	4. Apply MAX-HEAPIFY at the root.
+	Ex: arr = [10, 9, 8, 7, 6, 5, 4, 3]
+					10
+				     /	    \
+				    9	     8
+				  /  \	    / \
+				 7    6    5   4
+				/ 
+			       3  
+		FIND MAX = 10 (root)
+		remove 10 and replace root with 3(last element in heap).
+					3
+				     /	    \
+				    9	     8
+				  /  \	    / \
+				 7    6    5   4
+		Now, need MAX_HEAPIFY at the root.
+			For 3 -> 9 is greater than 8.
+			Replace 3 to 9, 9 to 3.
+					9
+				     /	    \
+				    3	     8
+				  /  \	    / \
+				 7    6    5   4
+		Now, 3	violated the property of MAX-HEAP, so here need MAX-HEAPIFY.
+		    / \
+		   7   6			 		
+			For 3 -> 7 is greater than 6.
+			Replace 3 to 7, 7 to 3.
+					9
+				     /	    \
+				    7	     8
+				  /  \	    / \
+				 3    6    5   4
+	Time Complexity = O(1) + O(logn) (logn took in MAX-HEAPIFY)
+	Time Complexity = O(logn)
+
+11. BUILT-MAX-HEAP
+	1. Start with an unsorted array of n elements.
+	2. Interpret the array as a binary tree.
+	3. Start the heapify from the last non-leaf  node to root.
+	4. When done, the array represents the valid max-heap.
+	
+	Time Complexity = O(nlogn) is trivial is calling heapify(logn) on n/2 nodes.
+
+	Carefully analysis shows that:
+		Time Complexity = O(n) 
+
+	Ex: arr = [3, 5, 9, 6, 8, 20, 10, 12, 18, 9], take i=largest
+					3
+				     /	    \
+				    5	     9
+				  /  \	    / \
+				 6    8    20  10
+				/ \   /
+			       12 18  9
+
+		Find last non-leaf node = 8
+		8 < 9 then replace 8 to 9, 9 to 8
+					3
+				     /	    \
+				    5	     9
+				  /  \	    / \
+				 6   i=9    20  10
+				/ \   /
+			       12 18 8
+
+		Next last non-leaf node = 6
+		6 < 12 and 18, 18 > 12.
+		So replace 6 to 18, 18 to 6.  
+					3
+				     /	    \
+				    5	     9
+				  /  \	    / \
+				i=18  9    20  10
+				/ \   /
+			       12  6 8
+
+		Next last non-leaf node = 9
+		9 < 20 and 10, 20 > 10.
+		So replace 9 to 20, 20 to 9.
+					3
+				     /	    \
+				    5	    i=20
+				  /  \	    / \
+				 18  9     9  10
+				/ \   /
+			       12  6 8
+
+ 		Next last non-leaf node = 5
+		5 < 18 and 9, 18 > 9.
+		So replace 5 to 18, 18 to 5.
+					3
+				     /	    \
+				   i=18	    20
+				  /  \	    / \
+				 5    9    9  10
+				/ \   /
+			       12  6 8
+	
+		Now check for non-leaf node = 5
+		Is heap property maintained for 5? NO. Need heapify
+		5 < 12 and 6, 12 > 6.
+		So replace 5 to 12, 12 to 5.
+					3
+				     /	    \
+				   i=18	     20
+				  /  \	    / \
+				 12   9    9  10
+				/ \   /
+			       5  6  8
+	
+		Now all the leaf node maintains the max-heap property, except root.
+		Now check for root = 3
+		3 < 18 and 20, 20 > 18.
+		So replace 3 to 20, 20 to 3.
+					i=20
+				     /	    \
+				   18	     3
+				  /  \	    / \
+				 12   9    9  10
+				/ \   /
+			       5  6  8
+		Now, 3 need heapify to maintain max-heap property.
+		    / \
+		   9  10
+					i=20
+				     /	    \
+				   18	     10
+				  /  \	    / \
+				 12   9    9   3
+				/ \   /
+			       5  6  8
+		Time Complexity = heapify for n nodes and need to reach n nodes
+		Time complexity = O(n)
+
+12. Heap Time Complexities
+	Insert(PUSH) - O(logn)
+	Find Max - O(1)
+	Extract Max(POP) - O(logn)
+	Search for Element - O(n)
+	Build Heap - O(n)
+
+13. Huffman Coding
+	A 'lossless' data compression algorithm.
+	Based on 'frequency of characters'.
+	Produces a 'prefix code(no code is a prefix of another)'.
+	Invented by 'David A. Huffman' in 1952.
+
+14. Why Huffman Coding
+	Reduce the size of data efficiently
+	Frequent characters -> Shorter codes
+	Rare Character -> Longer codes
+	Applications:
+		ZIP, GZIP, JPEG, MP3, MPEG
+	Ex: Frequencies A:5, B:9, C:12, D:13, E:16, F:45
+		A and B are smallest.
+			14
+			/ \
+		       A   B
+		
+		(A,B:14), C:12, D:13, E:16, F:45
+		C and D are smaller
+			25	 14		 
+			/ \	/  \	        
+		       C   D   A    B	       
+
+		(A,B:14), (C,D:25), E:16, F:45
+		(A,B) and E are smaller	
+			 25	   30
+			/ \	  /  \
+			C  D	 14   E
+				/  \	      
+			       A    B	      
+
+		(A,B,E:30), (C,D:25), F:45
+		(A,B,E) and (C,D) are smaller
+			      55
+			 /	    \	      
+			25	    30		
+			/ \	   /   \	 
+			C  D	 14	E	 
+				/  \	        
+			       A    B	      
+
+		(A,B,E,C,D:55), F:45
+		Finally (A,B,E,C,D) and F connects
+				     101
+				/         \ 
+			      55           F
+			 /	    \	      
+			25	    30		
+			/ \	   /   \	 
+			C  D	 14	E	 
+				/  \	        
+			       A    B	      
+
+		We assign bits each level for 'Data Compression'.
+		assign bit by 0,1:
+				     101
+				0/         \1
+			      55           F
+			 0/	    \1	      
+			25	    30		
+			0/ \1	   0/  \1	 
+			C  D	 14	E	 
+				0/ \1	        
+			       A    B	      
+			To Represent:
+				F -> 1
+				C -> 000
+				D -> 001
+				A -> 0100
+				B -> 0101
+				E -> 011
+	
+	STEPS:
+	1. Count frequency of each character
+	2. Build a min-heap (priority queue) based on frequency (Build min-heap O(n))
+	3. While more than one node in heap:
+		Remove two nodes with lowest frequencies (Extract-min O(logn))
+		Create new internal node with their sum
+		Insert new node back into the heap (Insert O(logn))
+	4. Final node is the root of the 'Huffman Tree'
+	5. Traverse tree to assign binary codes (left=0, right=1)
+
+	Time Complexity = (n)logn = O(nlogn)
+
+
+15. Time Complexity of 'Huffman Coding'
+	Let 'n' be the number of unique characters.
+		step 1: Frequency Count
+			Time: o(n) (assuming frequencies are given)
+		step 2: Build Min-Heap(Priority Queue)
+			Time: O(n)
+		step 3: Construct Huffman Tree
+			Perform (n-1) merge operations
+			Each operation takes O(logn) time
+			total: O(nlogn)
+	Time Complexity = O(nlogn)
+
+16. Huffman Code Summary
+	Huffman Coding uses a 'greedy algorithm'.
+	Produces 'optimal prefix codes' (any symbol should not have same prefix code)
+	Shorter code for more frequent symbols
+	Widely used in file and media compression
+
+

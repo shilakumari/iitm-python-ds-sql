@@ -1,0 +1,4153 @@
+ideas and I just gave you the some quick introduction to the virtual private network.
+
+6:24
+
+In this class, we will, I will try to connect some part of the IOT security and cloud security
+
+6:30
+
+just like this where this VPN is used as well as what is honeypots, what is Yersark.
+
+6:39
+
+Apart from that, we will also see some IOT security standards in this lecture.
+
+6:45
+
+So I told you that I have already discussed this thing with you in the last case, but I'm just giving you just a quick recap.
+
+6:53
+
+It means virtual private network is a crucial technology that ensure secure and private communication over public and untrusted channel.
+
+7:01
+
+Basically, VPN is, you can say it is an encrypted tunnel between a user device and a remote server.
+
+7:12
+
+So, and I also told you how this VPN is a, you can say it is an encrypted tunnel between a user device between a user device and a remote server.
+
+7:15
+
+work meaning is if there is a direct communication like user direct communicates with the internet service provider and then request, then this request goes to the, then this request goes to the internet.
+
+7:45
+
+So I'm just, sorry, I'm just listening to see the comments.
+
+7:50
+
+Okay, so this is the figure.
+
+7:54
+
+Like if we are not using any kind of virtual private network,
+
+7:57
+
+means device directly communicate with the internet service provider and internet service provider directly communicates with the internet.
+
+8:04
+
+However, if we use the virtual private network, so device, inside the device, there is a VPN client.
+
+8:13
+
+So VPN client takes a message and then encrypts the message and also creates a different thing like mask IP addresses and other things.
+
+8:23
+
+And then sends to the service providers, service providers sends to the internet server in between there is a VPN server.
+
+8:29
+
+So VPN server decryps this and then he converts into original IP address and then sets the internet so that internet came to know, okay, the actual who is actual user.
+
+8:41
+
+So this is the basic working of the.
+
+8:43
+
+VPN and without VPN.
+
+8:49
+
+So without a VPN, like when a user accesses the internet, the following happened.
+
+8:55
+
+User requests, a user sends a request to visit a website.
+
+8:57
+
+Suppose www.example.com from their device.
+
+9:02
+
+Okay.
+
+9:03
+
+Then this request first travels through the user's router and is sent to their ISP.
+
+9:09
+
+ISP acts as a gateway forwarding the request to the appropriate web server.
+
+9:13
+
+You can see here the ISP acts as a monitoring and tracking.
+
+9:18
+
+It means the ISP can see and log all browser activity including visited websites, search, queries and personal data.
+
+9:29
+
+Now, the ISP routes the request to the website server which processes the request and send the web pages data back.
+
+9:36
+
+Response back to the user.
+
+9:39
+
+So the website's data remained through the ISP.
+
+9:42
+
+So this is like.
+
+9:43
+
+basic working for this like in the second one there are no VPN so this user sent
+
+9:49
+
+message go to the ISP and from the ISP it goes to the internet so ISP can see everything so internet
+
+9:55
+
+internet service provider has every information of the user device okay this is the problem
+
+10:02
+
+suppose if internet service provider will act like a malicious user malicious means a user that is
+
+10:09
+
+that may be harmful for the users.
+
+10:13
+
+Okay.
+
+10:14
+
+So if suppose if in case this internet service provider become malicious, okay?
+
+10:23
+
+So in that case you can get all the user information and can everything and can violate your privacy and security.
+
+10:30
+
+So in order to secure these things, the VPN like virtual private network is used.
+
+10:35
+
+So let's see how it is used.
+
+10:39
+
+Okay. So this is like just consequences like if we are not using a VPN like data
+
+10:48
+
+intersection and hacking. So public Wi-Fi networks such as those in cafes, airports and
+
+10:54
+
+hotels are often insecure allowing hackers to intercept data using tools like packet
+
+11:00
+
+is never. Okay. So first thing they can access the other another thing like internet
+
+11:06
+
+service providers and government can monitor browsing activities.
+
+11:09
+
+track user behavior and store the internet users.
+
+11:13
+
+Geostriction and sensors in many streaming services, news website and applications are restricted
+
+11:18
+
+based on the geographic locations.
+
+11:20
+
+So user is censored region may be unable to accept a certain research.
+
+11:24
+
+For example, if you are in a, if you are in a, I can say, yeah, I know you learn this
+
+11:31
+
+but I'm just because I have to connect the few things.
+
+11:34
+
+So I'm just repeating these things.
+
+11:36
+
+That's how quick recap.
+
+11:39
+
+So then these are some problems.
+
+11:42
+
+Now, we saw that, okay, how to communicate like user requests through VPN client, then data is encrypted before reaching ISP.
+
+11:51
+
+Means if ISP receives the data, it is an encrypted from apart from that, VPN client changed the, provides like a mask IP address.
+
+12:00
+
+Instead of giving the original IP addresses of the user, it generates a mask IP addresses.
+
+12:05
+
+So that mask IP addresses goes to the internet service provider.
+
+12:09
+
+So if he if in case like this ISP is malicious, then he cannot get anything.
+
+12:17
+
+And data travels through the VPN server and before reaching to the internet, it goes to the VPN server.
+
+12:22
+
+VPN server like decrys the message and then he also like remove the mask IP addresses.
+
+12:32
+
+So then it gives the original things to the internet.
+
+12:34
+
+This is the like basic working.
+
+12:37
+
+Okay.
+
+12:38
+
+This is the basic working of.
+
+12:39
+
+the things with the security I think I know I think I haven't discussed these types
+
+12:47
+
+of VPNs. Yes, I'm just about to hear from you guys. I think I have just covered how VPN
+
+12:55
+
+works but I haven't discussed types of VPNs and their applications. Am I right?
+
+13:05
+
+Means to say I just only discussed the working but I haven't discussed the working but I haven't
+
+13:09
+
+I didn't discuss the types of VPN.
+
+13:14
+
+Okay, got it. Thank you.
+
+13:16
+
+Okay. So the types of VPN and their applications we will see.
+
+13:21
+
+So the remote access VPN is widely used by individuals and employees.
+
+13:28
+
+So securely access company network from remote locations.
+
+13:32
+
+So remember, maybe I may ask this kind of question, what is VPN, what is remote access,
+
+13:39
+
+So remote access VPN is widely used by individuals and employees to securely
+
+13:47
+
+access company network from remote location.
+
+13:51
+
+So how it connects? It establishes a secure tunnel between a user device and an enterprise network
+
+13:59
+
+in sharing that sensitive data remains protected.
+
+14:02
+
+So first is like side to side VPNs like connect multiple networks allowing organizations
+
+14:09
+
+with different office locations to securely share data and communicate as if they were not on the same local network.
+
+14:18
+
+The another way like mobile VPNs are specifically designed for users who frequently switch between networks and sharing seamless connectivity without lossing VPN protection.
+
+14:30
+
+Additionally like cloud VPN, so side to side VPN, mobile VPN, cloud VPNs are increasingly being adopted by
+
+14:39
+
+businesses that rely on cloud-based application. So for offering scalable solution.
+
+14:46
+
+So now let's see one by one, like I have discussed these three types, side to side VPN.
+
+14:53
+
+So we will try to understand what are like how these VPS are deployed in the channel or in the you can say architecture.
+
+15:01
+
+Okay, mobile VPN and additional cloud.
+
+15:04
+
+So remote access VPN like allows individual users,
+
+15:09
+
+to securely connect to a private network over the internet.
+
+15:14
+
+User install VPN client software on their devices,
+
+15:18
+
+which establishes an encrypted connection to a VPN server.
+
+15:23
+
+So if one may ask, what is the huge case for remote access VPN?
+
+15:29
+
+So huge case is employees working remotely,
+
+15:32
+
+securing public Wi-Fi connection, bypassing geographical restrictions on content.
+
+15:38
+
+Okay.
+
+15:38
+
+So these are some huge cases.
+
+15:40
+
+Maybe there might be some kind of limitations.
+
+15:43
+
+So limitations like it is designed for individual users.
+
+15:46
+
+So maybe individual users may experience the performance issue like encryption support.
+
+15:53
+
+If I say like PR engine something for a whole organization where like 200 employees are there,
+
+16:01
+
+or we can say only we are designing any kind of encryption mechanism that is only for one person.
+
+16:07
+
+person. So for 200 or 300% a company can wear the expensive, but for only one person, so that will be very costly.
+
+16:15
+
+Okay. So if it is a costly means there might be, they are not using the better encryption techniques.
+
+16:23
+
+So in case like performance, so like encryption overhead can slow down internet dispute.
+
+16:28
+
+But there are two cases. Maybe they are using the same kind of encryption, but the overhead is more so that will be like more costly.
+
+16:36
+
+Okay.
+
+16:37
+
+There might be another case that they believe that, okay, it is for individual user, maybe individual user is not able to afford the highly cost VPN client.
+
+16:48
+
+So they may give you some range, some average, and that might compromise its performance.
+
+16:54
+
+Server dependence means if the VPN server is compromised or goes down, user loss access.
+
+17:01
+
+So this is the like big problem in remote, like server dependence.
+
+17:05
+
+limited security and compromise devices.
+
+17:08
+
+So if a user device is infected with malware, VPN alone cannot prevent data features.
+
+17:14
+
+So the main, like you can see, the main thing is that it is for individuals.
+
+17:20
+
+So suppose we have designed anything that is for an organization.
+
+17:24
+
+So we can say if we build any system, it is secure, but it is very costly.
+
+17:30
+
+So a big organization can afford this.
+
+17:32
+
+But if you say for only individual users.
+
+17:34
+
+individual users.
+
+17:35
+
+Individual users cannot afford this.
+
+17:37
+
+So maybe sometime, okay, you know you are a Ambani family who belongs to any Ambani family
+
+17:43
+
+or any other family this family, then you can purchase.
+
+17:46
+
+But what about our normal like middle class family, like in our institute, if I want to purchase,
+
+17:51
+
+if a student wants to purchase, they cannot purchase the organizations.
+
+17:55
+
+They have to go for remote access.
+
+17:56
+
+So they are less costly compared to the other type of.
+
+18:00
+
+But they have some kind of restrictions.
+
+18:02
+
+Maybe they are not really as secure.
+
+18:03
+
+not as secure encryption mechanism, maybe server dependence.
+
+18:09
+
+Maybe you can say that there are some like security issues also restrictions also in the device.
+
+18:15
+
+So this is a like remote access Vimpian tunnel.
+
+18:20
+
+So the user that's connect with the remote access SSL secure socket layer VPN tunnel.
+
+18:29
+
+Now the next one is side to side Vipier.
+
+18:32
+
+So connects entire networks like corporate office over the internet.
+
+18:37
+
+So remote is only for user, single user.
+
+18:41
+
+And site to side is, side to side VPN is for entire,
+
+18:48
+
+typically used by businesses to ensure secure communication between different office location.
+
+18:55
+
+So one may ask, what is the huge case?
+
+18:58
+
+Huge case is connecting headquarters with the branch offices.
+
+19:01
+
+branch offices like SBI office, you can say like they are connected, secure inter-office communication.
+
+19:08
+
+So these are some huge cases, huge cases means what are the what are the applications where they will
+
+19:14
+
+this side-to-side repeat will be used.
+
+19:16
+
+This will be used for connecting headquarters with the branch, branch offices and secure inter-office
+
+19:23
+
+communication.
+
+19:24
+
+Then what are the limitations, a complex setup.
+
+19:26
+
+So as I told you that it's very costly.
+
+19:29
+
+So costly means very big because.
+
+19:31
+
+multiple people, maybe a thousand people can also connect.
+
+19:35
+
+So it's a like setup is very complex, require VPN gateway, like firewell routers at east
+
+19:42
+
+side, making deploy challenging, less flexible, not suitable for individual remote user,
+
+19:47
+
+and also the cost, dedicated hardware and network management increase expenses.
+
+19:52
+
+So this is the like you can see, like you can say these are the branch offices.
+
+19:58
+
+They are connected with the router.
+
+20:00
+
+This goes to the side.
+
+20:01
+
+side VPN, then there is a data center and then it goes to the home office and internet.
+
+20:07
+
+So this is like basically a working how branch office connects with the home office.
+
+20:13
+
+The next one is mobile, virtual, private network.
+
+20:19
+
+So designed for users who move across different network.
+
+20:24
+
+Example from Wi-Fi to mobile data while maintaining a secure VPN.
+
+20:28
+
+Okay.
+
+20:29
+
+So some people may get there.
+
+20:30
+
+people may get confused.
+
+20:32
+
+Sir, what is the difference between mobile and this remote access?
+
+20:40
+
+Because you are saying that they both are same.
+
+20:44
+
+It means remote is for individual and mobile is also individual.
+
+20:50
+
+So then what is the issue?
+
+20:52
+
+So we will also see what is the difference.
+
+20:55
+
+Okay.
+
+20:58
+
+So basically this.
+
+20:59
+
+This mobile VPN designed for users who move across different network.
+
+21:04
+
+Okay.
+
+21:05
+
+What are the huge cases, emergency services like police, medical, personal, delivery, delivers, needing, secure access.
+
+21:12
+
+Limitation, high battery consumption, interrupted session or maybe the cost is also a big factor.
+
+21:20
+
+Okay.
+
+21:22
+
+So you may say, okay, remote VPN like secure tunnel for fixed remote users.
+
+21:28
+
+Okay, mobile VPN is secure, persistent connection for moving device.
+
+21:35
+
+So that is a one thing you always have to remember, like remote VPN connects remote users.
+
+21:44
+
+Maybe they are working from their home to companies implant network.
+
+21:49
+
+On the other side, mobile VPN is like, keeps mobile devices like phone, tables or IoT securely connected while
+
+21:55
+
+across network like Wi-Fi to 5-network.
+
+21:57
+
+like 5 to 4G to 5G to 5G.
+
+22:01
+
+So this is the main difference.
+
+22:05
+
+Okay.
+
+22:09
+
+And cloud may be the last one is a VPN service hosted in the cloud.
+
+22:17
+
+So a VPN service hosted in the cloud, illuminating the need for physical infrastructure.
+
+22:23
+
+Managed by third party like AWS, Google.
+
+22:27
+
+cloud and Azure. So what are the best, a huge case. So business, businesses, running
+
+22:34
+
+cloud-based application, secure remote access to cloud storage and database, limitations, what are the
+
+22:41
+
+dependence on third parties and high latency? So these are the, basically it is, it is like,
+
+22:48
+
+like one person asks are, okay, this VPN is where VPN is stored. So maybe there are different
+
+22:56
+
+kind of it is stored on the user's device or mobile device. Also like it may also
+
+23:02
+
+is stored on the cloud side. Okay. So what are the challenges and limitations? So why
+
+23:08
+
+VPN provide numerous benefits? They also come with certain challenges. One of the primary concern
+
+23:14
+
+is speed reduction. So why speed reduction? Who can tell me if I say that if you are
+
+23:21
+
+using the VPN, then you may you might face the speed reduction problem. Why? Why it happens? Who can tell me?
+
+23:31
+
+Any answer? Yes, extra steps to increment.
+
+23:51
+
+Come on it's correct.
+
+23:56
+
+No, long, just talk like this pronoun is like something that you are giving the like half half answer.
+
+24:09
+
+But I just want to hear the full answer for you.
+
+24:21
+
+Actually, let's listen, if suppose a normal communication, some of you give the correct answer, I agree. Okay. So in the normal,
+
+24:41
+
+normal, uh, authentication, normal, normal communication, there are three entities, user device, internet, and service for it. In the VPN, one, two,
+
+24:51
+
+3, 4, 5. Okay? So users goes to the VPN server, then internet service providers.
+
+24:58
+
+So in the normal communication, there are only three intermediate communicating entities. You can send
+
+25:05
+
+the VPN, there are five communicating entities. So the message travels through five entities,
+
+25:10
+
+then definitely it will take a long time. Yes, good, good. Okay.
+
+25:21
+
+So good, this type of just, so just because like, uh, uh, this is mostly
+
+25:31
+
+asked in the interval. That's why I asked. Okay. So first is speed reduction as encryption and
+
+25:37
+
+rerouting of traffic through VPN server can introduce latency. It is nearly some VPN providers
+
+25:42
+
+key blocks of user activity raising concern about trust and third. So remember this VPN service is provided
+
+25:49
+
+by any third party.
+
+25:51
+
+So if you can trust on third party, then only you can believe on that.
+
+25:57
+
+Otherwise, like you have a concern.
+
+26:01
+
+Another challenges is that VIPs are banned or restricted in certain countries such as China, Russia and UA,
+
+26:07
+
+where governments report restrict internet control with it.
+
+26:10
+
+Furthermore, configuring a VPN correctly requires a technical expertise and any misconfiguration can weaken security, making the system vulnerable to attack.
+
+26:21
+
+Okay. So before going, I will discuss how VPN can est also. I think you have just, just let me know, it is clear to everyone, types of the VPN.
+
+26:51
+
+everyone.
+
+27:08
+
+So just I am asking you a question.
+
+27:13
+
+Maybe this I am asking you a question, maybe who can answer this question, it's very simple.
+
+27:19
+
+It's very simple. If two branch office want to securely share files 24 cross, which VPN is better, remote or side to side.
+
+27:49
+
+If you are not getting, please ask you.
+
+27:55
+
+Yeah, I think side to side is a correct option for that.
+
+28:00
+
+You all know.
+
+28:02
+
+Okay. So the next. A bank employee is working from home and needs access to the internet
+
+28:10
+
+transaction system. This VPN is most suitable.
+
+28:14
+
+So, Dibbiyya, why not mobile VPN?
+
+28:21
+
+Dibh, Dibbiyya, Parnam, why mobile VPN?
+
+28:32
+
+So just I want to ask, she is wrong, him also, she is wrong.
+
+28:40
+
+Side to side is for organization.
+
+28:43
+
+Like, suppose you are not.
+
+28:44
+
+employee of yes good if you are a employee of any bank and you are sitting in your office
+
+28:51
+
+then you will use the site to set suppose you are sitting in your home and you want to access your
+
+28:56
+
+office okay so I think you get to know remote VPN for individual remote
+
+29:08
+
+workers mobile is for moving suppose you have mobile you are moving then clear
+
+29:14
+
+is there anyone who has it out clear to everyone then i am please let me know if
+
+29:26
+
+it is not clear to you so a delivery company needs its uh uh what what is this okay so a delivery company needs its
+
+29:43
+
+driver table to a tablet to stay connected while moving between Wi-Fi 4G and 5G which VPN is used?
+
+30:13
+
+VPN is correct answer.
+
+30:26
+
+Okay, so one last question.
+
+30:30
+
+I hope all the types of VPNs would be clear to you by these questions.
+
+30:42
+
+side to side VPN, why can a side to side VPN compromise a risker than a remote VPN compromise?
+
+30:50
+
+What is the reason?
+
+30:52
+
+Maybe if I give you the, could you please explain in your word?
+
+31:09
+
+Like suppose you are using the side to side VPN?
+
+31:12
+
+why it is more risky than the remote VPN?
+
+31:24
+
+Okay, B is correct. I know. Who can explain like in a better way, not from any other sources?
+
+31:42
+
+Can you explain?
+
+31:45
+
+A simple thing.
+
+31:48
+
+It's side to side VPN, it is for organization.
+
+31:52
+
+All, okay?
+
+31:55
+
+Good, correct.
+
+31:58
+
+So Chen is correct.
+
+32:00
+
+So suppose if anyone got access for one person maybe,
+
+32:04
+
+so the whole side to side VPN,
+
+32:07
+
+so he can get the access of all users.
+
+32:11
+
+users. But in the remote VPN, if you get the access, he can access only one user's information, not for others.
+
+32:19
+
+Clear? Clear to everyone? Okay, good. I think it is clear. So today you are giving the correct answer. I am. Good.
+
+32:41
+
+So now next question is how to install VPN.
+
+32:46
+
+So VPN is stored on the user device, maybe client side VPN.
+
+32:52
+
+So the VPN client software is installed on the PC, smartphone, tablet or router.
+
+32:58
+
+The device encrypts outgoing traffic before sending it to the VPN server.
+
+33:03
+
+Common in personal use, remote network and mobile.
+
+33:06
+
+So NordVPN, Express VPN, Open VPN.
+
+33:10
+
+So these are the client.
+
+33:11
+
+a site VPN. Now the next is VPN installed on an external entity like server site,
+
+33:19
+
+VPN is set up on corporate server, cloud or dedicated VPN appliances. So you may have to remember this.
+
+33:27
+
+VPN can be installed on user device. VPN can also be installed on the server. So
+
+33:32
+
+user connects remotely to the central VPN server for secure access, used in corporate networks,
+
+33:39
+
+bank and government agencies. For example,
+
+33:41
+
+Cisco, any connect VPN server, and front-zone VPN.
+
+33:46
+
+Then VPN installed on a router like network wide protection.
+
+33:50
+
+So VPN enable router automatically encrypts, traffic from all connected devices.
+
+33:56
+
+No need to install VPN software in each device separately.
+
+33:59
+
+Useful for home network offices and IoT devices.
+
+34:03
+
+So what is conclusion?
+
+34:05
+
+Conclusion is like for individuals, VPN is typically installed on personal, for basic,
+
+34:11
+
+business or tank, VPN is deployed on server and routers to secure remote employees and sensitive data for whole network security.
+
+34:19
+
+A VPN enable router efficiency.
+
+34:22
+
+So what do you think? I told you there are three times.
+
+34:26
+
+VPN installed on the user device, VPN installed on the external entity and VPN installed on the router.
+
+34:32
+
+Which one is better? Yeah, which would provide the more security.
+
+34:41
+
+Which one is more better?
+
+34:45
+
+And?
+
+34:48
+
+Do you think that?
+
+35:05
+
+client, yes.
+
+35:07
+
+Client or server, why not?
+
+35:11
+
+Client maybe mostly can secure the only client, server VPN, maybe mostly can secure the only client.
+
+35:16
+
+Server VPN, we mostly can secure the server, but network VPN can secure both server and users.
+
+35:24
+
+So that's why like this network router is better.
+
+35:29
+
+I guess repeat this thing, like for all your Router is efficient.
+
+35:40
+
+Igetama security region.
+
+35:46
+
+Clear to everyone this thing?
+
+35:48
+
+Why this router is efficient?
+
+35:52
+
+Yes, Sila, Sibham, Deviya, it is clear?
+
+36:00
+
+Okay, good.
+
+36:05
+
+Okay, Sila, yeah, so it's not clear.
+
+36:08
+
+Listen, suppose I am saying client.
+
+36:12
+
+So the VPN is installed on the client.
+
+36:15
+
+So whatever, which one is better?
+
+36:18
+
+The network, this VPN enable router is an efficient solution.
+
+36:22
+
+Okay, so we have three things.
+
+36:24
+
+First thing, either we are using the, like you are installing your laptop,
+
+36:29
+
+or server uses, or in between network uses,
+
+36:33
+
+like the router is incoming and outgoing traffic.
+
+36:37
+
+So if your network,
+
+36:38
+
+is secure then your devices will automatically be secured.
+
+36:42
+
+If your network is not secure, then only either user can be secure or server can be secured.
+
+36:48
+
+So if you want to secure user and server both, then you need to use two VPN at server side
+
+36:54
+
+and user side.
+
+36:55
+
+But if you are using on networks, so it can secure both server and networks.
+
+37:02
+
+In the point of security, then also cost also like you need two VPNs.
+
+37:08
+
+Otherwise, like if you are using only router, so it is forward.
+
+37:14
+
+Okay, clear to everyone?
+
+37:17
+
+Okay, so now, have you heard this term YSR?
+
+37:23
+
+Yes, have you had this term YSR?
+
+37:38
+
+You haven't heard the why sir?
+
+37:54
+
+Okay, so don't worry. So I will discuss the wire sir.
+
+38:01
+
+It's very important tool, very, very important tool.
+
+38:05
+
+Okay.
+
+38:06
+
+So I will discuss and I will also.
+
+38:07
+
+discuss and I will also tell you how to use this.
+
+38:12
+
+So the first question is why is Sark?
+
+38:16
+
+What is Vyerserk?
+
+38:17
+
+So Wyrsark I can say why Sark is a network packet analyzer.
+
+38:22
+
+Okay.
+
+38:24
+
+So what is network packet analyzer?
+
+38:26
+
+Means a network packet analyzer will try to capture
+
+38:31
+
+network packet and try to capture network packet and try to display that packet data as detailed as possible.
+
+38:36
+
+as possible.
+
+38:38
+
+In the past, yes, Imansu, I know.
+
+38:45
+
+You got this from the chat, GPD.
+
+38:49
+
+Network packet advisor, open source, less expensive, faster, detail.
+
+38:55
+
+So when, like, what is packet?
+
+38:58
+
+What information he gives about the packet?
+
+39:02
+
+Okay, so I'm just discussing.
+
+39:05
+
+So suppose think like a CCTV camera of your network.
+
+39:15
+
+So just like CCTV records people moving.
+
+39:19
+
+Okay.
+
+39:20
+
+Weir saw records data packets moving in and out of your computer.
+
+39:26
+
+It shows who is talking to whom and what they are saying.
+
+39:30
+
+If it is not encrypted.
+
+39:32
+
+Okay.
+
+39:33
+
+So that's why I'm saying.
+
+39:34
+
+That's why I'm saying, Vyerserk like suppose user and server is communicating with each other.
+
+39:41
+
+Okay.
+
+39:42
+
+User sends any message.
+
+39:43
+
+So that message is a kind of packet.
+
+39:46
+
+Okay?
+
+39:47
+
+If users sets any message, just give me two minutes.
+
+40:04
+
+Okay.
+
+40:06
+
+Suppose Alice is communicating with Bob.
+
+40:20
+
+Okay?
+
+40:21
+
+So Alice runs any message, M1.
+
+40:24
+
+So that is a packet.
+
+40:28
+
+Suppose M1 is in plain text.
+
+40:31
+
+Plain text means
+
+40:33
+
+It is not an encrypted, okay?
+
+40:36
+
+Maybe M1 is, you can say this, M1 is, I,
+
+40:41
+
+M1 contains anything, I need 50 rupees and my name is this.
+
+40:47
+
+And this is the message and it is in plain text and A send this message.
+
+40:52
+
+Okay, from that we also send the M2.
+
+40:56
+
+So M2 is you can say, M2 contains like just a message, okay, okay, I will give, I will give
+
+41:02
+
+I will give you a 50 minute ramase, okay.
+
+41:04
+
+So this is an increment.
+
+41:06
+
+What is the work of wire circuit?
+
+41:08
+
+This is the like packet analyzer tool.
+
+41:11
+
+So it captures this packet and analyzes this packet and analyzes this packet and gives the correct information that
+
+41:19
+
+these packets are transferring between A and B.
+
+41:23
+
+And A is sending this information to the B and B sent this information to the A.
+
+41:32
+
+Okay, so this is like, suppose I'm now the next question is, sir, what would happen if this M1 is encrypted, sir?
+
+41:41
+
+Encrypted means if wires are captured this package, like this wires are captures the M1.
+
+41:47
+
+So he cannot see the internal, like what is written inside the other thing.
+
+41:52
+
+But he can see other thing.
+
+41:54
+
+When it is transferred, what is the IP addresses, what is the other related thing, he can guess it.
+
+42:00
+
+Okay.
+
+42:01
+
+So you may, you may see that,
+
+42:08
+
+the question is, why do we use wireset to see the network traffic?
+
+42:13
+
+Okay.
+
+42:14
+
+So like if the communication is going on between two users,
+
+42:18
+
+so if you are using the wires are,
+
+42:20
+
+in order to capture those messages,
+
+42:22
+
+so it can help you in capturing those messages.
+
+42:25
+
+Okay, to solve the problem.
+
+42:27
+
+So if internet's slow, by example, can help find
+
+42:31
+
+It's like a packet loss delay error.
+
+42:35
+
+Okay.
+
+42:36
+
+This is like this is for both or not for this, this is used by, you can say,
+
+42:43
+
+by user or normal people or also by the attackers.
+
+42:50
+
+Okay.
+
+42:51
+
+So maybe you can say hacker or ethical.
+
+42:54
+
+So hacker is like the person who wants your information,
+
+42:57
+
+ethical hacker is like a person who wants to save you.
+
+43:00
+
+Okay.
+
+43:01
+
+for security, like it helps detect suspicious activity, like if Malwage is secretly sending data to another computer, so it can help you.
+
+43:10
+
+But the next thing is, it can help you no issue.
+
+43:14
+
+Okay, but the thing is that attacker can also use this tool for another purpose.
+
+43:20
+
+So in one line you can say,
+
+43:22
+
+wire shark is a tool that lets you watch how data travel across a network like a microscope for internet traffic.
+
+43:30
+
+Always remember this.
+
+43:31
+
+It is like a micro-scope for internet traffic.
+
+43:39
+
+Why people use this wire sort?
+
+43:43
+
+So network administrator use it to troubleshoot network problem.
+
+43:49
+
+Okay, if some time they face some kind of network problem,
+
+43:53
+
+means errors, speed, then they use the bias in order to do the analysis.
+
+43:59
+
+Or you can say troubleshoot network.
+
+44:00
+
+network. Network security engineers, so they use it to examine security problems,
+
+44:06
+
+as I discuss with you, like for suspicious activity.
+
+44:11
+
+People use it to learn network protocol in terminals.
+
+44:16
+
+Besides these examples, VAR solve can be helpful in many other situations.
+
+44:22
+
+Okay?
+
+44:24
+
+But you can see, okay, it is useful for both.
+
+44:28
+
+Not only for us,
+
+44:29
+
+for us, but also for the, means ethical hacker, and hacker, both.
+
+44:34
+
+Okay.
+
+44:36
+
+What is the feature like available for units and window?
+
+44:46
+
+Capture live packet.
+
+44:48
+
+That's the important thing.
+
+44:50
+
+Suppose if you are communicating with your friend,
+
+44:54
+
+so you can capture live packet.
+
+44:56
+
+If attacker is using the wires are,
+
+44:58
+
+are, then he can capture the live packet, okay?
+
+45:04
+
+Display packet with very detailed protocol information.
+
+45:08
+
+I will also discuss what details it gives.
+
+45:12
+
+Okay.
+
+45:14
+
+And open and save packet data capture.
+
+45:17
+
+I think it's clear.
+
+45:28
+
+import and export, filter packets, searches.
+
+45:35
+
+So this is a kind of thing.
+
+45:37
+
+Okay.
+
+45:40
+
+This is like, suppose you install a via Sark on your system, you want to access, you want to capture
+
+45:48
+
+the packets like, suppose you have used your, you are using a Wi-Fi.
+
+45:53
+
+You went to a, you went to a, you can say, you can say.
+
+45:57
+
+you can say mall and you just use the wire shark, you connected your phone on public Wi-Fi,
+
+46:04
+
+then you use the wire shark, and then you can get, okay, what are the, like how many persons
+
+46:11
+
+are communicating, what are the packets, okay, what protocols they are using for time, source,
+
+46:18
+
+destination, what are the protocols they are using, everything you can get this.
+
+46:23
+
+This is very helpful for both.
+
+46:26
+
+Even ethical hacker.
+
+46:27
+
+and whatever.
+
+46:29
+
+So if I say, what are the basic information?
+
+46:32
+
+So, basic, you know, packet number, time, source, destination, which protocol he has used,
+
+46:38
+
+length and also like quick summary it gives.
+
+46:43
+
+Okay.
+
+46:50
+
+So you may see, okay, Vyarsarck tells you who is talking to whom over what protocol?
+
+46:57
+
+using what ports or you can say with what packet size at what time and what the packet
+
+47:04
+
+contains if not encrypted so remember he can see everything but if the your packet your
+
+47:11
+
+message encrypted but he cannot see inside like if message encrypted means it is in another
+
+47:17
+
+form it is not in actual form so you cannot see the important thing so this is how looks
+
+47:24
+
+like if you run the VASA
+
+47:27
+
+So now the next is like what are the disadvantages?
+
+47:32
+
+Okay?
+
+47:34
+
+So disadvantage is like wire shark is not an intrusion detection system.
+
+47:41
+
+I think it's clear to you.
+
+47:43
+
+It will not warn you.
+
+47:46
+
+It is just like packet analyzer, traffic analysis, you can see.
+
+47:51
+
+It will not warn you when someone does strange things on your.
+
+47:56
+
+trains things on your network that he or she is not allowed to do.
+
+48:00
+
+Viresorg will not manipulate things on the network.
+
+48:03
+
+It will only major things from it.
+
+48:05
+
+WIPSROT doesn't send packets on the network or do other activity.
+
+48:09
+
+So WIRSARC is only used for packet analyzer.
+
+48:16
+
+Okay?
+
+48:18
+
+So VIRC is clear.
+
+48:26
+
+Yeah, why don't we can give?
+
+48:41
+
+Maybe I can tell to the TAS, so they can give you the live demo.
+
+48:46
+
+Yeah, yeah, you are correct, Sachin.
+
+48:56
+
+Now correct, so maybe I can ask some questions, maybe we can try for some type this question.
+
+49:15
+
+So it's a tool that is used for observing the network.
+
+49:26
+
+So YASARC is mainly used for fit purpose.
+
+49:33
+
+Good, good, I think it's clear.
+
+49:45
+
+Now I'm just asking you the question because I had discussed this STTPS.
+
+49:55
+
+Thank you.
+
+50:25
+
+So the thing is that I just told you what are the things why sir can get.
+
+50:38
+
+Now the next question is, sir, can YASR get the other things?
+
+50:43
+
+So my question is, my answer is no.
+
+50:45
+
+He can get the time, what protocol is using what is the other things I discuss with you.
+
+50:52
+
+But he cannot see, he is not able to see the message.
+
+50:55
+
+original message. He can see the encrypted message. And this STTPS means it uses
+
+51:01
+
+the TLS 1.3 for encryption of packets. So the packets are in encrypted form, so he cannot
+
+51:06
+
+see the data. That is inside. Also, maybe if I ask which OS support wires are? Which OS supports
+
+51:22
+
+wires are?
+
+51:25
+
+Whatever I am asking, it is clear to everyone, these questions or maybe whatever I am delivering, if not, please let me know.
+
+51:55
+
+So it is supported by every operating system, not only window and Linux, so by every.
+
+52:02
+
+Okay.
+
+52:04
+
+Okay.
+
+52:18
+
+One question I noticed that STPS showed the URL query for Net.
+
+52:24
+
+query for Netflix. In your example, so it is not part of encryption. It is an answer or it's like a question. What is this? Okay.
+
+52:40
+
+Incription means I am saying the packet, packet the message. Suppose you are communicating with your friend. You say, okay, how, how's how, okay, how? I recall k'all. So that your conversation, whenever travels on
+
+52:54
+
+the network that is in encrypted form.
+
+52:56
+
+Means there is a cryptographic algorithm key that is used in your message.
+
+53:00
+
+Then this message is converted into ciphertext, is encrypted form, and that encrypted
+
+53:06
+
+things travels from the channel. So if wires are through the wires are, any attacker
+
+53:11
+
+or hacker wants to encrypt the, wants to see the things, he can see only what protocol it
+
+53:17
+
+uses, what time it seems, but he cannot see original conversation. He can see other things.
+
+53:24
+
+But I don't know what about you are talking. I noticed that as DTP showed the URL query for Netflix in a few example. So it is not part of encryption.
+
+53:36
+
+I am talking about the VASA, the working of VASA.
+
+53:41
+
+Okay. In where it's clear, encryption is used for seek message. Like when a message is transferred, at that time, encryption is used.
+
+53:50
+
+Okay, so this query for query purpose.
+
+53:54
+
+I don't think, I don't know what you are talking like URL query for Netflix in your exam.
+
+54:00
+
+Could you place, like, write in a better way, like what exactly you want to ask.
+
+54:07
+
+Which example?
+
+54:10
+
+Just, are you talking about this?
+
+54:17
+
+Okay, can wires are, see actual traffic,
+
+54:22
+
+STTPS traffic?
+
+54:24
+
+are you talking about this?
+
+54:31
+
+Okay, Varsar can capture STTP spectres.
+
+54:37
+
+Okay, but the actual data content is encrypted.
+
+54:41
+
+So he cannot see the actual data that is inside the encrypted message.
+
+54:46
+
+He can capture.
+
+54:49
+
+Okay.
+
+54:50
+
+Suppose that is for STTPP,
+
+54:53
+
+There is no security mechanics.
+
+54:55
+
+In that case, maybe STTP we use the SSL, STTPS, we are using the TLS 1.
+
+55:00
+
+Clear?
+
+55:01
+
+Yeah, it doesn't capture the data, only packet.
+
+55:16
+
+So if packet is in encrypted form, so it can capture packet, but it cannot tell you, okay, what?
+
+55:22
+
+tell you okay what is inside the packet like what message is in this packet what message this packet
+
+55:28
+
+content it cannot tell you okay okay so why is sir called a passive pool what is the reason
+
+55:43
+
+behind this this is your for your question this might be a explanation for you also
+
+55:52
+
+It doesn't modifies the packet, it doesn't increase the packet, it doesn't blocks the packets, only releases packet.
+
+56:04
+
+So this is the correct one.
+
+56:07
+
+Good.
+
+56:22
+
+Yes, please carefully read this question carefully.
+
+56:52
+
+Suppose you are new. You installed a Vyazalk on your device and you are capturing the packet.
+
+56:59
+
+What problem you may face?
+
+57:03
+
+Just give me the explanation why?
+
+57:07
+
+Just give me the explanation why?
+
+57:09
+
+Just give me the explanation Dyrrash Kosi, Pradip, Sitchit, why give?
+
+57:18
+
+So just listen.
+
+57:19
+
+If I am installing VyASARK means
+
+57:22
+
+I know the working of the wire shark.
+
+57:26
+
+Then why is the correct answer?
+
+57:29
+
+Means if I am using any app or any tool,
+
+57:34
+
+first I will say, okay, why I am doing this?
+
+57:39
+
+If you know the working of wire shark, then you will install the packet.
+
+57:50
+
+You are just thinking, okay, this is a two level installed.
+
+57:57
+
+So that's why I will ask, when I give you the question, you must ask,
+
+58:14
+
+when I give you the question, you must ask, sometimes,
+
+58:20
+
+This question is somehow, what is the biggest drawback for wires are for beginners if they don't know about the tool?
+
+58:28
+
+But they don't know the properly working of the wire sarg?
+
+58:40
+
+Yeah, Pridh, Pridh.
+
+58:43
+
+But we have to define the beginners.
+
+58:47
+
+I know everything but I am just first.
+
+58:49
+
+But I am just first time I have installed.
+
+58:52
+
+So we have to, so please, when you give your, when you, when you will give your exam,
+
+58:58
+
+so the question will be very simple but tricky.
+
+59:01
+
+So you have to be very careful.
+
+59:04
+
+If I'm saying beginners, what is the means of the beginners?
+
+59:07
+
+What is the means of the beginners?
+
+59:09
+
+Beginners mean he don't know anything he had just first time installed.
+
+59:12
+
+Beginners meant he know everything like he read the things then he first time he is going to install.
+
+59:18
+
+So first time he is going to install.
+
+59:19
+
+you should ask me, sir, could you please clearly define the means of beginners?
+
+59:25
+
+Okay?
+
+59:26
+
+Somehow it is correct. Your answer is correct. Your explanations are also correct.
+
+59:31
+
+But I was expecting that maybe you people ask me, sir, what do you mean by beginners?
+
+59:37
+
+Because discussing with you is like a really interesting thing.
+
+59:42
+
+Okay. So now this part is covered.
+
+59:46
+
+So the only last part is remaining honeypots and then we will.
+
+59:48
+
+parts and then we will see some IoT things.
+
+59:51
+
+Okay?
+
+59:52
+
+So we will have a 10 to 12 minute break.
+
+59:54
+
+Then we will meet it, meet again.
+
+1:0:18
+
+Thank you.
+
+1:0:48
+
+Thank you.
+
+1:1:18
+
+Thank you
+
+1:1:48
+
+Thank you
+
+1:2:18
+
+Thank you
+
+1:2:48
+
+Thank you
+
+1:3:18
+
+Thank you
+
+1:3:48
+
+Thank you
+
+1:4:18
+
+Thank you
+
+1:4:48
+
+Thank you
+
+1:5:18
+
+Thank
+
+1:5:20
+
+Thank
+
+1:5:22
+
+Thank you.
+
+1:5:52
+
+Thank you.
+
+1:6:22
+
+Thank you.
+
+1:6:52
+
+Thank you.
+
+1:7:22
+
+Thank you.
+
+1:7:52
+
+Thank you.
+
+1:8:22
+
+Thank you.
+
+1:8:52
+
+Thank you.
+
+1:9:22
+
+Thank you
+
+1:9:52
+
+Thank you
+
+1:10:22
+
+Thank you
+
+1:10:24
+
+Thank you
+
+1:10:26
+
+Thank you
+
+1:10:28
+
+Thank you
+
+1:10:30
+
+Thank you
+
+1:10:32
+
+Thank you
+
+1:10:34
+
+Thank you
+
+1:10:36
+
+Thank you
+
+1:10:38
+
+Thank you
+
+1:10:40
+
+Thank you
+
+1:10:42
+
+Thank you.
+
+1:11:12
+
+Thank you.
+
+1:11:42
+
+Thank you.
+
+1:12:12
+
+Thank you.
+
+1:12:42
+
+Thank you.
+
+1:13:12
+
+Thank you.
+
+1:13:42
+
+Thank you.
+
+1:14:12
+
+Thank you.
+
+1:14:42
+
+Thank you
+
+1:15:12
+
+Okay, so we'll start the things.
+
+1:15:19
+
+Okay, so we'll start the things.
+
+1:15:26
+
+So introduction is honeypot.
+
+1:15:28
+
+So while I'm discussing the honeypots, it's a very interesting thing because if I if we are discussing about the cloud security.
+
+1:15:37
+
+Okay, so basically the cloud security means if we are discussing,
+
+1:15:42
+
+just I want to say why VPN is important, what is the role of the YSR, okay, they are
+
+1:15:49
+
+very important during the communication basically for internet technology and for cloud security.
+
+1:15:55
+
+So this is a like very, you can say, if you want to learn the hacking, okay, so it's a very simple one of the concept that you can learn.
+
+1:16:08
+
+Or it gives like just like a wire shark, okay,
+
+1:16:12
+
+why, why, is for both hackers and ethical anchors, similar.
+
+1:16:16
+
+Honeypotts is also like for both, ethical hackers and hatters.
+
+1:16:21
+
+So just see what is honeyboards and I will also expect from you guys that you will be also active.
+
+1:16:27
+
+don't try to do it. I'm not going to tell you any kind of hacking thing.
+
+1:16:31
+
+But the thing is that, it doesn't like, think, okay, you just came to know, okay, why sacks.
+
+1:16:36
+
+So it doesn't mean that if you are in your university and you will just talk to,
+
+1:16:41
+
+install the YSR and just observe the network packet and you just came to know, okay, this
+
+1:16:47
+
+is IP address, belong to this user and you will go and this is your IP address, check this thing,
+
+1:16:52
+
+and then I can, don't do these things because IT rules are very strict, okay?
+
+1:16:58
+
+So just a honeypot.
+
+1:16:59
+
+So Honeypot is a security mechanism that acts as a decoy system to detect, analyze, and learn about
+
+1:17:10
+
+cyber thread.
+
+1:17:11
+
+It's like to detail, to analyze and learn about cyber threat.
+
+1:17:16
+
+Or you can say it is designed to lure attackers into interacting with a seem, seemingly real but isolated and monitored environment.
+
+1:17:26
+
+The goal of Honeypot is to study the attack pattern, tools and technique used by cyber criminals.
+
+1:17:33
+
+So for example, suppose I have designed any website, okay?
+
+1:17:41
+
+So I have designed any kind of website.
+
+1:17:43
+
+And that, the work of that website is, okay.
+
+1:17:48
+
+So suppose my website is, I have designed WWW dot, maybe Masai, IITMundi.
+
+1:18:00
+
+Okay, this is the website.
+
+1:18:03
+
+I have designed.
+
+1:18:04
+
+And I am a security researcher.
+
+1:18:07
+
+Okay.
+
+1:18:08
+
+So I told you that there is a security researcher.
+
+1:18:10
+
+that there is no tool okay no tool exist that suppose you have designed anything any secure system and you will just you will just say okay by using this tool we can say this website is secure or not there is no tool exist for security systems which guarantees that if you will use or if you will use why tool we can do these things there are some limitations not they cannot assure you
+
+1:18:40
+
+you 100% even I am so they cannot assure you even 75% maybe it 100 75%
+
+1:18:46
+
+that's what it means suppose you have to get anything now then it's how to measure it is secure or not
+
+1:18:52
+
+any any hacker can uh get any important information from this website or there is not the only way is to do the
+
+1:19:01
+
+cryptocurrency okay only way cryptanalysis is like where suppose i have designed up i will try
+
+1:19:10
+
+another type of way to head this and then I will see okay maybe this is possible if
+
+1:19:18
+
+this attack is possible so how to prevent this kind of attack if this attack is possible then
+
+1:19:23
+
+how to prevent this kind of attack okay so basically honey pots can detect
+
+1:19:30
+
+monitor and sometimes temper with the activities of an attacker honey ports are
+
+1:19:37
+
+configured to deliberately display vulnerabilities
+
+1:19:40
+
+or material. I have designed my website. So before launching it, what I will do,
+
+1:19:47
+
+I will try to see some kind of vulnerability. So I will keep it in a public channel, then I will
+
+1:19:54
+
+see okay. So you can say Honeypot is like a way to attract attacker to head the website so
+
+1:20:02
+
+that you can came to know how attacker can enter in our website, how they can inject the attack
+
+1:20:08
+
+inside of our website.
+
+1:20:10
+
+Okay?
+
+1:20:20
+
+Aircraft, a full Pakistan air defense.
+
+1:20:23
+
+So I don't think that Pakistan can't
+
+1:20:24
+
+Pakistan to make any full.
+
+1:20:26
+
+It's already full.
+
+1:20:27
+
+It's already full.
+
+1:20:28
+
+It's just a full of it.
+
+1:20:30
+
+So you are right somehow, you are right.
+
+1:20:33
+
+This is used.
+
+1:20:34
+
+Actually, this is used in our Indian system.
+
+1:20:39
+
+Yes.
+
+1:20:40
+
+like they used, they told that we are using the S-400, but actually we were using our own
+
+1:20:47
+
+this anti-missile systems, okay?
+
+1:20:51
+
+So you have somehow correct.
+
+1:20:54
+
+So how do what is like?
+
+1:20:56
+
+You can say suppose there are two things.
+
+1:20:59
+
+You have designed anything, you want to test.
+
+1:21:01
+
+So you will keep into the public domain and you will observe.
+
+1:21:05
+
+Okay, so you might see, okay, you have designed your, just you want to see, okay,
+
+1:21:09
+
+you want to see, okay, if I can design the website, so is there any way so that I can.
+
+1:21:14
+
+So two things.
+
+1:21:15
+
+Maybe you will publicize the website, then you will see okay, you can observe by an attacker
+
+1:21:23
+
+can come, you will see, okay, this is the website, he will try to add the website, but he does
+
+1:21:28
+
+know, he don't know what is this, okay?
+
+1:21:31
+
+He don't know what is, he don't know that it's a trap.
+
+1:21:35
+
+And if what is like a trap, it's a trap.
+
+1:21:38
+
+Okay.
+
+1:21:39
+
+Just like in spy agencies like, you can say that there is a trap, some like, some Russians,
+
+1:21:48
+
+female attracted them in order to get some kind of important information.
+
+1:21:54
+
+That is also kind of physical honey trap kind of thing.
+
+1:22:00
+
+Yeah, honey trap.
+
+1:22:02
+
+So honey pot is this what is used in the security mechanism, especially for the distal world.
+
+1:22:08
+
+Okay.
+
+1:22:09
+
+So this is used for the digital work.
+
+1:22:12
+
+All right.
+
+1:22:16
+
+So it is used by both from the developers.
+
+1:22:36
+
+Developers just from the developers.
+
+1:22:37
+
+Developers just want to see what are the way through which attacker can enter in our attack.
+
+1:22:43
+
+The first thing.
+
+1:22:44
+
+And the second thing is it's like for attacker also.
+
+1:22:50
+
+They also see what are the ways through which we can enter the inside the website.
+
+1:22:56
+
+So honey trap is correct.
+
+1:22:58
+
+What is Lure attack?
+
+1:22:59
+
+I think Lur attack is a type of social engineering or fishing attack
+
+1:23:03
+
+where attacker creates like something that
+
+1:23:07
+
+attempts or lure a victim into performing an action that benefits the attack.
+
+1:23:12
+
+Or you can say fake but attractive offer.
+
+1:23:15
+
+Okay.
+
+1:23:16
+
+You can say fate but attractive offer any file or link.
+
+1:23:25
+
+What are the key objectives of a honeypot?
+
+1:23:28
+
+So detect unauthorized access attempts before they reach real system.
+
+1:23:33
+
+Okay.
+
+1:23:34
+
+So remember, detect unauthorized access.
+
+1:23:36
+
+So suppose.
+
+1:23:37
+
+I have designed my website. I want to see the weakness.
+
+1:23:41
+
+I will complicit this.
+
+1:23:42
+
+I will see, okay, how many persons are entering our website?
+
+1:23:46
+
+Is there any person who is like not registered but he tried to enter?
+
+1:23:51
+
+Analyse hacker behavior to understand new attack techniques.
+
+1:23:55
+
+So it also helps for ethical hackers to analyze the hacker's behavior.
+
+1:24:01
+
+Okay.
+
+1:24:05
+
+Identity.
+
+1:24:06
+
+Identity.
+
+1:24:07
+
+identify zero day vulnerability, my monitoring, no way.
+
+1:24:10
+
+How many of you know that zero day vulnerability?
+
+1:24:13
+
+Honestly, don't use the chatypeda and other thing.
+
+1:24:18
+
+How many of you know that zero data?
+
+1:24:24
+
+You know or you don't know? Just yes, you know.
+
+1:24:37
+
+Okay, so I'm just right.
+
+1:24:43
+
+So zero day attack is a new kind of attack in which attacker had the website or attacker gets the
+
+1:24:54
+
+important information from any system before, like in a simple word like, attacker attacks the
+
+1:25:03
+
+system before attacks the system before going to the administration.
+
+1:25:06
+
+So first attacker attacks the system.
+
+1:25:07
+
+That's the system.
+
+1:25:08
+
+After that, the DBA knows, okay, there is an attack.
+
+1:25:12
+
+So 0-dableness.
+
+1:25:14
+
+So you can say identify zero-dableness current like it is a very new kind of attack.
+
+1:25:21
+
+Just recently like maybe 2 or 3 year this attack is like explained.
+
+1:25:28
+
+Now we are like when we designed anything, then we, it's clear what is zero data?
+
+1:25:36
+
+Maybe.
+
+1:25:37
+
+technical work like a cyber attack that exploit a software or hardware vulnerability that
+
+1:25:43
+
+is unnealed to the vendor or security in kind of community.
+
+1:25:47
+
+So zero day means the developer has had zero days to fix the flows before attacker exploited.
+
+1:25:52
+
+Okay.
+
+1:25:58
+
+Maybe you know Microsoft faces this in 2021, used by attackers to steal email worldwide.
+
+1:26:06
+
+Okay, clear zero day?
+
+1:26:18
+
+Improve intrusion detection and for firewall by Gendring attack signature, divert attackers away from actual assets to reduce the risk of the real data. So these are some key points. What are the types of honeyports?
+
+1:26:35
+
+Honey ports. So honey ports can be classified based on the interaction level and deployment environment. Remember, based on the interaction level and deployment environment.
+
+1:26:47
+
+So first, based on the interaction level, it means low interaction level, means simulates a few services such as open ports, weak credential, or basic network responses.
+
+1:27:03
+
+Minimal rates, they are very lightweight.
+
+1:27:05
+
+easy to deploy, most used to detect and lock automated attacks by botnets and group force attacks.
+
+1:27:11
+
+Okay.
+
+1:27:13
+
+So maybe for example, identify common password music growth force.
+
+1:27:19
+
+Medium interaction honeypots like stimulates more complex services like without exposing a full
+
+1:27:24
+
+sledge operating system, provides deeper inside into attacker behavior and techniques,
+
+1:27:29
+
+logs more details on malware execution and exploit attempts. For example, analyzing, analyzing,
+
+1:27:35
+
+attack vectors used by malware and ransomware.
+
+1:27:39
+
+So I think this malware and ransomware both are clear to you.
+
+1:27:44
+
+So just tell me one question.
+
+1:27:48
+
+In which encryption attacker uses the encryption mechanism, malware or ransomware?
+
+1:27:54
+
+Yes.
+
+1:27:55
+
+Anyone can answer?
+
+1:28:20
+
+In which encryption mechanism is used malware or ransomware?
+
+1:28:24
+
+Any other answers?
+
+1:28:31
+
+Because I had discussed this thing.
+
+1:28:34
+
+What about Scylla?
+
+1:28:38
+
+What about Sila, Pridip, other person?
+
+1:28:47
+
+I mean, Diyyp, you are not correct?
+
+1:29:05
+
+Dibya, you are not correct.
+
+1:29:06
+
+You know, Rydhya, you are not correct.
+
+1:29:07
+
+Menser varies kind of malware in this attacker encrypts your all file.
+
+1:29:14
+
+Okay?
+
+1:29:15
+
+You will not suppose then somewhere attack happens in your system, so it will encrypt your all file.
+
+1:29:20
+
+And he will like demand for money.
+
+1:29:23
+
+Malware is a kind of program that is installed in your system.
+
+1:29:27
+
+Clear?
+
+1:29:33
+
+Clear to everyone?
+
+1:29:34
+
+If not, let me know.
+
+1:29:36
+
+Ransomware is kind of like malware is kind of, like a program that contains a maliceous thing.
+
+1:29:48
+
+So it is automatically stolen on your system and then it affects your system.
+
+1:29:53
+
+Ransomware is kind of malware in which it increase your all the file.
+
+1:29:59
+
+And then he will demand for money.
+
+1:30:06
+
+High level interaction, like fully function, ah, okay.
+
+1:30:11
+
+So just a moment.
+
+1:30:15
+
+So,
+
+1:30:30
+
+fully functional system that attackers can interact with
+
+1:30:35
+
+provides extensive data on advanced persistent threat, APT at zero day attacks,
+
+1:30:42
+
+requires significant monitoring and risk mitigation as attackers may attempt to use the honeypot
+
+1:30:49
+
+as a launch pad for real attack.
+
+1:30:52
+
+Example use case is studying sophisticated hackers and cyber is possible.
+
+1:30:57
+
+Okay, the next one is like classification, like production honeypots.
+
+1:31:02
+
+So
+
+1:31:05
+
+the interaction, okay, now deployment. So placed in real world enterprises network to detect
+
+1:31:12
+
+attacks targeting and organization asset used to identify insider threats and external
+
+1:31:18
+
+attack patterns often implemented with IDS IPS. For example, a honey pad is distinguished
+
+1:31:25
+
+as a fake admin login panel to detect an authorized access attempts.
+
+1:31:31
+
+Research Honeypot is like used primarily by security research.
+
+1:31:34
+
+by security researchers and analysts to study emerging cyber threat.
+
+1:31:40
+
+Okay?
+
+1:31:41
+
+They want to know that whether their website is secure or not where the security system is secure or not.
+
+1:31:49
+
+So in that cases they use.
+
+1:31:51
+
+Deployed in isolated environment to capture new malware, botnets and hacking techniques.
+
+1:31:58
+
+It helps in developing security patches and threat intelligent fears.
+
+1:32:03
+
+For example, a honeypot data.
+
+1:32:04
+
+design to capture ransomware and analyze encrypted method.
+
+1:32:09
+
+Okay.
+
+1:32:10
+
+How the ransomware happens on the system?
+
+1:32:12
+
+Then how to, like suppose one person has inserted the malware in his system and then it performs
+
+1:32:23
+
+the ransomware.
+
+1:32:24
+
+So researcher wants to say, okay, if there is a ransomware attack, then how to recover from that
+
+1:32:30
+
+ransomware.
+
+1:32:31
+
+So I will also decide.
+
+1:32:33
+
+So I will also discuss how honeybots work step-by-step process.
+
+1:32:37
+
+So just step by, we will see, just step by step by step.
+
+1:32:41
+
+Okay.
+
+1:32:43
+
+So the first one is deployment.
+
+1:32:45
+
+Honeypot is strategically placed within a network and designed to look like a real system.
+
+1:32:52
+
+Remember, strategically placed within a network and designed to look like a real system.
+
+1:32:59
+
+It may mimic a web server, database, i.
+
+1:33:02
+
+IoT device or corporate workstation.
+
+1:33:05
+
+Now the first one is deployment.
+
+1:33:08
+
+The next is attack detection.
+
+1:33:11
+
+Okay, so first we have deployed anything.
+
+1:33:13
+
+Then we are going to detect.
+
+1:33:15
+
+So Honeypot locks all incoming connection and interaction.
+
+1:33:19
+
+So it will record all the like, how many persons are connecting,
+
+1:33:23
+
+it will keep all the record, how many persons are trying to access the website.
+
+1:33:28
+
+Any access,
+
+1:33:30
+
+TAMP is considered malicious since lastimist users are not supposed to interact with it.
+
+1:33:38
+
+So suppose if you open a website and you are a genuine user, so you will just enter your ID and password.
+
+1:33:46
+
+Okay.
+
+1:33:48
+
+The first thing.
+
+1:33:49
+
+The second thing, there may be a case if you enter your ID and password, maybe you forget the password.
+
+1:33:55
+
+So what you will do, you will maybe try to enter the password that you have, you have, you will.
+
+1:33:59
+
+that you had used in the past.
+
+1:34:02
+
+System knows that you are the genuine person, but you forget the real time person.
+
+1:34:06
+
+The third case, maybe you are entering the wrong password.
+
+1:34:10
+
+Maybe your password is like IIT Monday, save 6 ,
+
+1:34:15
+
+but you forget service 6 , not 1 to 3.
+
+1:34:19
+
+In that case also, it is okay, server will think, somehow you are general.
+
+1:34:24
+
+There might be a case that you are generally
+
+1:34:27
+
+genuinely entering the wrong ID or wrong password every time.
+
+1:34:32
+
+So that suspicious activity or that gives a clear message to the server or any other person that he is not an actual user.
+
+1:34:40
+
+He is trying to access or he is an authorized user.
+
+1:34:45
+
+Okay?
+
+1:34:46
+
+So any access attempt is considered malicious if lastimacy users are not supposed to interact with him.
+
+1:34:52
+
+Then there are two still deployment and attack detection.
+
+1:34:56
+
+So first.
+
+1:34:57
+
+they deployed, then they try to detect the attack.
+
+1:35:01
+
+The third one is data collection and analysis.
+
+1:35:05
+
+So all attackers' actions are recorded including IP addresses, command executed, malware uploaded, exploit, attempted.
+
+1:35:15
+
+Okay, then analysts, analysts used this data to identify new vulnerability and attack behavior.
+
+1:35:22
+
+So deployment, first he deployed.
+
+1:35:26
+
+then he observed everything.
+
+1:35:28
+
+Okay.
+
+1:35:30
+
+And after observing everything, he gives all the data.
+
+1:35:34
+
+Why?
+
+1:35:36
+
+To identify new vulnerability and attack the age.
+
+1:35:40
+
+So one may ask questions, sir, why?
+
+1:35:42
+
+Why it is more important?
+
+1:35:44
+
+It is just important because you have designed a new system
+
+1:35:47
+
+and you are going to know.
+
+1:35:49
+
+Suppose for Microsoft or this Google, they do time to time.
+
+1:35:53
+
+They do some kind of, because,
+
+1:35:56
+
+He also know the behavior or pattern of new kind of attack.
+
+1:36:02
+
+So they know by creating this honeypowers.
+
+1:36:06
+
+So it is important in everywhere for security regions.
+
+1:36:11
+
+So now we have the data.
+
+1:36:13
+
+We will do the analysis and after the analysis we will apply the threat mitigation.
+
+1:36:18
+
+It means security teams use honeypot data to update firewalls and IDS IPS system,
+
+1:36:25
+
+Blacklist malicious IPs developed stronger authentication and encryption mechanism.
+
+1:36:32
+
+Now you get to know why the honeypots are important.
+
+1:36:36
+
+Why?
+
+1:36:37
+
+Because it gives the proper information about the new kind of attack
+
+1:36:42
+
+that are very useful for the firewalls as well as the IDAS system.
+
+1:36:48
+
+Blacklist malicious IPs develop stronger authentication and encryption mechanism.
+
+1:36:54
+
+Now, the real word, so it's clear to everyone.
+
+1:37:24
+
+Then I move.
+
+1:37:26
+
+So real world.
+
+1:37:39
+
+A real world example of Honeypot is detecting brute force attack.
+
+1:37:44
+
+How to detect the brute force?
+
+1:37:46
+
+So you know the brute force attack?
+
+1:37:53
+
+in this attacker uses the every possible combination to get the encrypted data.
+
+1:38:02
+
+Suppose the data is encrypted using key and the key sizes may be 5.
+
+1:38:09
+
+So there may be 2 key power 5 that is a 32 combination.
+
+1:38:13
+
+So we will use 32 keys to decryptive the encrypted masses while in order to get the original message.
+
+1:38:22
+
+So a fake SHS server is deployed with weak credential like user name admin password.
+
+1:38:30
+
+Attackers repeatedly attempt to login in using growth force script.
+
+1:38:36
+
+The honeypots capture the most commonly used password which helps in enforcing stronger password policies.
+
+1:38:43
+
+Because nowadays you see, you can see like most of the time you are asked to change your password like this, okay.
+
+1:38:51
+
+And also, please make your password more than 8 digit. Please.
+
+1:38:56
+
+Okay.
+
+1:39:21
+
+you have examined next to next week, I hope.
+
+1:39:24
+
+So maybe after that, please remind me this thing.
+
+1:39:27
+
+So I will return to my T.A.
+
+1:39:29
+
+So they will like take a session on this how to YSAD work, how to capture the packets, how to do these things.
+
+1:39:36
+
+They can do, I told you.
+
+1:39:42
+
+Passiwam.
+
+1:39:44
+
+Where is actually used? What do you mean by you are asking about the honeypots?
+
+1:39:51
+
+In your Gmail, so in your Gmail there is a spam folder.
+
+1:39:58
+
+So how Google detect that, okay, which email is the correct one or not?
+
+1:40:05
+
+Which is authentic or why it keeps in a spam folder?
+
+1:40:11
+
+Because it has a data, it has some kind of analysis based on that, it says, okay.
+
+1:40:15
+
+That's why I told you just, I think you have not seen this.
+
+1:40:19
+
+Just thing.
+
+1:40:20
+
+Just thing.
+
+1:40:21
+
+then attack detection.
+
+1:40:23
+
+Then they have this thing, then they and do the analysis.
+
+1:40:27
+
+Then what they do?
+
+1:40:29
+
+Update, firewalls and I indigent detection and prevention system.
+
+1:40:33
+
+Blacklist malicious IPs, develop stronger authentication and grip shape mechanisms.
+
+1:40:38
+
+So it is helpful.
+
+1:40:40
+
+Okay.
+
+1:40:42
+
+So the example one, the example is study ransomware behavior.
+
+1:40:46
+
+So a researcher, Honeypot is set up to allow ransomware to actually
+
+1:40:50
+
+and somewhere to execute in controlled involvement.
+
+1:40:54
+
+The honeypot locks encryption pattern, then some notes and network traffic.
+
+1:40:58
+
+So this is like tracking cyber criminals in dark web.
+
+1:41:01
+
+Okay, so what are the advantages like detect unknown threats,
+
+1:41:05
+
+reduce false positive, improve threat, intelligent, diverted.
+
+1:41:15
+
+Okay, so clear to everyone about the honeypots.
+
+1:41:20
+
+Okay, now you can, I will share the slides with you.
+
+1:41:25
+
+Maybe you can have a look.
+
+1:41:26
+
+Nothing is more important.
+
+1:41:28
+
+Maybe you could discuss.
+
+1:41:29
+
+So, honey pots is clear.
+
+1:41:31
+
+Okay.
+
+1:41:36
+
+Okay.
+
+1:41:42
+
+So just tell me, I will, I will take 3 to 4 portion to just discuss this honey,
+
+1:41:49
+
+this honey pots. Why should a honeypot never contain a real sensitive data?
+
+1:41:54
+
+What is the reason behind this?
+
+1:42:19
+
+Good clear to everyone?
+
+1:42:23
+
+Ajar, D is not the correct answer?
+
+1:42:36
+
+Why?
+
+1:42:49
+
+and we can create a lot.
+
+1:43:03
+
+The question is why should a honeypot?
+
+1:43:05
+
+Never contain a real sensitive.
+
+1:43:07
+
+Suppose you have designed your system.
+
+1:43:09
+
+So you will not give your real time information.
+
+1:43:12
+
+It's a trap.
+
+1:43:14
+
+It's a trap for the attacker.
+
+1:43:16
+
+So if you want to create any kind of trap for the attacker, so you will not
+
+1:43:18
+
+for the attackers, you will not keep any important information.
+
+1:43:22
+
+Because you know somehow, if attacker is able to get access of your website, he can get everything.
+
+1:43:28
+
+So that's why these are designed in such a way that there is no important information.
+
+1:43:33
+
+But attacker tries, attacker doesn't know what information is behind this system.
+
+1:43:38
+
+He's all, okay, you will just, you will just give some kind of false information.
+
+1:43:42
+
+We have this, this, this, this, then they will try to hack your website.
+
+1:43:46
+
+Then he tries to hack your website and you just have a line.
+
+1:43:48
+
+all the data, how is trying, what mechanism is using.
+
+1:43:51
+
+So you will get all this information and then we'll do analysis.
+
+1:43:55
+
+And you can deploy this thing in your website.
+
+1:44:00
+
+Okay, these things.
+
+1:44:01
+
+You have to be very careful.
+
+1:44:03
+
+Attacker may perform these things.
+
+1:44:05
+
+Clear Ajay.
+
+1:44:07
+
+Ajay lacked.
+
+1:44:09
+
+Which is the main drawback of HoneyBots.
+
+1:44:18
+
+You see, we blog listiness, has I mentioned?
+
+1:44:36
+
+Mean drawback.
+
+1:44:48
+
+What do the men grow back?
+
+1:45:18
+
+Clear to everyone?
+
+1:45:48
+
+B is the correct one.
+
+1:45:52
+
+B is the correct one.
+
+1:46:09
+
+Why is the honey pork valuable to defend us?
+
+1:46:21
+
+What is the reason behind this?
+
+1:46:22
+
+What is the reason behind this?
+
+1:46:39
+
+Thank you.
+
+1:47:09
+
+Be careful. There is a logical practice question.
+
+1:47:39
+
+only detect suspicious activity but cannot block it.
+
+1:47:43
+
+Why not this honey?
+
+1:47:58
+
+this honeypot?
+
+1:47:59
+
+Any other
+
+1:48:29
+
+activity cannot block it.
+
+1:48:32
+
+Honeybods can detect and can block it.
+
+1:48:36
+
+VPN is not for this.
+
+1:48:38
+
+VASA can only capture the packets.
+
+1:48:40
+
+IDS is the correct answer.
+
+1:48:43
+
+So A is the correct answer.
+
+1:48:46
+
+Smith, it's clear.
+
+1:48:47
+
+Smith in P, it's clear.
+
+1:48:48
+
+Smith in proceed?
+
+1:48:59
+
+An attacker is redirected to Honeypot.
+
+1:49:10
+
+The defender now wants to analyze the attacker's exact packet traffic.
+
+1:49:14
+
+Which tools should be used?
+
+1:49:16
+
+Please read the question carefully.
+
+1:49:28
+
+An attacker is redirected to Honeypot.
+
+1:49:31
+
+The defender now wants to analyze the attackers.
+
+1:49:35
+
+Okay, see the correct answer.
+
+1:50:01
+
+Now maybe in the last two questions.
+
+1:50:03
+
+Which of the following does not have the question?
+
+1:50:04
+
+the following does not hide your IP address from external websites.
+
+1:50:08
+
+Why, Pridip?
+
+1:50:16
+
+What is the reason?
+
+1:50:34
+
+Thank you.
+
+1:51:04
+
+What to explain what you want to?
+
+1:51:21
+
+What you want to?
+
+1:51:22
+
+Which of the following does not hide your IP address from external?
+
+1:51:30
+
+VPN hides proxy server height, tors hide, but Honeypot doesn't hide.
+
+1:51:33
+
+Honeybot doesn't hide your IP addresses.
+
+1:51:36
+
+Yeah, correct.
+
+1:51:38
+
+Okay, now let me see who can answer this question.
+
+1:51:48
+
+Which combinations is best to trap attackers and then analyze their traffic?
+
+1:51:53
+
+VPN plus firewall, Honeypods plus wires, Arc, IDS plus VPN,
+
+1:51:58
+
+Firewall Plus Proxy.
+
+1:52:03
+
+Okay, correct answer. Now, now, now, now, now.
+
+1:52:22
+
+Then what is the answer for this?
+
+1:52:24
+
+This security set up in both prevention and detection.
+
+1:52:29
+
+If you say Honeypots and WISR, HoneyPOTS are,
+
+1:52:32
+
+Honeypotts is for trap, whereas for analysis, both is like for good.
+
+1:52:36
+
+Trap and analyze.
+
+1:52:38
+
+And what is good for prevention and detection?
+
+1:52:40
+
+Please read the answer carefully.
+
+1:52:57
+
+Question and options both.
+
+1:53:02
+
+Why not VPN plus ideas?
+
+1:53:32
+
+Why not VPN Plus ideas?
+
+1:54:02
+
+So why not?
+
+1:54:12
+
+Okay.
+
+1:54:14
+
+Why not VPN plus IDS?
+
+1:54:18
+
+What is the reason behind this if you say?
+
+1:54:31
+
+So, obviously is correct.
+
+1:54:47
+
+Good.
+
+1:54:52
+
+So I think I am done for today and today, there is a very nice interaction.
+
+1:55:00
+
+nice interaction and also good luck for your exam.
+
+1:55:05
+
+So before like when you read the question, be careful about the answers.
+
+1:55:11
+
+Okay, so please read the carefully questions.
+
+1:55:15
+
+Listen, firewall blocks the things and IPS ideas detects and prevents.
+
+1:55:24
+
+Okay.
+
+1:55:25
+
+Suppose you are using the firewall that blocks the things.
+
+1:55:29
+
+That blocks the things, but VPN virtual private network.
+
+1:55:34
+
+So VPN has some kind of issue.
+
+1:55:37
+
+Okay, I think I had discussed what are the issues with the VPN.
+
+1:55:45
+
+So yes.
+
+1:55:53
+
+VPN ideas with detect suspicious.
+
+1:55:59
+
+VPN encrypts data.
+
+1:56:01
+
+Yeah, correct.
+
+1:56:03
+
+Okay.
+
+1:56:06
+
+Yeah, I think this Amid give the correct explanation for this.
+
+1:56:10
+
+VPN protects data and transient.
+
+1:56:14
+
+But detects intrusion.
+
+1:56:16
+
+It is not enough for prevention.
+
+1:56:21
+
+Okay.
+
+1:56:22
+
+So it is clear.
+
+1:56:23
+
+Okay, then I am done for today.
+
+1:56:38
+
+Okay, then I am done for today.
+
+1:56:51
+
+Thank you very much food.
+
+1:57:21
+
+Thank you.

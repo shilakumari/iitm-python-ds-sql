@@ -1,0 +1,14 @@
+Solution 1 :  SELECT Name FROM Customers WHERE CustomerID Not In(SELECT CustomerID FROM Orders);
+
+Solution 2 : UPDATE Orders SET Status = 'Archived' WHERE OrderDate < '2023-01-01';
+
+Solution 3 : INSERT INTO Products(ProductID, ProductName, Price, StockQuantity) VALUES(4, 'Wireless Mouse', 25.99, 100);
+
+Solution 4 : INSERT INTO Orders(OrderID, CustomerID, OrderDate, Status) VALUES(4, 5, CURRENT_DATE, 'Pending');
+ 
+Solution 5 : UPDATE Products SET StockQuantity = 0 Where StockQuantity < 0;
+
+Solution 6 : DELETE FROM Orders 
+WHERE Status = 'Cancelled' AND OrderDate BETWEEN '2022-01-01' AND '2023-01-01';
+
+Solution 7 : Update Customers SET City = 'San Francisco' WHERE CustomerID = 3;

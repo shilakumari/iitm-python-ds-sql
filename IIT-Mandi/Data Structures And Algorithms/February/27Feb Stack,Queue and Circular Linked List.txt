@@ -1,0 +1,161 @@
+1. Stack(LIFO) Implementation Using Linked List
+	Contiguous block of memory is not required.
+	Insertion and deletion operations at the end of the list costs O(n) time.
+		So that perform both push(x) and pop() operations at the beginning of the list O(1).
+	Push: O(1)
+		Inserting a node at beginning of the Linked List.
+		Initially, list is empty[x] (top)
+		push(2)[100]->[2|x]
+		push(5)[200]->[5|100]->[2|x]
+		push(15)[300]->[15|200]->[5|100]->[2|x]
+		
+	Pop: O(1)
+		pop()[200]->[5|100]->[2|x]
+
+2. Queue(FIFO) using Linked lists
+	Enqueue operation at the beginning of the linked list would take O(1).
+	Dequeue operation at the end would take O(n).
+		Enqueue: O(1)
+			Initially, list is empty[x]
+			enqueue(2)[100]->[2|x]
+			enqueue(5)[200]->[5|100]->[2|x]
+			enqueue(15)[300]->[15|200]->[5|100]->[2|x]
+		Dequeue: O(n)
+			dequeue()[300]->[15|200]->[5|x]
+	But the above approach is not good in terms of Time Complexity, below approach is better.
+
+	Now, we took two pointers Front, Rear.
+		Enqueue: O(1)
+			Enqueue operation at the end(rear) of the linked list.
+			"front" always points to head and "rear" points to last inserted node.
+				(Front) Empty list[x] (Rear)
+				enqueue(2) (Front)[100]->[2|x](Rear)
+				enqueue(5) (Front)[100]->[2|200]->[5|x](Rear)
+				enqueue(15) (Front)[100]->[2|200]->[5|300]->[15|x](Rear)
+		enqueue(5):
+			newNode = Node(5)
+			rear.next=newNode
+			rear=newNode
+				
+		Dequeue: O(1)
+			Dequeue operation at the head (front) of the linked list.
+				dequeue() (Front)[200]->[5|300]->[15|x](Rear)			
+		dequeue():
+			temp=front
+			front=front.next
+			del temp
+
+3. LRU(Least Recently Used)
+	:LRU Cache is a chaching mechanism that stores a limited number of elements and 
+		removes the least recently used item when the cache reaches its maximum capacity.
+	AN LRU cache follows the Least Recently Used(LRU) policy, 
+		meaning that when the cache is full, the least recently accessed item is removed to make space for a new one.
+	
+			
+Question:
+Q1.Given linked list, how will you reverse the linked list? what is the time complexity?
+	Just reversing the pointer, we get reversed linked list.
+	[300]->[15|200]->[5|100]->[2|None] --> [15|None]<-[5|300]<-[2|200]<-[100]
+	def reverseLinkedList(head):
+		prev=None
+		curr=head
+		while curr is not None:
+			nextNode=curr.next
+			curr.next=prev
+			#Move one pointer ahead
+			prev=curr
+			curr=nextNode
+		return prev
+Q2. Find n/2th element in the linked list.
+	By using two pointers we can easily find the n/2th element.
+	Scenario:
+		one pointer y1 reach "x" and other y2 reach "2x".
+		If y2 reaches at the end then y1 reaches at the middle.
+	def findMiddle(head):
+		p=head
+		q=head
+		while q.next!=None:
+			p=p.next
+			q=q.next.next
+		return p
+
+
+CIRCULAR LINKED LIST
+3. Circular Linked List
+	All nodes are connected to form a circle.
+		There is no NULL, last node points back to the first node.
+	Ex: [300]->[15|200]->[5|100]->[2|300]
+
+	Traversing a Circular Linked List
+		Visiting each node of linked list L and printing key values.
+		curr=head.next
+		print(curr.data, end=" ")
+		while curr!=head:
+			print(curr.data, end=" ")
+			curr=curr.next
+		T.C=O(n)
+Questions:
+Q1. Searching in Circular Linked List
+	def find(head, key):
+		temp=head
+		flag=0
+		if head is None:
+			print("Linked list is empty")
+		else:
+			while True:
+				if temp.data==key:
+					print(key, " is found")
+					flag=1
+					break
+				temp=temp.next
+				if temp==head:
+					break
+			if flag==0:
+				print(key, " is not found")
+Q2. Insertion in Circular Linked List
+	def insertAtEnd(head, data):
+		newNode = Node(data)
+		if head is None:
+			newNode.next = newNode
+			return newNode
+		curr = head
+		while curr.next is not head:
+			curr = curr.next
+		curr.next = newNode
+		newNode.next = head
+		return head
+
+	def insertAtStart(head, data):
+		newNode = Node(data)
+		if head is None:
+			newNode.next = newNode
+			return newNode
+		last = head
+		while last.next is not head:
+			last = last.next
+		#now last pointer indicates head
+		newNode.next = head
+		head = newNode
+		last.next = newNode
+		return head
+Q3. Deletion in Circular Linked List
+	def deleteAtEnd(head):
+		if head is None:
+			return None
+		curr = head
+		prev = None
+		while curr.next is not head:
+			prev = curr
+			curr = curr.next
+		temp = curr.next #head pointer
+		curr.next = None #Now its not pointing to anyone 
+		prev.next = temp
+				
+
+DOUBLY LINKED LIST
+	prev: Location to the previous node
+	next: Location to the next node
+	key: Information
+		Node = [prev|key|next]
+	
+

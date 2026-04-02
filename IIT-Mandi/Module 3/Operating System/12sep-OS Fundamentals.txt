@@ -1,0 +1,209 @@
+1. OS
+	OS is a system software that manages computer hardware and software resources. It provides common services for computer programs and act as an intermediatry between users/applications and the hardware.
+Examples: Window, Linux, macOS, Android, iOS.
+
+			Application
+			     |
+			Operating System
+				|
+			    Hardware
+			   (Monitor, printer, keyboard, Drives, RAM)
+	
+	2 main components of Computer System
+		1. Hardware
+		2. Software
+			i. Application Software
+				Based on the user requirement
+			ii. System Software
+				It is created based to manage computer hardware and software resources.
+
+
+2. A simple program
+	#include <stdio.h>
+	int main(){
+		char str[] = "Hello World\n";
+		printf("%s", str);
+	}
+	How is the string displayed on the screen?
+	--> Internally printf() goes to the OS, invoke a "System Call", and call the write() function.
+		And from write(), it communicates to the hardware and then on the monitor "Hello World" displayed.
+		This process is called operating system concepts.
+
+
+3. System Call
+	It provide an interface of user programs to request some services from the OS.
+	There are many services like perform I/O, create processes, allocate memory.
+		
+	Typically implemented through software interrupts or special CPU instructions that switch to kenel mode.
+
+
+4. Goal of an OS
+	Convenience: Make the computer easier to use.
+	Efficient: Manage resources so appliactions run effectively.
+	Protection and security: Ensure safe access to resources.
+	Abstraction: Hide hardware complexity from application developers.
+
+
+5. Main functions of an OS
+	Process Management:
+		Creation, scheduling, synchronization and termination of processes.
+	Memory Management:
+		Allocation and deallocation of memory, virtual memory support.
+	File System Management:
+		Creating, deleteing, reading, writing and organizing files.
+	Device Management:
+		Drivers and I/O scheduling for peripheral devices.
+	Security and Protection:
+		Authentication, access controll, encryption support.
+	User Interface:
+		CLI or GUI to iteract with users.
+
+
+6. Types of Operating System
+	i. Batch OS
+		Jobs are submitted in batches without user iteraction.
+		The OS executes job one after another.
+		Limitation:
+			If a job goes for I/O, the CPU remains idle.
+			Other jobs cannot use the CPU during this time.
+		Results in poor CPU utilization.
+		Example: Early mainframe systems.
+
+		Batch System:
+			Automatic transfer of control from 1 job to another
+			    ____________
+			   |		|
+			| job1 |       CPU -> I/O device
+			| job2 |	
+			| job3 |
+			| ...  |
+			| jobn |
+			|______|
+			| OS   |
+			|______|
+
+	
+	ii. Multiprogramming OS
+		Allows multiple programs to reside in memory simultaneously.
+		CPU switches between jobs to maximize utilization.
+		When one job waits for I/O, another job gets CPU time.
+		Advantages:
+			Better CPU utilization, increased throughput.
+		Disadvantages:
+			Requires memory management, diffucult debugging, and changes of deadlock.
+		IBM OS/390, UNIX (early versions)
+
+		Multiprogramming System:  
+					     _________>	
+					  j2/	______> CPU -> I/O Device
+			 __________________/   /	 
+		        |  j1		j2 |j4/	
+			|		   | /
+			|  j3		j4 |/
+			|__________________|
+			|	OS	   |
+			|__________________|
+
+	iii. Multitasking OS
+		Enables multiple tasks to run simultaneously on a single CPU.
+		CPU time is divided among tasks using time-sharing.		
+		Provides ffast switching between tasks, giving the illusion of parallelism.
+		Advantages:
+			efficient CPU, quick response, better user experience.
+		Disadvantages:
+			Requires scheduling, oberhead of context switching, may reduce performance of overloaded.
+		Microsoft Windows, macOS, Linux.
+					
+			 __________________  switch 	 
+		        |  j1		j2 |<--------> CPU j2	
+			|		   | 
+			|  j3		j4 |
+			|__________________|
+			|	OS	   |
+			|__________________|
+
+
+
+	iv. Multiprocessing OS
+		Uses 2 or more processors (CPUs) within a single computer.
+		All processors share the same memory and I/O devices.
+		OS manages scheduling and coordination among processors.
+		Advantages:
+			Higher throughput, faster execution, improved reliability(fault tolerance).
+		Disadvantages:
+			Expensive hardware, complex OS design, synchronization issues.
+		Example: Server
+			 _______   _______   _______
+			|       | |       | |       |
+			|CPU    | |CPU    | |CPU    |
+			|(regis)| |(regis)| |(regis)|
+			|(cache)| |(cache)| |(cache)|
+			|_______| |_______| |_______|
+			    |_________|_________|
+				      |
+				    Memory
+			
+	v. Real-time OS (RTOS)
+		Design to process data and respond within a strict time constraint.
+		Used in systems where timely execution is critical(e.g., medical devices, avionics, robotics).
+		2 Types:
+			Hard RTOS -> missing a deadline can cause system failure.
+			Soft RTOS -> deadlines are important but not fatal in missed.
+		Advantages:
+			Predictable response, reliability, efficient resource usage.
+		Disadvantages:
+			Complex design, limited multitasking, expensive.
+		Examples: VxWorks, QNX Neutrino, FreeRTOS
+
+	vi. Network OS
+		Provide services to connect and manage computers over a network.
+		Allows resource sharing such as files, priters, applications among multiple systems.
+		Runs on server and support networking functions like communication, security and user management.
+		Advantages:
+			centralized management, easy resource sharing, enhanced security, reliability.
+		Disadvantages:
+			Expensive setup, requires a dedicated server, dependency on network stability.
+		Microsdoft Windows Server, Novell NetWare
+
+7. Process Management
+	Process:
+		A program in execution, consisting of the program code and its current activity.
+	Process attributes:	
+		Each process is represented in the OS by a PCB(Process Control Block) containing:
+		Process ID 		-> unique identifier
+		Process State 		-> new, ready, running, waiting, terminated.
+		Process Counter 	-> address of next instruction.
+		CPU registers 		-> current value of registers.
+		Memory information 	->code, data, stack, heap.
+		I/O information 	-> files, devices allocated.
+		Scheduling Information -> Priority, queues.
+
+
+
+MCQs:
+1. In a Batch OS, if a process requests I/O:
+	-> CPU may remain idle until the I/O is completed
+
+2. Which of the best explains multiprogramming?
+	-> Running multiple jobs by overlapping CPU and I/O perations
+
+3. The main difference between a Network OS and a Distributed OS is:
+	-> A distributed OS provides transparency in resource management
+
+4. Which of the following is TRUE for an Embedded OS?
+	-> It is resource-constrained and appication-specific
+
+5. Which feature is MOST crucial in distinguishing a Mobile OS from Embedded OS?
+	-> Touch and app ecosystem support
+
+6. Statemet is FALSE about a process
+	-> A process is the same as a program stored on disk
+
+7. The PRocess Control Block (PCB) stores all EXCEPT:
+	-> Source code of the program
+
+8. NOT valid in the 5-state model
+	-> Waiting-> Terminated
+
+9. Whihc scheduler has the LEAST frequent execution?
+ -> Long-term scheduler

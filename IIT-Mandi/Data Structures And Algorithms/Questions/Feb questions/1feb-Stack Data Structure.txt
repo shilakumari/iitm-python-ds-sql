@@ -1,0 +1,86 @@
+1. Reduce String
+Given a string of lowercase characters in range ascii['a'...'z'].
+You can perform one operation on this string in which you can selects a pair of adjacent lowercase letters that match, and delete them.
+For instance, the string aab could be shortened to b in one operation.
+Your task is to delete as many characters as possible using this method and print the resulting string. If the final string is empty, print "Empty String" (Without quotes).
+Please note that characters can be deleted only if they form a pair and are same(i.e from aaa we can only delete a a's and will be left with single a).
+s - "aaabccddd"
+#Output: abd
+n = len(s)
+	def reduce_string(s, n):
+	    s1 = s[0]
+	    i = 0
+	    while i < n:
+	        if i + 1 <= n - 1 and s[i] == s[i+1]:
+	            i += 2
+	        else:
+	            if s1[-1] != s[i]:
+	                s1 += s[i]
+	            i += 1
+	    return s1
+	print(reduce_string(s, n))
+
+2. A bracket is considered to be any one of the following characters: (,),{,},[,].
+We say a sequence of brackets is balanced if the following conditions are met:
+It contains no unmatched brackets. The subset of brackets enclosed within the confines of a matched pair of brackets is also a matched pair of brackets.
+Given a string, you have to comment if it is balanced or not.
+s = "{([])}"
+#Output: Balanced
+	def find_balanced_bracket(s, n):
+	    stck = []
+	    for i in range(n):
+	        if s[i] == "{" or s[i] == "(" or s[i] == "[":
+	            stck.append(s[i])
+	        elif stck and (s[i] == "}" or s[i] == ")" or s[i] == "]"):
+	            if (stck[-1] == "{" and s[i] == "}") or (stck[-1] == "(" and s[i] == ")") or (stck[-1] == "[" and s[i] == "]"):
+	                stck.pop()
+	        elif not stck:
+	            print("Not Balanced")
+	            break
+	    else:
+	        if not stck:print("Balanced")
+	        else:print("Not Balanced")
+
+	find_balanced_bracket(s, len(s))
+
+3. Smallest Neighbour Element
+Given an array, find the nearest smallest element G[i] for every element A[i] in the array such that the element has an index smaller than i.
+Mathematically,
+G[i] for an element A[i] is an element A[j] such that j is maximum possible AND 
+j<i AND
+A[j]<A[i]
+Note: Element for which no smaller element exists, consider next smaller element as -1.
+arr = [39, 27, 11, 4, 24, 32, 32, 1]
+#Output: [-1, -1, -1, -1, 4, 24, 24, -1]
+	def get_smallest_neighbours(arr):
+	    stck = []
+	    result = []
+	    for ele in arr:
+	        while stck and stck[-1] >= ele:
+	            stck.pop()
+	        if not stck:
+	            result.append(-1)
+	        else:
+	            result.append(stck[-1])
+	        stck.append(ele)
+	    print(result)
+	get_smallest_neighbours(arr)
+
+4. You are given a 0-indexed integer array Arr of length n.
+Arr contains a valid split at index if the following are true:
+The sum of the first i+1 elements is greater than or equal to the sum of the last n-i-1 elements.
+There is at leat one element to the right of i. That is, 0<= i<n-1.
+Find the number of valid splits in Arr.
+n = 4
+arr = [10, 4, -8, 7]
+#Output: 2
+	def valid_splits(arr, n):
+	    count = 0
+	    for i in range(1, n):
+	        sm1 = sum(arr[0:i])
+	        sm2 = sum(arr[i:])
+	        if sm1 >= sm2:
+	            count += 1
+	        #print(sm1, sm2)
+	    return count
+	print(valid_splits(arr, n))#2

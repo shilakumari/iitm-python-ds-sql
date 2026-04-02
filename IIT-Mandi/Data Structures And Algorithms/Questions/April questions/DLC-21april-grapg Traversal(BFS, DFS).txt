@@ -1,0 +1,29 @@
+1. Primary Property of a BST(Binary Search Tree)
+-> For any node, all values in its left subtree are smaller and all values in its right subtree are larger
+
+2. In a BST, what is the time complexity of the search operation in the average case?
+-> O(logn)
+
+3. When deleting a node with two children in a Binary Search Tree, what is the typical procedure?
+-> Replace the noed with the minimum value in its right subtree
+
+4. What is the primary purpose of balancing a BST?
+-> To minimize the height of the tree
+
+5. In an AVL tree, what is the balance factor for a node?
+-> Height of the left subtree minus height of the right subtree
+
+6. Which rotation is used when an AVL tree becomes left-heavy and the left child of the left subtree is the cause?
+-> Left-left rotation
+
+7. What is the time complexity of the Breadth-First Search (BFS) algorithm in terms of the number of vertices (V) and edges (E) in a graph?
+-> O(V+E)
+
+8. In BFS, when a node is visited, what action is typically performed?
+-> The node is marked as visited and its unvisited neighbors are added to the queue.
+
+9. Which of the following best describes the traversal order of BFS in a graph?
+-> It explores vertices in layers, visiting all neighbors before going deeper
+
+10. Which of the following operations can BFS be used for?
+-> Finding the shortest path in an unweighted graph

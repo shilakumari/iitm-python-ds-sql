@@ -1,0 +1,18 @@
+1.can write comment first line of the pythone file?
+2.Naming convention of class, method, method arguments, variables?
+	class start with capital letter
+		Ex: MyFirstClass
+	method start with small letter
+		Ex: print_class_name
+			
+3. In file close f.close()/f.close (without parenthesis)?
+	f.close()
+
+4. regular expression result3 = re.findall(r'o\w{1,2}',str)
+	list of words start with 'o' up to length 2.
+
+Conditional statements
+5. not > and > or
+	not has highest priority and or has lowest priority.
+
+

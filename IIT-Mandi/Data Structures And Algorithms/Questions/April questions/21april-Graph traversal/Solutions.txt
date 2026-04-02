@@ -1,0 +1,179 @@
+1. 
+n = int(input().strip())
+forest = []
+for _ in range(n):
+  row = list(input())
+  forest.append(row)
+#print(n, forest)
+
+def longest_path_of_t(matrix):
+    if not matrix:
+        return 0
+    rows, cols = len(matrix), len(matrix[0])
+    #memo = [[-1 for _ in range(cols)] for _ in range(rows)]
+    visited = [[False]*cols for _ in range(rows)]
+
+    def dfs(r, c):
+        if r<0 or r>=rows or c<0 or c>=cols:
+            return 0
+        if visited[r][c] or matrix[r][c]!='T':
+            return 0
+        visited[r][c]=True
+        count=1 #current cell
+        directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+        for dr,dc in directions:
+            count += dfs(r+dr, c+dc)
+        return count
+
+    max_count = 0
+    for i in range(rows):
+        for j in range(cols):
+            if matrix[i][j] == 'T' and not visited[i][j]:
+                max_count = max(max_count, dfs(i, j))
+
+    return max_count
+
+print(longest_path_of_t(forest))
+
+
+
+2.
+n,m = map(int,input().split())
+k = int(input().strip())
+sr, sc = map(int,input().split())
+#print(n,m,k,sr,sc)
+maze = []
+for _ in range(n):
+  row = list(input().split())
+  maze.append(row)
+#print(maze)
+
+def return_to_origin(matrix, n, m, sr, sc, k):
+  rows = n
+  cols = m
+  visited = [[False]*cols for _ in range(rows)]
+
+  def dfs(r,c):
+    if r < 0 or r >= rows or c < 0 or c >= cols:
+      return 0
+    if visited[r][c] or matrix[r][c] != '.':
+      return 0
+
+    visited[r][c] = True
+    count = 1  # current cell
+    directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+    for dr, dc in directions:
+      count += dfs(r + dr, c + dc)
+    return count
+
+  flag = False
+  tsr = sr
+  tsc = sc
+  for i in range(tsr, n):
+    for j in range(tsc, m):
+      if matrix[i][j] == '.' and not visited[i][j]:
+        val = dfs(i, j)
+        #print(val)
+        if k == (val-1):
+          flag = True
+          break
+    if flag:
+      break
+  if flag:
+    print("YES")
+  else:
+    print("NO")
+
+return_to_origin(maze, n, m, sr, sc, k)
+
+
+3.
+n,m=map(int,input().split())
+mtx= []
+for _ in range(n):
+  row=list(map(int, input().split()))
+  mtx.append(row)
+#print(mtx)
+
+def increasing_path(mtx, n, m):
+    if not mtx:
+        return 0
+    rows = n
+    cols = m
+    memo = [[0]*cols for _ in range(rows)]
+
+    def dfs(r, c):
+        if memo[r][c]:
+            return memo[r][c]
+
+        count = 1
+        val = mtx[r][c]
+        direction = [(-1,0),(1,0),(0,-1),(0,1)]
+        for dr, dc in direction:
+            nr, nc  = r + dr, c + dc
+            if 0<=nr<rows and 0<=nc<cols and mtx[nr][nc] > val:
+                count = max(count, 1+dfs(nr, nc))
+        memo[r][c] = count
+        return count
+
+    max_count = 0
+    for r in range(rows):
+        for c in range(cols):
+            max_count = max(max_count, dfs(r, c))
+    #return max(dfs(r,c) for r in range(rows) for c in range(cols))
+    return max_count
+
+
+print(increasing_path(mtx, n, m))
+
+
+4.
+n, m = map(int, input().split())
+matrix = []
+for _ in range(n):
+  row = list(input().split())
+  matrix.append(row)
+#print(matrix)
+phrase = "masaischool"
+
+def phrase_return(matrix, n, m, phr):
+  rows = n
+  cols = m
+  
+  def dfs(r, c, idx):
+    if idx == len(phr):
+      return True
+    if (r < 0 or r >= rows or c < 0 or c >= cols or matrix[r][c] != phr[idx]):
+      return False
+
+    temp = matrix[r][c]
+    matrix[r][c] = '#' # Mark visited
+    # direction = [(-1,0),(1,0),(0,-1),(0,1),(-1,-1),(-1,1),(1,-1),(1,1)]
+    found = (dfs(r + 1, c, idx + 1) or 
+              dfs(r - 1, c, idx + 1) or
+              dfs(r, c + 1, idx + 1) or
+              dfs(r, c - 1, idx + 1) or
+              dfs(r - 1, c - 1, idx + 1) or
+              dfs(r - 1, c + 1, idx + 1) or
+              dfs(r + 1, c - 1, idx + 1) or
+              dfs(r + 1, c + 1, idx + 1)
+              )
+              
+    # Restore cell
+    matrix[r][c] = temp
+    return found
+
+  #flag = False
+  for i in range(rows):
+    for j in range(cols):
+      if matrix[i][j] == phr[0]:
+        if dfs(i, j, 0):
+          return True
+
+  return False
+  
+isfound_phrase = phrase_return(matrix, n, m, phrase)
+if isfound_phrase:
+  print("YES")
+else:
+  print("NO")

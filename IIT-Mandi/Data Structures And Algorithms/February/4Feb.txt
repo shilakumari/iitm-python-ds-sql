@@ -1,0 +1,56 @@
+1. Bubble sort
+	bubbleSort(arr[],n){
+		for(i=0;i<n-1;i++){
+			swapped=false
+			for(j=0;j<n-1-i,j++){
+				if(arr[j]>arr[j+1]){
+					swap(arr[j],arr[j+1])
+					swapped=true
+				}
+			}
+			if swapped==false{
+				break;
+			}
+		}
+	}
+	Time complexity: best case=O(n), worst case=O(n^2)
+
+	Ex: Best case
+		[6, 14, 23, 33, 42, 45, 67, 98]
+		We don't do any swapping, so all the other elements must be currectly placed.
+		We can skip last two passes of the outer loop.
+		Finished early.
+
+2. Correctness
+	Loop Invariant:
+		At the end of the i-th iteration of the outer loop, 
+		the largest i elements are their correct position at the end of the array.
+	BaseCase:
+		For i=0, the invarient holds because no elements have been processed yet and
+		the empty subarray is trivially sorted.
+	Inductive step:
+		Assume the invariant holds for some i=k, meaning the largest k elements 
+			are in their correct sorted position at the end of the array.
+		During the (i+1)th iteration, the algorithm compares adjacent elements 
+			and swap them if they are out of order. 
+			This ensures that the largest element in the unsorted position
+			of the array "bubbles up" to its correct position.
+		After this iteration, the largest k+1 elements are their correct sorted position
+			at the end of the array.
+		Thus, the invariant holds for i=k+1 iteration.
+	Termination:
+		When the outer loop completes(i.e.n-1), 
+			the largest n-1 elements are in their correct sorted positions. 
+		The smallest element is already in its correct sorted position,
+			because all largest elements have been placed after it.
+		Therefore, the entire array is sorted.
+
+3. Analysis
+	Algo design -> Iterative
+	Time complexity:
+		Worst Case -> O(n^2)
+		Best Case -> O(n)
+	Correctness:
+		loop invariant, Base case, Inductive step, Termination.
+
+ 				

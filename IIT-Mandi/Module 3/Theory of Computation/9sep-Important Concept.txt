@@ -1,0 +1,187 @@
+1. Finite Automata(DFA, NFA)
+	Finite Automata are abstract models of computation used to recognize regular languages. There are two types:
+	Deterministic Finite Automata (DFA): 
+		At each state and input symbol, there is exactly one possible next state.
+	Non-deterministic Finite Automata (NFA): 
+		There can be multiple transitions for a given state and input symbol, 
+		including epsilon (ε) transitions that allow the automaton to change states without consuming input.
+	Both DFA and NFA have the same computational power, meaning they recognize the exact set of regular languages.
+
+	Example: 
+		A DFA that accepts strings over {a,b} containing even number of a's.
+	States: {q0, q1}
+	Start state: q0
+	Accepting state: q0
+	Transitions:
+	  q0 --a--> q1
+	  q1 --a--> q0
+	  q0 --b--> q0
+	  q1 --b--> q1
+	This DFA moves between states on reading 'a' to track even/odd count of 'a's and loops on 'b' without changing count.
+
+
+2. Regular Language
+	A language is called regular if there exists a DFA (or equivalently NFA) that accepts it. 
+	Regular languages can be described by regular expressions and recognized by finite automata.
+
+	However, some languages are not regular, such as the language L = {a^n b^n | n > 0}, 
+	which consists of strings where the number of a's is equal to the number of b's arranged consecutively.
+	This language cannot be accepted by any DFA or NFA because finite automata lack memory to count arbitrarily many symbols.
+
+
+3. PDA(Pushdown Automata)
+	To recognize more complex languages like L = {a^n b^n | n > 0}, we introduce Pushdown Automata which extend finite automata with a stack.
+	Definition of PDA: 
+		A PDA consists of:
+		A finite set of states Q
+		An input alphabet Σ
+		A stack alphabet Γ
+		A transition function that considers the current state, input symbol (possibly ε), and top stack symbol, and returns next state and stack operations.
+		A start state
+		An initial stack symbol
+		A set of accepting states
+	Key idea: The stack provides infinite memory to help remember counts or configurations, allowing PDA to accept context-free languages (CFLs).
+
+	Example: 
+		PDA that accepts L = {a^n b^n | n > 0}:
+			When reading 'a', push 'A' onto the stack.
+			When reading 'b', pop 'A' from the stack.
+			Accept if stack is empty (just initial symbol remains) after input consumed.
+		Transition snippet:
+			Q0, reading 'a', top-of-stack = Z0 -> push A Z0, stay in Q0
+			Q0, reading 'a', top-of-stack = A -> push A A, stay in Q0
+			Q0, ε-transition to Q1 to start popping
+			Q1, reading 'b', top-of-stack = A -> pop A, stay in Q1
+			Q1, ε-transition to final state if top-of-stack = Z0
+
+
+4. Acceptance Criteria In PDA
+	Acceptance by PDA differs from DFA:
+	PDA accepts if it reaches an accepting (final) state and the stack is in an acceptable condition (often empty or initial stack symbol remains).
+	PDA transitions can include ε (epsilon) moves that do not consume input.
+	This allows PDAs to non-deterministically guess when to switch modes (like from pushing a's to popping a's).
+	Example: 
+		For string 'aabb', PDA pushes A for each 'a', then pops for each 'b'.
+		After final pop, if stack has initial symbol and input is consumed, accept!
+
+
+5. Deterministic vs Non-Deterministic PDA (DPDA vs NPDA)
+	Pushdown Automata can be deterministic or non-deterministic:
+		Deterministic PDA (DPDA): At each step, the next move is uniquely determined with no ambiguity.
+			Examples include languages:
+				L = {a^n b^n | n ≥ 0} where the switch from pushing to popping happens at a clear point.
+		Non-deterministic PDA (NPDA): The machine can have multiple possible moves at a step, including guessing the middle point of input.
+			Example: L = {w w^R | w ∈ {a,b}*}, palindromes where the middle is guessed non-deterministically.
+
+	Example:
+		For palindrome language, NPDA guesses where the first half ends by possibly pushing or popping on the same input symbol.
+		DPDA requires deterministic rules, so it cannot accept some languages accepted by NPDA.
+	Note: NPDA is strictly more powerful than DPDA in terms of languages recognized.
+
+
+6. CLF(Context Free Language) and Their Closure Properties
+	Languages accepted by PDAs are called Context-Free Languages (CFL).
+	Closure Properties: CFLs are closed under:
+		Union
+		Concatenation
+		Kleene star (repetition)
+		Reversal
+		Intersection with regular languages
+	They are not closed under:
+		Intersection (with arbitrary CFLs)
+		Complement
+		Difference
+	Meaning, intersection or complements of CFLs may not be CFLs.
+	Example:
+		L1 = {a^n b^n c^m} is CFL, L2 = {a^m b^n c^n} is also CFL.
+		Their intersection = {a^n b^n c^n} is not CFL.
+
+
+7. DCLF (Deterministic Context Free Language)
+	DCFL is subset of CFL and contains languages accepted by Deterministic Pushdown Automata (DPDA).
+	DPDA allows unique computation path for each input.
+	DCFLs are important because deterministic machines are easier to implement for parsing (useful in compilers).
+	Example language in DCFL:
+	L = {a^n b^n | n ≥ 0}
+	DCFL is strictly contained in CFL, as some CFLs are inherently non-deterministic and cannot be accepted by any DPDA.
+
+
+8. Languages Beyond CFL and Models of Computation: Context-Sensitive and Turing Machines
+	There exist languages that are not context-free, for example:
+
+	L = {a^n b^n c^n | n > 0}, requiring matching of three quantities.
+	To recognize more complex languages, more powerful computational models exist:
+
+	Context-Sensitive Languages (CSL): Recognized by Linear Bounded Automata (LBA), which are Turing machines with tape bounded by input size.
+	Turing Machines (TM): Most powerful general model with an infinite tape and bidirectional read-write head.
+	Turing Machines can accept languages beyond CSLs and CFLs, including all computable languages.
+
+	Example: TM recognizing L = {a^n b^n c^n} by cross marking and repeated scanning.
+
+	Summary of power: Regular < DCFL < CFL < CSL < TM
+
+
+9. TM(Turing Machine) Model
+	A Turing Machine consists of:
+
+	An infinite tape (both directions) with input written initially.
+	A tape head that can read, write, and move left or right.
+	A finite control (state machine).
+	Computation steps:
+	
+	Reads current symbol under tape head.
+	Based on current state and symbol, writes a symbol, moves head left/right, and changes state.
+	Every computer program can be modeled by a Turing Machine.
+
+	Example behavior:
+	For input string aabbcc, TM marks one 'a' by changing it to *, moves right to mark corresponding 'b' and 'c', then moves back left scanning, repeating until 	entire string is marked.
+	Input tape: a a b b c c
+	Initial head position: Leftmost a
+	Transition:
+	  On 'a' -> write '*', move right
+	  Scan right until 'b', mark '*', move right
+	  Scan right until 'c', mark '*', move left to start
+	Repeat
+
+
+10. Halting Problem and Computability Limits
+	There exist problems that cannot be solved by any Turing Machine, i.e., are undecidable.
+
+	One famous example is the Halting Problem:
+	Given a program (Turing machine) and an input, decide whether the program halts or runs forever.
+	It is proven no TM exists that can always correctly decide this for every input-program pair.
+
+	This implies limits on what can be computed even by Turing Machines.
+
+	Key takeaway:
+
+	TMs characterize the class of computable functions, but not all problems are computable.
+	Some computations may run infinitely (non-halting), which is also considered a form of rejection by a TM.
+
+
+11. Summary of Model of Computations and Their Computability Power
+	Summary of the hierarchy of computational models:
+
+	Finite Automata (DFA/NFA): Recognize Regular Languages
+	Deterministic Pushdown Automata (DPDA): Recognize Deterministic Context-Free Languages (DCFL)
+	Non-deterministic Pushdown Automata (NPDA): Recognize all Context-Free Languages (CFL)
+	Linear Bounded Automata (LBA): Recognize Context-Sensitive Languages (CSL)
+	Turing Machines (TM): Recognize Recursively Enumerable Languages; model of general computation
+	Strict superset relationships:
+
+	Regular ⊂ DCFL ⊂ CFL ⊂ CSL ⊂ TM
+	TM can simulate PDA and FA, but not vice versa.
+	Problems exist that neither TM nor any weaker model can decide (e.g., Halting Problem).
+	An additional fact:
+
+	A finite automaton plus two stacks has computational power equivalent to a Turing Machine.
+	This hierarchy forms the foundation for automata theory and computational complexity.
+
+
+12. Church-Turing Thesis
+	The Church-Turing Thesis states:
+	Every function that can be effectively computed by any algorithmic process can be computed by a Turing Machine.
+	In other words, Turing Machines capture the intuitive notion of computation.
+	While not a formal theorem (more a hypothesis), it is central underpinning of computer science and computability theory.
+
+	This thesis implies that any physically realizable computing device can be simulated by a Turing machine.

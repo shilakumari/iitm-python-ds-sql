@@ -1,0 +1,58 @@
+1. DML
+	DML used to manipulate the content/data. 
+	Insert
+	Update
+	Delete
+
+2. Insert
+	Query:
+		INSERT INTO <table_name> (<attribute>) values (<data>)
+
+		Insert multiple rows at a time:
+		INSERT INTO students (student_id, student_name, age, gender, email, admission_date) 
+			values (1,'Anant M', 2, 'M', 'anantchiku@gmail.com', '2025-12-18'), 
+    			(2,'Avanish', 2, 'M', 'avaniSchiku@gmail.com', '2023-12-14'),
+		    	(3,'Shekhar', 2, 'M', 'sekharSekhar@gmail.com', '2011-12-11');
+		
+		If not specify the column name, then we give unsufficient value for columns, then bydefault inserted null or show error(it depends on database).
+		INSERT INTO students VALUES (1,'Anant M', 2, 'M', 'anantchiku@gmail.com');#Error Code: 1136
+
+3. Update
+	Command:
+		UPDATE <table_name>
+		SET column1 = value1, column2 = value2, ...
+		WHERE condition;
+
+	Query:
+		UPDATE students
+		SET student_name = 'Shasank', age = 900
+		WHERE student_id = 3;
+	
+	In this, all row will change to this value for student_name, age.
+		UPDATE students
+		SET student_name = 'Shasank', age = 900;
+
+4. Delete
+	Command:
+		DELETE FROM <table_name> WHERE <condition>;
+
+		DELETE FROM <table_name>;
+			It'll delete all table data, and structure of the table remains same.
+
+DQL
+5. DQL
+	DQL is fundamental subset of SQL that is used exclusively to retrieving data from a database.
+	Its sole purpose is to fetch and present information stored in the database.
+	Command:
+		SELECT:
+			Used to retrieve data from one or more tables, optionally, sorting, grouping applied.
+	Queries:
+		SELECT * FROM <table_name>;
+		SELECT * FROM <table_name> WHERE condition;
+		SELECT * FROM <table_name> WHERE NOT condition;
+		SELECT * FROM <table_name> WHERE condition1 AND condition2;
+		SELECT * FROM <table_name> WHERE condition1 OR condition2;
+		SELECT * FROM <table_name> WHERE (condition1 OR condition2) AND NOT condition3;
+
+		SELECT * FROM <table_name> ORDER BY <column_name> DESC;
+	

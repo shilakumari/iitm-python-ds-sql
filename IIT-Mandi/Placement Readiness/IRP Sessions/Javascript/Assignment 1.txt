@@ -1,0 +1,64 @@
+//Part A
+let a = 10 + "20";
+console.log(a);//1020
+console.log("5" * 2 + "1");//101
+console.log("10" - "7" + 3);//true false
+console.log( null == undefined, null === undefined );
+console.log( [] + 1, [1*2] + 3);//1 23
+let x; 
+console.log(typeof x, typeof y);//undefined undefined
+
+//Part B
+'use strict';
+const user = { name: "Bicky", age: "29", active: "true", scores: ["10", "20", 30], meta: null };
+const A = "10", B = 10, C = "42", D = 0, E = undefined, F = null, G = NaN;
+const obj = { "key-1": 1, nested: { x: "2", y: 3 }, "weird prop": "ok" };
+
+1. Strict match "42". Create isFortyTwoString that is true only if a value is exactly the string "42" using C.
+let isFortyTwoString = false;
+if (C == "42"){
+    isFortyTwoString = true;
+}
+console.log(isFortyTwoString);//true
+
+
+2. Force numeric addition. Create sumAB that equals 20 using A and B with explicit coercion (no string concatenation).
+//var sumAB =  (A*1) + B;
+var sumAB =  Number(A) + B;
+console.log(sumAB);//20
+
+3. String concatenation. Create concatAB that equals the string "1020" using A and B.
+//var concatAB =  A + (B*2);
+var concatAB =  A + (Number(A) + B);
+console.log(concatAB);//1020
+
+4. Property access + numeric sum. Read obj["weird prop"] into weirdVal. Create nestedSum as numeric sum of obj.nested.x and obj.nested.y (result should be 5).
+let weirdVal = obj["weird prop"];
+console.log(weirdVal);//ok
+let nestedSum = Number(obj.nested.x) + obj.nested.y;
+console.log(nestedSum);//5
+
+5. Safe numbers & booleans. From user, create ageNum as a number, and activeBool as a boolean (non-empty string → true).
+let ageNum = Number(user.age);
+console.log(ageNum);//29
+let activeBool = Boolean(user.active);
+console.log(activeBool);//true
+
+6. Prevent accidental concatenation (alt coercion). Create safeTotal that adds A and B to get 20 but without using Number(A). Use a different explicit coercion method.
+let safeTotal = (A * 1) + B;
+console.log(safeTotal);//20
+
+7. Equality snapshots. Create variables:
+	p1Loose, p1Strict for 10 vs "10"
+	p2Loose, p2Strict for null vs undefined Log them in one line.
+let p1Loose = (A == B);
+let p1Strict = (A === B);
+let p2Loose = (E == F);
+let p2Strict = (E === F);
+
+console.log(p1Loose) //true
+console.log(p1Strict) //false
+console.log(p2Loose)//true
+console.log(p2Strict)//false
+
+

@@ -1,0 +1,120 @@
+React
+Library and Framework
+Declarative and Imperative way
+ES6 --> Arrow function, destructuring and ${}.
+
+
+1. Is React a library or a Framework?
+Library(React)						Framework(Angular, Vue, etc.)
+It provide helpful functions to buid apps.		A complete structure that enforce rules on how to build apps.
+More flexible, you choose how to structure things.	Less flexible, follow strict rules.
+You decide how to use react in your project.		The framework controls how things work.
+Smaller and lightweight.				Bigger, includes eveerything you need.
+
+2. Declarative and Imperative way
+	//In imperative way we specify how it works each and every steps in detail.
+	let arr = [1,2,3,4]
+	let doubleNums = [];
+	for(let i=0; i<arr.length; i++){
+		doubleNums.push(arr[i]*2);
+	}
+	console.log(doubleNums);
+
+	//Declarative way: We only care about the output.
+	let arr = [1,2,3,4]
+	let doubleNums = arr.map(num => num*num);
+	console.log(doubleNums);
+
+3. ES6 --> Arrow function, destructuring and Template literales (${})
+	//Arrow Function
+	let add = (a, b) => a+b;
+	let greet = name => {console.log(name);}
+	//Destructuring
+	let fruits =["Banana", "Orange", "Apple"];
+	let[,,app] = fruits;
+	console.log(app); //Apple
+	let user = {name:"Tommy", age:"21"};
+	let {age:userAge} = user;
+	console.log(userAge);//21
+	//Template Literals
+	let user = {name:"Tommy", age:"21"};
+	console.log('Hello ${user.name}, your age is ${user.age}');
+
+4. React
+	Its a declarative way of writing.
+	It is SPA(Single Page Application).
+	React do CSR(Client Side Rendering).
+
+5. SSR vs CSR
+	SSR(Server Side Rendering)					CSR(Client Side Rendering)
+	On the server before sending to the browser.			In the browser using Javascript.
+	Faster (HTML is pre-rendered).					Slower (because JS must load first).
+	Better(Google bots see content instantly).			Worse(Google bots may not see content instantly).
+	Faster first page load but may reload when navigating.		Smooth and interactive after loading.
+
+6. Connecting to React
+	Google --> CDN link --> copy development link and paste in html file.
+		<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+	    	<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+	Then, create root:
+		<script type="">
+	        	let ele = React.createElement("p", null, "Hello, World!")//React.createElement(tag, properties, child)
+	        	let root = ReactDOM.createRoot(document.getElementById("root"));
+	        	root.render(ele)
+	    	</script>
+
+	Ex:
+		<!DOCTYPE html>
+		<html lang="en">
+		<head>
+		    <meta charset="UTF-8">
+		    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+		    <title>Declarative Hello World</title>
+		    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+		    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+		</head>
+		<body>
+		    <!-- View -->
+		    <div id="root">Hello From DOM</div>
+		    <script type="">
+		        // React.createElement(tag, css, child)
+		        let ele = React.createElement("p", null, "Hello, World!")
+		        let root = ReactDOM.createRoot(document.getElementById("root"));
+		        root.render(ele)
+		    </script>
+		</body>
+		</html>
+	
+		If we do 'Document.createElement()' instead of 'React.createElement()':  means directly manipulating the actual-DOM(browser-DOM).
+			so that we do React.createElement() because, in React we donot directly manipulate the acutal-DOM.
+
+		createRoot() --> It will initialize React and will link <div> and React together.
+
+	Note: If we see "Hello From DOM" mean Actual-DOM(Browser DOM) is running.
+		If we see "Hello, World" mean React(Virtual DOM) is running.
+
+7. React Restrictions
+	Multiple parent not allowed.
+	    <div id="root">Hello From DOM</div>
+	    <script type="">
+	        let ele = React.createElement("p", null, "Hello, World!")
+		let div = React.createElement("div", null, React.createElement("p", null, "I am a p tag"))
+	        let root = ReactDOM.createRoot(document.getElementById("root"));
+	        root.render(ele, div)//not allowed
+	    </script>
+
+8. Element With Properties
+	let h1 = React.createElement("h1", {
+            id:"heading",
+            style: {color:"red"},
+            children: "I am a heading from React, with style properties"
+        },)
+	        
+        let root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(h1)
+
+9. jsx
+	It looks like HTML code.
+	Ex: let element = <h1>Hello World</h1>;
+	"Bable" used to converting into the formate that React is comfortable.
+	

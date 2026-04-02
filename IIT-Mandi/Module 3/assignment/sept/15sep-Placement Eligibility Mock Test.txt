@@ -1,0 +1,176 @@
+1. What keyword is used to declare a block-scoped variable in javascript ES6?
+--> both let and const
+
+2. Which of the following are ways to declare functions in Javascript?
+--> function declaration
+	arrow function
+
+3. Which Python datatype is ordered, mutable, and allows duplicate elements?
+--> list
+
+4. Which of the following Javascript ES6+ features help with asynchronous programming?
+--> Promises
+	async/await
+
+5. In Python, what is the output of: bool([])?
+--> FALSE
+
+6. What will this JavaScript code output?
+var x = 1;
+function test() {
+    console.log(x);
+    var x = 2;
+}
+test();
+--> undefined
+
+7. What does this Python code output?
+def modify_list(lst):
+    lst.append(4)
+    lst = [5, 6]
+
+my_list = [1, 2, 3]
+modify_list(my_list)
+print(my_list)
+--> [1,2,3,4]
+
+8. What happens when you try to access a property of an undefined variable in JavaScript?
+--> Throws ReferenceError
+
+9. The output of len(range(2,10,3)) in Python is -----
+--> 3
+
+10. What is the output of this JavaScript code?
+for (var i = 0; i < 3; i++) {
+    setTimeout(() => console.log(i), 100);
+}
+
+--> 3 3 2003
+
+11. Which HavaScript feature allows you to extract values from arrays or objects into distinct variables?
+--> Destructuring
+
+12. What is the currect way to handle exceptions in Python?
+--> try-except-finally
+
+13. What will be the output?
+	try:
+	    result = 10 / 0
+	except ZeroDivisionError:
+	    print("Cannot divide by zero")
+	except Exception:
+	    print("Something went wrong")
+	finally:
+	    print("Done")
+-->Cannot divide by zero
+
+14. Which of the following statement about JavaScript closures are correct?
+--> Closures have access to outer function variables
+	Closures can modify outer function variables
+
+15. Which of the following are true about MRO(Method Resolution Order)?
+--> Uses C3 linearization algorithm
+	Can be viewed using __mro__ attribute
+	Prevent diamond problem in inheritance
+
+16. What is true about JavaScript event loop?
+--> Handles asynchronous callbacks
+	Processes microtasks before macrotasks
+	Uses call stack for synchronous operations
+
+17. What is the output?
+class Counter:
+    count = 0
+    def __init__(self):
+        Counter.count += 1
+        self.instance_count = Counter.count
+c1 = Counter()
+c2 = Counter()
+print(f"{c1.instance_count}, {c2.instance_count}, {Counter.count}")
+--> 1,2,2002
+
+18. What is the difference between __str__ and __repr__ methods in Python classes?
+--> __str__ for users, __repr__ for debugging
+
+19. Which method correctly implements async/await pattern in JavaScript for handling multiple concurrent promises?
+--> async Promise.all([p1, p2, p3])
+
+20. What will be the output of Python code?
+def decoratorFunc(func):
+    def wrapper():
+        print("Before")
+        func()
+        print("After")
+    return wrapper
+@decoratorFunc
+def sayHello():
+    print("Hello")
+sayHello()
+--> Before\nHello\nAfter
+
+21. What is the output?
+x = [1, 2, 3]
+y = [4, 5, 6]
+
+for i, j in zip(x, y):
+    if i + j > 6:
+        break
+    print(i * j)
+--> 4\n10
+
+22. What is the output of the JavaScript code?
+async function test() {
+    console.log(1);
+    await Promise.resolve();
+    console.log(2);
+}
+console.log(3);
+test();
+console.log(4);
+--> 3 1 4 2
+
+23. What is the output?
+class A:
+    x = 1
+a1 = A()
+a2 = A()
+a1.x = 2
+print(a2.x)
+--> 1
+
+24. What will this JavaScript code output?
+function outer() {
+    let x = 1;
+    return function inner() {
+        console.log(++x);
+    }
+}
+let fn1 = outer();
+let fn2 = outer();
+fn1(); 
+fn1(); 
+fn2();
+--> 2 3 2002
+
+25. In the following JavaScript code, this callback function will execute ---- times total.
+let count = 0;
+function callback() { count++; }
+[1,2,3,4,5].forEach(callback);
+setTimeout(callback, 0);
+Promise.resolve().then(callback);
+--> 7
+
+26. In JavaScript, what is the behavior of hoisting with 'let' and 'const' declarations?
+--> They are hoisted but remain uninitialized (TDZ)
+
+27. What will be the output of JavaScript code?
+const obj = {
+    name: "Alice",
+    greet: function() {
+        console.log("Hello " + this.name);
+    }
+};
+const greetFunc = obj.greet;
+obj.greet();
+greetFunc();
+--> Hello Alice\nHello undefined

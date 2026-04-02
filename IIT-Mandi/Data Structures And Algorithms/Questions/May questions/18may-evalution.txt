@@ -1,0 +1,182 @@
+1. Which asymptotic notation gives the tightest bound on a function's growth rate, meaning it bounds the function from both above and below?
+--> Θ-notation
+
+2. In Python, what is the best-case time complexity of bubble sort when the list is already sorted and you use the "early-exit" optimization?
+--> O(n)
+
+3. You want enqueue and dequeue to be O(1) worst-case in a linked-list queue. Which pointer must you maintain?
+--> Both head and tail pointers
+
+4. Which task is naturally solved with thd to-pointer technique?
+--> Checking if string is palindrome
+
+5. In a recursive function, the base case is primarily prevemts:
+--> Infinite recursion and stack overflow
+
+6. What is the extra space complexity of the standard merge sort implementation (not in-place) on alist of size n?
+--> O(n)
+
+7. A greedy algorithm is guaranteed to find an optimal solution when the problem exhibits:
+--> Optimal substructure **and** the greedy-choice property
+
+8. Which statement about Huffman coding is TRUE?
+--> It produces a prefix-free code with minimum average code length
+
+9. Using an adjacent list instead of adjacent matrix for a sparse graph saves memory because:
+--> Space becomes O(V+E) versus O(V^2)
+
+10. Which traversal always visits vertices in the minimum number of edges from a source in an unweighted graph?
+--> Breadth-First Search(BFS)
+
+11. An AVL tree remains balanced by ensuring the height difference between any node's left and right subtree is at most:
+--> 1
+
+12. What does the following sliding-window code compute?
+def max_sum_subarray(nums, k):
+    best = cur = sum(nums[:k])
+    for i in range(k, len(nums)):
+        cur += nums[i] - nums[i - k]
+        best = max(best, cur)
+    return best
+--> Maximum sum of any subarray of length k
+
+13. You are given an array A of N integers along with a target integer k.
+Your task is to find out the number of pairs of integers present in the array, whose sum is equal to the target k.
+n = 5, k = 9
+arr = [3, 0, 6, 2, 7]
+def get_pairs(n, arr, ans, res, curr, target_sum, idx):
+    if curr > target_sum or len(ans) > 2:
+        return
+    
+    if curr == target_sum and len(ans) == 2:
+        res.append(ans[:])
+        return
+    
+    for i in range(idx, n):
+        ans.append(arr[i])
+        get_pairs(n, arr, ans, res, curr + arr[i], target_sum, i + 1)
+        ans.pop()
+
+
+def count_pairs_with_sum(arr, target_sum):
+    n = len(arr)
+    res = []
+    ans = []
+    
+    get_pairs(n, arr, ans, res, 0, target_sum, 0)
+    
+    count = len(res)
+    print(count)
+
+
+# Example
+arr = [3, 0, 6, 2, 7]
+k = 9
+count_pairs_with_sum(arr, k) #2
+
+
+14. Flower Management
+You have a long flowerbed in which some of the plots are planted, and some are not. However, flowers cannot be planted in adjacent plots.
+Given an integer array flowerbed containing 0's and 1's, where 0 means empty and 1 means not empty and an integer n.
+Find out if n new flowers can be planted in the flowerbed without violating the no-adjacent-flowers rule.
+n=1, arr = [1, 0, 0, 0, 1], output=Yes 
+
+count = 0
+  i = 0
+  while i<n:
+    if plots[i] == 0:
+      left = (i == 0 or plots[i-1] == 0)
+      right = (i == n-1 or plots[i+1] == 0)
+      if left and right:
+        count += 1
+        i += 2
+      else:
+        i += 1
+    else:
+      i += 1
+      
+  #print(count)
+  if count >= flowers:
+    print("Yes")
+  else:
+    print("No")
+
+
+15. Fibonacci-Res=cursion
+In mathematics, the fibonacci numbers, commonly denoted F(n) form a sequence, called he Fibonacci sequence, such that each number is the sum of the two preceding ones, statring from 0 and 1.
+That is F(0) = 0, F(1) = 1 and F(n) = F(n-1) +F(n-2), for n>1.
+Your task is to write a program that calcultes n-th fibonacci numbers when you are provided with n.
+n=4, output=3
+def fib(n):
+  if n == 1 or n == 2:
+    return 1
+  return fib(n-1) + fib(n-2)
+print(fib(n))
+
+
+16. Smaller neighbor element
+Given an array, find the nearest smaller element G[i] for every element A[i] in the array such that the element has an index smaller than i.
+arr = [39, 27, 11, 4, 24, 32, 32, 1], output= [-1, -1, -1, -1, 4, 24, 24, -1]
+def nearest_smaller_left(arr):
+    stack = []
+    res = []
+
+    for num in arr:
+        while stack and stack[-1] >= num:
+            stack.pop()
+
+        if not stack:
+            res.append(-1)
+        else:
+            res.append(stack[-1])
+
+        stack.append(num)
+
+    return res
+
+
+arr = [39, 27, 11, 4, 24, 32, 32, 1]
+print(nearest_smaller_left(arr))#[-1, -1, -1, -1, 4, 24, 24, -1]
+
+
+17. Can be sorted
+Given an array of distinct n integers. Check whether reversing one sub-array make the array sorted or not.
+If the array is already sorted or by reversing a subarray once make it sorted, print "YES" else print "NO".
+arr = [-1, 0, 1, 2, 3, 10, 9, 7, 6, 4], output = YES
+def get_rev(arr, x, y):
+    while x < y:
+        arr[x], arr[y] = arr[y], arr[x]
+        x += 1
+        y -= 1
+
+
+def is_sorted(arr, n):
+    x = -1
+    y = -1
+
+    for i in range(n - 1):
+        if arr[i] > arr[i + 1]:
+            if x == -1:
+                x = i
+            y = i + 1
+
+    if x != -1:
+        get_rev(arr, x, y)
+
+    for i in range(n - 1):
+        if arr[i] > arr[i + 1]:
+            return False
+
+    return True
+
+
+# Example
+arr = [1, 2, 6, 5, 4, 7, 8]
+n = len(arr)
+
+flag = is_sorted(arr, n)
+
+if flag:
+    print("YES")
+else:
+    print("NO")

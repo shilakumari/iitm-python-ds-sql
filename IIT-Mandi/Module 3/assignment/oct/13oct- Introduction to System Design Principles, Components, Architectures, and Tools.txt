@@ -1,0 +1,44 @@
+1. System Design primarily focus om:
+--> Planning and defining how commponents work together
+
+2. Which is defines what the system should do?
+--> Functional requirements
+
+3. The main focus on non-functional requirements:
+--> How well the system performs
+
+4. Which of the following best describes Logical Design?
+--> Abstract representation of system flow and entities
+
+5. In which design phase are architecture diagrams and module interactions defined?
+--> High-level design
+
+6. In client-server architecture, what happens when many clients send requests simultaneously?
+--> The server may become overloaded
+
+7. In client-server architecture, what happens when many clients send requests simultaneously?
+--> The server may become overloaded
+
+8. Which architecture divides a system into small, independent services communicating through APIs?
+--> Microservices architecture
+
+9. Key advantages of event-driven architecture?
+--> Sutable for real-time application
+
+10. Which of the following is NOT a functional component of a system?
+--> Servers
+
+11. Caching is primarily used to:
+--> Speed up data retrieval
+
+12. Which design principle focuses on minimum dependency between components?
+--> Loose coupling
+
+13. The DRY(Don't Repeat Yourself) principle helps in:
+--> Avoiding duplication in code
+
+14. Which tool is best suited for drawing flowcharts and system architecture diagrams?
+--> Draw.io/Diagrams.net
+
+15. In a food delivery system using microservices, which of the following ensures even traffic distribution?
+--> Load balancing 

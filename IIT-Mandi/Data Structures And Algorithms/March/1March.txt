@@ -1,0 +1,176 @@
+1. Searching
+	Finding specific data from a large collection.
+	Efficiency: Reducing time and resources for data processing.
+	Foundation for algorithms:
+		Building block for sorting, graph traversal and machine learing.
+	Scientific research:
+		Used to analyze data and finding parttern in research.
+	Real world:
+		Used in search engines, e-commerce, social media, and more.
+
+2. Input
+	Input is a collection of data items(for simplicity, we assume integers).
+	Ex:
+	An array A[n] and searching element is x.
+	Output:
+		i, such that A[i]=x
+		-1, if A[i]!=x
+	Using Linear search take O(n) time complexity.
+
+3. Linear Search
+	"A" is an array of "n" elements and "x" is searched element.
+	Pseudocode:
+	LS(A,n,x){
+		for(i=0 to n){
+			if(A[i]==x){
+				return i
+			}
+		}
+		return -1
+	}
+
+	Case Analysis
+	Best Case: Represents minimum time taken by an algorithm to produce output.
+		A=[4,9,3,1,0,5,2,7,6,8]
+		x=4
+		Number of comparisons are 1.
+		Each comparison take constant time, let say c.
+		Thus total time = O(1)
+	Worst case: Represents maximum time taken by an algorithm to produce output.
+		A=[4,9,3,1,0,5,2,7,6,8]
+		x=8
+		Number of comparisons are n.
+		Each comparison take constant time, let say c.
+		Thus total time n.c = O(n)
+	Average case: Represents time taken by an algorithm on an average to produce output.
+		A=[4,9,3,1,0,5,2,7,6,8]
+		x=3
+		1 comparison if x=4
+		2 comparison if x=9
+		3 comparison if x=3
+		4 comparison if x=1
+		n comparison if x=8
+		Total = 1+2+3+4+...+n = n(n+1)/2
+		Average comparison = (n(n+1)/2)/n = (n+1)/2 = O(n)
+
+4. Recurrence Relation
+	In the previous average case analysis we assumed that 
+		each element will be searched with equal probability.
+	Linear Search:
+	LS(A,n,x){
+		for(i=0 to n){
+			if(A[i]==x){
+				return i
+			}
+		}
+		return -1
+	}
+	 
+	T(n): Time taken to search an element in n-elements.
+	Time to compare one element:	
+		T(n)=T(n-1)+c and 
+		T(1)=1 termination condition if only one element left to compare.
+
+5. Solving Recurrence Relation by Tree Method
+	T(n)	-> c
+	|
+	T(n-1)	-> c
+	|
+	T(n-2)	-> c
+	|
+	T(2)	-> c
+	|
+	T(1)	-> c
+	Height of the tree = n
+	Each level takes constant time = c
+	Total = nc = O(n)
+
+6. Space Complexity
+	Amount of extra space that an algorithm is using.
+	Linear Search Ex:
+	LS(A,n,x){
+		for(i=0 to n){
+			if(A[i]==x){
+				return i
+			}
+		}
+		return -1
+	}
+	We are using one extra variable that is "i" and each variable takes constant space.
+	Thus, Space Complexity = O(1) 
+
+*****QUESTION*****
+Can we do better than "Linear Search"?
+Ans: Yes, Using Binary Search Algorithm(Applied on sorted data).
+
+7. Binary Search
+	Pseudocode:
+	BS(A,p,q,x){
+		mid = (p+q)/2
+		if(A[mid]==x){
+			return mid
+		}
+		if(A[mid]>x){
+			return BS(A,p,mid-1,x)
+		}
+		if(A[mid]<x){
+			return BS(A,mid+1,q,x)
+		}
+	}
+
+	Case Analysis:
+	Best case: Minimum time taken by an algorithm. 		
+		Ex: A=[11,13,16,18,19,21,29,89,90,99], x=19
+			first_index = 0, last_index = 9, mid = (first_index+last_index)/2 = 4
+			A[4] = 19
+			output = 4
+		Number of comparison = 1
+		Each comparison take constant time = c
+		Time complexity 1.c = O(1) 
+		
+	Worst case: Maximum time taken by an algorithm.
+		Ex: A=[11,13,16,18,19,21,29,89,90,99], x=18
+		Number of comparison = 4
+		
+		Maximum number of comparison "Tree Method":
+			T(n)	-> c
+			|
+			T(n/2)	-> c
+			|
+			T(n/4)	-> c
+			|
+			.
+			.
+			T(2)	-> c
+			|
+			T(1)	-> c
+		#comparison is same as finding the number of terms in GP.
+		n,(n/2),(n/4),...1
+		let N denoted the number of elements in the given series.
+		Noticed it's a GP series and common ratio 1/2.
+			GP formulae, 1 = n.(1/(2^(N-1)))
+ 					where n=nth term, N=number of terms
+					n = 2^(N-1)
+			taking log on both side,
+					N-1 = logn
+					N = 1+ logn
+			T.C = O(logn)
+
+	Average Case:
+		After analyzing the pseudo code,
+		T(n) = T((n-1)/2) + c
+		T.C = O(logn)
+
+
+	Space Complexity:
+		O(logn) because of stack size.
+
+*****Question*****
+We are given an unsorted data and we need to search an element in it.
+Approach1: Apply the lineara search
+Approach2: sort the data and apply binary search.
+Ans: Approach 1
+ 
+
+
+

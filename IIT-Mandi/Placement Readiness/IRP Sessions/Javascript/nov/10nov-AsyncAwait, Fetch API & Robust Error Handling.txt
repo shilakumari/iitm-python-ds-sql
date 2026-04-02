@@ -1,0 +1,262 @@
+1. JavaScript and Asynchronous Programming
+	JavaScript is a single-threaded language, meaning it can only do one task at a time.
+	When a slow task such as reading a file takes time (e.g., 5 seconds), JavaScript’s execution would be blocked if done synchronously. 
+	To handle such scenarios better, JavaScript uses asynchronous programming.
+
+	Asynchronous programming means starting a slow task and scheduling it to complete later, while JavaScript continues performing other tasks. 
+	Once the slow task completes, JavaScript comes back to it.
+
+	Example:
+		console.log('Start');
+		setTimeout(() => {
+		    console.log('Task done');
+		}, 1000);
+		console.log('End');
+		//Output:
+		Start
+		End
+		Task done
+	This shows that even though the setTimeout was for 1 second, JavaScript did not block and printed 'End' immediately.
+
+
+2. Callback and Callback Hell
+	Initially, asynchronous code was handled using callbacks — functions passed as arguments that get called once the async task completes.
+	However, nested callbacks for multiple asynchronous operations led to "callback hell", causing code to become complex and hard to read.
+	Example of callback hell:
+		readFile('file1.txt', function(err, data1) {
+		    if(err) throw err;
+		    readFile('file2.txt', function(err, data2) {
+		        if(err) throw err;
+		        // more nested callbacks
+		    });
+		});
+	This nesting makes code difficult to maintain.
+
+
+3. Promises in JavaScript
+	To resolve the callback hell issue, Promises were introduced.
+	A Promise is an object representing the eventual completion or failure of an asynchronous operation.
+	It acts as a placeholder for a value that will be available in the future.
+
+	Promise States:
+		Pending: Initial state, not fulfilled or rejected yet.
+		Fulfilled: The operation completed successfully.
+		Rejected: The operation failed.
+
+	Promise Handling Methods:
+		.then() — for handling fulfilled state.
+		.catch() — for handling rejected state.
+		.finally() — for cleanup regardless of outcome.
+	
+	Example:
+		function getNumber() {
+		  return new Promise((resolve, reject) => {
+		    setTimeout(() => resolve(5), 10000);
+		  });
+		}
+
+		getNumber()
+		  .then(num => {
+		    console.log('Number is', num);
+		    return num * 2;
+		  })
+		  .then(result => console.log('After doubling:', result))
+		  .catch(err => console.error(err));
+	This example returns a promise that resolves after 10 seconds with value 5, then doubles it.
+
+
+4. Promise Chaining and Limitations
+	Promises allow chaining with .then(), but excessive chaining can still make code less clean and harder to read.
+	Example:
+		getNumber()
+		  .then(num => num + 1)
+		  .then(num => num + 2)
+		  .then(num => console.log(num)); // Output: 8
+	Even though Promises solve callback hell, the chain of .then() calls can get messy.
+
+
+5. Async/Await Syntax
+	Async/Await is syntactic sugar over Promises that makes asynchronous code look and behave like synchronous code, improving readability.
+	An async function returns a Promise implicitly.
+	The await keyword makes JavaScript wait for the Promise to resolve and returns the resolved value.
+	Example:
+		function getNumber() {
+		  return new Promise(resolve => {
+		    setTimeout(() => resolve(5), 10000);
+		  });
+		}
+
+		async function showResult() {
+		  try {
+		    const num = await getNumber();
+		    console.log('Number:', num);
+		    const result = num * 2;
+		    console.log('Result:', result);
+		  } catch (error) {
+		    console.error('Error:', error);
+		  }
+		}
+
+		showResult();
+	This waits for getNumber() to resolve before moving forward, resulting in cleaner code.
+
+
+6. Async Functions Always Return Promises
+	Any function declared with async will always return a Promise.
+	Even if you return a normal value, it’s automatically wrapped in a Promise resolved with that value.
+	Example:
+		async function f() {
+		  return 10;
+		}
+		console.log(f()); // Promise {<resolved>: 10}
+		f().then(value => console.log(value)); // 10
+
+		If you remove async, the function doesn't return a Promise:
+
+		function f() {
+		  return 10;
+		}
+		console.log(f()); // 10
+	Thus, async makes sure the return value is always a Promise.
+
+
+7. Fetch API
+	The Fetch API is a built-in JavaScript function to make network requests.
+	It returns a Promise that resolves to a Response object.
+
+	You can call different methods on the Response object to get the data:
+		.json() — Parses response body as JSON.
+		.text() — Returns response as plain text.
+		.ok — Returns true if status is between 200 and 299.
+	Important: Fetch does not reject on HTTP errors (like 404 or 500); it only rejects on network failures.
+
+	Example:
+		async function getUser() {
+	  	try {
+	  	  const response = await fetch('https://jsonplaceholder.typicode.com/users/2');
+	  	  if(!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+	  	  const user = await response.json();
+	  	  console.log('User Name:', user.name);
+	  	} catch(error) {
+	  	  console.error('Fetch error:', error.message);
+		  }
+		}
+		getUser();
+	This fetches dummy user data, handles HTTP status, and parses JSON.
+
+
+8. Manual Error Handling with Fetch
+	Since fetch doesn’t reject on HTTP errors, manual error handling is required by checking the response's status or .ok property.
+	Example:
+		async function getUser() {
+		  try {
+		    const response = await fetch('https://jsonplaceholder.typicode.com/users/9999'); // likely non-existent
+		    if (!response.ok) {
+		      throw new Error(`HTTP error! status: ${response.status}`);
+		    }
+		    const data = await response.json();
+		    console.log(data);
+		  } catch (e) {
+		    console.error('Error:', e.message);
+		  }
+		}
+		getUser();
+	This will catch the 404 error and display a meaningful message.
+
+
+9. AbortController to Cancel Fetch Requests
+	API requests can sometimes take too long, causing long waits.
+	The AbortController allows us to abort fetch requests after a specified timeout.
+
+	Create an AbortController.
+	Pass its signal to fetch.
+	Use setTimeout to call abort() after a specified timeout.
+	Handle aborted errors specifically.
+	Example:
+		async function fetchWithTimeout(url, timeout = 3000) {
+		  const controller = new AbortController();
+		  const timer = setTimeout(() => controller.abort(), timeout);
+		  try {
+		    const response = await fetch(url, { signal: controller.signal });
+		    clearTimeout(timer);
+		    return await response.json();
+		  } catch (error) {
+		    if (error.name === 'AbortError') {
+		      console.error('Request timed out');
+		    } else {
+		      console.error('Fetch error:', error.message);
+		    }
+		  }
+		}
+	fetchWithTimeout('https://jsonplaceholder.typicode.com/users/2', 1000);
+	This cancels the request if it takes longer than one second.
+
+
+10. Promise.all for Parallel Execution
+	If you have multiple independent asynchronous tasks (e.g., multiple fetch requests), you can run them in parallel using Promise.all.
+	Promise.all takes an array of Promises and returns a new Promise which resolves when all have resolved.
+	If any Promise rejects, the returned Promise rejects immediately.
+	Example:
+	async function getBoth() {
+	  try {
+	    const [user, posts] = await Promise.all([
+	      fetch('https://jsonplaceholder.typicode.com/users/2').then(res => res.json()),
+	      fetch('https://jsonplaceholder.typicode.com/posts?userId=2').then(res => res.json())
+	    ]);
+	    console.log('User:', user.name);
+	    console.log('First post title:', posts[0].title);
+	  } catch (err) {
+	    console.error('Error:', err);
+	  }
+	}
+	getBoth();
+	This runs both requests simultaneously, reducing total wait time.
+
+
+11. Differences Between Serial and Parallel Async Execution
+	When iterating over multiple asynchronous tasks:
+
+	Serial execution: Using await inside a for loop causes each async call to wait for the previous to finish.
+	Parallel execution: Using .map() combined with Promise.all allows all async operations to run together.
+
+	Serial example (slower):
+		async function fetchUsersSerial(ids) {
+		  for (const id of ids) {
+		    const user = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`).then(res => res.json());
+		    console.log(user.name);
+		  }
+		}
+		fetchUsersSerial([1, 2, 3]);
+
+	Parallel example (faster):
+		async function fetchUsersParallel(ids) {
+		  const promises = ids.map(id => fetch(`https://jsonplaceholder.typicode.com/users/${id}`).then(res => res.json()));
+		  const users = await Promise.all(promises);
+		  users.forEach(user => console.log(user.name));
+		}
+		fetchUsersParallel([1, 2, 3]);
+	Parallel execution is preferred for independent tasks to speed up total execution time.
+
+
+12. Order of Output in Async Function with Await
+	Understanding the execution order in async functions:
+	Code before await executes immediately.
+	When await is encountered, the async function pauses, and the rest of the function executes after the awaited Promise resolves.
+	Example:
+		async function example() {
+		  console.log('A');
+		  await new Promise(resolve => setTimeout(resolve, 1000));
+		  console.log('B');
+		}
+		console.log('C');
+		example();
+			//Output:
+			C
+			A
+			B
+
+	Explanation:
+		'C' prints immediately.
+		'A' prints when function starts.
+		Function pauses at await.
+		After 1 sec, 'B' prints.

@@ -1,0 +1,271 @@
+1. Single Page Application (SPA)
+	A website that dynamically updates content without refreshing the page.
+
+2. Why is React considered declarative?
+	It describes what the UI should look like, and React handles the updates.
+
+3. What is the issue with following code?
+	<!DOCTYPE html>
+	<html lang="en">
+	<head>
+	    <meta charset="UTF-8">
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	    <title>Declarative Hello World</title>
+	    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+	    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+	</head>
+	<body>
+	    <!-- View -->
+	    <div id="root"></div>
+
+	    <script>
+	        const element = React.createElement("h1", null, "Hello, World!")
+	        ReactDOM.render(element, document.getElementById("root"));
+	    </script>
+	</body>
+	</html>
+	----> ReactDOM.render is not valid in React 18, Use ReactDOM.createRoot() instead.
+
+4. What is the following code output?
+	const element = React.createElement("h1", {className:"title"}, "Hello, React!");
+	console.log(element);
+	----> {type:"h1", props:{className:"title", children:"Hello, React!"}}
+
+5. Identify the issue with this React code:
+	const button = React.createElement("button", {onclick:()=>alert("Button Clicked!")}, "Clicked Me");
+	ReactDOM.createRoot(document.getElementById("root")).render(button);
+	----> The onclick attribute should be onClick in React.
+
+6. Why do we need Bable in React projects?
+	----> To convert JSX code into JavaScript code that browsers understand.
+
+7. Which of the following best describes JSX?
+	----> A syntax extension for writing HTML-like code in JavaScript.
+
+8. Identify the issue in the following code:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic List</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+	<script type="text/bable">
+        const element = <h1>Welcome to React with JSX!</h1>;
+        ReactDOM.createRoot(document.getElementById("root")).render(element);
+    </script>
+</body>
+</html>
+	----> Bable is not imported, causing JSX to fail.
+
+9. What will the following code output?
+const element = React.createElement("div", null,
+	React.createElement("h1", null, "React!"),
+	React.createElement("p", null, "Using createElement instead of JSX.")
+	);
+	console.log(element);
+	----> {type:"div", props:{children:[...]}}
+
+10. What is wrong with this JSX code?
+const element = (
+	<div>
+		<h1>Hello, JSX!</h1>
+		<p>Let's learn React.</p>
+	</div>;
+);
+ReactDom.createRoot(document.getElementById("root")).render(element);
+	----> The ; after closing </div> is unnecessary.
+
+11. Which statement true about React component?
+	----> Components are reusable and independent building blocks in React.
+
+12. What does the following code represent?
+function Welcome(){
+	return <h1>Welcome to React!</h1>;
+}
+ReactDOM.createRoot(document.getElementById('root').render(<Welcome/>);
+	----> A functional React component rendering.
+
+13. What will be the output of following code?
+function Greet(){
+	return <h1>Hello, React Learner!</h1>;
+}
+ReactDOM.createRoot(document.getElementById('root').render(<Greet/>);
+	---->Hello, React Learner! will be displayed on the screen.
+
+14. What is the issue in the following code?
+function ProductCard({name, price}){
+	return <p>{name} = ${price}</p>;
+}
+ReactDOM.createRoot(document.getElementById('root').render(
+<ProductCard productName ="Laptop" price="999" />
+);
+	---->The productName prop does not match the prop name in the component.
+
+15. Identify the correct way to call a functional component using arrow functions:
+const Greet = () => <h1>Hello from Arrow Function!</h1>;
+ReactDOM.createRoot(document.getElementById('root').render(---);
+	----> <Greet/>
+
+16. What are props in React?
+	----> Data passed to components using attributes.
+
+17. How does React use props to manage data flow?
+	---->Props pass data from parent components to child components.
+
+18. What are the issue in the following code?
+function Greeting(props){
+	return <h1>Hello, {props.userName}!</h1>; 
+}
+ReactDOM.createRoot(document.getElementById('root').render(
+<Greeting username="Alice"/>
+);
+	---->Incorrect prop name used inside the component.
+
+19. Which of the following is a correct way to pass multiple props to a component?
+function UserDetails(props){
+	return (
+		<div>
+			<h1>{props.name}</h1>
+			<p>Age: {props.age}</p>
+			<p>City: {props.city}</p>
+		</div>
+	);
+}
+	----> <UserDetails name="John" age={30} city="New York"/>
+
+20. What is the error in the following code?
+function Button({label, onClick}){
+	return <button onClick={onClick}>{label}</button>;
+}
+ReactDOM.createRoot(document.getElementById('root').render(
+<Button label="Click Me!"/>
+);
+	----> onClick funcion is missing.
+
+21. Why can't we use normal variable in React to manage UI state?
+	----> Variable don't persists across rerenders.
+
+22. Which of the following best describes rerendering?
+	---->React updates only the changed components in the virtual DOM.
+
+23. What will be the output of the following code?
+let count=0;
+function increaseCount(){
+	count++;
+	console.log(count);
+}
+ReactDOM.createRoot(document.getElementById('root').render(
+<button onClick={increaseCount}>Click Me</button>
+);
+	----> Console will log the count, but the UI won't change.
+
+24. What is the currect way to initializestate using the useState hook?
+	---->const [value, setValue] = useState(initialValue);
+
+25. Which of the following correctly updates a state variable using useState?
+const [count, setCount] = useState(0);
+	----> setCount(count + 1);
+
+26. Why does react use the virtual DOM instead of directly manipulating the real DOM?
+	---->The virtual DOM is slow and inefficient when rendering changes.
+
+27. Which of the following is true about state management using useState?
+	---->A allow React to track and update component data.
+
+28. What will be the output of the following code when the button is clicked?
+let count=0;
+function App(){
+	function handleClick(){
+		count++;
+		console.log(count);
+	}
+	return <button onClick={handleClick}>Click Me: {count}</button>
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+	---->count will update but not reflect on the UI.
+
+29. Identify the issue in the code below:
+function App(){
+	const [name, setName] = useState("John");
+	function updateName(){
+		name = "Alex";
+		console.log(name);
+	}
+	return <button onClick={updateName}>Change Name: {name}</button>
+}
+	---->An error will occur TypeError:"name" is read-only.
+
+30. What will be the value of count after clicking the button once?
+function Counter(){
+	const [count, setCount] = useState(0);
+	function handleClick(){
+		setCount(count+1);
+		setCount(count+1);
+		setCount(count+1);
+	}
+	return <button onClick={handleClick}>count: {count}</button>
+}
+	---->Count: 1
+
+31. which of the following is a key difference between controlled and uncontrolled components in React?
+	---->A controlled components relyon state t manage input values, while uncontrolled components access values directly.
+
+32. Why is rendering in React more efficient than a traditional page refresh?
+	---->React only updates the components that have changed using the virtual DOM.
+
+33. What is the issue with the following components using useState?
+function App(){
+	const [name, setName] = useState("");
+	const handleSubmit = (e)=>{
+		e.preventDefault();
+		alert(`Hello, ${name}!`);
+	};
+	return (
+		<form onSubmit={handleSubmit}>
+			<label>
+				Name:
+				<input type="text" onChange={(e)=>setNmae(e.target.value)} />
+			</label>
+			<button type="submit">Submit</button>
+		</form>
+	);
+}
+	---->The input is not controlled because it lack a value prop.
+
+34. What will happen if you run this controlled form and submit it without entering any value?
+function ControlledFor(){
+	const [name, setName] = useState("");
+	const handleSubmit =(e) => {
+		e.preventDefault();
+		alert(`Hello, ${name}`);
+	}
+	return (
+		<form onSubmit={handleSubmit}>
+			<label>
+				Name:
+				<input type="text" value={name} onChange={(e)=>setNmae(e.target.value)} />
+			</label>
+			<button type="submit">Submit</button>
+		</form>
+	);
+}
+	---->It will display Hello, ! without any name.
+
+35. What is the output when clicking the button multiple times in the following code?
+function Counter(){
+	const [count, setCount] = useState(0);
+	const handleClick = () => {
+		setCount(count+2);
+		setCount(count+2);
+	};
+	return (
+		<button onClick={handleClick}>Count: {count}</button>
+	);
+}
+	---->Count: 2
+

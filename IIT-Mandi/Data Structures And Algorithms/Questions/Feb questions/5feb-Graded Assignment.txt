@@ -1,0 +1,80 @@
+1. Predict the output of the followinh python code:
+stack=[]
+stack.append(5)
+stack.append(10)
+stack.append(15)
+print(stack.pop(), stack.pop())
+o/p: 15 10
+
+2. Output of the following python code:
+def func(stack):
+	stack.append(20)
+	stack.pop()
+	return len(stack)
+s = [5, 10, 15]
+print(func(s))
+o/p: 3
+
+3. Which operation takes O(1) time in both a stack and a queue?
+o/p: Both Insertionand Deletion
+
+4. What is the time complexity of inserting an element in a stack?
+o/p: O(1)
+
+5. Fibonacci-recursion
+n = 4
+	def fib(n):
+	    if n == 0:
+	        return 0
+	    if n == 1 or n == 2:
+	        return 1
+	    return fib(n - 1) + fib(n - 2)
+	print(fib(n))#3
+
+6. Number of ways problems
+Sandhya is running up a staircase with N steps and can hop(jump) either 1 step, 2 step, 3 step at a time.
+You have to count, how many distinct possible ways Sandhya can run up to the stairs.
+n = 4
+#o/p: 7
+Explaination: 
+	1 1 1 1
+	1 1 2
+	2 1 1
+	1 3
+	3 1
+	2 2
+	def possible_ways(n):
+	    if n < 0:
+	        return 0
+	    if n == 0:
+	        return 1
+	    return possible_ways(n - 1) + possible_ways(n - 2) + possible_ways(n - 3)
+	print(possible_ways(n))#7
+ 
+7. Flower Management
+You have a long flowerbed in which some of the plots are planted, and some are not.
+However, flowers cannot not be planted in adjacent plots.
+Given an integer array contains 0's and 1's, where 0 means empty and 1 means not empty.
+Given integer k, find out if k new flowers can be planted in the flowerbed without violating the no-adjacent-flowers rule.
+n = 5
+k = 1
+arr = [1, 0, 0, 0, 1]
+	def get_planted_flower_count(arr, n):
+	    i = 0
+	    count = 0
+	    while i<n:
+	        if arr[i] == 0:
+	            left = ( i == 0 or arr[i - 1] == 0)
+	            right = ( i == n - 1 or arr[i + 1] == 0)
+	            if left and right:
+	                count += 1
+	                i += 2
+	            else:
+	                i += 1
+	        else:
+	            i += 1
+	    return count
+	
+	c = get_planted_flower_count(arr, n)
+	if  c >= k:print("Yes")
+	else:print("No")

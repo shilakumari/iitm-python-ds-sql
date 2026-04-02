@@ -1,0 +1,83 @@
+1. To generate a list of all employees and their managers, including the top level employees who do not have a manager, which query is most suitable?
+--> SELECT E.EmpName, M.EmpName FROM Employees E LEFT JOIN
+	EMployees M ON E.ManagerID = M.EmpID;
+
+2. You need to find the all departments that have no emplyees assigned to them. Which of the following the most effective approach?
+--> 
+	SELECT D.DetName FROM Departments D LEFT JOIN
+	Employees E ON D.DeptID = E.EmpID WHERE E.EmpID IS NULL;
+
+	SELECT D.DeptName FROm Departments D
+	WHERE D.DeptID NOT IN(SELECT E.DeptID FROM Employees E WHERE E.DeptId IS NOT NULL);
+
+3. What is the result of joining a table to itself using different aliases?
+--> A self join, used for querying hierarchical data.
+
+4. You have two tables, FullTimeEmpoyees and Contractors.
+To get a single list of all unique people who work for the company, regardless of their employment type, which operator should you use?
+--> UNION
+
+5. Which set operator is functionally equivalent to a LEFT JOIN where the WHERE clause filters for NULL on the right table's key?
+--> EXCEPT (or MINUS)
+
+6. What is a key difference between UNION and UNIONALL?
+--> UNIONALL is faster because it does not remove duplicate rows.
+
+7. In which order are the following SQL clauses evaluated?
+--> FROM, WHERE, GROUP BY, HAVING, SELECT
+
+8. To find all individuals who are listed as both a FullTimeEmployee and a Contractor, ehich operator is most direct?
+--> INTERSECT
+
+9. You wnat to find the departments where the average salary is above $65,000. Which query is correct?
+--> SELECT DeptName FROM Departments JOIN Employees ON ... GROUP BY DeptName HAVING AVG(Salary)>65000;
+
+10. What is the purpose of the HAVING clause?
+--> To filter groups based on the result of an aggregate function.
+
+11. What is the primary advantages of a window function over a standard aggregate function?
+--> They can perform calculations across a set of rows without collapsing them into a single output row.
+
+12. In the window function RANK() OVER (PARTITION BY DeptID ORDER BY Salary DESC), What does the PARTITION BY DeptID do?
+--> It restarts the ranking calculation for each new department.
+
+13. If two employees have the same salary, whta is a key difference between RANK() and DENSE RANK()?
+--> RANK() will assign them the same rank and skip the next rank(s); DENSERANK() will not skip the any ranks.
+
+14. Which function would you use to find the salary of the employee in the row immediately preceding the current row, within the same department?
+--> LAG(salary, 1)
+
+15. The query SELECT DeptID, COUNT(EMPID) FROM Employees GROUP BY DeptID; will return:
+--> The number of employees in each department
+
+16. What is common table expression(CTE)?
+--> A temporary, named result set, defined using the WITH clause, to simplify complex queries.
+
+17. To find all employees who earn more than the company's average salary, which is the most common approach?
+--> Using a scalar subquery in the where clause.
+
+18. Which feature is unique to CTEs compared to standard subqueries?
+--> They can be referenced multiple times within the same query.
+	They can be used to write recursive queries.
+	They improve query readability by breaking down logic.
+
+19. Which statement is true about the DELETE statement?
+--> DELETE FROM EMployees; removes all rows from the table but the table itself remains.
+
+20. The CASE statement in a SELECT clause is used for what purpose?
+--> To perform conditional (if-then-else) logic to return a value.
+
+21. What is a correlated subquery?
+--> A subquery that uses values from the outer query, causing it to be re-evaluated for each row of the outer query.
+
+22. You want to find all employees who work in a department located in 'New York'. Which query using a subquery is structured correctly?
+--> SELECT EmpName FROM Employees WHERE DEPTID IN(SELECT DeptID FROM Departments WHERE Location='New York');
+
+23. A subquery placed in the FROM clause of a SELECT statement is also known as:
+--> A derived table or inline view.
+
+24. Which of the following is a key rule for using set operators like UNION or INTERSECT?
+--> The queries must select the same number of columns with compatible datatypes.
+
+25. A TRUNCATE TABLE statement is different from DELETE FROM table because:
+--> TRUNCATE is a DDL operation, cannot be easily rolled back, and resets identity columns.

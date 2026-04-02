@@ -1,0 +1,180 @@
+functions in JS
+Parameters, Rest, Spread, arguments
+Hoisting for functions
+this binding with functions
+
+1. Function
+	reusability(functions help us use same piece of code multiple time)
+
+2. JS Function
+	are first-class-citizen: 
+		A function can stored in a variable, passes as an argument or can be returned from other function.
+
+
+3. named function - hoisted(name + body)
+console.log(add(2,3))//5
+function add(a,b){
+	return a+b
+}
+console.log(add(2,3))//5
+
+
+4. function expression - not fully hoisted. We cannot call function before defining it.
+console.log(multiply(3,4));//error
+var multiply = function(a,b){
+	return a*b;
+};
+
+
+5. Arrow function: short compare
+console.log(square(5)); //error
+const square = (n) => n*n;
+console.log(square(5)); //25
+
+
+6. console.log(typeof a); //undefined
+var a = function(){} //a=undefined
+
+
+7. const obj = {
+	count:0,
+	inc: ()=>this.count++
+}
+obj.inc()
+console.log(obj.count)//0
+reason:
+	arrow function do not bind to their own this, this is not refering to the object
+
+const obj = {
+	count:0,
+	inc (){this.count++}
+}
+obj.inc()
+console.log(obj.count)//1
+
+
+8. Default parameter
+	function greet(name='Guest'){
+		console.log('Hello', name)
+	}
+	greet()//Hello Guest
+	greet('Joy')//Hello Joy
+
+
+9. function sum(a=1, b=a+1){
+	console.log(a+b)
+}
+sum()//3
+sum(2,3)//5
+
+function sum(b=a+1, a=1){
+	console.log(a+b)
+}
+sum()//ReferenceError
+sum(2,3)//5
+
+
+10. Rest Parameter(... -> combine all the argument into an array)
+	:collected element, used for -> function parameter & destructuring
+	function sum(...nums){
+		return nums.reduce((a,b)=> a+b, 0)
+	}
+	console.log(sum(1,2,3)) //6
+
+11. argument object: array-like
+	function show(){
+		console.log(arguments) //[Arguments] {'0':'a','1':'b', '2':'c', '3':d}
+		console.log(arguments.length) //4
+		console.log(arguments[0]) //a
+	}
+	show('a','b','c','d')
+
+
+12. spread => Used to expand element, work with -> array, objects, functions
+	const nums = [1,2,3]
+	console.log(Math.max(...nums)) //3
+
+
+13. const base = {name:"A", meta:{team:"X"}};
+const user = {...base, role:"admin"};
+user.meta.team = "Y";
+console.log(base.meta.team, user.role); //Y admin
+
+14. const bad = (...args)=> console.log(arguments)
+bad(1,2,3) //[1,2,3]
+
+
+15. say() //TypeError
+var say = function(){console.log('hi')}
+
+
+16. const obj = {x:1, say(){console.log(this.x)}}
+    const s = obj.say
+    s()//undefined
+	//s() is not called on object -> 'this' is lost
+    obj.say()//1
+
+
+17. function show(prefix){
+	console.log(prefix, this.x)
+    }
+    const obj = {x:42}
+
+    //call - calls the function immediately with a specific this
+    show.call(obj, 'call: ')//call: 42
+
+    //apply - same as call, but arguments are passed as array
+    show.apply(obj, ['apply: '])//apply: 42
+
+    //bind - does not execute, returns a new function with fix this
+    const b = show.bind(obj, 'bind: ')
+    b()//bind: 42
+
+
+18. const mod = {
+	x: 1,
+	bad(){setTimeout(function(){console.log(this.x);}, 0);},
+	good(){setTimeout(()=>console.log(this.x), 0);}
+}
+mod.bad();//undefined
+mod.good();//1
+
+
+19. const obj = {x:10, getX(){return this.x;} };
+    const x = obj.getX;
+    console.log(x());//undefined
+
+
+20. function outer(){
+	let x = 10;
+	return function inner(){
+		console.log(x);
+	}
+	const fn = outer();
+	fn();//10
+
+
+21. for(var i=1; i<=3; i++){
+	setTimeout(()=>console.log(i), 100);
+    }
+    output:
+	4
+	4
+	4
+    var -> function scoped.
+    //1st iteration => i=1
+    //2nd	    => i=2
+    //3nd	    => i=3
+
+    //i=4. loop termination
+    //4, 4, 4
+
+    for(let i=1; i<=3; i++){
+	setTimeout(()=>console.log(i), 100);
+    }
+    output:
+	1
+	2
+	3
+    let -> block scoped.
+    //i, i, i (every time new i created so that value prints 1, 2, 3)

@@ -1,0 +1,98 @@
+oct slide
+
+1. XOR gate -> Exclusive of OR gate.
+i/p: 
+1	0, o/p: 1
+0	1, o/p: 1
+1	1, o/p: 0
+0	0, o/p: 0
+
+
+2. Memory in computer
+	Series of location
+	store information
+
+3. Integers
+	4 bytes(32 bits)
+	1 Byte for character.
+	8 byte for floating point.
+
+	To get size of a variable:
+	Ex: size of 0
+		import sys
+		sys.getsizeof(0)#24
+		sys.getsizeof(0)#28
+		sys.getsizeof("")#49	
+		sys.getsizeof("c")#50
+		sys.getsizeof("cd")#51
+	
+Nov Slide
+Utility functions
+	type(), isinstance(), input(), print()
+queue:
+	from collections import deque
+	queue = deque(["Alice", "Bob", "Charlie"])
+	queue.append("David")
+	queue.append("David2")
+	print(queue)#deque(['Alice', 'Bob', 'Charlie', 'David', 'David2'])
+	print(queue.pop())#David2
+	print(queue.popleft())#Alice
+
+14Nov
+Algorithm	
+	An algorithm is a series of steps designed to accomplish a specific task.
+	Time Complexity: Measures how execution time grows as input size increases.
+	Space Complexity: Examines how memory usage scales with input size
+		Complexity analysis helps us choose the best method for efficient program.
+
+Argument
+	Positional Arguments: Passed in order
+	Keyword Arguments: Passed by name
+
+Tuple
+	Common operations with Tuple
+	count(ele)- to count the specific element
+	index(ele)- to get the index of particular element
+	
+Dictionary Method
+	clear() 
+	get() 
+	items()
+	keys()
+	values()
+	update()
+	pop()
+	popitem()
+
+Set
+	Operations:
+		union() or |
+		intersection() or &
+		Difference-> set1-set2
+		Symmetric difference-> set1^set2
+	Common Operations:
+		add(ele)
+		discard(ele)#Does not raise an error if element is not found
+		remove(ele) #Raises KeyError if element is not found
+	Cannot contain mutable items like lists or dictionaries.
+		set1={6,7,8,{6:"hi",9:"bye"}}
+		print(set1)#TypeError: unhashable type: 'dict'
+		s={6,7,8,[6,9]}
+		print(s)#TypeError: unhashable type: 'list'
+	Only immutable and hashable objects can be elements of a set.
+
+
+Ex:
+t=(1,2,3)
+fruits = {t:6,"hi":8}
+for key in fruits.keys():
+    print(type(key), key)
+    
+print(fruits.pop(t))#6
+print(fruits)#{'hi': 8}
+
+t2=(6,7,8)
+d=dict(a=1, b=dict(t=67,hi=89))
+print(d)#{'a': 1, 'b': {'t': 67, 'hi': 89}}
+
+

@@ -1,0 +1,123 @@
+1. Recurrence Relation
+	Mathematical equation that defines a sequence recursively.
+		1. Substitution Method
+		2. Recurrence Tree Method
+
+2. Substitution Method
+	Ex 1:
+	T(n) = T(n-1)+c, T(1)=1
+	Substitution Method:
+		Solution:
+			T(n)=T(n-2)+2c
+			T(n)=T(n-3)+3c
+			T(n)=T(n-k)+kc
+			put n-1=k, n=k
+			T(n)=T(1)+nc
+			T(n)=O(n)
+		Time Complexity: O(n)
+
+	Ex 2:
+	T(n) = 2T(n/2)+c, T(1)=1 (base case)
+	Substitution Method:
+		Implications:
+			T(n/2)=T(n/4)+c
+			T(n/4)=T(n/8)+c
+			T(n/2^k)=T(n/2^(k+1))+c
+		Solution:
+			T(n)=(2^2)T(n/2^2)+c(1+2)
+			T(n)=(2^3)T(n/2^3)+c(1+2+2^2)
+			T(n)=(2^k)T(n/2^k)+c(2^0+2^1+2^2+...+2^k-1)
+			Now put, 1=n/2^k
+				n=2^k
+				k=logn
+			T(n)=(n)T(1)+c(n-1)
+			T(n)=O(n)
+		Time complexity: O(n)
+
+3. Recureence Tree Method
+	T(n) = 2T(n/2)+c, T(1)=1 
+				T(n) ---cn
+			T(n/2)		T(n/2) ---cn
+		T(n/2^2)  T(n/2^2)  T(n/2^2)  T(n/2^2) ---cn
+		.		.	.	.
+		.		.	.	.
+		T(1)		T(1)	T(1)	T(1)
+
+		Height of the tree = logn
+		constant time = cn
+		Time Complexity = O(nlogn)
+
+4. Master Theorem
+	It provides the solution to recurrence relation of the form.
+	T(n)=aT(n/b)+f(n)
+		where a>=1 and b>1 are constants, fn=Asymptotically positive function.
+	The theorem states that:
+	Case 1:
+		if f(n)=O(n^c), where c<log_b(a), then T(n)=Θ(n^(log_b(a)))
+	Case 2: 
+		if f(n)=Θ(n^(log_b(a))), T(n)=Θ(n^(log_b(a))logn)
+	Case 3:
+		if f(n)=Ω(n^c), where c>log_b(a) and
+		af(n/b)<=kf(n)(also called regularity condition) for some 
+		k<1 and all sufficiently large n, then T(n)=Θ(f(n))
+		
+	Ex 1:
+	T(n) = 2T(n/2)+n, T(1)=1
+		a=2, b=2, f(n)=n
+		log_b(a) = log_2(2) = 1
+		compare f(n)=n	with n^(log_b(a))=n^1
+		Since f(n)=Θ(n^(log_b(a))), It falls under case-2.
+		T(n)=Θ(n^(log_b(a))logn)
+		T(n)=Θ(nlogn)
+	
+	Ex 2:
+	T(n) = 4T(n/2)+n, T(1)=1
+		a=4, b=2, f(n)=n
+		log_b(a) = log_2(4) = 2
+		compare f(n)=n	with n^(log_b(a))=n^2
+		Since f(n)<Θ(n^(log_b(a))), It falls under case-1.
+		T(n)=O(n^(log_b(a)))
+		T(n)=O(n^2)
+
+	Ex 3:
+	T(n) = 3T(n/2)+n, T(1)=1
+		a=3, b=2, f(n)=n
+		log_b(a) = log_2(3) = 1.585
+		compare f(n)=n	with n^(log_b(a))=n^1.585
+		Since f(n)=O(n^c), It falls under case-1.
+		T(n)=O(n^(log_b(a)))
+		T(n)=O(n^1.585)
+	
+5. Recursive and Iterative Example
+	Fibonacci Series Recursively
+	fib(n):
+		if (n==1):
+			return 1
+		if (n==2): 
+			return 1
+		else:
+			return fib(n-1)+fib(n-2)
+
+	Fibonacci Series Iteratively
+	fib(n):
+		if (n==1 or n==2):
+			return 1	
+		else:
+			x=0
+			last=1
+			second_last=1
+			for i in range(1,n-2):
+				x=last+second_last
+				last=second_last
+				second_last=x
+			return x
+
+6. Comparison Recursive, Iterative
+	Recursive
+		Simpler code
+		Performance-wise slower
+		Higher memory uses
+	Iterative
+		Sometimes complex
+		Performance-wise faster
+		Lower memory uses

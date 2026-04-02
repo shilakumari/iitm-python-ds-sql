@@ -1,0 +1,82 @@
+Q.1. What would be the time complexity if we are given sorted array of unequal size?
+	What is the time complexity of merging two sorted array of size m and n?
+	Time Complexity - O(n+m)
+
+
+1. Merge Sort
+	Based on divide and conquer approach.
+	1. Divide:
+		Recursively split the array into two halves until each half contains single element.
+	2. Conquer:
+		Recursively sort each half
+	3. Combine:
+		Merge the sorted halves to produce the final sorted array.
+
+	MergedSort(arr):
+		if len(Arr)>1:
+			mid=len(Arr)//2
+			left_half = arr[0:mid]
+			right_half = arr[mid+1:len(arr)-1]
+			MergedSort(left_half)
+			MergedSort(right_half)
+			arr=merged(left_half, right_half)
+		return arr
+
+	Recurrence Relation:
+	T(n)=2T(n/2)+cn, n>1, T(1)=1
+	By Master Method, Time complexity=O(nlogn)
+
+2. Analysis using Recurrence Tree
+			-T(n)- ---cn
+		-T(n/2)-		-T(n/2)- ---cn
+	T(n/2^2)    T(n/2^2)   T(n/2^2)	    T(n/2^2) ---cn
+	.		.	.		.
+	.		.	.		.
+	.		.	.		.
+
+	here, height of tree = logn
+	constant time = cn
+	Time complexity= (cn*logn) =O(nlogn)
+
+3. Time Complexity of Merge Sort
+	Best case: Ω(nlogn)
+	Average case: Θ(nlogn)
+	Worst case: O(nlogn)
+	We got nlogn time complexity in every case 
+		because it doesnot dependent on input types(sorted or unsorted).
+	
+	O(n) - Time complexity for merging.
+	
+4. Space Complexity of Merge Sort
+	O(n+m) for new array
+	O(n) for call stack size
+
+	
+	Q.1. Why O(n) space complexity, even the height of tree is logn then why not O(nlogn)?
+		When start merging sorted arrays, the previous space occupied by arrays got released.
+		and hence any point of time, The space complexity is not exiding O(n).  
+
+5. "in-place", "stable" sorting?
+	"Stable":
+		If there is any duplicate element in the array, 
+		after sorting the position of the element is maintained then 
+			that sorting algorithm called "stable".
+		Ex "Stable sorting": Bubble sort, Merge sort, Insertion sort
+		Ex "Unstable sorting": Selection sort, Quick sort 
+	"in-place":
+		An algorithm that don't required some extra space, called "in-place" algorithm.
+		Ex "in-place": Bubble sort, Insertion sort
+		"not in-place": Merge sort	
+6. Merge sort
+	Consistant time complexity O(nlogn)
+	"Stable" sorting
+	Not "in-place" sorting
+
+7. Conclusion
+	Merge sort which takes:
+		Time Complexity - Θ(nlogn) time.
+		Space complexity - O(n), but it uses an extra array.
+	Q.1. Does there exist an algorithm which runs in O(nlogn) and does't use extra array?
+		Quick Sort
+
+

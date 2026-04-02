@@ -1,0 +1,128 @@
+1. Why CNNs(Convolution Neural Network)
+	Temporal or Spatial Correlations:
+		MLPs ignore the correlation b/w  the neighboring data points.
+		CNNs can capture local dependencies in data with spatial or temporal structures.
+		Ex: Video Frame analysis, satellite imagery
+	High-Dimensional Inputs:
+		MLPs become inefficient with high dimensional inputs (e.g., images with millions of pixels).
+		CNNs process data using shared weights and localized respective fields, significantly reducing computational complexity.
+
+	(CNNs automatically learning the features which are required for our problem.)
+
+
+2. Filters
+	Filters are going to govern that what are the features which are going to be learned.
+	This filter also called 'Kernel'.
+
+
+3. Layers in CNNs
+	A CNNs is a sequence of layers and each layer transforms one volume of activation through differentiable function.
+	Main 3 layers used to buid CNNs:
+		Convolution Layer (It helps extract the features), 
+		Pooling Layer (It helps to achieve translation envariance and reduce the dimension), 
+		Full-Connected Layer (last layer).
+	Stacking these layers form a full CNN architecture.
+
+4. Convolution in CNNs
+	Concolution between two functions in mathematics produces a third function expressing how the shape of a function is modified by the other.
+	Ex:
+	Input matrix		Kernel		Result
+	45 12 5 17		0 -1 0		-45 103
+	22 10 35 6		-1 5 -1		22 10
+	88 26 51 19		0 -1 0	
+	9 77 42 3
+	
+	Result came by following:
+	Input matrix		Kernel
+	45 12 5			0 -1 0
+	22 10 35		-1 5 -1
+	88 26 51		0 -1 0	
+		45(0)+12(-1)+5(0)+22(-1)+10(5)+35(-1)+88(0)+26(-1)+51(0) = -45
+	Input matrix		Kernel
+	12 5 17			0 -1 0
+	10 35 6			-1 5 -1
+	26 51 19		0 -1 0	
+		12(0)+5(-1)+17(0)+10(-1)+35(5)+6(-1)+26(0)+51(-1)+19(0) = 103
+	Input matrix		Kernel
+	22 10 35		0 -1 0
+	88 26 51		-1 5 -1
+	9 77 42			0 -1 0	
+		22(0)+10(-1)+35(-1)+88(-1)+26(5)+51(-1)+9(0)+77(-1)+42(0) = 22
+	Input matrix		Kernel
+	10 35 6			0 -1 0
+	26 51 19		-1 5 -1
+	77 42 3			0 -1 0	
+		10(0)+35(-1)+6(0)+26(-1)+51(5)+19(-1)+77(0)+42(-1)+3(0) = 10
+
+
+5. Filters on multiple channels
+	A filter work on an image with RGB channels:
+		The filter should also have 3 channels.
+	Now the output has a channel for every filter we have used.
+
+6. Hierarchical Features
+	Deeper layer can learn deeper embeddings.
+	For instance, an eye is made up of multiple curves and a face is made up of two eyes.
+
+7. Parameter Sharing
+	Lesser the parameters, less computationally intensive the training.
+	This is a win-win as we are reusing parameters.
+
+
+8. CNNs Translational Invariance
+	Since we are training filters to detect cats and the moving filters over the data, 
+	a differently positioned cat will also get detected by the same set of filters.
+
+
+9. Pooling Layer
+	Pooling layer is periodically inserted in the covnets and its main function is to:
+		reduce the size of volume which makes computation fast,
+		reduce memory,
+		also prevents overfitting.
+	Types:
+		Max pooling
+			Ex:
+			Single Depth slice
+			1 1 2 4  -- max pool with 2x2 filters and stride 2->	6 8
+			5 6 7 8							3 4
+			3 2 1 0
+			1 2 3 4
+			Calculated as following
+				1 1	2 4	3 2	1 0
+				5 6	7 8	1 2	3 4
+			max val=6	8	3	4
+		Average pooling
+			Single Depth slice
+			1 1 2 4  -- average pool with 2x2 filters and stride 2-> 3 5
+			5 6 7 8							 2 2
+			3 2 1 0
+			1 2 3 4
+			Calculated as following
+				1 1		2 4		3 2		1 0
+				5 6		7 8		1 2		3 4
+			avg val= 13/4=3		21/4=5		8/4=2		8/4=2
+
+
+10. Full-connected layer
+	This has full connections to all activations in the previous layer, as seen in regular neural networks.
+	The only difference b/w FC and CONV layer is that the neurons in the CONV layer are only connected to a local region in the input,
+	and that many of that neurons in a CONV volume share parameters.
+
+
+11. Activation Function
+	Convolution is just a linear layer. We need to use Activation Function to add non-linearity.			
+	Activation Functions:
+		Sigmoid, Leaky ReLU, tanh, Maxout, ReLU, ELU
+
+
+12. Dropout and Ensemble Learning
+	Dropout randomly disables neurons during training, creating different sub-networks for each forward pass.
+	Each sub-network learn unique features, like training an ensemble of models.
+	It reduce overfitting.
+	Dropout:
+		Cutting of some network connections.
+
+13. Are deeper networks better?
+	Deeper networks seems to be more powerful  but harder to train.
+		Loss of information during forward propagation.
+		Loss of gradient info during back propagation.

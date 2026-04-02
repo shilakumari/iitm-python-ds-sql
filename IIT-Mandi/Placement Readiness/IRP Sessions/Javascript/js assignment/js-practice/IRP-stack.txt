@@ -1,0 +1,31 @@
+1. Stack Application
+	function call management
+	Expression evaluation - prefix, postfix
+	parenthesis matching
+	Undo/redo operation - text editor
+	Browser history
+	Backtracking algorithm - DFS, MAge problem
+	Memory management - memory allocation
+
+2. When to use stack
+	Need LIFO
+	Backtracking
+	Parse Expression
+	Tracking State
+	find next/prev, greater/smaller etc.
+
+3. Stack Operation
+	push, pop, peek/top, isEmpty, size.
+
+4. Implementation ways
+	Using Array
+	Using Linkedlist
+
+5.Monotonic Stack
+	Store values either in strictly increasing or decreasing order.
+	1. Monotonic increasing.
+	2. Monotonic Decreasing.
+	Useful in:
+	Find next or last greater/smaller element.
+	Stock span problem
+	Trapping rain water

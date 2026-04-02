@@ -1,0 +1,77 @@
+1. Special about JS
+	Works in all browsers
+	adds interactivity(movement)
+	fast(directly runs inside browser)
+	can do a llot of things with js - create websites, apps, games and can control servers.
+	Huge community support
+
+2. Variables
+	Variables in JavaScript do not store the value directly; instead, they hold a reference to a value stored in memory.
+
+	Declaration Keywords: 
+		var, let, and const.
+
+	var: 
+		Function scoped, allows re-declaration, subject to hoisting (declaration is moved to the top with undefined as initial value).
+
+	let:
+		Block scoped, does not allow re-declaration in the same scope, hoisted but inaccessible before initialization due to Temporal Dead Zone (TDZ).
+
+	const:
+		Block scoped, cannot be reassigned, but properties of objects declared with const can be mutated (updated).
+
+
+3. Scope
+	var is function scoped.
+	let and const are block scoped, meaning they exist only within the curly braces { } they are declared in.
+
+
+4. Hoisting
+	var declarations are hoisted and initialized with undefined.
+	let and const declarations are hoisted but are in Temporal Dead Zone until initialized, causing ReferenceErrors if accessed early.
+
+
+5. Data Types
+	Primitive types:
+		Store actual values, including number, string, boolean, null, undefined, symbol, and bigint.
+
+	Non-primitive types:
+		Store references to values in memory (heap), such as object, array, function, map, and set.
+
+	Key Notes:
+		null type is an object due to legacy reasons (a bug preserved for backward compatibility).
+		NaN (Not a Number) is a special numeric value that is not equal to itself.
+		Arrays and functions are objects internally.
+		BigInt is used for storing very large integers beyond the safe integer range for number.
+
+	Type Coercion and Equality:
+		== checks equality with type coercion (loose equality).
+		=== checks equality without type coercion (strict equality).
+		Coercion behaviors can cause unexpected results, especially with arrays, empty strings, and zero.
+
+
+6. Operators
+Arithmetic and Assignment Operators: Basic usage implied.
+Comparison Operators: Used for comparing values with attention to type coercion.
+Logical Operators:
+&& (AND) returns the first falsy value or the last truthy value.
+|| (OR) returns the first truthy value or the last falsy value.
+Logical operators do not always return Boolean values but can return the actual operand values.
+Unary Plus (+) operator: Converts its operand to a number.
+Nullish Coalescing Operator (??): Returns the right operand only if the left is null or undefined; otherwise, returns the left operand.
+Optional Chaining (?.): Prevents errors when accessing nested object properties that may not exist by returning undefined instead of throwing an error.
+Control Flow
+If-Else Statements:
+Assignment inside conditional (if (a = 5)) assigns and evaluates truthiness of the value, leading to potentially unexpected "true" conditions without comparison.
+Switch Statement:
+Used to execute different code based on different possible values of a variable; matches cases strictly with ===.
+Truthy and Falsy Values:
+Certain values in JavaScript convert to false in boolean contexts: 0, "" (empty string), null, undefined, NaN, and false.
+Non-empty strings and non-zero numbers are truthy.
+Examples Explaining Logic: Various coding examples illustrate how JavaScript evaluates expressions, compares values, handles scope, variable declarations, and the implications of type coercion.
+Additional Important Concepts
+Temporal Dead Zone (TDZ): The period between variable hoisting and initialization during which accessing the variable causes a ReferenceError. Applies to let and const but not to var.
+Typeof Operator: Returns the type of a variable as a string (e.g., "number", "string", "object", "function"). Nested typeof always returns a string.
+Memory Allocation: Primitive types are stored on the stack; objects and non-primitive types are stored on the heap and accessed via reference.
+Equality and Object References: Objects and arrays are compared by reference, not by content; two distinct empty arrays are not equal ([] == [] // false).
+Coercion in Equality: JavaScript tries to convert non-matching types when using ==, leading to some counterintuitive behavior especially with null, undefined, empty arrays, strings, and numbers.

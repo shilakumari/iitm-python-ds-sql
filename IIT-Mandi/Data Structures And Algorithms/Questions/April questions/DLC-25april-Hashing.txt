@@ -1,0 +1,29 @@
+1. The primary purpose of a hash function in hashing?
+-> To generate a fixed size hash value from input data
+
+2. A desirable property of a good hash function?
+-> It is deterministic, meaning the same input always produces the same output.
+
+3. What is the main idea behind the "chaining" collision resolution technique?
+-> Store multiple items in the same slot using a linked list
+
+4. In linear probing, what happens if a collision occurs?
+-> The item is inserted at the next available slot
+
+5. A characteristic of quadratic probing
+-> It uses a quadratic function to determine the next available slot
+
+6. Formula for linear probing
+-> new index = (h(k)+i) mod table size
+
+7. Difference between linear probing and quadratic probing
+-> Linear probing checks every slot, whereas quadratic probing skips slots based on a square number
+
+8. A disadvantage of chaining in hash tables?
+-> Its worst-case time complexity is O(n)
+
+9. In open addressing, how are collisions resolved?
+-> Items are probed to find the next available slot
+
+10. The primary clustering issue related to linear probing
+-> Primary Clustering

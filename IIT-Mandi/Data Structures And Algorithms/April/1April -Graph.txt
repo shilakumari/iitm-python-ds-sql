@@ -1,0 +1,150 @@
+1. Greedy Techniques
+	We try to make the best choice in each step.
+	Elements of "Greedy Algorithm":
+		A globaly optimal solution can be arrived at by making a locally optimal (Greedy) choice.
+	Optimal substructure
+	
+
+2. Graph
+	A generalization of the simple concept of a set of dots, links, edges or arcs.
+	Directed graph:
+		Represented as (u,v) directed from vertex u to v.
+		u --> v
+	Undirected graph:
+		Represented as {u, v}. Disregards any sense of direction and treats both end vertices interchangeably.
+		u -- v
+
+3. Minimum Spanning Tree
+	Acyclic subset of edges(E) that connects all vertices of G with minimum weight.
+
+4. Disjoint Set
+	Every subgraph of a graph if (a intersection b) = null
+		where a, b = subgraph
+	Ultimate Parent of 'a' will be different from Ultimate Parent of 'b'.
+	We also call it as - they are not in the same component.
+
+	Every single node of a graph can considered as 'disjoint set'.
+	Suppose a, b, c, d are vertices, and ab, bc are edges.
+	Here, ab and bc = a-b-c (this is one component)   
+		d (this is one component)
+	Disjoint Set:
+		single vertex also a "Disjoin Set"
+			{a}, {b}, {c}, {d}
+		according to above edges:
+			{abc}, {d}
+
+5. Generic Algorithm
+	"Grows" a set 'A'.
+	'A' is a subset of MST.
+	Edge is "safe" if it can be added to 'A' without destroying this invariant.
+	A safe edge gives me a unique solution.
+
+	A := phi;
+	while 'A' not complete tree do
+		find a safe edge (u,v);
+		A := A U {(u,v)}
+	do	
+	Time Complexity: O(n^(n-2))	
+
+
+	Definition:
+	No edge in the set crosses the cut.
+		cut respects the edge set {(a,b), (b,c)}
+			A light edge crossing cut (could be more than one)
+				cut partitions vertices into disjoin sets, S and V-S.
+
+	Theorem 23.1
+	Let (S, (V-S)) be any cut that respects 'A', and let (u,v) be a light edge crossing (S, V-S). 
+	Then (u,v) is sage for 'A'.
+	Proof:
+	Let T be a MST that includes 'A'.
+	Case: (u,v) in T. We are done.
+	Case: (u,v) not in T. We have the following:
+		(x,y) crosses cut.
+		Let T' = T - {(x,y)} U {(u,v)}.
+		
+		Because (u,v) is light for cut,
+		w(u,v) <= w(x,y) thus
+		w(T') = w(T) - w(x,y) + w(u,v) <= w(T).
+		
+		Hense, T' is also a MST.
+		So, (u,v) is safe for 'A'.
+
+6. Corollary
+	In general, 'A' will consist of several connected components.
+	Corollary:
+		If (u,v) is a light edge connecting one CC in (V,A) to another CC in (V,A),
+		then (u,v) is safe for 'A'.
+
+7. Kruskal's Algorithm
+	Starts with each vertex in its own component.
+	"Repeatedly merge two components" into one by choosing a light edge that connects them.
+	Scans the set of edges in monotonically increasing order by weight.
+	Uses a "disjoint set data structure" to determine whether an edge connects vertices in different components.
+
+8. Prim's Algorithm
+	Builds one tree, so 'A' is always a tree.
+	Starts from an arbitrary 'root' r.
+	At each step, add a light edge crossing cut (V_A, V - V_A) to A.
+		V_A = vertices that 'A' is incident on.
+
+	Algorithm:
+		Uses a priority queue 'Q' to find a light weight quickly.
+		Each object in 'Q' is a vertex in V - V_A.	
+		Key of v is minimum weight of any edge (u,v), where u E V_A.
+		Then the vertex returned by extract-min is v such that there exists u E V_A and (u,v) is light edge crossing (V_A, V - V_A).
+		Key of v is 'infinity' if v is not adjacent to any vertex in V_A.
+
+		
+
+*****Important Concept(notes)*****
+1. Greedy Algorithm
+Greedy algorithms follow the problem-solving heuristic of making the locally optimal choice at each stage with the hope of finding a global optimum. They aim to make the best possible decision at the current moment without regard for future consequences, which can lead to an overall optimal solution for some problems, but not all. Example of a greedy algorithm is finding the minimum number of coins for change.
+
+def findMinCoins(coins, amount):
+    coins.sort(reverse=True)
+    count = 0
+    for coin in coins:
+        if amount >= coin:
+            num = amount // coin
+            count += num
+            amount -= num * coin
+    return count
+
+
+2. Activity Selection Problem
+The activity selection problem is a classical example of greedy algorithm application. Given a set of activities with start and end times, the goal is to select the maximum number of activities that don't overlap. The problem can be solved by always selecting the next activity that ends the earliest. Example of solving activity selection problem:
+
+def selectActivities(activities):
+    activities.sort(key=lambda x: x[1])  # Sort by end times
+    last_end_time = float('-inf')
+    selected_activities = []
+    for start, end in activities:
+        if start >= last_end_time:
+            selected_activities.append((start, end))
+            last_end_time = end
+    return selected_activities
+
+
+3. Graphs
+A graph is a data structure that consists of a set of nodes (vertices) and a set of edges connecting them. Graphs can be directed or undirected, and edges can have weights. They are used to represent networks of connected objects. Example representation in Python:
+
+class Graph:
+    def __init__(self, edges, N):
+        self.adj = [[] for _ in range(N)]
+        for (src, dest) in edges:
+            self.adj[src].append(dest)
+
+
+4. MST
+A Minimum Spanning Tree of a weighted, undirected graph is a tree formed from graph edges that connects all the vertices together, with the minimal possible total edge weight. Algorithms like Kruskal's and Prim's are used to find MST. Example of a simple MST problem: Given a set of points (vertices) connected by distances (weighted edges), find a way to connect all points with the least total distance.
+
+
+5. Kruskal's algorithm
+Kruskal's algorithm is a greedy approach to finding the minimum spanning tree of a graph. It sorts all the edges by their weights and adds them one by one to the MST if they don't form a cycle, starting with the smallest. Example conceptual representation: Sort all edges by weight. Initialize an empty forest. For each edge, if adding it to the forest doesn't create a cycle, add it to the MST.
+
+
+6. Prim's Algorithm
+Prim's algorithm builds the minimum spanning tree by starting with an arbitrary vertex and adding the cheapest edge from the tree to a new vertex, expanding the tree until all vertices are included. It uses a priority queue to select the new edges to be added to the MST. Example conceptual steps: Start with a single vertex. While there are still vertices not in the MST, add the cheapest edge that connects the MST to one of those vertices.
+
+

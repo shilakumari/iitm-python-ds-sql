@@ -1,0 +1,119 @@
+1. difference between primary key and unique key:
+--> A primary key cannot have NULL value, while a unique key can have one NULL value
+
+2. What is normalization?
+--> The process of organizing data to minimize redundancy
+
+3. Which normal form eliminates repeating groups?
+--> 1NF
+
+4. What is the purpose of an index in a database?
+--> To improve query performance
+
+5. What is Artificial Intelligence(AI)?
+--> The simulation of human intelligence in machines
+
+6. What is Machine Learning(ML)?
+--> A subset of AI that enables machines to learn from data
+
+7. What is a Convolutional Neural Network(CNN)?
+--> A type of neural network designed to process structured grid data like images
+
+8. What is the purpose of HAVING clause?
+--> To filter rows after grouping
+
+9. What is a stored procedure in SQL?
+--> A collection of SQL statements stored as an object in the database
+
+10. What is a trigger in SQL?
+--> A special stored procedure that automatically executes when an event occurs
+
+11. What is view in SQL?
+--> A virtual table based on the result set of a SQL statement
+
+12. What is composite key?
+--> A key made up of multiple columns
+
+13. write a SQL query to update the salary of all employees in the department by 10%
+--> UPDATE Employees SET salary=salary*1.1 WHERE department=IT
+
+14. Write a SQL query to join two tables 'Orders' and 'Customers' where Orders has customerId that references Customers.customerId.
+--> SELECT * FROM Orders JOIN Customers ON Orders.customerId=Customers.customerId;
+	SELECT * FROM Orders, Customers WHERE Orders.customerId=Customers.customerId;
+	SELECT * FROM Orders INNER JOIN Customers USING customerId
+
+15. Given a table 'Products' with coulmns(productId, product_name, price), write SQL query to find the second highest priced product.
+--> SELECT MAX(price) FROM Products WHERE Price < (SELECT MAX(price) FROM Products);
+	SELECT product_name FROM Products ORDER BY price DESC LIMIT 1 OFFSET 1
+
+16. You are given a dataset with a missing value. 
+Write a python code using pandas to handle these missing values by filling them with the mean of their repeatative columns.
+--> df.fillna(df.mean())
+
+17. Describe how you would preprocess text data for a sentiment analysis task using NLTK or spaCY.
+--> Tokenization->Stopword removal->Stemming/Lemmatization->Vectorization
+
+18. Given a confusion matrix for a binary clasification problem: [[50,10],[5,35]],
+What are the precision and recall?
+--> Precision:0.78, Recall:0.88
+
+19. What is the purpose of data integrity in a database?
+--> To ensure the accuracy and consistency of data
+
+20. What is the referential integrity in a database?
+--> A rule that ensures relationship between tables remain consistent
+
+21. What is ETL in data warehousing?
+--> Extract, Transform, Load
+
+22. What is OLAP in data warehousing?
+--> Online Analytical Processing
+
+23. What is the main advantage of using a NoSQL database over a relational database?
+--> Better handling of unstructured data and horizontal scaling
+
+24. What is sharding in database?
+--> The process of splitting a adatabase into smaller, more manageable parts
+
+25. What is replication in database?
+--> The process of copling data from one database to another for redundancy and availability
+
+26. What is ACID in database transactions?
+--> Atomicity, Consistency, Isolation, Durability
+
+27. You have a table logs with columns(id, userid, loginTime).
+Write SQL query to find the second most recent login for each user.
+--> SELECT userId, loginTime FROM (SELECT userId, loginTime, ROWNUMBER() OVER (PARTITION BY userId ORDER BY loginTime DESC) rn FROM logs) t WHERE rn=2  
+
+28. In a CNN, what will be the spatial diamension of the output feature map if the input size is 64x64, the kernel size is 5x5, stride 2, and padding 1?
+--> 31x31
+
+29. Given a dataset with highly inbalanced classes (95% negative, 5% positive), which metric is least appropriate for evaluating the model's performance?
+--> Accuracy
+
+30. You run the following transaction in SQL:
+BEGIN; UPDATE accounts SET balance=balance-100 WHERE id=1;
+	UPDATE accounts SET balance=balance+100 WHERE id=2; 
+COMMIT;
+Which ACID property ensures that both updates are applied together or none at all?
+--> Atomicity
+
+31. You have the following confusion matrix for binary classifier:
+[[90,10],[5,45]]. What is the F1-score for the positive class (rounded to 2 decimal places)?
+--> 0.85
+
+32. What is one application of Large Language Models(LLMs)?
+--> Chatbots and automated content generation
+
+33. What is a surrogate key in a database?
+--> An artificial key used as a substitute for the natural key
+
+34. What is the purpose of an ER diagram in database design?
+--> To model the entities and relationships in a database
+
+35. Which of the following is the currect pseudocode for a forward pass in a simple feedforward neural network with one hidden layer?
+--> hiddenLayer=sigmoid(X*W1+b1); output=softmax(hiddenLayer*W2+b2)
+	hiddenLayer=relu(X*W1+b1); output=sigmoid(hiddenLayer*W2+b2)
+
+36. What is the purpose of a data warehousing?
+--> To store historical data for analysis and reporting

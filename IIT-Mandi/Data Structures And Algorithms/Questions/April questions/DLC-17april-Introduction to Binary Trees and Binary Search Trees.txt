@@ -1,0 +1,29 @@
+1. What is the key property of a Binary Search Tree(BST)?
+-> All nodes have at most 2 children, and the left subtree has values less than the node's value while the right subtree has values greater than the node's value.
+
+2. What is the average time complexity of the search operation in a Binary Search Tree(BST)?
+-> O(logn)
+
+3. In the worst case, what will be the time complexity of operations like search, insert, or delete in a Binary earch Tree?
+-> O(n)
+
+4. What happens during the insertion operation in a Binary Search Tree (BST)?
+-> The new node is inserted by comparing it with the current node, moving left for smaller values and right for larger values until a null child is reached.
+
+5. What are the 3 possible cases to consider when deleting a node in a Binary Search Tree (BST)?
+-> Node has no children, one child, two children
+
+6. What does an AVL Tree do to maintain its balance after insertion or deletion?
+-> It automaticaly rebalances using rotation
+
+7. In an AVL Tree, What is the balance factor of a node?
+-> The height of the left subtree minus the height of the right subtree
+
+8. What type of rotation is performed in an AVL Tree when it is left-left heavy?
+-> Single right rotation
+
+9. When is the worst-case time complexity of operations (like search, insert, delete) in a Binary Search Tree observed?
+-> When the tree is skewed or unbalanced
+
+10. Which operation in an AVL Tree requires a left rotation followed by a right rotation?
+-> Left-right heavy

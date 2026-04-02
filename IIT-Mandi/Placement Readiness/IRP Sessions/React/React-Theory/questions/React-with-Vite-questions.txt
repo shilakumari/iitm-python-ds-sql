@@ -1,0 +1,226 @@
+1. What is the primary purpose of Vite?
+	---->Building and serving frontend projects with faster development.
+
+2. Which feature makes Vite faster compared to traditional build tools?
+	---->Native ESM Support
+
+3. You are trying to create a new Vite React project, but the following error appears:
+npm:command not found
+What could be the issue?
+	---->Node.js and npm are not installed or not in the system path.
+
+4. What's wrong with the following component structure?
+import React from 'react';
+function Header(){
+	return (
+		<header><h1>Welcome to My App</h1><header>
+	);
+}
+export default Header;
+	---->Closing tag is incorrect (<header> instead of </header>)
+
+5. You started the Vite server using npm run dev, but the browser displays a blank page and shows the following error in the console: Failed to fetch resource: net::ERR_CONNECTION-REFUSED
+What could be the possible reason?
+	---->This error can come due to multiple possiblities
+		Vite server is not running.
+		Firewall or antivirus is blocking the connection.
+		Incorrect port or URL used in the browser.
+
+6. What is the main purpose of prop drilling in React?
+	---->It passes unnecessary data through intermediate components.
+
+7. Why state uplifting preferred when multiple components need to share data?
+	---->It prevents prop drilling by storing state in a common parent component.
+
+8. What is the issue in the following code?
+function Button({count}){
+	return <button onClick={()=>count++}>Increament</button>;
+}
+	---->count++ directly mutates state.
+		The button component has no state defined.
+		onClick should use setCount to update state.
+
+9. Identify the problem in the state uplifting example:
+function ButtonOne({count}){
+	return <button onClick={()=>setCount(count+1)}>Increase</button>;
+}
+	---->setCount is not passed as a prop.
+
+10. What will be the output of the following code?
+function App(){
+	const [count, setCount] = useState(0);
+	return (
+		<div>
+			<h2>{count}</h2>
+			<button onClick={()=>setCount(count+1)}>Increament</button>
+			<button onClick={()=>setCount(count-1)}>Decreament</button>
+			<button onClick={()=>setCount(count)}>Reset</button>
+		</div>
+	);
+}
+	---->The Reset button will not change the count.
+
+
+11. Why was useEffect() introduced in React?
+	---->To manage side effects in functional components
+
+12. which of the following is an example of a side effect in React?
+	---->Fetching data from an API.
+
+13. What is the issue in the following useEffect() implementation?
+import React, {useState, useEffect} from 'react'; 
+function Counter(){
+	const [count, setCount] = useState(0);
+
+	useEffect(()=>{
+		console.log(`Count: ${count}`);
+	}, []);
+
+	return (
+		<button onClick={()=>setCount(count+1)}>Increase</button>
+	);
+}
+export default Counter;
+	---->console.log will not run after clicking the button
+
+14. Identify the correct usage of useEffect for performing a cleanup:
+useEffect(()=>{
+	const interval = setInterval(()=>{
+		console.log("Timer running...");
+	},1000);
+
+	return ()=>{
+		clearInterval(interval);
+		console.log("Timer stopped.");
+	};
+},[]);
+	---->The clearInterval() will stop the timer.
+
+15. What will be the output of the following code?
+import React, {useState, useEffect} from 'react';
+function Example(){
+	const [count, setCount] = useState(0);
+	useEffect(()=>{console.log("Effect run");},[count]);
+	return (
+		<button onClick={()=>setCount(count+1)}>Click Me</button>
+	);
+}
+export default Example;
+	---->'Effect run' will print every time the button is clicked
+
+16. Which of the following describes the unmounting phase in React?
+	---->The component is removed from the screen.
+
+17. What is the cleanup function in useEffect necessary?
+	---->It prevents memory leaks by stopping unwanted processes.
+
+18. You are using useEffect to fetch data, but it keeps fetching repeatedly. wht might be the issue?
+useEffect(()=>{
+	fetchData();
+});
+	---->useEffect requires an empty dependency array to run only once.
+
+19. What is the problem with following code?
+useEffect(()=>{
+	console.log("component mounted");
+	return ()=> console.log("component unmounted");
+},[count]);
+	---->The cleanup will run when count changes, not just on unmount.
+
+20. Why is the following useEffect cleanup function incorrect?
+useEffect(()=>{
+	const timer = setInterval(()=>{
+		console.log("Running...");
+	}, 1000);
+
+	return ()=>clearTimeout(timer);
+}, []);
+	---->clearTimeout() should replace with clearInterval().
+
+21. What is the main reason for using Global State Management in React?
+	---->To avoid prop drilling and manage state efficiently
+
+22. What is the "Prop Drilling" in React?
+	---->The process of passing data from a parent component to a deeply nested child component.
+
+23. What is the key advantage of using the Context API over passing props manually?
+	---->It eliminates the need for passing props through intermediate components
+
+24. What will be the output of the following code?
+function GrandChild({user}){
+	return <h1>Hello, {user.toUpperCase()}!</h1>;
+}
+<GrandChild user={null} />;
+	---->Runtime error
+
+25. How can we fix the above error without changing the function definition?
+	---->Set a default value in GrandChild: {user = "Guest"}
+		Use optional chaining: {user?.toUpperCase()}
+		Use a conditional check: {user ? user.toUpperCase() : "Guest"}
+
+26. Which of the following are the main parts of the context API?
+	---->Create Context, Provider, Consumer (useContext)
+
+27. What is the primary bebefit of using the Context API?
+	---->It allows global state management without prop drilling.
+
+28. What role does the useContext hook play in Context API?
+	---->It allows a component to consume values from a Context Provider
+
+29. What will be the output of the following code?
+const UserContext = createContext("Guest");
+function App(){
+	return (
+		<UserContext.Provider>
+			<Child/>
+		</UserContext.Provider>
+	);
+}
+function Child(){
+	const user = useContext(UserContext);
+	return <h1>Hello, {user}!</h1>;
+}
+	---->Compilation error (Because Provider is missing a value prop.)
+
+30. Which of the following statements is true about {children} in React?
+	---->{children} represents all elements wrapped inside a component
+
+Exploring Routing in React
+31. What is the purpose of 'useParams' in React Router?
+	-----> To access URL parameters dynamically
+
+32. What is the correct syntax to get the 'id' parameter from the URL using 'useParams'?
+	----> const {id} = useParams();
+	      console.log(id);
+
+33. Which component is required to define dynamic routes in React Router?
+	----> <Route>
+
+34. How do you define a dynamic route for products in App.jsx?
+	----> <Route path="/product/:id" element={<ProductDetails/>} />
+
+35. What happens if a user visits an undefined route in the given app(Consider Fallback component is added)?
+A. The app crashes
+B. The 'Navigate' component redirects them to '/'
+C. The 'NotFound' component is displayed if
+D. They are automatically redirected to the previous page
+	----> C. The 'NotFound' component is displayed if
+
+
+Pagination
+36. What is the purpose of pagintion?
+	----> To improve performance and UX by showing data in manageable chunks
+
+37. Difference b/w Query-Based Pagination and Logic-Based Pagination
+	----> Query-based pagination fetches only what is needed from the API per page;
+		Logic-based pagination handles all data in mempory
+
+38. Which hook is used to fetch data when the page changes?
+	----> useEffect
+
+39. What does _limit=5 do in the API URL below?
+fetch(`https://jsonplaceholder.typicode.com/posts?_page=${page}&_limit=5`)
+	----> Limits the result to 5 posts per page
+
+40. In logic-based pagination, how is the current page's data extracted?
+	----> By slicing the array with slice(startIndex, endIndex)

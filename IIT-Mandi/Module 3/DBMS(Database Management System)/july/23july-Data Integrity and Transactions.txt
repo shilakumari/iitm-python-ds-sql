@@ -1,0 +1,116 @@
+1. Data Integrity
+	Data integrity means ensuring that the data is in the database accurate, consistent, valid and reliable throught its lifetime.
+	It prevents the duplicating, incorrect or incomplete data.
+	Need to Data Integrity:
+		To maintain the accuracy, consistency, validity and reliability of the data.
+
+2. Data Integrity Types
+	Entity Integrity:
+		Ensures that each table has a primary key. It is unique and not NULL.
+		Ex: A student table has student_id as a Primary Key.
+	Referential Integrity:
+		Ensures that Foreign key correctly refer to existing Primary key of another table.
+	Domain Integrity:
+		Ensures data is of correct type and format.
+		Ex: Age must be number between 0 to 120.
+	User-defined Integrity:
+		Business rules applied by users.
+		Ex: Salary should not be less than minimum wage.
+
+3. Super Key, Candidate Key, Composite Key
+	Super Key:
+		One or combination of column that can uniqly identify a row or possibly primary key.
+		Ex: students(id, email, phone)
+			In this if all columns value are unique, then super key combinations:
+			(id), (email), (phone), (id, email), (email, phone), (id, phone), (id, email, phone)
+	
+	Candidate Key:
+		Combination of columns that uniqly identify a row and their 'Super Set' is not a Primary Key.
+		(Super Set - Ex: (1,2,3)-> (1), (2), (1,2), (2,3), but not(1,2,3))	
+		Candidate key can be null.
+		Candidate Key is also a Primary Key, but Primary Key is not a Candidate Key.
+		Ex: students(id, email, phone)
+			In this if id is a primary key and email, phone are not unique, then Candidate key combinations:
+			(email, phone) - Candidate Key
+			(id, email) - It's not a Candidate Key, because super-set (id) is a Primary Key.
+	Composite Key:
+		One or more columns that uniquly identify a row.
+		Ex: students(id, email, phone)
+			In this if id is a primary key and email, phone are not unique, then Candidate key combinations:
+			(email, phone) - Composite Key
+			(id, email) - Composite Key 
+			etc.
+
+4. Transaction in DBMS
+	Transactions in a database is a sequence of operations like insert, delete, update performed as a single logical unit of work.
+		Ex: either all operations in transactions should be completed or none of them.
+	Needs:
+		Transaction needed in order to maintain the consistancy in the database.
+
+	COMMIT - Save changes permanently.
+	ROLLBACK - Undo all changes since the transaction began.
+
+	Ex:
+		START TRANSACTION
+			1. Deduct 1000 from Account A
+			2. Add 1000 to Account B
+		COMMIT
+	Ex:
+		BEGIN;
+		UPDATE Accounts SET balance = balance - 1000 WHERE acc_no = 'A';
+		UPDATE Accounts SET balance = balance + 1000 WHERE acc_no = 'B';
+		COMMIT;
+
+			ROLLBACK;
+
+		Explaination:
+			If COMMIT executes means both updates happend successfully and all changes saved permanently.
+			If both updates does not happen then COMMIT will not execute, so it might be inconsistency of data.
+			So that ROLLBACK executes to undo operation that means whatever the partial transaction happen it will remove the data.
+
+5. INSERT in a Transaction
+	Without ROLLBACK:
+		(Lets say no error)
+		BEGIN;
+		INSERT INTO Accounts (account_id, name, balance) VALUES(103, 'Charlie', 8000);
+		COMMIT;
+	With ROLLBACK:
+		(Opps! logic error or constraint violation detected)
+		BEGIN;
+		INSERT INTO Accounts (account_id, name, balance) VALUES(104, 'Charlie', 8000);
+		COMMIT;
+
+6. UPDATE in a Transaction
+	BEGIN TRANSACTION;
+	UPDATE Accounts SET balance = balance - 2000 WHERE acc_id = 101;
+	UPDATE Accounts SET balance = balance + 2000 WHERE acc_id = 102;
+	COMMIT;
+
+7. DELETE in a Transaction
+	BEGIN TRANSACTION;
+	DELETE FROM Accounts WHERE acc_id = 102;
+	COMMIT;
+
+8. ACID Properties of Transactions
+	A - Atomicity (all or nothing)
+	C - Consistency (valid-state -> valid state)
+	I - Isolation (No Dirty Reads)
+		: Multiple transaction running together should not interfere with each other.
+	D - Durability (Once done, its done)
+		: Once the transaction is commited, its changes are permanent even after power failure.
+
+	ACID is a four key property that ensures database transactions are reliable, accurate and safe.
+		Even in case of system crash, error or multiple users accessing data at the same time.
+
+
+Questions
+1. What happens if a system crash occurs after an UPDATE but before a COMMIT in a transaction?
+	BEGIN TRANSACTION;
+	UPDATE Accounts SET balance = balance - 2000 WHERE acc_id = 101;
+	UPDATE Accounts SET balance = balance + 2000 WHERE acc_id = 102;
+	COMMIT;
+	-> ROLLBACK executes to undo the operation. That means UPDATE will happen if system crash before COMMIT. 
+
+2. If two transaction simultaneously try to update the same row, what must happen to maintain Isolation?
+	The database must ensure that only one transaction can proceed at a time, and other must wait, fail or retry.
+	This can be happen by "Locking" or "Concurrency Control Mechanisms"

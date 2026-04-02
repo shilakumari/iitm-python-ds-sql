@@ -1,0 +1,11 @@
+1. Discriminative vs Generative models
+	Discriminative Model:
+		Learn a probability distribution p(y|x), where x = input, y = labeled
+	Generative Model:
+		Learn a probability distribution p(x), where x = input.
+		Generative Model is much more powerful than Discriminative Model.
+	Conditional Generative:
+		Learn p(x|y).
+		Here we can concatenate Discriminative and Generative label.
+	pix2pix Generative model:
+		Used for image to image translation (This required labeled data such as sketch and required data).

@@ -1,0 +1,163 @@
+1. Hash Table
+	A Hash Table stores key-value pairs.
+	key are hash to indices of an array for fast access.
+	Average-case time complexity O(1) for insert, delete, lookup.
+	Used in databases, caches, dictionaries etc.
+
+2. Can Hash Tables Handle duplicates?
+	Duplicate keys: not allowed by default.
+	Duplicate values: allowed.
+	Use a key -> list mapping to allow duplicate keys.
+	Example:
+		marks['Alice'] = [85, 90]
+
+3. Open Addressing: Linear probing
+	If slot is taken, check next slot(wrap around).
+	new index = (h(k)+i) mod table-size where:
+		h(k) = original hash index 
+		i = number of attempts(0,1,2,...)
+
+4. Open Addressing: Quadratic Probing
+	new index = (h(k)+i^2) mod table-size
+		h(k) = original hash value of key k
+		i = prob number(0, 1, 2, 3,...)
+	Ex: 10, 15, 16, 18, 20, 28, 30
+	HF = n mod 10
+	      0 1 2 3 4	5 6 7 8 9
+	ht = [ | | | | | | | | | ]
+		insert 10:
+			10 mod 10 = 0
+			       0 1 2 3 4 5 6 7 8 9
+			ht = [10| | | | | | | | | ]
+		insert 15:
+			15 mod 10 = 5
+			       0 1 2 3 4 5  6 7 8 9
+			ht = [10| | | | |15| | | | ]
+		insert 16:
+			16 mod 10 = 6
+			       0 1 2 3 4 5  6  7 8 9
+			ht = [10| | | | |15|16| | | ]
+		insert 18:
+			18 mod 10 = 8
+			       0 1 2 3 4 5  6  7 8  9
+			ht = [10| | | | |15|16| |18| ]
+		insert 20:
+			20 mod 10 = 0
+			'0' position is occupied, need probing.
+				h(k) + i^2 where i=1,2,3,...
+			= 0 + (1^2) = 1
+			'1' position is empty, so that we place 20 here. 
+			       0 1  2 3 4 5  6  7 8  9
+			ht = [10|20| | | |15|16| |18| ]
+		insert 28:
+			28 mod 10 = 8
+			'8' position is occupied, need probing.
+				h(k) + i^2 where i=1,2,3,...
+			= 8 + (1^2) = 9
+			'1' position is empty, so that we place 28 here. 
+			       0 1  2 3 4 5  6  7 8  9
+			ht = [10|20| | | |15|16| |18|28]
+		insert 30:
+			30 mod 10 = 0
+			'0' position is occupied, need probing.
+				h(k) + i^2 where i=1,2,3,...
+			= 0 + (1^2) = 1, '1' position is occupied.
+			= 0 + (2^2) = 4, '4' position is empty, so we place 30 here.
+			       0 1  2 3 4  5  6  7 8  9
+			ht = [10|20| | |30|15|16| |18|28]
+
+5. Collision Handling: Chaining
+	Each index holds a linked list of entries.
+	Simple but degrades to O(n) with long chains.
+
+6. Question: Two Sum
+	Find two numbers that add up to a target.
+	nums=[2, 7, 11, 15], target=9 output:[0,1]
+	Naive: O(n^2) - check every pair.
+	Optimized: O(n) using hash table for complements.
+	code:
+	def two_sum(nums, target):
+		seen = {}
+		for i, num in enumerate(nums):
+			complement = target - num
+			if complement in seen:
+				return [seen[complement], i]
+			seen[num] = i 
+
+
+Lecture Summary
+
+Overview of Lecture on Hash Tables
+The lecture, led by Jibran, focused on revisiting and elaborating on the concept of hash tables, particularly highlighting their significance over other data structures like linked lists, arrays, and binary search trees due to their efficient average-case time complexity for insertion, deletion, and search operations.
+
+Key Concepts of Hash Tables
+Definition and Importance: Hash tables store data in key-value pairs and offer an average-case time complexity of O(1) for insertion, deletion, and search operations, outperforming other data structures under certain conditions.
+Time Complexity Analysis: While the average case for operations in hash tables is O(1), the worst-case time complexity is O(n), which occurs under collision scenarios.
+Handling Collisions
+Collision Handling Techniques: The lecture covered two main strategies for managing collisions within hash tables: open addressing and chaining.
+Open Addressing: Involves finding another open slot within the hash table for the collided key through linear or quadratic probing or double hashing.
+Chaining: Allows multiple elements to exist at the same index by linking them using a linked list or another structure outside the main storage area.
+Applications and Examples
+Real-World Uses: Hash tables are utilized in various applications such as databases, caches, and dictionaries, highlighting their versatility and efficiency in different scenarios.
+Practical Example: A detailed example demonstrated how hash tables could resolve a specific problem involving finding two numbers in an array that sum to a target value. The solution showcased the advantage of hash tables in reducing the time complexity from O(n^2) to O(n) by efficiently checking for the complement of each element.
+Summary of Techniques
+Probing Methods: The lecture differentiated between linear and quadratic probing in open addressing, explaining how each method attempts to mitigate collision effects and clustering.
+Efficiency Considerations: Despite their efficiency, it was noted that hash tables' performance could degrade to O(n) in worst-case scenarios, emphasizing the importance of hash function design and collision handling strategy selection.
+Problem-Solving with Hash Tables
+Example Problem: An illustrative problem was dissected where hash tables were used to efficiently find pairs in an array that sum up to a given target, demonstrating their application in algorithm optimization.
+Code Implementation: A Python code example was provided to solidify the understanding of applying hash tables to solve computational problems effectively.
+Interactive Q&A
+Clarifications and Explanations: The session concluded with a Q&A segment, where Jibran clarified doubts regarding the implementation and application of hash tables, probing techniques, and the execution of the Python code example.
+
+
+********Important Concept***********
+1. Introduction to Hash Tables
+Hash tables are data structures that store key-value pairs, offering efficient operations such as insertion, deletion, and search. These operations can typically be performed in average-case constant time, O(1), due to the use of a hash function that maps keys to indices in a table. However, worst-case time complexity can degrade to O(n) due to collisions, where multiple keys are mapped to the same index.
+Example
+class HashTable:
+    def __init__(self, size):
+        self.size = size
+        self.table = [None] * size
+
+    def simple_hash(self, key):
+        return key % self.size
+This simple hash table uses a modulo operation for its hash function, distributing integer keys evenly across the table array based on its size.
+
+2. Handling Collisions in Hash Tables
+Collisions in hash tables occur when two keys hash to the same index. There are several strategies to handle collisions, chief among them being chaining and open addressing (linear probing and quadratic probing).
+
+Chaining involves storing a linked list at each index of the table. If multiple keys map to the same index, they're added to the list at that index.
+Open addressing seeks an empty slot at another index by probing the table according to a specific sequence.
+Chaining Example :
+class HashNode:
+    def __init__(self, key, value):
+        self.key = key
+        self.value = value
+        self.next = None
+
+Linear Probing Example:
+def linear_probe(hash_table, key, value):
+    original_index = hash_function(key)
+    index = original_index
+    while hash_table[index] is not None:
+        index = (index + 1) % len(hash_table)
+    hash_table[index] = value
+
+
+3. Hash Table Applications in Problem Solving
+Hash tables are used in a variety of real-world applications due to their efficiency in handling searches, insertions, and deletions. A common problem that can be efficiently solved using hash tables is finding pairs in an array that sum up to a specific target value.
+
+Given an array and a target sum, we can use a hash table to record the complements (target - current element) during iteration. If we encounter a number that exists as a complement in the hash table, we've found a pair that adds up to the target.
+Example:
+def find_pair_with_sum(nums, target):
+    seen = {}
+    for i, num in enumerate(nums):
+        complement = target - num
+        if complement in seen:
+            return [seen[complement], i]
+        seen[num] = i
+
+# Example usage
+print(find_pair_with_sum([2, 7, 11, 15], 9))
+# Output: [0, 1] assuming the pairs are in the form of indices
+

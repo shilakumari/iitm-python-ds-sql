@@ -1,0 +1,232 @@
+Promises & the Async Foundation
+
+1. synchronous vs Asynchronous code?
+	Synchronous code
+		: code that execute line by line is going to block the execution.
+		Ex: loops, console.log()
+	Asynchronous code:
+		: a code that can be deligated(run later), non-blocking.
+		Ex: setTimeout, API calls, events, Promises
+
+
+2. Why do we need Asynchronous code?
+	Javascript -> single-threaded.
+	If a long process or code blocks the thread -> long execution time, UI freez or hang.
+	Asynch helps by deligating.
+
+
+3. console.log("A");
+setTimeout(()=>console.log("B"), 1000);
+console.log("C");
+	Output:
+	A
+	C
+	B
+
+
+4. function fetchData(cb){
+	setTimeout(()=>cb("data loaded"), 1000);
+}
+fetchData(result => {console.log(result);}); //data loaded
+
+
+5. Promises
+	const p = new Promise((resolve, reject) => {
+		setTimeout(()=>resolve('success'), 1000)
+	})
+	p.then(result=>console.log(result));//success
+
+	new Promise(res=>res(10))
+		.then(x=>x+1)
+		.then(x=>console.log(x)); //11
+
+	new Promise((res, rej) => rej("error"))
+		.then(()=>console.log("ok"))
+		.catch(e=>console.log(e)); //error
+
+	new Promise(res=>res(2))
+		.then(x=>x*2)
+		.then(x=>x*3)
+		.then(console.log)//12
+
+	Promise.reject("fail")
+		.then(()=>console.log("ok"))
+		.catch(err=>console.log(err));//fail
+
+	new Promise(()=> {throw "boom";})
+		.catch(console.log); //boom
+
+	can a settled promise change its state?
+		No - once settled, a promise becomes immutable.
+
+	const p = new Promise((res, rej) =>{
+		res(1);
+		rej(2);
+	});
+	p.then(console.log).catch(console.log); //1
+	// because Promise follows one-shot-guarantee: only first resolve/reject wins, later calls are ignored.
+
+	Promise.resolve(2)
+		.then(x=>x*2)
+		.then(()=>{throw 'error'})
+		.then(console.log); //error
+
+	Promise.resolve(2)
+		.then(x=>x*2)
+		.then(()=>{throw 'error'})
+		.catch(e=>'recovered')
+		.finally(()=>console.log('cleanup'))
+		.then(console.log)
+	Output:
+		cleanup
+		recovered
+
+	Promise.resolve(1)
+		.then(x=>{return x+1})	
+		.then(console.log);//2
+
+
+6. Promise.all()
+	: Resolve when all promises are resolved, rejects in any promise fails.
+
+	Promise.all([Promise.resolve(1),
+		Promise.reject('err'),
+		Promise.resolve(3),
+	]).catch(console.log) //err
+
+
+7. Promise.race()
+	: promises will compete to resolve, first resolve settles
+
+	Promise.race([
+		new Promise(res => setTimeout(() => res("A"), 300)),
+		new Promise(res => setTimeout(() => res("B"), 300))
+	]).then(console.log); //B
+
+
+8. allSettled
+	: All settle (resolve and reject), always gives output, o/p -> Arr
+	Promise.allSettled([
+		Promise.resolve(10),
+		Promise.reject("fail")
+	]).then(console.log);
+	Output:
+		[
+			{status: 'fulfilled', value:10},
+			{status:'rejected', reason:'fail'}
+		]
+
+9. any
+	resolve with first fulfilled promise, if all fail -> Aggregate arr. o/p -> single value
+	Promise.any([
+		Promise.reject("x"),
+		Promise.resolve("y")
+	]).then(console.log); //y
+
+
+10. Microtask Queue & Macrotask Queue
+	Microtask Queue
+		- .then() it runs before Macrotask
+	Macrotask Queue
+		- setTimeout, setInterval, DOM events
+	After every macrotask, all microtask are executed before next macrotask.
+
+	Ex:
+	console.log("A");
+	setTimeout(()=>console.log("B"));
+	Promise.resolve().then(()=>console.log("C"));
+	console.log("D");
+		Output:
+		A
+		D
+		C
+		B
+
+	Promise.all([Promise.resolve(1), Promise.reject(2)])
+		.then(console.log)
+		.catch(console.log); //[1,2]
+
+	setTimeout(()=>console.log("T"));	
+	Promise.resolve().then(()=>console.log("P"));
+	console.log(S);
+		Output:
+		S
+		P
+		T
+
+	Promise.allSettled([
+		Promise.reject("x"),
+		Promise.resolve("y")
+	]).then(console.log);
+		Output:
+		[
+			{status:'rejected', reason:'x'},
+			{status:'fulfilled', value:'y'}
+		]
+
+
+11. function step1(x){
+	return Promise.resolve(x+1);
+}
+function step2(x){
+	return Promise.resolve(x*2);
+}
+Promise.resolve(5)
+	.then(step1)
+	.then(step2)
+	.then(console.log); //12
+
+
+12. Promise.resolve(10)
+	.finally(()=> console.log("Done"))
+	.then(console.log); 
+		//output:
+		Done
+		10
+
+
+13. Promise.resolve(1)
+	.then(x=>x+1)
+	.then(x=>{throw x+1})
+	.catch(console.log);
+		//output:
+		3
+
+
+14. Promise.resolve(10)
+	.then(x=> {conole.log(x);})
+	.then(x=>console.log(x));
+		//Output:
+		10
+		undefined
+
+Promise.resolve(5)
+	.then(x=> Promise.resolve(x*2))
+	.then(console.log);
+		//output:
+		10
+
+Promise.reject("err")
+	.then(()=>console.log("ok"))
+	.finally(()=>console.log("Done"))
+	.catch(console.log)
+		//output:
+		Done
+		err
+
+Promise.resolve(1)
+	.then(x => x+1)
+	.finally(() => 100)
+	.then(console.log);
+		//output:
+		2
+
+15. What does .then() always return?
+	-> a new promise
+
+16. Main reason for Promises to replace callback?
+a.Fast execution
+b. prevent async
+c. solve callback hell + better error handling
+d. use less memory
+	-> c

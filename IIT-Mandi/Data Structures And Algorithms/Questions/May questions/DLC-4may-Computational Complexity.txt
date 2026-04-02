@@ -1,0 +1,39 @@
+1. which of the following asymptotic running-times would place a decision problem in the class P?
+-> T(n)=n^k for some fixed constant k
+
+2. 
+def all_subsets(items):
+    subsets = [[]]
+    for x in items:
+        subsets += [s + [x] for s in subsets]
+    return subsets
+Its worst-case running-time belongs to which complexity class?
+-> EXP
+
+3. which example given in the slides is in EXP but believed not to be in P?
+-> Winning on an nXn chessboard
+
+4. The slide defines the class NP as the set of decision problems whose solutions can be ---- in polynomial time.
+-> verified
+
+5. The classical Halting Problem is categorised in the lecture slides as:
+-> Not in R (uncomputable)
+
+6. Which statement about decision problems is true?
+-> A decision problem always returns YES/NO answers.
+
+7. You receive a candidate subset for the classic subset-sum instance.
+What is the time complexity of the following Python verifier?
+def verify_subset_sum(nums, subset_indices, target):
+    s = sum(nums[i] for i in subset_indices)
+    return s == target
+-> Polynomial time O(n)
+
+8. A decision problem H is NP-hard if:
+-> Every problem in NP reduces to H in polynomial time.
+
+9. For a problem L to be NP-complete, which two conditions must both hold?
+-> L E NP and every NP problem reduces to L in polynomial time.
+
+10. According to the final slide, a common technique to show that a problem lies in (or outside) a given complexity class is to:
+-> Use reductions to a known problem

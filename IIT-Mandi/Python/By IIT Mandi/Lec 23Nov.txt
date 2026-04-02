@@ -1,0 +1,45 @@
+1. Data Structure
+	Primitive Data Structures
+		Int, Float, Str, Bool
+	Abstract Data Structures:
+		List, Dictionary, Sets, Tuples
+	
+2. List
+	Mutable, ordered collections of items.
+	Storing a collection of items where order matters and item may need to be added or removed.
+	Ex:
+	list1=[1,2,3]
+	list1=list1
+	list1+=[4,5]
+	print(list1)#[1, 2, 3, 4, 5]
+	print(list2)#[1, 2, 3, 4, 5]
+	
+3. Tuples
+	Immutable, ordered collection.
+	Useful for storing fixed collections of items, such as coordinates or configuration values.
+	Ex:
+	tuple1=(1,2,3)
+	tuple2=(4,5,6)
+	result=tuple1+tuple2*2
+	print(result)#(1, 2, 3, 4, 5, 6, 4, 5, 6)
+
+4. Dictionaries
+	key-value pairs that allow for fast lookup.
+	Great for storing data that requires uniue identifiers, like user profiles or inventory items.
+	dict1={"a":1,"b":2,"c":3}
+	print(dict1)#{"a":1,"b":2,"c":3}
+
+5. Sets
+	Unordered collections of unique items.
+		colors={"red","green","blue"}
+		colors.add("yellow")
+		print(colors)#{"red","green","blue","yellow"}
+	Removing duplicates and performing set operations like union and intersection.
+		set1={1,2,3,4}
+		set2={3,4,5,6}
+		#print(set1&set2)#{3, 4}
+		#print(set1-set2)#{1, 2}
+		result=set1&set2 | set1-set2
+		print(result)#{1, 2, 3, 4}
+
+ 

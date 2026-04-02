@@ -1,0 +1,39 @@
+Algorithm Analysis
+1.Correctness:
+	Loop Invariant:
+		It's a property that holds true before and after each iteration of the loop.
+	Selection Sort Invariant:
+		At the start of the each iteration of the outer loops, 
+		the first i elements of the array are sorted and 
+		are the smallest i elements in the array.	
+	Base Case:
+		For i=0, the invariant holds because no elements have been processed yet.
+		and the empty subarray is trivally sorted.
+
+	Inductive Step:
+		Assume the invariant holds for some i=k, 
+			meaning the first k elements are sorted and are the smallest element in the array.
+		During the (k+1)th iteration, 
+			the algorithm finds the smallest element in the remaining unsorted portion of the array (from index k to n-1)
+			and swaps it with the element at index k.
+		After the swap, the first k+1 elements are sorted and are the smallest k+1 elements in the array.
+		Thus, the invariant holds for i=k+1.
+
+2. Bubble Sort
+	BubbleSort(arr[], n){
+		for(i=0;i<n-1;i--){ //n
+			swapped = false;
+			for(j=0;j<=n-1-i;j++){ //n
+				if(arr[j]>arr[j+1]){
+					swap(arr[j],arr[j+1]);
+					swapped=true;
+				}
+			}
+			if(swapped==false){
+				break;
+			}
+		}
+	}
+
+
+	T(n)=O(n^2)

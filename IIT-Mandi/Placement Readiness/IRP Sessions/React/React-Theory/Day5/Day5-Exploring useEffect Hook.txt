@@ -1,0 +1,43 @@
+1. React Webpack 
+	Now a days we are creating component is function-based.
+	But earlyer React component created class-based.
+	And the lifecycle method in class-based component is - 
+		componentDidMount-> It runs only once when the component is mounted.
+		componentDidUpdate-> It run everytime when the component is updated.
+		componentWillunMount-> In run when the component is unmounted.
+	Issue in class-based components:
+		SideEffects (the task performed outside the functions like fetching data, setting timer, setting interval, subscribing to an event(DOM event) etc.)
+	Solution:
+		useEffect created.
+
+2. useEffect hook
+	useEffect is created so that all of the lifecycle methods can performed at single place.
+	It is used to unified it.
+	useEffect({},[])
+		useEffect(effectCallback Function, Dependencylist array)
+
+	Default Behaviour of useEffect:
+		By default it will trigger when component is mount and unmount.
+		
+	Scenario:
+		useEffect({})
+		 If not passing dependency array then whenever the state gets update or component renders, this useEffect trigger everytime.
+		useEffect({},[])
+		 If passing empty list then useEffect understand that i'm not dependent on anyone, i should trigger only one time when component mounts.
+		useEffect({},[count])
+		 Here whenever count state is changed, useEffect will trigger.
+
+3. VSCode Extra Installation Things
+	1. Material Icon Theme
+		To see folders in proper manner
+	2. Prettier - Code formatter
+		To formate the code
+
+4. StrictMode
+	main.jsx
+		createRoot(document.getElementById('root')).render(
+		  <StrictMode>
+			<App />
+		  </StrictMode>,
+		)
+	StrictMode double-check the useEffect.

@@ -1,0 +1,123 @@
+1. Fibonacci Returns Again
+Fibonacci numbers, commonly denoted Fn form a sequence, called the Fibonacci sequence, such that each number is the sum of the two preceding ones, starting from 0 to 1.
+That is, F(0) = 0, F(1) = 1
+Given an integer n, calculate n-th fibonacci number
+DO IT RECURSIVELY
+Input = 5, Output = 5
+def solve(n):
+    if n == 0:return 0
+    if n == 1:return 1
+
+    dp = [0]*(n+1)
+    dp[0] = 0
+    dp[1] = 1
+    for i in range(2, n+1):dp[i] = dp[i-1] + dp[i-2]
+    print(dp[n])
+
+solve(5)
+
+2. Number of ways problem returns
+Sandhya is running up a staircase with N-steps, and can hop(jump) either 1 step, 2 steps or 3 steps at a time.
+You have to count, how many possible ways Sandhya can run up to the stairs.
+input = 4, output = 7
+def step_count(n):
+  if n<0:
+    print(0)
+  if n==0:
+    print(1)
+  dp=[0]*(n+1)
+  dp[0]=1
+  for i in range(1,n+1):
+    dp[i]+=dp[i-1]
+    if i>=2:
+      dp[i]=dp[i-1]+dp[i-2]
+    if i>=3:
+      dp[i]=dp[i-1]+dp[i-2]+dp[i-3]
+  print(dp[n])
+
+step_count(4)#7
+
+3. Masai Monetary System
+In Masai, they have a very strange monetary system.
+Each Masaian gold coin has an integer number written on it. A coin n can be exchanged in a bank into three coins:
+n/2, n/3, n/4.
+But these numbers are all rounded down (the banks have to make a profit).
+You can also sell Masaian coins for Indian Rupees.
+The exchange rate is 1:1. But you can not buy Masaian coins.
+You have one gold coin. What is the maximum amount of Indian Rupees you can get for it?
+Input Format:
+	Each test case is a single line with a numbern. It is the number written on your coin.
+Input:
+	12
+	2
+Output:
+	13
+	2
+def max_rupees(n, memo):
+	if n==0: return 0
+	if n in memo: return memo[n]
+	max_value = max(n,max_rupees(n//2,memo)+max_rupees(n//3,memo)+max_rupees(n//4,memo))
+	memo[n] = max_value
+	return max_value
+
+def main():
+	import sys
+	input = sys.stdin.read
+	data = input().strip().split()
+
+	result = []
+	memo = {}
+
+	for num in data:
+		n = int(num)
+		results.append(max_rupees(n, memo))
+
+	for result in results:
+		print(result)	
+
+main()
+
+
+4. maximize the profit for your business
+You are given n rods of certain lengths with price of all.
+If you have to sell certain given lengthvof rod(say 1). How do you sell in order to maximum profit.
+Say you have rod of length 1m, 2m, 3m, 4m that you can sell for rupees 2,5,7,8 respectively.
+Which rods should you sell if you have to sell total of 5m and what is the maximum profit that you can make?
+n=4, total=5, arr=[2,5,7,8]
+output=12
+
+n,total=map(int,input().split())
+price=list(map(int,input().split()))
+arr=[1+i for i in range(n)]
+#print(arr)
+
+dp=[0]*(total+1)
+for i in range(1,total+1):
+  for j in range(n):
+    if arr[j]<=i:
+      dp[i]=max(dp[i], price[j]+dp[i-arr[j]])
+     
+print(dp[total]) 
+
+
+5. N Jumps
+Mayank is standing at the coordinate 0 on a number line.
+He will now perform N jumps. In the i-th jump (1<=i<=N), he moves ai or bi in the positive direction.
+Is it possible for him to be at the coordinate X after N jumps?
+n=2, x=10, ai=[3, 4], bi=[6,5],
+jump=[[3,4],[6,5]]
+output='Yes' 
+
+def can_reach_coordinate(N, X, jumps):
+	dp = [False]*(X+1)
+	dp[0] = True
+	for i in range(1, N+1):
+		for j in range(X, -1, -1):
+			if dp[j]:
+				if j + jumps[i-1][0] <= X:
+					dp[j+jumps[i-1][0]] = True
+				if j + jumps[i-1][1] <= X:
+					dp[j+jumps[i-1][1]] = True
+					
+	if dp[X]: return 'Yes'
+	else: return 'No'

@@ -1,0 +1,14 @@
+1. Maximum repeating substring
+var maxRepeating = function(sequence, word){
+    let k = 0;
+    let rep = word;
+    
+    while(sequence.includes(rep)){
+        k++;
+        rep += word;
+    }
+    
+    return k;
+};
+
+console.log(maxRepeating("ababcab", "ab"))

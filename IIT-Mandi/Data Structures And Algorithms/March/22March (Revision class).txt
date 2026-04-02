@@ -1,0 +1,28 @@
+1. search value in Infinite array
+	(take 2 pointer), key=x
+	slow=1
+	fast=1000
+	In next iteration:
+		slow=1+1000
+		fast=1000+1000
+		(Now we got the range from 1001 to 2000 to search key)
+		Now using Binary Search, we find 'key' in logn.
+
+	Approach:
+		We keep 'slow' to constant
+		We increase 'fast' to 1000 each time and check 'key' is before fast.
+			If we found the fast (that means fast>key), then stop increasing 'fast'.
+		Now found 'fast'.
+		
+		Then we increase 'slow', suppose by 100
+		We increase 'slow' by 100 and check 'key' is after slow.
+		Now found 'slow'.
+	
+			
+2. Find middle in LL
+	take 2 pointer: slow, fast
+	Approach:
+		slow- 1 step at a time
+		fast- 2 step at a time
+		If 'fast' pointer reach at end, then 'slow' reach at middle.
+ 

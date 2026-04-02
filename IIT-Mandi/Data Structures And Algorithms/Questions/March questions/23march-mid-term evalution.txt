@@ -1,0 +1,30 @@
+1. Which notation describes the upper bound of an algorithm's running time?
+-> Big O
+
+2. If an algorithm has a time complexity of O(log n), which of the following best describes its growth rate?
+-> It grows logerithmically with input size
+
+3. Which sorting algorithm repeatedly finds the minimum element and places it at the beginning of the list?
+-> Selection Sort
+
+4. Consider the bubble sort algorithm.
+In the worst-case, how many passes does it take for the list of n elements to become sorted?
+-> (n - 1) passes
+
+5. In a stack, which operation removes the top element?
+-> pop()
+
+6. Given a stack implementation, if you push 'A' then 'B', and then pop an element, which element is removed?
+-> B
+
+7. Which data structure is often combined with a stack to implement an undo-redo feature in applications?
+-> Another Stack
+
+8. In a singly linked list, which pointer typically identifies the start of the list?
+-> head
+
+9. In the two-pointer technique, how do the pointers usually move to find a desired pair in a sorted array?
+-> One pointer starts at the beginning, the other at the end, and they move inward.
+
+10. Which statement best describes the base case in a recursive function?
+-> It is the case where the function stops recursing and starts unwinding.

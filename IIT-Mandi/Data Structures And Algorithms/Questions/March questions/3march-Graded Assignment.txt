@@ -1,0 +1,44 @@
+14. You are given an array A of N elements.
+Write a program that counts the number of sub-arrays of A in which sum of all the elements is an even numbers.
+n = 5, arr = [2, 5, 4, 4, 4]
+#Output = 7
+	temp = [1, 0]#temp[0] is 1 because empty subarray count as even-sum subarray
+	sm = 0
+	for i in range(n):
+	    sm = (sm + arr[i]) % 2
+	    temp[sm] += 1
+	#Combination count formula = n*(n-1)/2
+	result  = ((temp[0] * (temp[0] - 1)) // 2) + ((temp[1] * (temp[1] - 1)) // 2)
+	print(result)#7
+
+15. Palindrome List
+Given a single Linkedlist, determine if it is a palindrome.
+Return true if it is palindrome and false if otherwise.
+n = 3
+l = [1, 2, 1]
+def check_palindrome(head):
+    if not head or not head.next:
+        return True
+    slow = head
+    fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+
+    prev = None
+    curr = slow
+    while curr:
+        next_node = curr.next
+        curr.next = prev
+
+        prev = curr
+        curr = next_node
+
+    first_half = head
+    second_half = prev
+    while first_half and second_half:
+        if first_half != second_half:
+            return True
+        first_half = first_half.next
+        second_half = second_half.next
+    return False

@@ -1,0 +1,181 @@
+Async/await
+Fetch API
+Robust Error Handling
+
+1. function getNumber(){
+	return new Promise(resolve => {
+		setTimeout(() =>resolve(5, 10000))
+	})
+   }
+   getNumber()
+   .then(num => {
+   	console.log("Number is: ", num)
+   	return num*2
+   })
+   .then(result => {
+   	console.log("After doubling: ", result)
+   })
+   .catch(err => console.log("Error: ", err))
+   	//Output:
+   	Number is: 5
+   	After doubling: 10
+
+
+2. Promise.resolve(1)
+	.then(v => v+2)
+	.then(v => console.log(v))
+	//Output:
+	3
+
+
+3. Async/await
+	Promise -> solves -> call back hell issue -> still uses .then chaining -> not very neat.
+	-> Async / await -> syntactic way of writing Promise,
+	so code become easy to read and write.
+
+	function getNumber(){
+		return new Promise (resolve => {
+			setTimeout(() => resolve(5, 10000))
+		})
+	}
+
+	async function showResult(){
+		try{
+			const num = await getNumber()
+			console.log("Number is: ", num)
+			const result = num*2
+			console.log("After doubling: ", result)
+		}
+		catch(err){
+			console.log("Error: ", err)
+		}	
+	}
+
+	showResult()
+		//Output:
+   		Number is: 5
+   		After doubling: 10
+
+
+4. async function f(){
+	return 10
+   }
+   console.log(f() instanceof Promise)//true
+   Every async-function autometically returns Promise, even if you return a value.
+
+	async function f(){
+		throw new Error("Oops");
+	}
+	f().catch(e => console.log(e.message)); //Oops
+
+
+5. fetch API
+	- fetch() - built in function -> lets us make network request
+	-> returns a Promise -> resolves -> response object.
+	Methods:
+		.json(): parse the body as json
+		.text: get plain text
+		.ok: true if status is 200-299
+
+	*** fetch does not reject on HTTP errors like 404, it rejects on network failure.
+
+
+6. async function getUser(){
+	const user = await fetch("https://jsonplaceholder.typeicode.com/users/1")
+	const data = await user.json()
+	//console.log("User:", data.name)
+	console.log('User: ${JSON.stringify(data, null, 2)}')
+   }
+   getUser()
+
+   const res = await fetch("https://jsonplaceholder.typicode.com/205");	
+   console.log(res.ok); //false
+
+
+7. async function getUser(){
+	const user = await fetch("https://jsonplaceholder.typicode.com/users/9999")
+	if(!user.ok) throw new Error('HTTP Error: ${user.status}')
+	const data = await user.json()
+	console.log("Data: ", data)
+   }
+   getUser().catch(e => console.log("Error: ", e.message))
+	//Output:
+	Error: HTTP Error: 404
+
+
+8. AbortController
+	Apis don't respond quickly -> long waiting time
+	AbortController -> cancle the request after a given time.
+
+	async function fetchWithTimeout(url, timeout = 3000) {
+	  const controller = new AbortController();
+	  const timer = setTimeout(() => controller.abort(), timeout);
+
+	try {
+	    const response = await fetch(url, { signal: controller.signal });
+	    return await response.json();
+	} catch (error) {
+	    if (error.name === 'AbortError') console.error('Request timed out');
+	    else console.log('Other error:', error.message);
+	}finally{
+		clearTimeout(timer)
+	}	
+	}
+	fetchWithTimeout('https://jsonplaceholder.typicode.com/users/2', 10);
+
+		//Output:
+		Request timed out
+		(because we gave 2 milliseconds)
+
+
+9. const ctrl = new AbrotController();
+   ctrl.abort();
+   console.log(ctrl.signal.aborted); //true
+
+
+10. async function getBoth(){
+	const [user, post] = await Promise.all([
+		fetch("https://jsonplaceholder.typicode.com/users/2").then(r=>r.json()),
+		fetch("https://jsonplaceholder.typicode.com/posts/2").then(r=>r.json())
+	])
+	console.log("User: ", user.name)
+	console.log("Post: ", post.title)
+	getBoth()
+	//Output:
+	User: Ervin Howell
+	Post: qui est esse
+
+
+11. await Promise.all([Promise.resolve("A"), 
+	Promise.reject("B")
+    ]).catch(console.log) //B
+
+	
+12. const ids = [1,2,3]
+    for (const id of ids){
+	const res = await fetch('https://jsonplaceholder.typicode.com/users/${id}')
+	const data = await res.json()
+	console.log(data.name)
+    }
+
+
+13. const nums = [1,2,3];
+    const result = await Promise.all(nums.map(n => n*2));
+    console.log(result); //[2,4,6]
+
+
+14. async function a(){return 1;}
+    console.log(a()); //Promise {1}
+
+
+15. async function f(){
+	console.log("A");
+	await null;
+	console.log("B");
+    }
+    f();
+    console.log("C");
+	//output:
+	A
+	C
+	B

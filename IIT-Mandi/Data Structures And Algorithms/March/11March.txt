@@ -1,0 +1,73 @@
+Recursion Examples
+1. Fibonacci Sequence
+	A sequence of numbers in which an element in the sequence is the sum of previous two elements.
+	1st element is 0 and 2nd elemen is 1.
+	0, 1, 1, 2, 3, 5, 8, 13, 21, 24, ...
+	Recurrence relation:
+		F(0)=0
+		F(1)=1
+		F(n)=F(n-1)+F(n-2)
+
+	Recurrence Tree:
+				T(n) ---2^0 (No of functions)
+			|				|
+			T(n-1)				T(n-2) ---2^1
+		|		|		|		|
+		T(n-2)		T(n-3)		T(n-3)		T(n-4) ---2^2
+		|		|		|		|
+	 T(n-3)  T(n-4)	  T(n-4)  T(n-5)    T(n-4) T(n-5)   T(n-5)  T(n-6) ---2^k
+		.		.		.		.
+		.		.		.		.
+		T(1)
+	
+	equation:
+		2^1+2^2+2^3+...+2^n = a((r^n)-1)/(a-1)
+		a=2, r=2
+		T(n) = 2((2^n)-1)/(2-1)
+		T(n) = O(2^n)		
+
+	T.C=O(2^n)
+		pretty bad
+		Can be improved with dynamic programming and other method.
+	Code:
+	def fibo(n):
+		if n<=1:
+			return n
+		return fibo(n-1)+fibo(n-2)
+	print(fibo(5))
+
+
+2. Placing a tile
+Given a 2*n grid and 1*1 tile, i want to find out number of ways to completely fill the grid. The tiles can be placed from left to right.
+Write the recursive function and solve the problem.
+	Tile can be place either horizotally or vertically.
+	Recurrence relation:
+	T(n) = T(n-1)+T(n-2)
+	T(n) = O(2^n)
+
+	code:
+	def count_ways(n):
+		if n==0:
+			return 1
+		if n==1:
+			return 1
+		return count_ways(n-1)+count_ways(n-2)
+	print(count_ways(5))#8
+
+
+3. Climb Stairs
+A person is standing at the bottom of a staircase with n steps.
+They can take 1 step, 2 step and 3 steps at a time.
+Find the number of ways they can reach the staircase.
+	Recurrence relation:
+	T(n)=T(n-1)+T(n-2)+T(n-3)
+	T(n)=O(3^n) 
+	def staircase_count(n):
+		if n<0:
+			return 0
+		if n==1:
+			return 1
+		return staircase_count(n-1)+staircase_count(n-2)+staircase_count(n-3)
+	print(staircase_count(4))#7
+
+

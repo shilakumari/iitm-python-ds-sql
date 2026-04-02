@@ -1,0 +1,64 @@
+1. Vite with React
+	https://vite.dev/guide/
+	Vite (French word for "quick", pronounced /vit/, like "veet") is a build tool that aims to provide a faster and leaner development experience for modern web projects.
+	It provides rich feature enhancements over native ES modules, for example extremely fast Hot Module Replacement (HMR).
+
+2. Installing Vite for React.
+	npm create vite@latest my-react-app -- --template react
+	then goto my-react-app ---> cd my-react-app
+	then npm install
+	then npm run dev 
+		: now we get the url. Run the url in browser.
+
+3. Native ES Module
+	In modern way of writing they introduce Native ES Module.
+	Native ES Module
+		With this, we are able to load required files on the Browser.
+		It introduce HMR(Hot Module Replacement).
+		(Components(.jsx) are ES Module)
+
+4. Types of export
+	1.named export:
+		function Footer(){
+    			return (<footer><h3>I'm footer</h3></footer>);
+	}
+	export {Footer};
+	importing this ---> import {Footer} from './components/Footer'
+
+	2. export default fileName.jsx
+		function Header(){
+    			return(
+        			<header><h1>Welcome to my React app !</h1> </header>
+   	 		);
+		}
+		export default Header;
+		importing this ---> import Headers from './components/Headers'
+
+	3. export default with component
+		export default function MainContent(){
+    			return (
+        			<main><p>This is a simple content of my react app</p></main>
+    			);
+		}
+		importing this ---> import MainContent from './components/MainContent'
+
+5. Prop drilling
+	Passing properties from parent component to child called prop drilling.
+
+6. State uplifting
+	When components try to manage the same data or state, we uplift the data or state to their common component.
+
+7. Life Cycle of component in React
+	Component Mount:
+		It gets render on th UI.
+	Component Update:
+		Components get re-render.
+	Component Un-mount:
+		Component gets removed from the UI.
+
+8. Refresh vs Re-render
+	When we refresh a browser, everything resets.
+	Re-render means only updates small part of the code.
+
+9. useEffect
+	It manage the state of the components.

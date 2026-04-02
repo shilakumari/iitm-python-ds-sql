@@ -1,0 +1,29 @@
+1. Worst case time complexity of selection sort?
+-> O(n^2)
+
+2. In selection sort what does the algorithm find during each iteration of the outer loop?
+-> The largest unsorted element
+
+3. In Bubble sort, what happens during a "bubble up" phase?
+-> The largest unsorted element moves to its correct position.
+
+4. When can bubble sort terminate early?
+-> When no swap occure in a pass
+
+5. How many passes are required to sorr an array of 8 elements using Bubble sort in the worst case?
+-> 7
+
+6. In selection sort pseudocode, which line contains an error?
+-> swap arr[i] and arr[minIndex].
+
+7. What is the Best-Case time complexity of Bubble sort?
+-> O(n)
+
+8. In the first pass of the bubble sort for the array [67, 45, 23, 14, 633, 98, 42], which element reaches its final position?
+-> 98
+
+9. How many comparisons does selection sort make for an array of size n?
+-> O(n^2)
+
+10. Which algorithm uses fewer swaps on average: selection sort or Bubble sort?
+-> Selection sort

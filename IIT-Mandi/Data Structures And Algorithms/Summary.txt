@@ -1,0 +1,72 @@
+1. Master Method Cheat Sheet 📚
+	The Master Method helps analyze recursive algorithms. It looks at equations like this:
+	T(n)=aT(n/b)+f(n)
+	Case 1: grows slower than n^log_b(a).
+	Result: T(n)=Θ(n^log_b(a)).
+	Case 2: grows at the same rate as n^log_b(a).
+	Result: T(n)=Θ((n^log_b(a))logn).
+	Case 3: grows faster than n^log_b(a).
+	Result: T(n)=Θ(f(n)), but check conditions.
+
+Sorting
+2.Best and worst case time complexity of selection sort->O(n^2)
+3. Bubble sort best case-O(n), worst case-O(n^2)
+4. Merge Sort in every case-O(nlogn)
+	consider an array of 8 elements, it'll take log_2(8)=3 levels of dividing.
+	sorting each level takes linear time, making overall time complexity O(nlogn).
+5. Quick Sort
+	Average case-Θ(nlogn)
+	Worst case-O(n^2)
+		Already sorted array using first or last element as pivot.
+		We can avoid O(n^2) by choosing random pivot.
+
+Stack
+5.Stack Applications
+	i. Balanced Parentheses:
+		Check if ({[]}) is balanced.
+	ii. String Reversal:
+		Push characters into a stack and pop them in reverse order.
+	iii. Function Calls:
+		Track return addresses during recursion.
+
+Queue
+6.Queue Applications:
+	i. Scheduling tasks (CPU scheduling, printer queue)
+	ii. Handling request in web servers.
+	iii. Breath-First-Search in graph algorithms.
+
+Search
+7. Linear search
+	Time complexity-O(n)
+	Space complexity-O(1)
+
+8. Binary search
+	Time complexity-O(logn)
+	Space Complexity:
+		Using iteration-O(1)
+		Using recursion-O(logn)
+
+9. Binary search Usecases
+	Finding an element.
+	Finding lower bound(the first position where a value could appear).
+	Finding upper bound(the position just afetr the last occurrence of a value).
+
+
+Recursion and Iteration
+
+
+22March
+10. Backtracing
+	Commonly used in:
+		Solving mazes
+		Generate permutations /combinations
+		Constraint satisfaction problems (e.g., Sudoku)
+
+
+
+
+
+
+
+
+

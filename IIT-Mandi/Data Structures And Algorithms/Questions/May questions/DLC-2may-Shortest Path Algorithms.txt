@@ -1,0 +1,29 @@
+1. What is the assumption made in the shortest path algorithm regarding edge weights?
+-> All edge weights are non-negative
+
+2.In Dijkstra's algorithm, which data structure is commonly used to extract the vertex with theminimum distance?
+-> Priority Queue (Min Heap)
+
+3. What happens if a graph contains negative weight edges in Dijkstra's algorithm?
+-> The algorithm does not work correctly with negative weight edges
+
+4. In the shortest path algorithm, how is the distance from a source node to a node represented?
+-> As a distance array where each node's distance is updated iteratively
+
+5. What is the time complexity of Dijkstra's algorithm when implemented using a priority queue (min heap)?
+-> O(E logV)
+
+6. True about graphs containing negative weight cycles?
+-> The shortest path does not exist
+
+7. NOT a step in the Dijkstra's algorithm?
+-> Remove all vertices from the graph
+
+8. In Dijkstra's algorithm, how are the distances to adjacent vertices updated?
+-> By adding the weight of the edge to the current vertex's distance
+
+9. What is one potential to handle negative edge weights in a graph?
+-> Use a different algorithm like Bellman-Ford
+
+10. What is the purpose of the set 'S' in the shortest path algorithm?
+-> To store the vertices that have already been visited and for which the shortest path is known

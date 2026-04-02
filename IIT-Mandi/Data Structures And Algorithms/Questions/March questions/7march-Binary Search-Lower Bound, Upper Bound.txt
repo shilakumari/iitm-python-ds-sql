@@ -1,0 +1,136 @@
+1. Piyush went to fight for coding club. There were n soldiers with various powers. There will be Q rounds to fight and in each round Piyush's power will be varied.
+With power M, Piyush can kill all the soldiers whose power is less than or equal to M(<=M).
+After each round, all the soldiers who are dead in previous round will reborn.
+Such that in each round there will be N soldiers to fight.
+Count the number of soldiers that he can kill in each round and total sum of their powers.
+n = 7, soldiers = [1, 2, 3, 4, 5, 6, 7]
+m = 3, powers = [3, 10, 2]
+#Output: 
+#3 6
+#7 28
+#2 3
+	def total_soldiers(n, soldiers, x):
+	    l = 0
+	    h = n - 1
+	    count = 0
+	    while l <= h:
+	        mid = (l + h) // 2
+	        if soldiers[mid] <= x:
+	            count = mid + 1
+	            l = mid + 1
+	        else:
+	            h = mid - 1
+	    return count
+
+	for ele in powers:
+	    idx = total_soldiers(n, soldiers, ele)
+	    #Print total number of soldiers and their sum
+	    print(idx, sum(soldiers[0:idx]))
+
+2. Optimize the curve
+Ross is skilled in calculations, he can go most of the complex calculations in head but he is stuck with this question and want your help.
+Ross want to solve the given mathematical question which states that, he needs to find the least non-negative integer Xo,
+that shall make the value of given equation atleast K i.e., 
+	AXo^2 + BXo + C >= K
+He is given A, B, C and K, which form the above equation. Output 0 if there is no possible positive value of Xo.
+A = 3, B = 2, C = 4, K = 15
+#Output: 2
+	def findXo(a, b, c, k):
+	    x = 10**5
+	    l = 0
+	    h = k - c
+	    is_found = False
+	    while l <= h:
+	        mid = (l + h) // 2
+	        if a*(mid*mid) + b*mid > (k - c):
+	            is_found = True
+	            x = mid
+	            h = mid - 1
+	        elif a*(mid*mid) + b*mid < (k - c):
+	            l = mid + 1
+	        else:
+	            return mid
+
+	    if is_found:return x
+	    else:return -1
+	print(findXo(A, B, C, K))#2
+
+3. Search in sorted and rotated array
+Given a sorted array of length n and is rotated by some value beforehand.
+Find the index of the target element K in rotated array in O(logn) time. if not found print -1.
+In sorted and rotated array, we rotate an ascending order sorted array at some pivot unknown to you beforehand.
+So for instance, 1 2 3 4 5 might become 3 4 5 1 2.
+n = 5
+arr = [3, 4, 5, 1, 2]
+k = 1
+#Output = 3
+	def search_in_sorted_rotated(arr, n, k):
+	    l = 0
+	    h = n - 1
+	    while l <= h:
+	        mid = (l + h) // 2
+	        if arr[mid] == k:
+	            return mid
+	        if arr[l] <= arr[mid]:
+	            if (k >= arr[l]) and (k < arr[mid]):
+	                h = mid - 1
+	            else:
+	                l = mid + 1
+	        else:
+	            if arr[h] >= arr[mid]:
+	                if (k < arr[mid]) and (k >= arr[mid]):
+	                    l = mid + 1
+	                else:
+	                    h = mid - 1
+	    return -1
+	print(search_in_sorted_rotated(arr, n, k))#3
+
+4. Minimum in sorted and rotated
+Given an array of length n, and it is sorted and rotated at some unknown point, find the minimum element in it.
+Solve it in O(logn) time complexity.
+n = 10
+arr = [4, 6, 7, 9, 10, -1, 0, 1, 2, 3]
+#Output = -1
+	def min_in_sorted_rotated(arr, n):
+	    l = 0
+	    h = n - 1
+	    while l < h:
+	        mid = (l + h) // 2
+	        if arr[mid] > arr[h]:
+	            l = mid + 1
+	        else:
+	            h = mid
+	    return arr[l]
+	print(min_in_sorted_rotated(arr, n))#-1
+
+5. Check if sorted and rotated using binary search
+A sorted array is not  considered as sorted and rotated, i.e., there should be at least one rotation.
+Print "Yes" if array is sorted and rotated at least one rotation.
+n = 6
+arr = [3, 4, 7, 9, 1, 2]
+#Output = Yes
+	def check_sorted_rotated(arr, n):
+	    l = 0
+	    h = n - 1
+	    while l < h:
+	        mid = (l + h) // 2
+	        if arr[mid] > arr[h]:
+	            l = mid + 1
+	        else:
+	            h = mid
+	    rotation_index = l
+
+	    if rotation_index == 0 and arr[0] < arr[n - 1]:
+	        return "No"
+	    #Check in sorted part, if every element is in ascending order
+	    for i in range(1, rotation_index):
+	        if arr[i - 1] > arr[i]:
+	            return "No"
+	    #Check in rotated part, if every element is in ascending order
+	    for i in range(rotation_index + 1, n):
+	        if arr[i - 1] > arr[i]:
+	            return "No"
+	    if rotation_index > 0 and arr[-1] > arr[0]:
+	        return "No"
+	    return "Yes"
+	print(check_sorted_rotated(arr, n))

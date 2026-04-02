@@ -1,0 +1,28 @@
+1. Need for Input
+	Make UI interactive two-way.
+	Python 3.6 uses the input() method
+	Python 2.7 uses the raw_input() method.
+	Python stops executing when it comes to the input() function and continues when
+		the user has given some input.
+
+2. F-strings
+	It allow us to format selected parts of a string. 
+		txt=f"The price is {20*10} dollars"
+		print(txt)#The price is 200 dollars
+	You can perform if...else statements inside the placeholders.
+		price=float(input("Enter price:"))
+		txt=f"It is very {'Expensive' if price>50 else 'Cheap' }"
+		print(txt)
+	Execute functions in F-String
+		fruit="apples"
+		txt=f"I love {fruit.upper()}"
+		print(txt)#I love APPLES
+
+3. String format()
+	price=49
+	txt="The price is {} {} dollers"
+	print(txt)#The price is {} {} dollers
+	print(txt.format(price, price+19))#The price is 49 68 dollers
+
+
+

@@ -1,0 +1,132 @@
+CONTENTS
+	Process Concepts
+	CPU Scheduling
+	Synchronization
+	Deadlock
+	Thread
+
+1. CPU Scheduling
+	Motivation
+	Scheduling Criteria
+	CPU Scheduling Algorithms
+		First-Come-First-Served
+		Shortest-Job-First, Shorest-remaining-Time-First
+		Longest-Job-First, Longest-remaining-Time-First
+		Priority Scheduling
+		Roud Robin
+		Highest Remaining Time Next
+		Multi-level Queue
+		Multi-level Feedback Queue
+	
+2. CPU Scheduling Criteria
+	CPU utilization:
+		Keep CPU busy as busy as possible
+	Throughput:
+		# of processes that complete their execution per time unit.
+	Turnaround time:
+		amount of time to execute a particular process
+	Waiting time:
+		amount of time a process has been waiting in the ready queue.
+	Response time:
+		amount of time it takes from when a request was submittedu until the first response is produced, not the complete output.
+	Meeting the deadlines (real-time systems)
+
+
+3. Optimization Criteria
+	Maximize CPU utilization and throughput
+	Minimize waiting time, turnaround time, and response time.
+	Provide fairness among processes
+	Meet deadlines in real-time systems
+
+	In the example, we will assume 
+		average waiting time is the preformance measure
+
+
+4. Preemptive and Non-Preemptive Scheduling
+	non-preemptive scheduling:
+		each running process keeps the CPU until it completes or it switches to the waiting(blocked).
+
+	preemptive scheduling:
+		a running process may be also forced to released the CPU even though it is neither completed or blocked.
+	In time-sharing systems, when the running process reaches the end of its time quantum (slice).
+	In general, whenever there is a change in the ready queue.
+
+
+5. FCFS(First Come First Serve)
+	Single FIFO ready queue
+	Simple to implement and understand
+	Not-preemptive
+		Not suitable for timesharing systems.
+	Average waiting time dependant on the order processes enter the system.
+
+6. SJF(Shortest Job First)
+	Associate with each process the length of its next CPU burst.
+	The CPU is assigned to the process with thwe smallest CPU burst (FCFS can be used to break ties).
+	Two Schemes:
+		Nonpreemptive
+		preemptive - also known as the Shortest-Remaining-Time-First(SRTF).
+
+
+7. Round Robin
+	Each process gets a small unit of CPU time (time quantum). After this time has elapsed, the process is preempted and added to the end of the ready queue.
+	Newly-arriving processes (and processes that complet their I/O bursts) are added to the end of the ready queue.
+	If there are n processes in the ready queue and the time quantum is q, then no process waits more than (n-1)q time units.
+ 
+
+8. Priority-based
+	A priority number(integer) is associated with each process.
+	The CPU is allocated to the process with the highest priority (smallest integer = highest priority).
+		Preemptive
+		Non-preemptive
+	SJF is a priority scheme with the priority the remaining time.
+ 
+9. Highest Response Ratio Next(HRRN)
+	A non-preemptive scheduling algorithm that selects the process with the highest response ratio.
+	Response Ratio:
+		(Waiting Time + Burst Time)/Burst Time
+	Balances waiting time and burst time.
+	Starvation avoided (waiting processes gain higer priority).
+	Fairness achieved by dynamically changing priorities.
+
+
+10. Multilevel Queue Scheduling
+	Each queue may have its own scheduling algorithm: Round Robin, FCFS, SJF...
+	In addition, (meta-)scheduling must be done between the queues.
+		Fixed priority scheduling
+		Time slice
+	Problem?
+		Starvation
+
+
+	
+MCQs
+1. A system has processes with burst times 5, 2 and 8 arriving in the same order at time 0.
+Which process suffers most due to the convoy effect?
+	-> second process
+
+2. Why is SRTF rarely used in partical OS scheduling?
+	-> It requires extra prediction of future burst times.
+
+3. If all processes arrive at the sam time, the order of execution under LJF and LRTF will be:
+	-> Identical only if no new process arrives later
+
+4. Which scheduling is more "starvation-prone"?
+	-> LRTF
+
+5. Round Robin scheduling is mainly designned for:
+	-> Interactive time-sharing systems
+
+6. True about Round Robin
+	-> It gua rantees fairness by giving equal CPU share
+
+7. In non-preemptive proority scheduling, if two processes have the same priority, which factor usually decides their order?
+	-> Arrival time (earliest first)
+
+8. What is the main drawback of static priority scheduling?
+	-> Starvation of low-priority processes
+
+9. Why is HRRN considered better than SJF in some cases?
+	-> It dynamically adjusts priorities based on waiting
+
+10. The main reason for using Multilevel Queue Scheduling is:
+	-> TO seperate processes by type (e.g., interactive vs batch)

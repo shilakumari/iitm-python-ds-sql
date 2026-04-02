@@ -1,0 +1,114 @@
+1. Isolation Level in ACID(Atomicity, Consistency, Isolation, Durability)
+	Isolation-level are designed to prevent:
+	1. Dirty Read:
+		Read uncommited data that might be rollback.
+	2. Non-repeatable Read:
+		Reading same data twice but getting different results because another transaction modified it.
+	3. Phantom Read:
+		Rerunning a query and seeing a different set of rows due to insertion or deletion by another commited transaction.
+
+	
+	Isolation-level:
+	1. Read Uncommited:
+		Transaction can read uncommited changes.
+		This allow dirty reads, non-repeatable reads, phantom reads.
+		Ex:
+		Transaction A							Transaction B
+		START								START
+		UPDATE Balance SET balance=500 WHERE id=123;(uncommited)	SELECT balance FROM Balance WHERE id=123;(Reads 500, a dirty read)
+		ROLLBACK;(balance reverts to original balance 400)
+
+	2. Read Committed:
+		Ensures data read is committed.
+		It prevents dirty reads, but allows non-repeatable reads and phantom reads.
+		Ex:
+		Transaction A							Transaction B
+		START								START
+		SELECT balance FROM Balance WHERE id=123;(Reads 400)		UPDATE Balance SET balance=500 WHERE id=123;
+										COMMIT;
+		SELECT balance FROM Balance WHERE id=123;(Reads 500, a non-repeatable reads)
+		COMMIT;
+
+	3. Repeatable Reads:
+		Guarantees consistant reads of a row withih a transaction.
+		Prevents dirty reads and non-repeatable reads but not phantom reads.
+		Ex:
+		Transaction A								Transaction B
+		START									START
+		SELECT * FROM Orders WHERE status='pending';(retrieve 3 orders)		INSERT INTO Orders VALUES(new order with status = 'pending');
+											COMMIT;
+		SELECT * FROM Orders WHERE status='pending';(retrieve 4 orders)
+		COMMIT;
+
+	4. Serializable:
+		The highest level, transactions execute as if in isolation. Prevents all read phenomena.
+		Ex:
+		Transaction A								    Transaction B
+		START									    START
+		SELECT balance FROM Balance WHERE id=123;(Reads 400,places a range lock)    UPDATE Balance SET balance=500 WHERE id=123;(wait for A to release ock)
+		COMMIT;
+											    (B proceeds, updates balance)
+		COMMIT;
+
+2. Core Processor in CPU
+	Multiple core processor can run independently at the same time, because they have own individual thread.
+
+3. CPU Scheduling
+	Let task1, task2.
+		process running --->-------------------------------
+						|
+						fetch() asynchronous
+	Each task scheduled the CPU.
+	Let 'fetch() asynchronous' happing for an API. It takes time, then in-between 'task2' is going to execute because it's not needed asynchronous.
+	 
+		process running --->-------------------------------
+						|
+						fetch() asynchronous with await()
+	await() - Processor will wait to execute other task till fetch() executes.
+
+4. How the Javascript runs asyncronous?
+	Javascript is single threaded, but browser is not.
+	So that the javascript is synchronous because of single thread running at a time.
+	But running asynchronously in Javascript, browser play a key role.
+	
+	Event Loop in Javascript:
+		Because of Event Loop javascript run as asynchronous.
+
+5. Serialized Transactions
+	Transactions never be serialized, it can not run parallel.
+	If we are able to make 'directed graph with no cycle' of operations of two transactions, then we say that those transactions can be serialized.
+
+
+Questions
+1. Find employees earning more than their manager.
+	employee(id, name, salary, manager_id)
+	SELECT e.name AS Name FROM employee e
+	JOIN employee m ON e.manager_id = m.id
+	WHERE e.salary > m.salary;
+
+2. Second highest salary per department
+	SELECT e.deoartment_id, MAX(e.salary) AS second_highest_salary FROM employee e
+	WHERE e.salary < (SELECT MAX(salary) FROM employee WHERE department_id = e.department_id)
+	GROUP BY e.department_id;
+
+3. Detect consecutive 3 days of login
+	login(user_id, login_date)
+	SELECT DISTINCT l1.user_id FROM login l1
+	JOIN login l2 ON l1.user_id = l2.user_id AND l2.login_date = l1.login_date + INTERVAL '1 day'
+	JOIN login l3 ON l1.user_id = l3.user_id AND l3.login_date = l1.login_date + INTERVAL '2 day';
+
+	or, 
+
+	SELECT DISTINCT l1.user_id FROM login l1
+	JOIN login l2 ON l1.user_id = l2.user_id AND l2.login_date = l1.login_date + INTERVAL '1 day'
+	JOIN login l3 ON l1.user_id = l3.user_id AND l3.login_date = l2.login_date + INTERVAL '1 day';
+
+4. Order of Execution
+	FROM
+	ON
+	WHERE
+	GROUP BY
+	HAVING
+	SELECT
+	DISTINCT
+	ORDER BY

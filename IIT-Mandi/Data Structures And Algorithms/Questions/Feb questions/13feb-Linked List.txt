@@ -1,0 +1,162 @@
+1. Insert a node at the head
+def insert_at_head(head,data):
+    new_node = Node(data)
+    while head is None:
+        head = new_node
+    new_node.next = head
+
+    return new_node
+
+2. Insert at end
+def insert_at_end(head, data):
+    new_node = Node(data)
+    while head is None:
+        head = new_node
+    curr = head
+    while curr.next:
+        curr = curr.next
+    curr.next = new_node
+    return head
+
+3. Insert at specified position
+def insert_at_specified_pos(head, data, position):
+    new_node = Node(data)
+    if position < 0:
+        return head
+
+    curr = head
+    prev = None
+    for i in range(position):
+        if curr is None:
+            break
+        prev = curr
+        curr = curr.next
+
+    if prev is None:
+        return head
+    temp = prev.next
+    prev.next = new_node
+    new_node.next = temp
+
+    return head
+
+4. Delete at specified position
+def delete_at_specified_pos(head, position):
+    if position < 0:
+        return head
+
+    curr = head
+    prev = None
+    for i in range(position):
+        if curr is None:
+            break
+        prev = curr
+        curr = curr.next
+
+    if prev is None:
+        return head
+    prev.next = curr.next
+
+    return head
+
+5. Return middle element from the linked list
+def middle_node(head):
+    if head is None:
+        return
+
+    fast = head
+    slow = head
+    while fast.next and fast.next.next:
+        slow = slow.next
+        fast = fast.next.next
+
+    return slow.data
+
+6. Delete middle element in the linked list
+def delete_middle_node(head):
+    if head is None:
+        return
+
+    fast = head
+    slow = head
+    curr = None
+    while fast.next and fast.next.next:
+        curr = slow
+        slow = slow.next
+        fast = fast.next.next
+
+    #If there are two elements, then we return second one.
+    if curr is None:
+        slow.next = None
+        return head
+
+    curr.next = slow.next
+
+    return head
+
+7. Remove maximum element in Linked list
+You are given head of the linked list, you need to remove the maximum elemnt in the linked list and return the head of the changed linked list.
+def remove_maximum(head):
+    #check for empty or single node
+    if head is None:
+        return -1
+    if head.next is None:
+        return None
+
+    #find the maximum value and its position
+    pos = -1
+    mx = float("-inf")
+
+    i = 0
+    curr = head
+    while curr:
+        if curr.data > mx:
+            mx = curr.data
+            pos = i
+        i += 1
+        curr = curr.next
+
+    #Traverse to the node before maximum
+    temp = head
+    prev = None
+    for _ in range(pos):
+        prev = temp
+        temp = temp.next
+
+    if prev is None:
+        return temp.next
+    prev.next = temp.next
+
+    return head
+
+8. Rotate Linked list
+def rotate_linkedlist(head):
+    if head.next is None:
+        return head
+
+    prev = None
+    curr = head
+    while curr:
+        next_node = curr.next
+        #reverse the pointer
+        curr.next = prev
+
+        #update the pointer
+        prev = curr
+        curr = next_node
+
+    return prev
+
+9. Insert node in doubly linked list at the end
+def insert_at_end(head, data):
+    new_node = Node(data)
+    while head is None:
+        head = new_node
+        new_node.prev = head
+
+    curr = head
+    while curr.next:
+        curr = curr.next
+    curr.next = new_node
+    new_node.prev = curr
+    return head

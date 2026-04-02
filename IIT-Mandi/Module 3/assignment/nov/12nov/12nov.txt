@@ -1,0 +1,104 @@
+1. A key advantage of distributed system:
+--> Fault tolerance
+
+2. In distributed system, which of the following is used to handle communication between nodes?
+--> Message passing
+
+3. Priamry characteristic of distributed systems:
+--> Geographically distributed independent nodes
+
+4. An example of a distributed system:
+--> A cloud-based system with multiple servers
+
+5. The primary goal of LLD(Low-Level Design) in system development:
+--> To break down hight-level modules into detailed components
+
+6. A key component of Low-Level design:
+--> Class diagrams and sequence diagram
+
+7. The tools is typically used in Low-Level Design to represent the interaction between coponents?
+--> Sequence diagrams
+
+8.  In Low-Level zdesign, which aspect is often considered when detailing the interaction between system modules?
+--> Model's input and output
+
+9. The main objective of HLD(High-Level Design):
+--> Defining the architecture of the system and identifying major components
+
+10. In High-Level Design, what does the architecture typically include?
+--> Data flow between components
+
+11. An essential feture of High-Level Design:
+--> Defining overall system architecture and components
+
+12. In High-Level Design, which diagram would be used to show the flow of data between system components?
+--> Data Flow Diagram
+
+13. A key feature of scalable system design:
+--> The system's architecture must be able to grow by adding more resources
+
+14. The main challenge in scalable system design:
+--> Ensuring high availability and handling increased load
+
+15. In a scalable system, what does horizontal scaling refer to?
+--> Adding more servers to handle increased load
+
+16. The purpose of load balancing in scalable systems?
+--> To evenly distribute the traffic load across multiple servers
+
+17. The main advantage of scalable systems over non-scalable systems?
+--> They can ahndle a growing amount of work or traffic without performance degration
+
+18. Which type of scalability ensures that the system can operate across wider geographical locations?
+--> Geographical scalability
+
+19. What is vertical scalability in system design?
+--> Adding more memory or CPU to an existing server
+
+20. Which of the following is a key benefit of horizontal scaling?
+--> Faster ressponse times by adding more resources
+
+21. A primary focus of interface design:
+--> Designing the way users interact with the system
+
+22. Which of the following design principles is important for creating effective user interfaces?
+--> Consistency and simplicity
+
+23. In interface design, What is the role of feedback?
+--> To provide the user with information about system status
+
+24. Feature of responsive web design in interface design:
+--> Ability to functio seamlessly on different devices and screen sizes
+
+25. A common use of design pattern in software development:
+--> To provide reusable solutions to common design problems
+
+26. Which design pattern is best suited for creating instances of a class without exposing the instantiation logic?
+--> Factory
+
+27. In the Observer design pattern, what is the role of the subject?
+--> To notify observers about state changes
+
+28. Main benifit of using the Singleton design pattern:
+--> It ensures that a class has only one instance
+
+29. Whihc design pattern is typically used to provide a way to access elements in a collection without exposing the underlying structure?
+--> Iterator
+
+30. In the Proxy design pattern, what role does the proxy object play?
+--> It control access to the original object
+
+31. Key feature of the Command design pattern:
+-->It encapsulates a request as an object
+
+32. Which design pattern is used to allow an object to change its behavior when its internal state changes?
+--> State
+
+33. Which design pattern is typically used to seperate the abstraction from the implementation, allowing both to vary independently?
+--> Bridge
+
+34. Which design pattern involves defining a family of algorithms, encapsulating each one, and making them interchangeable?
+--> Strategy
+
+35. key benefit of using design patterns in system design:
+--> To provide time-tested, reusable solutions to common problem

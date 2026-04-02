@@ -1,0 +1,110 @@
+1. Sorting: Recap
+	Goal: Given an array of integers, arrange the element in increasing order.
+	Example:
+	[7,6,5,2,3] -after sorting-> [2,3,5,6,7]
+
+2. Selection Sort
+	In every iteration, we select the largest element and swap the element with last one.
+		Or, we select the smallest element and swap the element with start one.
+	Example:
+	[7,6,15,11,2,9,1]
+	-> [7,6,1,11,2,9,15] (n times)
+	-> [7,6,1,9,2,11,15] (n-1 times)
+	-> [7,6,1,2,9,11,15] (n-2 times)
+	-> [2,6,1,7,9,11,15]	..
+	-> [2,1,6,7,9,11,15] 	.. Sorted.
+	Time complexity:
+		1+2+..+(n-1)+(n-2)+n = n(n-1)/2 = O(n^2)
+
+	Algo:
+	selectionSort(arr[],n):
+		for(i=n-1 to 0):
+			maxIndex=0
+			for(j= 1 to i):
+				if(arr[j]>arr[maxIndex]):
+					maxIndex=j
+			swap arr[i] and arr[maxIndex]
+		
+3. Bubble Sort
+	Each iteration we swap the bigger with smaller value, 
+		so that at largest element shifted to the end.
+	Algo:
+	bubbleSort(arr[],n):
+		for(i= 0 to n-1):
+			for(j= 0 to n-i-1):
+				if arr[j]>arr[j+1]:
+					swap "arr[j], arr[j+1]"
+			if no swap happened "STOP"
+	Example:
+	[98,23,45,14]
+	->[23,98,45,14]
+	->[23,45,98,14]
+	->[23,45,14,98]
+	->[23,14,45,98]	
+	->[14,23,45,98]
+				
+4. QUESTIONS
+What algorithm will you use if your array is almost sorted?
+	Bubble Sort
+Which algorithm make more number of swap in case of already sorted array?
+	Selection Sort
+Is Bubble sort also in-place algorithm?
+	Yes.
+
+STACK
+5. Stack
+	A linear data structure used for storing data.
+	Items are inserted and removed  at one end.
+		LIFO(Last-in-first-out) principle.
+	The last element inserted is the first one to be removed.
+	Example:
+		Pile(stack) of plates
+		Pile(stack) od books
+
+6. Stack ADT and Operations
+	Stack Abstract Data Type:
+		Push: insert element on top of the stack.
+		Pop: Remove and return top element from the stack.
+	Additional Operations:
+		SIZE():
+			return size of the stack.
+		STACK-EMPTY():
+			Return a boolean indicating if the stack is empty.
+		TOP-ELEMENT():
+			Return the top element on the stack(without removing).
+	
+7.Stack Application
+	Balanced parentheses in source code.
+	Navigating inside directories.
+	Function calls in a program and recursion.
+	Implement undo/redo operations.
+	String reversal.
+
+8. push operation in Stack
+	(Insert element in the stack)
+	initial top=-1
+	push(data):
+		if top==max: #where max is size of stack or array
+			output "Overflow"
+		else:
+			top = top+1
+			S[top] = data
+	Time Complexity: O(1) or, Θ(1)
+
+9. pop operation
+	pop operation remove last element that is inserted.
+	pop():
+		if top==0:
+			error UNDERFLOW
+		else:
+			top = top-1
+			return S[top+1]
+	Time Complexity: O(1) or, Θ(1)
+
+10. Stack Implementation Using Array
+	Use array to store stack elements.
+	"top" variable stores an array index.
+	if stack is empty-> top=0
+	if stack is full-> top=MAX_SIZE
+	Push only till array is not full(top<MAX_SIZE)
+	Pop only when top>0

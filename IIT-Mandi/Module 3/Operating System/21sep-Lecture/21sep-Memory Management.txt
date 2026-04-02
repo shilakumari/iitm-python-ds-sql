@@ -1,0 +1,249 @@
+Deadlock
+Resource-Allocation
+Resource-Allocation Graph
+Deadlock Avoidance: Banker's Algorithm
+
+DEADLOCK
+1. Deadlock Avoidance: Banker's Algorithm
+	Banker's Algorithm is a resource allocation and deadlock avoidance algorithm.
+	Named because it is similar to a banker leading money safely.
+	Ensures the system never enters an unsafe state.
+
+	Goal:
+		Allocate resources safely to processes.
+		Avoid deadlocks by checking if the system remains in a safe state after each request.
+
+
+2. Safe state and Unsafe state
+	Safe State:
+		System is in a safe state if there exists a sequence of process execution where all processes can complete without deadlock.
+	Unsafe State:
+		If no safe sequnce exists, the system is in an unsafe state -> possible deadlock.
+
+
+3. Data Structure
+	Data Structure	Purpose
+	Available	Number of available resources of each type.
+	Max		Maximum demand of each process
+	Allocation	Resources currently allocated to each process
+	Need		Remaining resources needed by each process (Need = Max - Allocation)
+
+
+4. Deadlock Recovery
+	Deadlock recovery is the process of restoring the system to a normal state after a deadlock has occurred.
+	It is applied after detection, unlike prevention and avidance which try to stop deadlocks before they happen.
+
+
+5. Methods of Deadlock Recovery
+	Process Termination
+		Abort all deadlocked processes -> simplest method.
+		Abort one process at a time until deadlock is resolved.
+		Considerations:
+			Priority of processes
+			Cost of aborting (work lost)
+			Dependencies among processes
+
+	Resource Preemption
+		Temporarily take resources away from processes and give them to others.
+		Must ensure:
+			Preempted process can resume later
+			Avoid starvation (process never gets resources)
+
+MEMORY MANAGEMENT
+6. Memory Hierarchy
+	Memory closer to CPU -> faster but smaller and expensive.
+	Memory farther from CPU -> slower but larger and cheaper.
+
+	OS manages memory to provide a balance between speed and cost.
+	Frequently used data moved up the hierarchy (Caching, Virtual memory).
+
+
+7. Memory management
+	Functionality:
+		Keep track of each byte of memory (allocated and free).
+		Allocated/deallocated memory to processes when requested.
+		Ensures efficient utilization of main memory.
+	Goal:
+		Efficient utilization of memory by minimizing the internal and external fragmentation.
+
+
+8. Loading
+	Loading is the process of "bringing a program into main memory so it can be executed by the CPU.
+	Types of loading:
+	1. Static Loading
+		Entire program is loaded into main memory before execution.
+		Fixed allocation; program occupies memory until it finishes.
+
+		Advantages:
+			Simple and fast execution
+		Disadvantages:
+			Wastes of memory if some parts of program are rarely used
+			Not flexible for large programs.
+		Example:
+			A C program with all library functions -> entire executable loaded into memory.
+
+ 	2. Dynamic Loading
+		Only main program is loaded initially.
+		Other modules/functions loaded on demand (when first called).
+		Advantages:
+			Saves memory (load only needed parts).
+			Allows large programs to run even with limited memory.
+		Disadvantages:
+			Slight runtime overhead for loading modules.
+		Example:
+			Error-handling routines loaded only when an error occurs.
+			A sqrt() in math library loaded only when called.
+
+
+9. Linking
+	Linking is the process of combining multiple prgram modules and libraries into a single executable.
+	Types of Linking:
+		1. Static Linking
+			All required modules are linked at compile time.
+			Example:
+				C program linked with the math.h library 
+				-> all math functions included in final executable.
+			Pro: Faster execution
+			Con: Large executable size.
+		2. Dynamic Linking
+			Linking is performed at runtime.
+			Example:
+				A program using printf() links to libc.so during execution 
+				instead of including full code at compile time.
+			Pro: Saves memory, smaller executable.
+			Con: Slightly slower execution.
+
+10. Address Binding
+	The process of mapping a program's logical addresses (used by the programmer) to physical addresses (used by the memory unit).
+	Types of Address Binding:
+		Compile-Time Binding
+		Load-Time Binding
+		Execution-Time Binding
+
+	1. Compile-Time Binding
+		If the memory location is known at ompile time, absolute addresses are generated.
+		Example:
+			Program always loads at address 1000.
+		Limitation:
+			Program must run at that specific location.
+
+	2. Load-Time Binding
+		If starting address not known at compile time, the compiler generates relocatable code.
+		Loader maps addresses when program is loaded.
+		Example:
+			Program can be loaded at 2000 or 4000 depending on availability.
+
+	3. Execution-Time Binding
+		Binding done at runtime, requires hardware support (MMU-Memory Management Unit).
+		Allows process to move within memory during execution.
+		Example:
+			Virtual Memory Systems.
+
+
+11. Memory Management Technique
+	1. Contiguous
+		Fixed Partition
+		Variable Partition
+	2. Non-contiguous
+		Paging
+		Segmentation
+
+12. Fixed Partition
+	Main memory is divided into a fixed number of partitions at system startup.
+	Each partition can hold exactly one process.
+	Characteristics:
+		Partition sizes are decided in advance (equal or unequal).
+		Degree of multiprogramming = number of partitions.
+		Simple to implement (OS keeps a table of free/busy partitions).
+
+	Advantages:
+		Easy to implement and design.
+		Simple allocation strategy (first free partition assigned to process).
+		Little overhead in memory management.
+	Disadvantages:
+		Internal Fragmentation - unused space within a partition if process size<partition size.
+		Fixed number of processes can run (limited by partitions).
+		Inflexible - partition sizes cannot change once decided.
+
+
+13. Variable Partition
+	Main Memory is divided dynamically into partitions based on the size of the process.
+	A process is allocated exactly the amount of memory it requires.
+	Characteristics
+		no fixed partitions; partitions are created at runtime.
+		Memory allocation strategies are required; First-Fit, Best-Fit, Worst-Fit.
+		Number of processes depends on memory availability, not perset partitions.
+	Advantages:
+		No internal fragmentation(since partitions amtch process size).
+		More flexible compared to fixed partioning.
+		Better utilization of available memory.
+	Disadvantages:
+		External Fragmetation - free memory is split into small non-contiguous blocks.
+		Compaction(rearranging processes) may be needed -> costly.
+		Allocation/deallocation overhead is higher than fixed partitioning.
+
+
+14. Partition Allocation Methods
+	When a process requests memory, the OS must decide which free block(hole) to allocate.
+	The major strategies are:
+		First-Fit allocation
+		Best-Fit allocation
+		Worst-Fit allocation
+		Next-Fit allocation
+
+
+15. Logical Address
+	Generated by the CPU during program execution.
+	Used by programs to access memory(independent of actual location).
+	Range depends on CPU architecture (e.g., 32bit -> 0 to 2^32 - 1).
+		
+16. Physical Address
+	Actual address in main memory (RAM).
+	Seen and used by the memory unit.
+	Determined after mapping by the OS + MMU(Memory Management Unit).
+
+17 Address Translation
+	Logical Address -> Physical Address
+	Performed by MMU(Memory Management Unit).
+	Physical Address = Base Address + Logical Address
+	
+	Example:
+		Base address of process = 1000
+		Logica Address = 200
+		Physical Address = 1000 + 200 = 1200
+
+18. Pages
+	Fixed-size block of logical memory(process space).
+	Generated by the CPU when using paging.
+	All pages are of equal size (e.g., 4KB, 8KB).
+	Identified by a page number and offset.
+
+19. Frames
+	Fixed-size block of physical memory(RAM).
+	Same size as a page(to allow one-to-one mapping).
+	Identified by a frame number and offset.
+
+
+
+MCQs
+1. Which of the following sequence is considered a safe sequence?
+Available resources = 2
+Processes P1, P2, P3 with Needs: P1=2, P2=1,P3=3
+	-> P2 -> P1 -> P3
+
+2. In Banker's Algorithm, a request is denied even though the available resoiurces are sufficient. Why?
+A. Because the request exceeds the process's declared maximum
+B. Because granting the request may lead to an unsafe state
+C. Because the system has no free memory
+D. Bthe A and B
+	-> D
+
+3. Which of the following statements is TRUE about a safe state?
+	-> There exists at least one sequence in which all processes can complete.
+
+4. Which scenario can save memory for rarely used func
+	-> Static linking + dynamic loading
+	   Dynamic linking + dynamic loading
+
+5. In which case is the executable size smallest?
+	-> Dynamic linking + dynamic loading

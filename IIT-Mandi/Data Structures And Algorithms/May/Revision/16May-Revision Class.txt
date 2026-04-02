@@ -1,0 +1,228 @@
+Lecture Summary
+
+Overview
+The lecture covered a revision of two important algorithmic techniques: the greedy technique and the dynamic programming technique, applied to the Knapsack problem and its variations. The key focus was on understanding the fractional knapsack problem solved by a greedy method, and the 0-1 knapsack problem solved by dynamic programming, highlighting why greedy fails in the latter case.
+
+Fractional Knapsack Problem and Greedy Technique
+Problem Definition: Given a knapsack with a fixed capacity and several items each having weight and profit, the goal is to maximize total profit by placing items or fractions of items into the knapsack.
+Key Concept: Fractional Knapsack allows taking fractional amounts of items.
+Greedy Strategy:
+Select items based on the highest profit-to-weight ratio (profit/weight).
+Pick the whole item if possible; otherwise, take the fraction of the item to fill remaining capacity.
+Algorithm Complexity: Sorting items by profit/weight ratio takes O(n log n); picking items is O(n), total time is O(n log n).
+Examples:
+Greedy by weight or by profit alone does not yield optimal solutions.
+Greedy by profit/weight ratio yields maximum profit and is optimal for fractional knapsack.
+0-1 Knapsack Problem and Dynamic Programming Technique
+Problem Definition: Similar to fractional knapsack but items cannot be divided; you either take the whole item or none.
+
+Why Greedy Fails:
+
+The example used showed that picking items by profit/weight ratio could lead to suboptimal profit.
+Greedy strategies by weight or profit alone also may fail.
+Dynamic Programming Approach:
+
+The problem is divided into subproblems using the recursive relation:
+KS(i, W) = 0 if no items or zero capacity.
+If an item’s weight > capacity W, skip the item: KS(i, W) = KS(i-1, W).
+Otherwise,
+KS(i, W) = max(
+   KS(i-1, W),  // not including item i
+   profit[i] + KS(i-1, W - weight[i])  // including item i
+)
+Builds a table where rows represent items and columns represent capacities.
+Bottom-up approach fills all entries in O(n*W) time where n is number of items and W is capacity.
+Example with 3 items and capacity 6 showed how the table entries are computed stepwise.
+Comparison to Recursive Approach:
+
+Simple recursion leads to exponential time, O(2^n), due to repeated subproblems.
+Dynamic programming avoids recomputation by storing results of subproblems.
+Limitations:
+
+When capacity W is large (exponential in terms of n), the DP approach may still be inefficient.
+Summary of Main Points:
+Fractional knapsack can be solved optimally with a greedy approach based on profit/weight.
+0-1 knapsack requires dynamic programming because greedy methods fail to guarantee optimality.
+Dynamic programming solves the 0-1 knapsack by building solutions for smaller subproblems and combining them.
+The time complexity of DP is O(n*W) depending on number of items and bag capacity.
+Understanding the problem constraints (divisible vs indivisible items) is crucial for selecting the correct approach.
+This revision clarifies the two main knapsack problems and their solution methods, illustrating the importance of choosing the right algorithmic technique based on problem variation.
+
+
+
+*******Important Concept*******
+1. Fractional Knapsack Problem and Greedy Approach
+The Fractional Knapsack Problem is a classic optimization problem where you have a knapsack (bag) with a fixed capacity and several items with associated weights and profits. The goal is to maximize the total profit by placing items or fractions of items into the knapsack without exceeding its capacity.
+
+Key points:
+
+You can take fractions of items.
+The problem can be optimally solved using a greedy approach.
+The greedy strategy selects items based on the highest profit-to-weight ratio (profit/weight).
+Why Greedy Approach Works Here: We sort the items in descending order of their profit/weight ratio and start picking items from the top:
+
+If an item fits completely in the knapsack, take it all.
+If it doesn't fit completely, take the fraction of the item that fits.
+Time Complexity: Sorting takes O(n log n), selecting items takes O(n), so total time is O(n log n).
+
+Example: Suppose we have items:
+
+Object	Profit	Weight
+1	25	18
+2	24	15
+3	15	10
+Knapsack capacity = 20 units.		
+Calculate profit/weight ratio:
+
+Obj1: 25/18 ≈ 1.39
+Obj2: 24/15 = 1.6
+Obj3: 15/10 = 1.5
+Sorted order: Obj2, Obj3, Obj1.
+
+Pick objects accordingly:
+
+Pick Obj2 fully (weight 15, profit 24). Remaining capacity = 5.
+Pick 5 units of Obj3 (partial), profit fraction = (15/10)*5 = 7.5.
+Total profit = 24 + 7.5 = 31.5 (maximum).
+Code Example (Python):
+
+class Item:
+    def __init__(self, profit, weight):
+        self.profit = profit
+        self.weight = weight
+        self.ratio = profit / weight
+
+
+def fractional_knapsack(items, capacity):
+    items.sort(key=lambda x: x.ratio, reverse=True)
+    total_profit = 0
+    for item in items:
+        if capacity == 0:
+            break
+        if item.weight <= capacity:
+            capacity -= item.weight
+            total_profit += item.profit
+        else:
+            fraction = capacity / item.weight
+            total_profit += item.profit * fraction
+            capacity = 0
+    return total_profit
+
+items = [Item(25, 18), Item(24, 15), Item(15, 10)]
+capacity = 20
+print(f"Maximum profit in fractional knapsack: {fractional_knapsack(items, capacity)}")
+This prints:
+
+Maximum profit in fractional knapsack: 31.5
+This approach works optimally because it always picks the locally best choice (highest profit per unit weight) which leads to a global optimum.
+
+
+2. Limitations of Greedy Approach in 0/1 Knapsack Problem
+The 0/1 Knapsack Problem is a variation where you cannot take fractions of an item. You either take the whole item or leave it.
+
+Problem statement:
+
+Each item can either be included (1) or excluded (0).
+Goal: Maximize profit without exceeding knapsack capacity.
+Why Greedy Approach Fails Here: Unlike fractional knapsack, greedy by profit/weight ratio is not always optimal here. Consider an example:
+
+Object	Profit	Weight	Profit/Weight
+1	2	1	2
+2	w	w	1
+Assuming knapsack capacity = w (large), greedy would select Object 1 first because of higher profit/weight ratio. Remaining capacity = w - 1, which is not enough for Object 2.
+
+Total profit by greedy: 2
+
+Optimal choice: Pick Object 2 only, profit = w, which can be much larger.
+
+Hence, greedy approach fails in 0/1 Knapsack where items must be taken whole.
+
+Conclusion: We need a more sophisticated method, such as dynamic programming, to efficiently solve 0/1 knapsack.
+
+
+3. Dynamic Programming Approach for 0/1 Knapsack Problem
+Dynamic Programming (DP) efficiently solves the 0/1 Knapsack Problem by breaking it into smaller overlapping subproblems and storing results to avoid redundant work.
+
+Problem formulation: Let KS(i, w) = maximum profit using first i items with capacity w.
+
+Recurrence Relations:
+
+Base case: KS(0, w) = 0 for all w (no items, zero profit)
+If weight of item i (Wi) > current capacity w:
+KS(i, w) = KS(i-1, w) (cannot take item i)
+Else:
+KS(i, w) = max( KS(i-1, w), P_i + KS(i-1, w - W_i) )
+Where P_i is profit of ith item.
+
+This means either we exclude the item or include it if possible, and take the choice that yields maximum profit.
+
+Time Complexity: O(n * W), where n is number of items and W is knapsack capacity.
+
+Bottom-Up DP Algorithm:
+
+Initialize a 2D table dp of size (n+1) x (W+1), where dp[i][w] represents KS(i,w).
+Fill dp row-wise using recurrence relations.
+dp[n][W] will have the answer.
+Example: Items:
+
+Item	Weight	Profit
+1	1	10
+2	2	12
+3	4	18
+Capacity: 6		
+Partial DP table construction:
+
+i \ w	0	1	2	3	4	5	6
+0	0	0	0	0	0	0	0
+1	0	10	10	10	10	10	10
+2	0	10	12	22	22	22	22
+3	0	10	12	22	22	28	30
+Code example (Python):
+
+
+def knapsack_01(profits, weights, capacity):
+    n = len(profits)
+    dp = [[0 for _ in range(capacity + 1)] for _ in range(n + 1)]
+
+    for i in range(1, n + 1):
+        for w in range(1, capacity + 1):
+            if weights[i-1] > w:
+                dp[i][w] = dp[i-1][w]
+            else:
+                dp[i][w] = max(dp[i-1][w], profits[i-1] + dp[i-1][w - weights[i-1]])
+
+    return dp[n][capacity]
+
+profits = [10, 12, 18]
+weights = [1, 2, 4]
+capacity = 6
+print(f"Maximum profit in 0/1 knapsack: {knapsack_01(profits, weights, capacity)}")
+Output:
+
+Maximum profit in 0/1 knapsack: 30
+This method ensures that we explore all suitable combinations and avoid recomputation by storing intermediate results.
+
+
+4. Comparison and Summary of Fractional vs 0/1 Knapsack
+Fractional Knapsack:
+
+Allows taking fractions of items.
+Optimal solution can be found by a greedy algorithm based on profit/weight ratio.
+Time Complexity: O(n log n) due to sorting.
+0/1 Knapsack:
+
+Either pick whole item or don’t pick it.
+Greedy approach based on profit, weight, or profit/weight ratio is not optimal.
+Solved optimally by dynamic programming.
+Time Complexity: O(n * W).
+Illustration:
+
+Feature	Fractional Knapsack	0/1 Knapsack
+Item Selection	Fractional portion allowed	Whole item only (0 or 1)
+Solution Approach	Greedy	Dynamic Programming
+Time Complexity	O(n log n)	O(n * W)
+Optimality	Guaranteed by greedy	Requires DP for optimality
+Key takeaway:
+
+Small changes in problem constraints (fractional allowed vs not allowed) drastically change the solution approach.
+Always analyze the problem constraints carefully before deciding on the algorithm.

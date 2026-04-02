@@ -1,0 +1,50 @@
+1. Implement Queue Using Stack
+class Queue1:
+    def __init__(self):
+        self.s1 = []
+        self.s2 = []
+    def enqueue(self, value):
+        #add element
+        while len(self.s1) != 0:
+            self.s2.append(self.s1[-1])
+            self.s1.pop()
+        self.s1.append(value)
+        while len(self.s2) != 0:
+            self.s1.append(self.s2[-1])
+            self.s2.pop()
+    def dequeue(self):
+        #pop and return top element
+        if len(self.s1) == 0:
+            return -1
+        value = self.s1[-1]
+        self.s1.pop()
+        return value
+    def peek(self):
+        if len(self.s1) == 0:
+            return -1
+        return self.s1[-1]
+    def is_empty(self):
+        if len(self.s1) == 0:
+            return True
+        return False
+    def print_que(self):
+        if len(self.s1) == 0:
+            print("Queue is empty")
+            return
+        for ele in self.s1:
+            print(ele, end=" ")
+        print()
+
+que = Queue1()
+que.print_que()
+que.enqueue(10)
+que.enqueue(20)
+que.enqueue(30)
+que.print_que()
+print("Dequeued element: ", que.dequeue())
+que.print_que()
+
+2. Implement Stack Using Queue
+Complete the function of push and pop and top for a stack, queue object names are Q1 and Q2.
+Expected Time Complexity is O(n) for push and O(1) for pop and top.
+

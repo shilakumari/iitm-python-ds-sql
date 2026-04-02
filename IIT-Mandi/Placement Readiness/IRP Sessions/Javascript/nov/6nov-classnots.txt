@@ -1,0 +1,116 @@
+Higher Order Functions (HOF)
+Callbacks
+Sync and Async Operations
+Array Destructuring
+Spread Operator
+
+1. Callbacks:
+	A function which is being taken by another function.
+	function greet(name, callback){
+		let message = 'Hello, ${name}';
+		callback(message)
+	}
+	greet('Rohit', (msg)=>console.log(msg));//Hello, Rohit
+
+
+2. Synchronous Callbacks
+	const numbers = [1,2,3];
+	const doubled = numbers.map(x=>x*2);
+	console.log(doubled);//[2,4,6]
+	console.log('After map');
+
+
+3. Asynchronous Callbacks
+	(Ex = setTimeout(callback(), delay time in ms)--> Browser API)
+	setTimeout(()=>{
+		console.log('This prints later');	
+	}, 0);
+	console.log('This prints now');
+ 	Output:
+		This prints now
+		This prints later
+
+
+4. Limitations of Callback --> Callback Hell
+asyncOp1((err, result1)=>{
+	if(err) return handleError(err);
+	asyncOp2(result1, (err, result2))=>{
+		if(err) return handleError(err);
+		asyncOp3(result2, (err, result3))=>{
+			if(err) return handleError(err);
+			//Finally do something...
+		});
+	});
+});
+
+
+5. HOF(Higher Order Function)
+	Takes one or more function as an argument
+	Might return function as result
+	Ex:
+		Map, Filter, Reduce, Some, Every, find
+
+	Categories
+	1. Transform  -  Change each element into something else.
+		map(callback) - Transform each element, return new array
+		flatmap(callback) - Transform + flatten one level
+		
+	2. Filter/Search - Find elements matching criteria
+		filter(callback) - Keep elements where callback returns truthy
+		find(callback) - Return first element where callback returns truthy
+		some(callback) - Check if any element matches
+		every(callback) - Check if all element match
+
+	3. Aggregate - Combine elements into a single value
+		reduce(callback, initialValue) - Accumulate values
+		
+	//Map:
+	const numbers = [1,2,3];
+	const sqrt = number.map(x=>x**2);
+	console.log(sqrt);//[1,4,9]
+
+	const users = [
+		{firstName:'John', lastName:'Doe'},
+		{firstName:'Jane', lastName:'Smith'}
+	];
+	const fullNames = users.map(user=>`${user.firstName} ${user.lastName}`);	
+	console.log(fullNames);//['John Due', 'Jane Smith']
+
+	//filter:
+	const number1 = [1,2,3,4,5,6];	
+	const oddNums = number1.filter(i => i%2 == 1);
+	console.log(oddNums);//[1,3,5]
+
+	//flat map:
+	const nested = [1, 2, [3, 4, [5, 6]]];
+	console.log(nested.flat()); //[1, 2, 3, 4, [5, 6]] - one level
+	console.log(nested.flat(2)); //[1, 2, 3, 4, 5, 6] - two level
+	console.log(nested.flat(Infinity)); //Flatten all level
+
+
+5. Array destructuring and Spread Operator
+	const user = {id:7, name:'Sia', email:'sia@example,com'};
+
+	//Basic destructuring
+	const {id, name} = user;
+	console.log(id, name); //7, Sia
+
+	//Rename during destructuring
+	const {name:username, id:userId} = user;
+	console.log(username, userId);//Sia, 7
+	console.log(user.name); //ReferenceError: name is not defined
+	console.log(user); //{id:7, name:'Sia', email:'sia@example,com'}
+
+	const {id, name, email, role='guest'} = user;
+	console.log(role);//guest
+	
+	//rest operator(...) -> extract some properties, collect the rest
+		const {id, ...rest} = user;
+		console.log(rest); //{name:'Sia', email:'sia@example,com'}
+	//common usecase: removing properties
+	const {password, ...publicUser} = {
+		id:1,
+		name:'Alice',
+		password:'secret123'
+	}
+	console.log(publicUser); //{id:1, name:'Alice'}	

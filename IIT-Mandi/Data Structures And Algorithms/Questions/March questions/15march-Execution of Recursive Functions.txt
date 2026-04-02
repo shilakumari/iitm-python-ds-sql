@@ -1,0 +1,90 @@
+1. Masai Packers and Movers
+Finally, India found the vaccine, and things have started getting normal.
+Offices are opening up, and therefore, you have to shift to Bangalore. Now, to transport your stuff, you hire Masai Packers and Movers.
+The company has N trucks, and each truck can hold only a certain amount of weight only.
+also, because of surge in prices of fuel, the company has implemented a new policy, that the truck will be granted to the customer, 
+only if the truck is completely occupied, and no extra space is left.
+You have to transport K units of weight, since each truck will take the weight exactly equal to its capacity, 
+find the number of ways, in which you can transport K units of weight.
+Note: Any truck can be sent any number of times.
+weights = 3
+n = 3
+trucks = [1, 2, 3]
+	def packers_movers_ways(weights, trucks, memo, n):
+	    if weights == 0:return 1
+	    if weights < 0:return 0
+	    if memo[weights] != -1:return memo[weights]
+	    ans = 0
+	    for i in range(n):
+	        ans += packers_movers_ways(weights - trucks[i], trucks, memo, n)
+	    memo[weights] = ans
+	    return memo[weights]
+	memo = [-1]*(weights+1)
+	ways = packers_movers_ways(weights, trucks, memo, n)
+	print(ways)#4
+
+	def packers_movers_ways2(weights, trucks, res, arr):
+	    if weights == 0:
+	        res.append(arr[:])
+	        return
+	    if weights < 0:return
+	    for num in trucks:
+	        arr.append(num)
+	        packers_movers_ways2(weights - num, trucks, res, arr)
+	        arr.pop()
+	res = []
+	packers_movers_ways2(weights, trucks, res, [])
+	print(res)#[[1, 1, 1], [1, 2], [2, 1], [3]]
+
+2. Birthday Shopping
+Alex is celebrating his birthday and wants to buy a few things for himself.
+There are n items present in the shop indexed from 1 to n.
+He wished he could buy everything but he has been instructed by his mother that he can buy exactly k items.
+Print all various possible combinations of items he can buy.
+Make sure the combinations are sorted and distinct.
+n = 4, k = 2
+	#self created array to track 1 to 4 combinations
+	arr = [1, 2, 3, 4]
+	def solve(arr, n, k, res, ans, idx):
+	    if len(ans) == k:
+	        res.append(ans[:])
+	        return
+	    for i in range(idx, n):
+	        ans.append(arr[i])
+	        solve(arr, n, k, res, ans, i + 1)
+	        ans.pop()
+
+	res = []
+	solve(arr, n, k, res, [], 0)
+	print(res)#[[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]]
+
+3. Mr Robot - Elliot
+Mr. Robot needs an encryption method, so Elliot was there to help him.
+At the same time Richard wrote a paper on same time, Elliot started writing his algorithm with the help of paper from Richard but he needs your help in implementing.
+The algorithm is like this:
+Given an input string, the encrypted string start with middle character of the string and will be formed 
+henceforth with the middle characters of the left and right substring(of the middle character of the word) and so on.
+Take a look at the explaination of the sample test case for better understanding.
+#s  = "abc", Output = "bac"
+#s = "abcd", Output = "bacd"
+s = "abc"
+	def encrypted_str(s, n):
+	    mid = (n // 2)
+	    if n % 2 == 0:
+	        mid = mid - 1
+	        return s[mid] + s[:mid] + s[mid + 1:]
+	    else:
+	        return s[mid] + s[:mid] + s[mid + 1:]
+	print(encrypted_str(s, len(s)))#bac
+
+4. N-th Tribonacci Number
+The Tribonacci sequence Tn is defined as follows:
+T0 = 0, T1 = 1, T2 = 1, and Tn+3 = Tn + Tn+1 + Tn+2 for n>=0.
+Given n, return the value of Tn.
+n = 4
+#Output = 4
+	def tribonaci_func(n):
+	    if  n == 0:return 0
+	    if n == 1 or n == 2:return 1
+	    return tribonaci_func(n - 1) + tribonaci_func(n - 2) + tribonaci_func(n - 3)
+	print(tribonaci_func(n))#4

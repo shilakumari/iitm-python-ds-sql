@@ -1,0 +1,191 @@
+1. Introduction to SQL
+	SQL is developed at IBM by Donald D, Chamberlin, Raymond F. Boyce.
+	The language was originally named SEQUL(Structured English Query Language).
+
+2. What is SQL (Structured Query Language)?
+	It's the language used to talk to database.
+	SQL helps you create, read, update, delete data in the database.
+	SQL as the bridge b/w DBMS and Data.
+		DBMS ->	SQL -> Data
+
+3. How SQL interact with data in a DBMS
+	SQL play a crucial role in managing and intercting with data.
+	It enables efficient querying, updating and management of relational databases.
+	
+4. Key aspects of SQl Data Management
+	Data Retrieval
+	DBMS Processes Query:
+		DBMS executes SQL query in order to retrieve requested data and return it to user.
+	Declarative Nature
+		(What to do, not how to do)
+		SQL focing on what data to retrieve, organize or modify while leaving how the DBMS.
+
+5. Why SQL Important
+	User-friendly and Accessible
+	Declarative Language
+	Efficient Database Management
+		SQL handles large data Quickly and smoothly
+	Standardized Language
+	Command Structure
+	Build-in Functionality
+		SQL has tool for counting, calculating.
+
+6. Classification of SQL Commands
+	SQL Command:
+		DDL (Data Definition Language)
+			Create
+			Drop
+			Alter
+			Truncate
+		DML (Data Manipulation Language)
+			Insert
+			Update
+			Delete
+		DCL (Data Controll Language)
+			Grant
+			Revoke
+		TCL (Transaction Controll Language)
+			Commit
+			Rollback
+			Savepoint
+		DQL (Data Query Language)
+			Select
+
+7. DDL
+	Used to define, create, modify the structure of adtabase objects such as tables, views, schemas, indexes.
+	Create:
+		Used to define, create new table in database.
+		CREATE TABLE table_name (column_name datatype constraint(like primary key, unique etc.));
+		
+		CREATE TABLE students (
+			student_id INT PRIMARY KEY,
+			name VARCHAR(100),
+			age INT,
+			gender VARCHAR(10),
+			email VARCHAR(100) UNIQUE,
+			admission_date DATE
+		);
+
+		CHECK:
+			CREATE TABLE students (
+				<column_name> TYPE CHECK (condition)
+			);
+			
+			CREATE TABLE students (
+				name TEXT CONSTRAINT name_length CHECK (length(name)>1)
+			);
+
+			CREATE TABLE students (
+				name TEXT CHECK (length(name)>1)
+			);
+				Default name: <table>_<column>__check
+				Default name:student_name_check
+
+	Alter:
+		Used to modify the structure of an existing table without the need to delete or recreate it.
+		Use Cases:
+			ADD, DELETE columns
+			ADD, DROP constraints
+			RENAME columns
+			ALTER data types
+
+		Add new columns to a table - 
+			Ex: ALTER TABLE students ADD COLUMN contact_number VARCHAR(15);
+			    ALTER TABLE students ADD COLUMN IF NOT EXISTS contact_number VARCHAR(15);
+
+		Remove existing columns - 
+			Ex: ALETR TABLE students DROP COLUMN gender;
+			    ALETR TABLE students DROP COLUMN IF EXISTS gender;
+
+		Change the datatype of a column -
+			Ex: ALTER TABLE students MODIFY name VARCHAR(150); 
+
+		Rename a column or table itself - 
+			Renaming a Column in a Table - 
+			Ex: ALTER TABLE students RENAME COLUMN name TYPE SMALLINT;
+			
+			Renaming a table - 
+			Ex: ALTER TABLE students RENAME TO learners;
+
+		Add or drop constraints such as PRIMARY KEY, UNIQUE or NOT NULL, DEFAULT - 
+			To drop the default assigned value - 
+			Ex: ALTER TABLE <table_name> ALTER COLUMN <column_name>  DROP DEFAULT
+
+			To set NOT NULL to a column - 
+			Ex: ALTER TABLE <table_name> MODIFY COLUMN <column_name> <column_type> NOT NULL
+		
+			
+			To set UNIQUE - 
+			Ex: ALTER TABLE <table_name> ADD CONSTRAINT <constraint_name> UNIQUE (<column_name>);
+				ALTER TABLE students ADD CONSTRAINT students_email UNIQUE (email);
+				ALTER TABLE students DROP CONSTRAINT students_email;
+
+		We can use multiple "ALTER COLUMN":
+			Ex:
+			ALTER TABLE students
+				ALTER COLUMN age SET DEFAULT 3,
+				ADD COLUMN address VARCHAR(150) CHECK(length(address) > 2),
+				ADD CONSTRAINT student_address UNIQUE (address);
+	Drop:
+		Used to permanently remove a table from the database.
+		The action is irreversible unless a backup exists.
+		DROP TABLE table_name;
+		DROP TABLE IF EXISTS <table_name>
+
+8. difference b/w DELETE, TRUNCATE, DROP Statement
+	DELETE
+		Use: To delete specific rows from a table based on a given condition.
+		Command:
+			DELETE FROM students WHERE age < 18;
+			(Only student with age<18 will be deleted)
+	
+	TRUNCATE
+		Use: To quickly delete all rows from a table while preserving the structure for the future use.
+		Command:
+			TRUNCATE TABLE table_name;
+			TRUNCATE TABLE students;
+		TRUNCATE is faster than DELETE for cleaning entire tables.
+
+	DROP
+		Use: To completely remove a table: including its structure, data, and all associated constraints.
+		Command:
+			DROP TABLE table_name;
+			DROP TABLE students;
+		 	(The student table is permanentely deleted)
+
+	Quering a dropped table:
+		Attempted query:
+			SELECT * FROM students;
+		Error: Table 'students' does not exist.
+		This conform that table has been completely removed.
+
+9. Datatypes in SQL
+	Numeric Data Types
+		INT		Whole numbers			Ex: 15, 200, 999
+		BIGINT		Very large numbers		Ex: 985767425
+		SMALLINT	Smaller numbers			Ex: 1, 2, 3
+		DECIMAL		Exact numbers			Ex: 12.50, 100.99
+		FLOAT		Approximate decimal values	Ex: 3.14, 0.99
+
+	Character/String Data Type
+		CHAR(n)		Fixed-length text(exact n)		Ex: 'M', 'Y'
+		VARCHAR(n)	Variable-length text(up to n)		Ex: 'John', 'India'
+		TEXT		Very long text				Ex: Descriptions, Notes
+
+	Date and Time Data Type
+		DATE		Only Date			Ex: '2024-06-20'
+		TIME		Only Time			Ex: '14:30:00'
+		DATETIME	Both date and time		Ex: '2024-06-20 14:30:00'
+		TIMESTAMP	Auto date-time			Ex: system-generated datetime
+
+	Boolean Data Type
+		BOOLEAN		Yes/No or True/False		Ex: TRUE, FALSE	
+	
+10. Limitations of DDL
+	No Data Handling
+	Irreversible in some cases
+	Limited to schema-level Changes
+	Requires Permissions.
+	Error-Prone for Beginners.
+	No conformation Prompts 
+	 
